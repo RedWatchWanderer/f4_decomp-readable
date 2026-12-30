@@ -107,7 +107,7 @@ void PipboyCompanionService_Update()
 namespace ns_PipboyCompanionService_ctor {
 struct PipboyCompanionService;
 struct Object2;
-struct Object3;
+struct NiTexture;
 
 struct PipboyCompanionService
 {
@@ -121,7 +121,7 @@ struct PipboyCompanionService
     unsigned char* pCachedMapData;
     unsigned int pCachedMapMemorySize;
     uint8_t pad1bc[0x4];
-    Object3* spLocalMapTexture;
+    NiTexture* spLocalMapTexture;
     unsigned char SerializationBuffer;
     PipboyCompanionService();
 };
@@ -132,11 +132,11 @@ struct Object2
     int m8;
 };
 
-struct Object3
+struct NiTexture
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern unsigned char PipboyCompanionService_vftable_BSCompanionService[];
@@ -177,17 +177,17 @@ PipboyCompanionService::PipboyCompanionService()
 
     void* mapName = BSFixedString_ctor_char(&name2, "CompanionMap");
     Object2* newTexture = NiTexture_CreateEmpty(mapName, false, false);
-    if (this->spLocalMapTexture != (Object3*)newTexture)
+    if (this->spLocalMapTexture != (NiTexture*)newTexture)
     {
-        Object3* oldTexture = this->spLocalMapTexture;
+        NiTexture* oldTexture = this->spLocalMapTexture;
         if (newTexture != 0)
         {
             _InterlockedIncrement((long*)&newTexture->m8);
         }
-        this->spLocalMapTexture = (Object3*)newTexture;
+        this->spLocalMapTexture = (NiTexture*)newTexture;
         if (oldTexture != 0)
         {
-            if (_InterlockedDecrement((long*)&oldTexture->m8) == 0)
+            if (_InterlockedDecrement((long*)&oldTexture->m_uiRefCount) == 0)
             {
                 oldTexture->vf1();
             }
@@ -200,18 +200,18 @@ PipboyCompanionService::PipboyCompanionService()
 
 // @f4 0x1409fd2d0
 namespace ns_PipboyCompanionService_dtor {
-struct Object;
+struct PipboyCompanionService;
 struct Object2;
-struct Object3;
+struct NiTexture;
 
-struct Object
+struct PipboyCompanionService
 {
     void* m0; // +0x0
     uint8_t pad8[0x190];
     void* m198; // +0x198
     void* m1a0; // +0x1a0
     uint8_t pad1a8[0x18];
-    Object3* m1c0; // +0x1c0
+    NiTexture* spLocalMapTexture; // +0x1c0
     unsigned char m1c8; // +0x1c8
 };
 
@@ -221,11 +221,11 @@ struct Object2
     void* m8; // +0x8
 };
 
-struct Object3
+struct NiTexture
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -239,7 +239,7 @@ void LocalMapRendered_UnregisterSink(Object2*);
 void LocalMapPostRendered_UnregisterSink(void*);
 void BSByteBuffer_dtor(void*);
 
-void PipboyCompanionService_dtor(Object* apArg1)
+void PipboyCompanionService_dtor(PipboyCompanionService* apArg1)
 {
     apArg1->m0 = PipboyCompanionService_vftable_BSCompanionService;
     Object2* sub = (Object2*)&apArg1->m198;
@@ -248,10 +248,10 @@ void PipboyCompanionService_dtor(Object* apArg1)
     LocalMapRendered_UnregisterSink(sub);
     LocalMapPostRendered_UnregisterSink(&apArg1->m1a0);
     BSByteBuffer_dtor(&apArg1->m1c8);
-    if (apArg1->m1c0 != 0)
+    if (apArg1->spLocalMapTexture != 0)
     {
-        Object3* value5 = apArg1->m1c0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m1c0->m8);
+        NiTexture* value5 = apArg1->spLocalMapTexture;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spLocalMapTexture->m_uiRefCount);
         if (count0 == 0)
         {
             value5->vf1();
@@ -269,12 +269,12 @@ extern "C" void* IRendererResourceManager_pInstance;
 extern "C" char BSGraphics_gRenderTargetManager;
 extern "C" void* BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(void* a, int b, int c, int d, int e);
 
-struct Cls {
+struct PipboyCompanionService {
     uint8_t unk00[0x28];
     void* ptr28;
 };
 
-extern "C" void* PipboyCompanionService_ProcessEvent(Cls* self)
+extern "C" void* PipboyCompanionService_ProcessEvent(PipboyCompanionService* self)
 {
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->ptr28) + 0x38);
     if (p != nullptr) {
@@ -291,18 +291,18 @@ extern "C" void* PipboyCompanionService_ProcessEvent(Cls* self)
 
 // @f4 0x1409fd9f0
 namespace ns_PipboyCompanionService_OnClientStarted {
-struct Object
+struct PipboyCompanionService
 {
     void PipboyCompanionService_OnClientStarted();
 
     uint8_t unk00[0x1A8];
-    uint8_t value; // 0x1A8
+    uint8_t bFullSyncDone; // 0x1A8
 };
 
 // Sets the field at 0x1A8 to 0.
-void Object::PipboyCompanionService_OnClientStarted()
+void PipboyCompanionService::PipboyCompanionService_OnClientStarted()
 {
-    value = 0;
+    bFullSyncDone = 0;
 }
 }   // namespace ns_PipboyCompanionService_OnClientStarted
 
@@ -426,36 +426,36 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
 
 // @f4 0x1409fdee0
 namespace ns_PipboyCompanionService_SendCachedMapData {
-struct UpdateLock
+struct BSSpinLock
 {
-    long ownerThread;
-    long depth;
+    long OwningThread;
+    long uiLockCount;
 
     void Release()
     {
-        long previous = depth;
+        long previous = uiLockCount;
         long remaining = previous - 1;
         if (remaining == 0)
         {
-            ownerThread = remaining;
+            OwningThread = remaining;
             _mm_mfence();
-            _InterlockedCompareExchange(&depth, remaining, previous);
+            _InterlockedCompareExchange(&uiLockCount, remaining, previous);
         }
         else
         {
-            _InterlockedDecrement(&depth);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
 
-void BSSpinLock_Lock(UpdateLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 void BSCompanionConnection_QueueMessageNoCopy(void* destination, const void* source, size_t size, uint8_t alignment);
 
 struct UpdateGuard
 {
-    UpdateLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(UpdateLock* target)
+    void Enter(BSSpinLock* target)
     {
         lock = target;
         BSSpinLock_Lock(lock, 0);
@@ -468,27 +468,27 @@ struct UpdateGuard
     }
 };
 
-struct BufferUpdate
+struct PipboyCompanionService
 {
     void* dispatch;
     uint32_t state;
-    UpdateLock updateLock;
-    void* destination;
+    BSSpinLock ConnectionLock;
+    void* pConnection;
     uint8_t destinationState[0x170];
     volatile bool updatesDisabled;
     uint8_t sourceState[0x1f];
-    const void* source;
-    uint32_t sourceSize;
+    const void* pCachedMapData;
+    uint32_t pCachedMapMemorySize;
 };
 
-void PipboyCompanionService_SendCachedMapData(BufferUpdate* update)
+void PipboyCompanionService_SendCachedMapData(PipboyCompanionService* update)
 {
-    if (update->source && update->sourceSize > 0)
+    if (update->pCachedMapData && update->pCachedMapMemorySize > 0)
     {
         UpdateGuard guard;
-        guard.Enter(&update->updateLock);
-        if (update->destination && !update->updatesDisabled)
-            BSCompanionConnection_QueueMessageNoCopy(update->destination, update->source, update->sourceSize, 4);
+        guard.Enter(&update->ConnectionLock);
+        if (update->pConnection && !update->updatesDisabled)
+            BSCompanionConnection_QueueMessageNoCopy(update->pConnection, update->pCachedMapData, update->pCachedMapMemorySize, 4);
         guard.Leave();
     }
 }
@@ -526,7 +526,7 @@ uint32_t SlotSixVisitor::PipboyCompanionService_lambda_b27fc86c_operator_call(Sl
 // @f4 0x1409fdfb0
 namespace ns_PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
+class BGSBaseAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -539,7 +539,7 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl(SlotSixObject* object)
+uint32_t PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
         object->Slot06();
@@ -1089,24 +1089,24 @@ namespace ns_BSCompanionService_PipboyCompanionService_Accept {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-class Connection
+class BSCompanionConnection
 {
 public:
-    virtual ~Connection();
+    virtual ~BSCompanionConnection();
     virtual void UnusedSlot1();
     virtual void Renew();
 };
 
-class Listener
+class BSCompanionIListener
 {
 public:
-    virtual ~Listener();
-    virtual Connection* AcceptConnection(bool& renewed);
+    virtual ~BSCompanionIListener();
+    virtual BSCompanionConnection* AcceptConnection(bool& renewed);
 };
 
-struct SpinLock
+struct BSSpinLock
 {
-    uint32_t owningThread;
+    uint32_t OwningThread;
     volatile long lockCount;
 };
 
@@ -1132,30 +1132,30 @@ struct Service
 {
     void* pVftable;
     uint32_t uiSingletonState;
-    SpinLock lock;
-    Connection* pConnection;
+    BSSpinLock lock;
+    BSCompanionConnection* pConnection;
     char pad20[0x20];
-    Listener* pListener;
+    BSCompanionIListener* pListener;
     char pad48[0x60];
     bool bShouldRun;
 
     static void BSCompanionService_PipboyCompanionService_Accept(Service* self);
 };
 
-extern "C" bool BSCompanionService_PipboyCompanionService_ProcessConnection(Service* self, Connection* pAccepted);
+extern "C" bool BSCompanionService_PipboyCompanionService_ProcessConnection(Service* self, BSCompanionConnection* pAccepted);
 
 void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
 {
     do
     {
         bool renewed;
-        Connection* pAccepted = self->pListener->AcceptConnection(renewed);
+        BSCompanionConnection* pAccepted = self->pListener->AcceptConnection(renewed);
 
         if (renewed && self->pConnection != 0)
         {
-            SpinLock& kLock = self->lock;
+            BSSpinLock& kLock = self->lock;
             const unsigned long threadId = GetCurrentThreadId();
-            if (kLock.owningThread == threadId)
+            if (kLock.OwningThread == threadId)
             {
                 _InterlockedIncrement(&kLock.lockCount);
             }
@@ -1166,7 +1166,7 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
                 {
                     kBackoff.Wait();
                 }
-                kLock.owningThread = threadId;
+                kLock.OwningThread = threadId;
                 _mm_mfence();
             }
 
@@ -1179,7 +1179,7 @@ void Service::BSCompanionService_PipboyCompanionService_Accept(Service* self)
             const long remaining = count - 1;
             if (remaining == 0)
             {
-                kLock.owningThread = 0;
+                kLock.OwningThread = 0;
                 _mm_mfence();
                 _InterlockedCompareExchange(&kLock.lockCount, 0, count);
             }
@@ -1300,7 +1300,7 @@ struct Memberb0_Object
 	char data[0x70];
 };
 
-struct Member120_Object
+struct BSCompanionThread
 {
 	char data[0x70];
 };
@@ -1312,7 +1312,7 @@ struct Object
 	unsigned char ua8;
 	char pada9[0x7];
 	Memberb0_Object kb0;
-	Member120_Object k120;
+	BSCompanionThread k120;
 	unsigned char u190;
 };
 

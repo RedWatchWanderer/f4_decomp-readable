@@ -183,16 +183,16 @@ NiObject* BSRotAccumTransfInterpolator::CreateObject()
 
 // @f4 0x141c49510
 namespace ns_BSRotAccumTransfInterpolator_CopyMembers {
-struct Object;
+struct BSRotAccumTransfInterpolator;
 struct Arg1;
 
-struct Object
+struct BSRotAccumTransfInterpolator
 {
 	char pad00[0x48];
 	unsigned int u48;
 	unsigned int u4c;
 	unsigned int u50;
-	unsigned int u54;
+	unsigned int PrevKeyRot_m_fZ;
 };
 
 struct Arg1
@@ -206,29 +206,29 @@ struct Arg1
 
 void NiTransformInterpolator_CopyMembers();
 
-void BSRotAccumTransfInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSRotAccumTransfInterpolator_CopyMembers(BSRotAccumTransfInterpolator* apThis, Arg1* apArg1)
 {
 	NiTransformInterpolator_CopyMembers();
 	apArg1->u48 = apThis->u48;
 	apArg1->u4c = apThis->u4c;
 	apArg1->u50 = apThis->u50;
-	unsigned int u542 = apThis->u54;
+	unsigned int u542 = apThis->PrevKeyRot_m_fZ;
 	apArg1->u54 = u542;
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_CopyMembers
 
 // @f4 0x141c49550
 namespace ns_BSRotAccumTransfInterpolator_ctor {
-struct Object;
+struct BSRotAccumTransfInterpolator;
 
-struct Object
+struct BSRotAccumTransfInterpolator
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
+	unsigned int PrevKeyRot_m_fW;
+	unsigned int PrevKeyRot_m_fX;
+	unsigned int PrevKeyRot_m_fY;
+	unsigned int PrevKeyRot_m_fZ;
 };
 
 extern unsigned int NiQuaternion_IDENTITY;
@@ -236,16 +236,16 @@ extern unsigned int NiQuaternion_IDENTITY_m_fX;
 extern unsigned int NiQuaternion_IDENTITY_m_fY;
 extern unsigned int NiQuaternion_IDENTITY_m_fZ;
 extern void* BSRotAccumTransfInterpolator_vftable[];
-void NiTransformInterpolator_ctor_NiTransformData(Object*, unsigned int);
+void NiTransformInterpolator_ctor_NiTransformData(BSRotAccumTransfInterpolator*, unsigned int);
 
-Object* BSRotAccumTransfInterpolator_ctor(Object* apThis)
+BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator_ctor(BSRotAccumTransfInterpolator* apThis)
 {
 	NiTransformInterpolator_ctor_NiTransformData(apThis, 0);
 	apThis->pVtable = BSRotAccumTransfInterpolator_vftable;
-	apThis->u48 = NiQuaternion_IDENTITY;
-	apThis->u4c = NiQuaternion_IDENTITY_m_fX;
-	apThis->u50 = NiQuaternion_IDENTITY_m_fY;
-	apThis->u54 = NiQuaternion_IDENTITY_m_fZ;
+	apThis->PrevKeyRot_m_fW = NiQuaternion_IDENTITY;
+	apThis->PrevKeyRot_m_fX = NiQuaternion_IDENTITY_m_fX;
+	apThis->PrevKeyRot_m_fY = NiQuaternion_IDENTITY_m_fY;
+	apThis->PrevKeyRot_m_fZ = NiQuaternion_IDENTITY_m_fZ;
 	return apThis;
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_ctor
@@ -339,19 +339,19 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct BSRotAccumTransfInterpolator
 {
 	void** pVtable;
 	char pad08[0x30];
-	NiRefObject* p38;
+	NiRefObject* m_spData;
 };
 extern void* BSRotAccumTransfInterpolator_vftable[];
-void NiKeyBasedInterpolator_dtor(Object* apThis);
+void NiKeyBasedInterpolator_dtor(BSRotAccumTransfInterpolator* apThis);
 
-void BSRotAccumTransfInterpolator_dtor(Object* apThis)
+void BSRotAccumTransfInterpolator_dtor(BSRotAccumTransfInterpolator* apThis)
 {
 	apThis->pVtable = BSRotAccumTransfInterpolator_vftable;
-	if (NiRefObject* p38 = apThis->p38)
+	if (NiRefObject* p38 = apThis->m_spData)
 	{
 		if (_InterlockedDecrement(&p38->m_uiRefCount) == 0)
 			p38->DeleteThis();
@@ -382,12 +382,12 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct InterpRefObject
+struct NiTransformData
 {
     virtual void Unk_00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 class BSRotAccumTransfInterpolator
@@ -399,14 +399,14 @@ public:
     void NiKeyBasedInterpolator_dtor();
 
     unsigned char pad08[0x30];
-    InterpRefObject* accum;
+    NiTransformData* accum;
 };
 
 BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::BSRotAccumTransfInterpolator_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->BSRotAccumTransfInterpolator::~BSRotAccumTransfInterpolator();
-    InterpRefObject* ref = accum;
-    if (ref && _InterlockedDecrement(&ref->refCount) == 0) {
+    NiTransformData* ref = accum;
+    if (ref && _InterlockedDecrement(&ref->m_uiRefCount) == 0) {
         ref->DeleteThis();
     }
     NiKeyBasedInterpolator_dtor();

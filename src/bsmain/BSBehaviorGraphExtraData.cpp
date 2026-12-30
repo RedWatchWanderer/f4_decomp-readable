@@ -265,26 +265,26 @@ void CreateNS_BSBehaviorGraphExtraData_Create(void)
 
 // @f4 0x141ccb790
 namespace ns_BSBehaviorGraphExtraData_ctor {
-struct Member18
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSBehaviorGraphExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	BSFixedString GraphPath;
 };
-void NiExtraData_ctor(Object* apThis);
+void NiExtraData_ctor(BSBehaviorGraphExtraData* apThis);
 extern void* BSBehaviorGraphExtraData_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* BSBehaviorGraphExtraData_ctor(Object* apThis)
+BSBehaviorGraphExtraData* BSBehaviorGraphExtraData_ctor(BSBehaviorGraphExtraData* apThis)
 {
 	NiExtraData_ctor(apThis);
 	apThis->pVtable = BSBehaviorGraphExtraData_vftable;
-	BSFixedString_ctor(&apThis->k18);
+	BSFixedString_ctor(&apThis->GraphPath);
 	return apThis;
 }
 }   // namespace ns_BSBehaviorGraphExtraData_ctor

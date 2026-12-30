@@ -6048,28 +6048,28 @@ uint8_t CombatPathT_QueueRequest_CombatSharedPathT_CombatPathRequestMultiGoal_Co
 namespace ns_CombatPathT_QueueRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs {
 // A polymorphic object with an atomic reference count; when the last reference is dropped its
 // destruction is dispatched through the first virtual slot.
-struct RefCountedObject {
+struct CombatPathingRequest {
     virtual void Release(uint32_t flags) = 0;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct CombatPathState {
     char pad[0x120];
-    RefCountedObject* target;
+    CombatPathingRequest* target;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-bool CombatPathManager_QueuePath(void* queue, void* owner, RefCountedObject** target);
+bool CombatPathManager_QueuePath(void* queue, void* owner, CombatPathingRequest** target);
 
 // Submits a path request while keeping the destination object alive across the call.
 bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs(CombatPathState* self) {
-    RefCountedObject* target = self->target;
+    CombatPathingRequest* target = self->target;
     if (target)
-        _InterlockedIncrement((long*)&target->refCount);
+        _InterlockedIncrement((long*)&target->uiRefCount);
     bool ok = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &target);
-    RefCountedObject* p = target;
+    CombatPathingRequest* p = target;
     if (p) {
-        if (_InterlockedDecrement((long*)&p->refCount) == 0)
+        if (_InterlockedDecrement((long*)&p->uiRefCount) == 0)
             p->Release(1);
     }
     return ok;
@@ -7125,16 +7125,16 @@ bool CombatPathT_QueueRequest_CombatPath_CombatPathRequestWeightedMultiGoal_Comb
 
 // @f4 0x141233df0
 namespace ns_CombatPathRequest_SaveGame_CombatPathingGoalPolicyFollow {
-struct RefCounted {
+struct CombatPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, RefCounted** reference);
+    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -7143,7 +7143,7 @@ struct Handler {
 };
 
 struct Holder {
-    RefCounted* reference;
+    CombatPathingRequest* reference;
 };
 
 void PathingStreamSaveGame_ctor(Handler* handler);
@@ -7154,13 +7154,13 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFollow(Holder* holder)
 {
     Handler handler;
     PathingStreamSaveGame_ctor(&handler);
-    RefCounted* reference = holder->reference;
+    CombatPathingRequest* reference = holder->reference;
     if (reference)
-        _InterlockedIncrement(&reference->refCount);
+        _InterlockedIncrement(&reference->uiRefCount);
     handler.vtable->invoke(&handler, &reference);
-    RefCounted* object = reference;
+    CombatPathingRequest* object = reference;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
     PathingStreamSaveGame_dtor(&handler);
@@ -7169,16 +7169,16 @@ void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFollow(Holder* holder)
 
 // @f4 0x141233e50
 namespace ns_CombatPathRequest_CombatPathingRequestStandard_SaveGame {
-struct RefCounted {
+struct CombatPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
 struct Handler;
 
 struct HandlerVtable {
     void* slots[12];
-    void (*invoke)(Handler* handler, RefCounted** reference);
+    void (*invoke)(Handler* handler, CombatPathingRequest** reference);
 };
 
 struct Handler {
@@ -7187,7 +7187,7 @@ struct Handler {
 };
 
 struct Holder {
-    RefCounted* reference;
+    CombatPathingRequest* reference;
 };
 
 void PathingStreamSaveGame_ctor(Handler* handler);
@@ -7198,13 +7198,13 @@ void CombatPathRequest_CombatPathingRequestStandard_SaveGame(Holder* holder)
 {
     Handler handler;
     PathingStreamSaveGame_ctor(&handler);
-    RefCounted* reference = holder->reference;
+    CombatPathingRequest* reference = holder->reference;
     if (reference)
-        _InterlockedIncrement(&reference->refCount);
+        _InterlockedIncrement(&reference->uiRefCount);
     handler.vtable->invoke(&handler, &reference);
-    RefCounted* object = reference;
+    CombatPathingRequest* object = reference;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->uiRefCount) == 0)
             object->DeleteThis(1);
     }
     PathingStreamSaveGame_dtor(&handler);
@@ -7215,16 +7215,16 @@ void CombatPathRequest_CombatPathingRequestStandard_SaveGame(Holder* holder)
 namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow {
 struct Stream;
 
-class Shared
+class CombatPathingRequest
 {
 public:
     virtual void* Delete(uint32_t flags);
-    long count;
+    long uiRefCount;
 };
 
 struct SharedRef
 {
-    Shared* ptr;
+    CombatPathingRequest* ptr;
 };
 
 class WriterBase
@@ -7253,8 +7253,8 @@ public:
     Writer_PathingStreamSaveGame_ctor(Stream* stream) throw();
 };
 
-struct Part08 { char data[8]; void CombatPathingGoalPolicyFollow_SaveGame(Stream* stream) throw(); };
-struct Part70 { char data[8]; void CombatPathingSearchPolicyStandard_SaveGame(Stream* stream) throw(); };
+struct CombatPathingGoalPolicyFollow { char data[8]; void CombatPathingGoalPolicyFollow_SaveGame(Stream* stream) throw(); };
+struct CombatPathingSearchPolicyStandard { char data[8]; void CombatPathingSearchPolicyStandard_SaveGame(Stream* stream) throw(); };
 
 void PathingStreamSaveGame_dtor(WriterBase* writer) throw();
 
@@ -7262,10 +7262,10 @@ struct Object
 {
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(Stream* stream);
 
-    Shared* shared;   // 0x00
-    Part08 part08;    // 0x08
+    CombatPathingRequest* shared;   // 0x00
+    CombatPathingGoalPolicyFollow part08;    // 0x08
     char pad10[0x70 - 0x10];
-    Part70 part70;    // 0x70
+    CombatPathingSearchPolicyStandard part70;    // 0x70
 };
 
 void Object::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(Stream* stream)
@@ -7275,13 +7275,13 @@ void Object::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(Str
         SharedRef ref;
         ref.ptr = shared;
         if (ref.ptr) {
-            _InterlockedIncrement(&ref.ptr->count);
+            _InterlockedIncrement(&ref.ptr->uiRefCount);
         }
         WriterBase& base = writer;
         base.Write(&ref);
-        Shared* p = ref.ptr;
+        CombatPathingRequest* p = ref.ptr;
         if (p) {
-            if (_InterlockedDecrement(&p->count) == 0) {
+            if (_InterlockedDecrement(&p->uiRefCount) == 0) {
                 p->Delete(1);
             }
         }
@@ -7655,11 +7655,11 @@ struct ActorPath;
 struct PathRoot;
 struct PathEntry;
 
-struct PathSnapshot {
-    PathRoot* root;
-    PathEntry* entries;
+struct CombatPathRequestHover {
+    PathRoot* spRequest;
+    PathEntry* DestinationArray_pBuffer;
     uint64_t capacity;
-    uint32_t count;
+    uint32_t DestinationArray_iSize;
 };
 
 struct SavedPath {
@@ -7686,7 +7686,7 @@ struct ActorPath {
     unsigned char basePathState[0x80];
     uint32_t status;
     unsigned char requestState[0x14];
-    PathSnapshot snapshot;
+    CombatPathRequestHover snapshot;
 };
 
 extern "C" {
@@ -7694,7 +7694,7 @@ extern "C" {
     extern MemoryManager MemoryManager_Instance_cbuffer;
     extern int32_t MemoryManager_Instance_uiinitFence;
     void CombatSharedPathT_CombatPath_SaveGame(ActorPath*, SaveBuffer*);
-    void CombatPathRequestHover_SaveGame(const PathSnapshot* snapshot, SaveBuffer* buffer);
+    void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, SaveBuffer* buffer);
 
     void PathingStreamSaveGame_ctor(PathSaveStream*, SaveBuffer*);
     void PathingStreamSaveGame_dtor(PathSaveStream*);
@@ -9617,19 +9617,19 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_Com
 // @f4 0x141239130
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 // src: reasoned name
-struct Member {
+struct BGSWorldLocation {
     char unknown000[1];
 };
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {
     char unknown000[0x80];
-    Member member;
+    BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation();
 };
 
-void CombatPathDestinationLocation_SetupRequest(Member* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
 
 // Lets the member act on its owner.
 void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation()
@@ -9730,19 +9730,19 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestOrbit_Comb
 // @f4 0x1412391b0
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath {
 // src: reasoned name
-struct Member {
+struct BGSWorldLocation {
     char unknown000[1];
 };
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {
     char unknown000[0x80];
-    Member member;
+    BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath();
 };
 
-void CombatPathDestinationLocation_SetupRequest(Member* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
 
 // Lets the member act on its owner.
 void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath()
@@ -9766,19 +9766,19 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard_C
 // @f4 0x1412391d0
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard {
 // src: reasoned name
-struct Member {
+struct BGSWorldLocation {
     char unknown000[1];
 };
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {
     char unknown000[0x80];
-    Member member;
+    BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard();
 };
 
-void CombatPathDestinationLocation_SetupRequest(Member* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
 
 // Lets the member act on its owner.
 void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard()
@@ -9802,19 +9802,19 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard_C
 // @f4 0x1412391f0
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath {
 // src: reasoned name
-struct Member {
+struct BGSWorldLocation {
     char unknown000[1];
 };
 
 // An object with a member at +0x80.  src: reasoned name
 struct Owner {
     char unknown000[0x80];
-    Member member;
+    BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath();
 };
 
-void CombatPathDestinationLocation_SetupRequest(Member* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
 
 // Lets the member act on its owner.
 void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath()
@@ -9921,7 +9921,7 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestLanding_Co
 // src: reasoned (name unknown)
 struct Object;
 
-struct Part {
+struct BGSWorldLocation {
     uint64_t unk00;  // 00
 
     void CombatPathDestinationLocation_SetupRequest(Object* a_owner);
@@ -9939,7 +9939,7 @@ struct Object {
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    Part part;  // 58
+    BGSWorldLocation part;  // 58
 
     void CombatPathT_SetupDestination_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation();
 };
@@ -11758,7 +11758,7 @@ void* CombatPathT_StartRequest_CombatPath_CombatPathRequestWeightedMultiGoal_Com
 
 // @f4 0x14123a3c0
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
-struct Sub {
+struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
@@ -11768,7 +11768,7 @@ struct Obj {
     uint64_t pad0[0x118 / 8];
     void* unk118;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    Sub* unk170;
+    CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(Obj* self) {
     bool ok = (self->unk118 != 0);
@@ -11781,7 +11781,7 @@ bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathin
 
 // @f4 0x14123a410
 namespace ns_CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
-struct Sub {
+struct CombatPathingRequest {
     virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3();
     virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7();
     virtual void U8();
@@ -11791,7 +11791,7 @@ struct Obj {
     uint64_t pad0[0x118 / 8];
     void* unk118;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    Sub* unk170;
+    CombatPathingRequest* unk170;
 };
 bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Obj* self) {
     bool ok = (self->unk118 != 0);

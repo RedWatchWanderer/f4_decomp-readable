@@ -229,16 +229,16 @@ class CombatGroup {
 public:
   float GetTargetLastKnownTime(Actor *apTarget) const;
 };
-struct TargetInfo {
+struct CombatState {
   char infoData[0x22];
-  bool bKnown;
-  bool bSuspected;
-  bool bSeen;
+  bool bTargetKnown;
+  bool bTargetSuspected;
+  bool bTargetInvestigated;
 };
 struct CombatController {
   char controllerData[0x40];
   CombatGroup *pCombatGroup;
-  TargetInfo *pTargetInfo;
+  CombatState *pTargetInfo;
   char moreData[0x18];
   unsigned hAttacker;
   unsigned hTarget;
@@ -268,8 +268,8 @@ bool CombatAimController::IsTargetKnown(float afTime) const {
   bool known;
   CombatTargetPtr sptarget(GetTarget());
   if (sptarget.ref && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
-    TargetInfo *info = pCombatController->pTargetInfo;
-    known = !info->bSeen && (info->bKnown || !(pCombatController->pCombatGroup->GetTargetLastKnownTime(sptarget.pActor) >= afTime));
+    CombatState *info = pCombatController->pTargetInfo;
+    known = !info->bTargetInvestigated && (info->bTargetKnown || !(pCombatController->pCombatGroup->GetTargetLastKnownTime(sptarget.pActor) >= afTime));
   } else {
     ActorRef spattacker(GetAttacker());
     Actor *held = spattacker.held;
@@ -349,15 +349,15 @@ class CombatGroup {
 public:
   float GetTargetLastSuspectedTime(Actor *apTarget) const;
 };
-struct TargetInfo {
+struct CombatState {
   char infoData[0x23];
-  bool bSuspected;
-  bool bSeen;
+  bool bTargetSuspected;
+  bool bTargetInvestigated;
 };
 struct CombatController {
   char controllerData[0x40];
   CombatGroup *pCombatGroup;
-  TargetInfo *pTargetInfo;
+  CombatState *pTargetInfo;
   char moreData[0x18];
   unsigned hAttacker;
   unsigned hTarget;
@@ -387,8 +387,8 @@ bool CombatAimController::IsTargetSuspected(float afTime) const {
   bool suspected;
   CombatTargetPtr sptarget(GetTarget());
   if (sptarget.ref && (!hTarget || (pCombatController && pCombatController->hTarget == hTarget))) {
-    TargetInfo *info = pCombatController->pTargetInfo;
-    suspected = !info->bSeen && (info->bSuspected || (afTime > 0.0f && !(pCombatController->pCombatGroup->GetTargetLastSuspectedTime(sptarget.pActor) >= afTime)));
+    CombatState *info = pCombatController->pTargetInfo;
+    suspected = !info->bTargetInvestigated && (info->bTargetSuspected || (afTime > 0.0f && !(pCombatController->pCombatGroup->GetTargetLastSuspectedTime(sptarget.pActor) >= afTime)));
   } else {
     ActorRef spattacker(GetAttacker());
     Actor *held = spattacker.held;

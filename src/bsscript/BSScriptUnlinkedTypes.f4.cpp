@@ -1539,21 +1539,21 @@ struct OperandPage
     unsigned count;
     ScriptOperand *data;
 };
-struct Instruction
+struct InstructionInfo
 {
     uint32_t fields[3];
 };
-void MemoryManager_AutoScrapBuffer_ctor_uint64(Instruction **, size_t, size_t);
-void MemoryManager_AutoScrapBuffer_dtor(Instruction **);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(InstructionInfo **, size_t, size_t);
+void MemoryManager_AutoScrapBuffer_dtor(InstructionInfo **);
 
-struct InstructionList
+struct InstructionStream
 {
     ScrapHeap *heap;
     unsigned count, used;
     uint32_t state[2];
-    Instruction *buffer;
-    Instruction *first;
-    Instruction *current;
+    InstructionInfo *buffer;
+    InstructionInfo *first;
+    InstructionInfo *current;
     struct PageChain
     {
         OperandPage *first;
@@ -1562,7 +1562,7 @@ struct InstructionList
     PageChain chain;
     OperandPage **tail;
 
-    explicit InstructionList(unsigned n)
+    explicit InstructionStream(unsigned n)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1571,14 +1571,14 @@ struct InstructionList
         used = 0;
         state[0] = 0;
         state[1] = 0;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, sizeof(Instruction) * n, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, sizeof(InstructionInfo) * n, 8);
         first = buffer;
         current = buffer;
         chain.first = 0;
         chain.last = 0;
         tail = &chain.first;
     }
-    void Swap(InstructionList &other)
+    void Swap(InstructionStream &other)
     {
         std::swap(heap, other.heap);
         std::swap(count, other.count);
@@ -1590,7 +1590,7 @@ struct InstructionList
         std::swap(chain.last, other.chain.last);
         std::swap(tail, other.tail);
     }
-    ~InstructionList()
+    ~InstructionStream()
     {
         {
             ScriptMemoryScope scope;
@@ -1611,18 +1611,18 @@ struct InstructionList
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 };
-bool BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(InstructionList *, StringTable *, Store *, unsigned char, unsigned char,
+bool BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(InstructionStream *, StringTable *, Store *, unsigned char, unsigned char,
                    const BSFixedString *, Logger *);
-struct FunctionDefinition
+struct Function
 {
     BSFixedString returnType, docString;
     bool isNative, isGlobal;
     unsigned metadata, userFlags;
     StringArray paramNames, paramTypes, localNames, localTypes;
-    InstructionList code;
+    InstructionStream code;
 };
 
-bool BSScript_UnlinkedTypes_Function_ReadFromStorage(FunctionDefinition *fn, StringTable *table, Store *store, unsigned char major,
+bool BSScript_UnlinkedTypes_Function_ReadFromStorage(Function *fn, StringTable *table, Store *store, unsigned char major,
                    unsigned char minor, bool loadDoc, const BSFixedString *script, Logger *logger)
 {
     typedef BSScript::Internal::CachedErrorMessageImpl<const char *> ErrorMessage;
@@ -1750,7 +1750,7 @@ bool BSScript_UnlinkedTypes_Function_ReadFromStorage(FunctionDefinition *fn, Str
         }
         if (instructionCount)
         {
-            InstructionList instructions(instructionCount);
+            InstructionStream instructions(instructionCount);
             ok = BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(&instructions, table, store, major, minor, script, logger);
             if (ok)
                 instructions.Swap(fn->code);
@@ -1779,7 +1779,7 @@ public:
 };
 
 // An entry of three strings, two pointers and two 4-byte values.
-struct StringEntry
+struct Property
 {
 	uint32_t      m_value00;  // 00
 	BSFixedString m_name08;   // 08
@@ -1789,11 +1789,11 @@ struct StringEntry
 	BSFixedString m_name28;   // 28
 	uint32_t      m_value30;  // 30
 
-	void BSScript_UnlinkedTypes_Property_Swap(StringEntry* a_other);
+	void BSScript_UnlinkedTypes_Property_Swap(Property* a_other);
 };
 
 // Swaps two entries member by member; the strings are swapped by moves through a temporary.
-void StringEntry::BSScript_UnlinkedTypes_Property_Swap(StringEntry* a_other)
+void Property::BSScript_UnlinkedTypes_Property_Swap(Property* a_other)
 {
 	std::swap(a_other->m_value00, m_value00);
 	{

@@ -22,16 +22,16 @@ DispatchObject* hkSkinBinding_ctor_hkFinishLoadedObjectFlag(DispatchObject* self
 
 // @f4 0x141f62600
 namespace ns_hkSkinBinding_getNumSections {
-struct Object;
-struct Object2;
+struct hkSkinBinding;
+struct hkMeshShape;
 
-struct Object
+struct hkSkinBinding
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkMeshShape* m_skin; // +0x10
 };
 
-struct Object2
+struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -41,24 +41,24 @@ struct Object2
 };
 
 
-void hkSkinBinding_getNumSections(Object* apArg1)
+void hkSkinBinding_getNumSections(hkSkinBinding* apArg1)
 {
-    apArg1->m10->vf4();
+    apArg1->m_skin->vf4();
 }
 }   // namespace ns_hkSkinBinding_getNumSections
 
 // @f4 0x141f62620
 namespace ns_hkSkinBinding_lockSection {
-struct Object;
-struct Object2;
+struct hkSkinBinding;
+struct hkMeshShape;
 
-struct Object
+struct hkSkinBinding
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkMeshShape* m_skin; // +0x10
 };
 
-struct Object2
+struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -69,24 +69,24 @@ struct Object2
 };
 
 
-void hkSkinBinding_lockSection(Object* apArg1)
+void hkSkinBinding_lockSection(hkSkinBinding* apArg1)
 {
-    apArg1->m10->vf5();
+    apArg1->m_skin->vf5();
 }
 }   // namespace ns_hkSkinBinding_lockSection
 
 // @f4 0x141f62640
 namespace ns_hkSkinBinding_unlockSection {
-struct Object;
-struct Object2;
+struct hkSkinBinding;
+struct hkMeshShape;
 
-struct Object
+struct hkSkinBinding
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkMeshShape* m_skin; // +0x10
 };
 
-struct Object2
+struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -98,24 +98,24 @@ struct Object2
 };
 
 
-void hkSkinBinding_unlockSection(Object* apArg1)
+void hkSkinBinding_unlockSection(hkSkinBinding* apArg1)
 {
-    apArg1->m10->vf6();
+    apArg1->m_skin->vf6();
 }
 }   // namespace ns_hkSkinBinding_unlockSection
 
 // @f4 0x141f62660
 namespace ns_hkSkinBinding_getName {
-struct Object;
-struct Object2;
+struct hkSkinBinding;
+struct hkMeshShape;
 
-struct Object
+struct hkSkinBinding
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkMeshShape* m_skin; // +0x10
 };
 
-struct Object2
+struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -128,24 +128,24 @@ struct Object2
 };
 
 
-void hkSkinBinding_getName(Object* apArg1)
+void hkSkinBinding_getName(hkSkinBinding* apArg1)
 {
-    apArg1->m10->vf7();
+    apArg1->m_skin->vf7();
 }
 }   // namespace ns_hkSkinBinding_getName
 
 // @f4 0x141f62680
 namespace ns_hkSkinBinding_setName {
-struct Object;
-struct Object2;
+struct hkSkinBinding;
+struct hkMeshShape;
 
-struct Object
+struct hkSkinBinding
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkMeshShape* m10; // +0x10
 };
 
-struct Object2
+struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -159,7 +159,7 @@ struct Object2
 };
 
 
-void hkSkinBinding_setName(Object* apArg1)
+void hkSkinBinding_setName(hkSkinBinding* apArg1)
 {
     apArg1->m10->vf8();
 }
@@ -218,11 +218,11 @@ public:
     virtual void unk20(void* block, uint32_t size);
 };
 
-struct SmallElement {
-    uint64_t unk00;
+struct hkStringPtr {
+    uint64_t m_stringAndFlag;
 };
 
-struct BigElement {
+struct hkMatrix4f {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -234,25 +234,25 @@ struct BigElement {
 };
 
 struct SmallArray {
-    SmallElement* data;
+    hkStringPtr* data;
     uint32_t size;
     uint32_t capacity;
 };
 
 struct BigArray {
-    BigElement* data;
+    hkMatrix4f* data;
     uint32_t size;
     uint32_t capacity;
 };
 
-struct RefObject {
+struct hkMeshShape {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
 
     union {
-        uint32_t refCount;
+        uint32_t m_memSizeAndRefCount;
         struct {
             uint16_t count;
             uint16_t flags;
@@ -260,57 +260,57 @@ struct RefObject {
     };
 };
 
-struct Object {
+struct hkSkinBinding {
     void* vtable;
     uint64_t unk08;
-    RefObject* refObject;
-    BigArray bigArray;
-    SmallArray smallArray;
+    hkMeshShape* m_skin;
+    BigArray m_worldFromBoneTransforms;
+    SmallArray m_boneNames;
 };
 
 extern LocalAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" uint8_t hkBaseObject_vftable[];
 
-void hkStringPtr_dtor(SmallElement* element);
+void hkStringPtr_dtor(hkStringPtr* element);
 
 static inline Allocator* GlobalAllocator()
 {
     return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hkSkinBinding_dtor(Object* object)
+void hkSkinBinding_dtor(hkSkinBinding* object)
 {
-    SmallElement* elements = object->smallArray.data;
-    for (int index = (int)object->smallArray.size - 1; index >= 0; --index) {
+    hkStringPtr* elements = object->m_boneNames.data;
+    for (int index = (int)object->m_boneNames.size - 1; index >= 0; --index) {
         hkStringPtr_dtor(&elements[index]);
     }
 
-    uint32_t smallCapacity = object->smallArray.capacity;
-    object->smallArray.size = 0;
+    uint32_t smallCapacity = object->m_boneNames.capacity;
+    object->m_boneNames.size = 0;
     if ((int)smallCapacity >= 0)
-        GlobalAllocator()->unk20(object->smallArray.data, (smallCapacity & 0x3fffffff) * 8);
-    object->smallArray.data = 0;
-    (&object->smallArray.capacity)[0] = 0x80000000;
+        GlobalAllocator()->unk20(object->m_boneNames.data, (smallCapacity & 0x3fffffff) * 8);
+    object->m_boneNames.data = 0;
+    (&object->m_boneNames.capacity)[0] = 0x80000000;
 
-    uint32_t bigCapacity = object->bigArray.capacity;
-    object->bigArray.size = 0;
+    uint32_t bigCapacity = object->m_worldFromBoneTransforms.capacity;
+    object->m_worldFromBoneTransforms.size = 0;
     if ((int)bigCapacity >= 0)
-        GlobalAllocator()->unk20(object->bigArray.data, (bigCapacity & 0x3fffffff) * 64);
-    object->bigArray.data = 0;
-    (&object->bigArray.capacity)[0] = 0x80000000;
+        GlobalAllocator()->unk20(object->m_worldFromBoneTransforms.data, (bigCapacity & 0x3fffffff) * 64);
+    object->m_worldFromBoneTransforms.data = 0;
+    (&object->m_worldFromBoneTransforms.capacity)[0] = 0x80000000;
 
-    RefObject* refObject = object->refObject;
+    hkMeshShape* refObject = object->m_skin;
     if (refObject != 0 && refObject->flags != 0) {
         uint32_t current;
         uint32_t updated;
         do {
-            current = refObject->refCount;
+            current = refObject->m_memSizeAndRefCount;
             updated = (current & 0xffff0000u) | ((current - 1) & 0xffffu);
-        } while (_InterlockedCompareExchange(&refObject->refCount, (long)updated, (long)current) != (long)current);
+        } while (_InterlockedCompareExchange(&refObject->m_memSizeAndRefCount, (long)updated, (long)current) != (long)current);
         if ((uint16_t)updated == 0)
             refObject->unk18();
     }
-    object->refObject = 0;
+    object->m_skin = 0;
 
     (&object->vtable)[0] = hkBaseObject_vftable;
 }

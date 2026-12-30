@@ -65,17 +65,17 @@ void MemoryManager_UpdateInitState( void* mem, int32_t* initFlag );
 void MemoryManager_Deallocate( void* mem, void* ptr, uint32_t align );
 void* MemoryManager_Allocate( void* mem, size_t size, uint32_t align, bool zeroed );
 
-struct StringHolder  // src: reasoned
+struct BGSDebrisData  // src: reasoned
 {
 	uint64_t unk00[9];
-	char* text;
+	char* pFileName;
 
 	void BGSDebrisData_SetFileName( const char* str );  // src: reasoned
 };
 
-void StringHolder::BGSDebrisData_SetFileName( const char* str )
+void BGSDebrisData::BGSDebrisData_SetFileName( const char* str )
 {
-	char* prev = text;
+	char* prev = pFileName;
 	if ( prev )
 	{
 		if ( MemoryManager_Instance_uiinitFence != 2 )
@@ -84,7 +84,7 @@ void StringHolder::BGSDebrisData_SetFileName( const char* str )
 		}
 		MemoryManager_Deallocate( MemoryManager_Instance_cbuffer, prev, 0 );
 	}
-	text = nullptr;
+	pFileName = nullptr;
 	if ( str )
 	{
 		size_t size = strlen( str ) + 1;
@@ -93,7 +93,7 @@ void StringHolder::BGSDebrisData_SetFileName( const char* str )
 			MemoryManager_UpdateInitState( MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence );
 		}
 		char* copy = static_cast<char*>( MemoryManager_Allocate( MemoryManager_Instance_cbuffer, size, 0, false ) );
-		text = copy;
+		pFileName = copy;
 		strcpy_s( copy, size, str );
 	}
 }
@@ -118,7 +118,7 @@ extern "C" void BGSDebrisData_Copy(void* self, void* other)
 
 // @f4 0x1402ead50
 namespace ns_BGSDebris_ctor {
-struct Object
+struct BGSDebris
 {
 	void** pVtable;
 	char pad08[0x12];
@@ -129,10 +129,10 @@ struct Object
 	volatile unsigned __int64 u30;
 };
 extern void* BGSDebris_vftable_TESForm[];
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSDebris* apThis);
 extern void* BGSDebris_vftable_BGSPreloadable[];
 
-Object* BGSDebris_ctor(Object* apThis)
+BGSDebris* BGSDebris_ctor(BGSDebris* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSDebris_vftable_TESForm;
@@ -172,7 +172,7 @@ void BGSDebris_InitializeData()
 // @f4 0x1402eb200
 namespace ns_BGSDebris_TestHavokLayer_char {
 // The selection bits passed to the lookup.  src: reasoned name
-struct LookupFilter {
+struct ArgsType {
     uint64_t reserved;      // +0x00
     uint8_t selected : 1;   // +0x08
     uint8_t blocked : 1;
@@ -191,7 +191,7 @@ struct RefCounted {
     int32_t refCount;         // +0x08
 };
 
-extern "C" void BSModelDB_Demand(void* owner, void** object, LookupFilter* filter);
+extern "C" void BSModelDB_Demand(void* owner, void** object, ArgsType* filter);
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(RefCounted* object, void** out);
 
 // Drops one reference and releases the object on the last one.  src: reasoned name
@@ -207,7 +207,7 @@ void BGSDebris_TestHavokLayer_char(void* owner)
 {
     RefCounted* object = NULL;
 
-    LookupFilter filter;
+    ArgsType filter;
     filter.reserved = 0;
     filter.selected = 1;
     filter.blocked = 0;
@@ -248,7 +248,7 @@ bool BGSDebris_TestHavokLayer_NiAVObject(void* object)
 // @f4 0x1402eb2b0
 namespace ns_BGSDebris_ClearData {
 struct ListEntry;
-struct ListOwner;
+struct BGSDebris;
 
 void BGSDebrisData_dtor(ListEntry*);
 void BSSimpleList_BGSDebrisData_RemoveAll(ListEntry*, int, int);
@@ -271,24 +271,24 @@ struct ListEntry {
     void* unk48;
 };
 
-struct ListOwner {
+struct BGSDebris {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    ListEntry* head;
-    ListEntry* tail;
+    ListEntry* DataList_m_item;
+    ListEntry* DataList_m_pkNext;
 };
 
-void BGSDebris_ClearData(ListOwner* owner)
+void BGSDebris_ClearData(BGSDebris* owner)
 {
     for (;;)
     {
-        if (owner->tail == nullptr && owner->head == nullptr)
+        if (owner->DataList_m_pkNext == nullptr && owner->DataList_m_item == nullptr)
             break;
 
-        ListEntry* entry = owner->head;
+        ListEntry* entry = owner->DataList_m_item;
         if (entry != nullptr)
         {
             void* block = entry->unk48;
@@ -301,11 +301,11 @@ void BGSDebris_ClearData(ListOwner* owner)
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, 0);
         }
 
-        ListEntry* tail = owner->tail;
+        ListEntry* tail = owner->DataList_m_pkNext;
         if (tail != nullptr)
         {
-            owner->tail = tail->unk08;
-            owner->head = tail->next;
+            owner->DataList_m_pkNext = tail->unk08;
+            owner->DataList_m_item = tail->next;
             tail->unk08 = nullptr;
             BSSimpleList_BGSDebrisData_RemoveAll(tail, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -314,7 +314,7 @@ void BGSDebris_ClearData(ListOwner* owner)
         }
         else
         {
-            owner->head = nullptr;
+            owner->DataList_m_item = nullptr;
         }
     }
 }
@@ -708,7 +708,7 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-class Node_BGSDebrisData_ctor
+class BGSDebrisData
 {
 public:
     static void* operator new(size_t size)
@@ -721,30 +721,30 @@ public:
     void BGSDebrisData_SetFileName(const char* name) throw();
 
     uint8_t pad[0x51];
-    uint8_t flagA;              // 0x51
-    uint8_t flagB;              // 0x52
+    uint8_t cPercentage;              // 0x51
+    uint8_t cFlags;              // 0x52
     uint8_t pad2[5];
 };
 
-Node_BGSDebrisData_ctor* BGSDebrisData_ctor(void* memory) throw();
+BGSDebrisData* BGSDebrisData_ctor(void* memory) throw();
 
-class Owner
+class BGSDebris
 {
 public:
-    Node_BGSDebrisData_ctor* BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB);
-    void BGSDebris_AddDebrisData_BGSDebrisData(Node_BGSDebrisData_ctor* node) throw();
+    BGSDebrisData* BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB);
+    void BGSDebris_AddDebrisData_BGSDebrisData(BGSDebrisData* node) throw();
 };
 
-Node_BGSDebrisData_ctor* Owner::BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB)
+BGSDebrisData* BGSDebris::BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB)
 {
     if (name && flagA) {
         size_t length = strlen(name);
         if (length) {
-            void* memory = Node_BGSDebrisData_ctor::operator new(sizeof(Node_BGSDebrisData_ctor));
-            Node_BGSDebrisData_ctor* node = memory ? BGSDebrisData_ctor(memory) : 0;
-            node->flagA = flagA;
+            void* memory = BGSDebrisData::operator new(sizeof(BGSDebrisData));
+            BGSDebrisData* node = memory ? BGSDebrisData_ctor(memory) : 0;
+            node->cPercentage = flagA;
             node->BGSDebrisData_SetFileName(name);
-            node->flagB = flagB;
+            node->cFlags = flagB;
             BGSDebris_AddDebrisData_BGSDebrisData(node);
             return node;
         }
@@ -768,42 +768,42 @@ struct EntryArray
     uint32_t count;
 };
 
-struct NamedEntry
+struct BGSDebrisData
 {
-    EntryArray bindings;
-    EntryArray handlers;
-    EntryArray resources;
-    const char* name;
-    uint8_t flags;
-    int8_t priority;
-    uint8_t mode;
+    EntryArray TextureIDA;
+    EntryArray MaterialIDA;
+    EntryArray AddOnsA;
+    const char* pFileName;
+    uint8_t uiNumTexturesSRGB;
+    int8_t cPercentage;
+    uint8_t cFlags;
 };
 
 struct EntryNode
 {
-    NamedEntry* value;
+    BGSDebrisData* value;
     EntryNode* next;
 
-    explicit EntryNode(NamedEntry* data) : value(data), next(0) {}
+    explicit EntryNode(BGSDebrisData* data) : value(data), next(0) {}
 };
 
-struct EntryRegistry
+struct BGSDebris
 {
     void* dispatch;
-    EntryNode primaryEntries;
+    EntryNode SourceFiles;
     EntryNode secondaryEntries;
-    EntryNode orderedEntries;
+    EntryNode DataList;
 };
 
-bool BGSDebris_AddDebrisData_BGSDebrisData(EntryRegistry* registry, NamedEntry* entry)
+bool BGSDebris_AddDebrisData_BGSDebrisData(BGSDebris* registry, BGSDebrisData* entry)
 {
-    if (!entry || !entry->priority)
+    if (!entry || !entry->cPercentage)
         return false;
-    const char* name = entry->name;
+    const char* name = entry->pFileName;
     if (!name || !strlen(name))
         return false;
 
-    EntryNode* root = &registry->orderedEntries;
+    EntryNode* root = &registry->DataList;
     bool inserted = false;
     EntryNode* node = root;
     EntryNode* previous = 0;
@@ -816,11 +816,11 @@ bool BGSDebris_AddDebrisData_BGSDebrisData(EntryRegistry* registry, NamedEntry* 
         }
         else
         {
-            const NamedEntry* existing = node->value;
-            const int8_t priority = entry->priority;
-            const int order = priority > existing->priority ? -1
-                : priority < existing->priority ? 1
-                : strcmp(entry->name, existing->name);
+            const BGSDebrisData* existing = node->value;
+            const int8_t priority = entry->cPercentage;
+            const int order = priority > existing->cPercentage ? -1
+                : priority < existing->cPercentage ? 1
+                : strcmp(entry->pFileName, existing->pFileName);
             if (order <= 0)
             {
                 if (!previous)
@@ -1217,11 +1217,11 @@ struct ElementArray
     uint32_t pad14;
 };
 
-struct ArrayTriple
+struct BGSDebrisData
 {
-    ElementArray first;
-    ElementArray second;
-    ElementArray third;
+    ElementArray TextureIDA;
+    ElementArray MaterialIDA;
+    ElementArray AddOnsA;
 
     void BGSDebrisData_dtor();
 };
@@ -1242,11 +1242,11 @@ inline void DestroyArray(ElementArray* array)
 }
 
 // Releases the three arrays, last member first.
-void ArrayTriple::BGSDebrisData_dtor()
+void BGSDebrisData::BGSDebrisData_dtor()
 {
-    DestroyArray(&third);
-    DestroyArray(&second);
-    DestroyArray(&first);
+    DestroyArray(&AddOnsA);
+    DestroyArray(&MaterialIDA);
+    DestroyArray(&TextureIDA);
 }
 }   // namespace ns_BGSDebrisData_dtor
 

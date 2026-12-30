@@ -234,14 +234,14 @@ struct Source
     Element items[15];
 };
 
-struct Target
+struct hknpInplaceTriangleShape
 {
     Element elements[15];
 };
 
 extern Source* hkSingleton_hknpGlobals_s_instance;
 
-Target* hknpInplaceTriangleShape_ctor(Target* object, float value)
+hknpInplaceTriangleShape* hknpInplaceTriangleShape_ctor(hknpInplaceTriangleShape* object, float value)
 {
     __m128* source = (__m128*)hkSingleton_hknpGlobals_s_instance->items;
     int count = 15;

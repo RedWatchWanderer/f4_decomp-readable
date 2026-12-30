@@ -297,26 +297,26 @@ public:
 };
 
 // One reference the tracker follows.  src: reasoned name
-struct ObjectReference {
+struct Actor {
     uint8_t unk00[0x28];
-    uint32_t handleBits;
+    uint32_t m_uiRefCount;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, ObjectReference* reference);
+void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, Actor* reference);
 
 // Remembers the references it is handed, one handle each.  src: reasoned name
-class ReferenceTracker {
+class ChainExplosion {
 public:
     uint8_t unk0000[0x618];   // 0x000, fields this function does not touch
-    HandleArray handles;      // 0x618
-    uint32_t currentHandle;   // 0x630
+    HandleArray hPastTargetsA;      // 0x618
+    uint32_t hCurrentTarget;   // 0x630
 };
 
-void ChainExplosion_SetCurrentTarget(ReferenceTracker* tracker, ObjectReference* reference)
+void ChainExplosion_SetCurrentTarget(ChainExplosion* tracker, Actor* reference)
 {
     uint32_t handle;
-    if (reference != 0 && (reference->handleBits & 0x3FF) == 0)
+    if (reference != 0 && (reference->m_uiRefCount & 0x3FF) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
     {
@@ -325,17 +325,17 @@ void ChainExplosion_SetCurrentTarget(ReferenceTracker* tracker, ObjectReference*
         handle = resolved;
     }
 
-    tracker->currentHandle = handle;
+    tracker->hCurrentTarget = handle;
     if (handle != BSUntypedPointerHandle_21_5_hNull)
     {
-        HandleArray* array = &tracker->handles;
+        HandleArray* array = &tracker->hPastTargetsA;
         HeapAllocatorFunctor allocator(array);
         uint32_t index = array->base.AddUninitialized(allocator, array->capacity, sizeof(uint32_t));
         if (index != UINT32_MAX)
         {
             uint32_t* slot = static_cast<uint32_t*>(array->data) + index;
             if (slot)
-                *slot = tracker->currentHandle;
+                *slot = tracker->hCurrentTarget;
         }
     }
 }
@@ -881,7 +881,7 @@ struct BSHandleRefObject {
     }
 };
 
-struct Object {
+struct Projectile {
     uint8_t pad00[0x20];
     BSHandleRefObject kRefObj;
 };
@@ -905,7 +905,7 @@ void __fastcall BSReadWriteLock_UnlockWrite(void* lock);
 void __fastcall NiPointer_BSHandleRefObject_operator_assign(void** dst, BSHandleRefObject* obj);
 }
 
-__forceinline BSPointerHandle GetHandle(Object* apObject) {
+__forceinline BSPointerHandle GetHandle(Projectile* apObject) {
     BSPointerHandle h;
     if (apObject->kRefObj.IsHandleValid()) {
         uint32_t idx = apObject->kRefObj.GetHandleEntryIndex();
@@ -916,7 +916,7 @@ __forceinline BSPointerHandle GetHandle(Object* apObject) {
 
 // Acquires or allocates a managed pointer handle for the target handle-ref object.
 // src: PC_PDB_2019 0x140d21bd0
-BSPointerHandle __fastcall CreateHandle(Object* apObject) {
+BSPointerHandle __fastcall CreateHandle(Projectile* apObject) {
     BSPointerHandle outHandle;
     if (apObject) {
         outHandle = GetHandle(apObject);

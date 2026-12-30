@@ -17,51 +17,51 @@
 
 // @f4 0x1420edc40
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_subtract_i {
-struct Object;
-struct Type1_0;
-struct Type2_20;
-struct Type3_28;
-struct Type4_28;
-struct Type5_200;
+struct State;
+struct Tracer;
+struct CallFrame;
+struct VMAbcFile;
+struct VM;
+struct int_;
 
-struct Object
+struct State
 {
-	Type1_0* p0;
+	Tracer* p0;
 };
 
-struct Type1_0
+struct Tracer
 {
 	char pad00[0x20];
-	Type2_20* p20;
+	CallFrame* p20;
 };
 
-struct Type2_20
+struct CallFrame
 {
 	char pad00[0x28];
-	Type3_28* p28;
+	VMAbcFile* p28;
 };
 
-struct Type3_28
+struct VMAbcFile
 {
 	char pad00[0x28];
-	Type4_28* p28;
+	VM* p28;
 };
 
-struct Type4_28
+struct VM
 {
 	char pad00[0x200];
-	Type5_200* p200;
+	int_* p200;
 };
 
-struct Type5_200
+struct int_
 {
 	char pad00[0xc8];
 	unsigned __int64 uc8;
 };
 
-void Scaleform_GFx_AS3_TR_State_RefineOpCodeStack2(Object*, unsigned int, unsigned __int64, unsigned int);
+void Scaleform_GFx_AS3_TR_State_RefineOpCodeStack2(State*, unsigned int, unsigned __int64, unsigned int);
 
-void Scaleform_GFx_AS3_TR_State_exec_subtract_i(Object* apThis)
+void Scaleform_GFx_AS3_TR_State_exec_subtract_i(State* apThis)
 {
 	Scaleform_GFx_AS3_TR_State_RefineOpCodeStack2(apThis, 0xc6, apThis->p0->p20->p28->p28->p200->uc8, 0x7a);
 }
@@ -249,17 +249,17 @@ void VM::exec_subtract_i()
 
 // @f4 0x1420eddc0
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_swap {
-struct Object;
+struct State;
 
-struct Object
+struct State
 {
 	unsigned __int64 u0;
 };
 
 void Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(unsigned __int64, unsigned int);
-void Scaleform_GFx_AS3_TR_State_SwapOp(Object*);
+void Scaleform_GFx_AS3_TR_State_SwapOp(State*);
 
-void Scaleform_GFx_AS3_TR_State_exec_swap(Object* apThis, unsigned char auiArg1)
+void Scaleform_GFx_AS3_TR_State_exec_swap(State* apThis, unsigned char auiArg1)
 {
 	if (!(unsigned char)auiArg1)
 	{
@@ -346,8 +346,8 @@ void VM::exec_swap() {
 // @f4 0x1420ede60
 namespace ns_Scaleform_GFx_AS3_TR_State_exec_switch {
 // src: reasoned names from the record initialization and offset calculations
-struct FixupRecord {
-    FixupRecord() : kind(0), target(0) {}
+struct Value {
+    Value() : kind(0), target(0) {}
 
     uint32_t kind;
     void* target;
@@ -358,16 +358,16 @@ struct FixupRecord {
 struct FixupRecords {
     void PopBack(void* allocator);
 
-    FixupRecord* data;
+    Value* data;
     size_t size;
     size_t capacity;
 };
 
 struct OffsetLookup;
 struct FixupTarget;
-struct FixupTable;
+struct State;
 
-struct FixupWriter {
+struct Tracer {
     uint64_t position;
     uint64_t start;
     uint64_t limit;
@@ -380,8 +380,8 @@ struct FixupWriter {
     OffsetLookup* offsets;
 };
 
-struct FixupTable {
-    FixupWriter* writer;
+struct State {
+    Tracer* writer;
     void* parent;
     uint64_t startOffset;
     uint64_t endOffset;
@@ -396,11 +396,11 @@ struct FixupTarget {
     uint64_t offset;
 };
 
-void Scaleform_GFx_AS3_Tracer_AddBlock(FixupWriter* writer, FixupTable* table, uint64_t offset, int kind, bool relative);
-void Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(FixupWriter* writer, int kind);
-void Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(FixupWriter* writer, int64_t index);
+void Scaleform_GFx_AS3_Tracer_AddBlock(Tracer* writer, State* table, uint64_t offset, int kind, bool relative);
+void Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(Tracer* writer, int kind);
+void Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(Tracer* writer, int64_t index);
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(FixupRecords* records, void* allocator, size_t size);
-void Scaleform_GFx_AS3_Tracer_StoreOffset(FixupWriter* writer, uint64_t offset, FixupTable* table, uint32_t displacement,
+void Scaleform_GFx_AS3_Tracer_StoreOffset(Tracer* writer, uint64_t offset, State* table, uint32_t displacement,
                    int slot);
 uint32_t Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(OffsetLookup* offsets, FixupTarget* target);
 int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(OffsetLookup* offsets, FixupTarget* target);
@@ -410,10 +410,10 @@ inline void FixupRecords::PopBack(void* allocator) {
     size_t newSize = oldSize - 1;
     Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(this, allocator, newSize);
     if (newSize > oldSize) {
-        FixupRecord* record = data + oldSize;
+        Value* record = data + oldSize;
         size_t count = newSize - oldSize;
         while (count != 0) {
-            new (record) FixupRecord;
+            new (record) Value;
             ++record;
             --count;
         }
@@ -421,8 +421,8 @@ inline void FixupRecords::PopBack(void* allocator) {
 }
 
 // src: reasoned name from the lookup switch opcode and case operands
-void EmitLookupSwitch(FixupTable* table, FixupTarget* target) {
-    FixupWriter* writer = table->writer;
+void EmitLookupSwitch(State* table, FixupTarget* target) {
+    Tracer* writer = table->writer;
     Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(writer, 27);
 
     table->records.PopBack(table->recordAllocator);
@@ -810,7 +810,7 @@ struct Value
     }
 };
 
-struct OpStack
+struct ValueStack
 {
     Value* top;
 };
@@ -825,18 +825,18 @@ struct SlotTable
     Slot* entries;
 };
 
-struct Traits
+struct CallFrame
 {
     uint8_t unk00[0x28];
-    void* owner;
+    void* pFile;
 };
 
-SlotTable* Scaleform_GFx_AS3_VMAbcFile_GetOpCode(void* owner, Traits* traits);
+SlotTable* Scaleform_GFx_AS3_VMAbcFile_GetOpCode(void* owner, CallFrame* traits);
 
-struct Machine
+struct VM
 {
     uint8_t unk00[0x40];
-    OpStack opStack;
+    ValueStack opStack;
     uint8_t unk48[0x68];
     Value result;
 
@@ -850,15 +850,15 @@ struct Machine
         --opStack.top;
     }
 
-    void Scaleform_GFx_AS3_VM_OnException(size_t index, Traits* traits);
-    void Scaleform_GFx_AS3_VM_exec_throw(Slot* slot, Traits* traits);
+    void Scaleform_GFx_AS3_VM_OnException(size_t index, CallFrame* traits);
+    void Scaleform_GFx_AS3_VM_exec_throw(Slot* slot, CallFrame* traits);
 };
 
-void Machine::Scaleform_GFx_AS3_VM_exec_throw(Slot* slot, Traits* traits)
+void VM::Scaleform_GFx_AS3_VM_exec_throw(Slot* slot, CallFrame* traits)
 {
     result.Release();
     PickTop(result);
-    size_t index = slot - Scaleform_GFx_AS3_VMAbcFile_GetOpCode(traits->owner, traits)->entries;
+    size_t index = slot - Scaleform_GFx_AS3_VMAbcFile_GetOpCode(traits->pFile, traits)->entries;
     Scaleform_GFx_AS3_VM_OnException(index, traits);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_throw

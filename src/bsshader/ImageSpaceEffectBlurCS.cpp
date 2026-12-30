@@ -44,19 +44,19 @@ ImageSpaceEffectBlurCS* ImageSpaceEffectBlurCS_ctor(ImageSpaceEffectBlurCS* self
 
 // @f4 0x1428d3180
 namespace ns_ImageSpaceEffectBlurCS_dtor {
-struct Object;
+struct ImageSpaceEffectBlurCS;
 struct Type1_30;
 class Type2_0;
 class Type3_8;
 
-struct Object
+struct ImageSpaceEffectBlurCS
 {
 	void** pVtable;
 	char pad08[0x28];
-	Type1_30* p30;
+	Type1_30* pEffectParamList_m_pBase;
 	char pad38[0x2];
-	unsigned short u3a;
-	unsigned short u3c;
+	unsigned short pEffectParamList_m_usSize;
+	unsigned short pEffectParamList_m_usESize;
 };
 
 struct Type1_30
@@ -80,44 +80,44 @@ public:
 };
 
 extern void* ImageSpaceEffectBlurCS_vftable[];
-void ImageSpaceEffect_dtor(Object*);
+void ImageSpaceEffect_dtor(ImageSpaceEffectBlurCS*);
 
-void ImageSpaceEffectBlurCS_dtor(Object* apThis)
+void ImageSpaceEffectBlurCS_dtor(ImageSpaceEffectBlurCS* apThis)
 {
 	apThis->pVtable = ImageSpaceEffectBlurCS_vftable;
-	Type2_0* v0 = apThis->p30->p0;
+	Type2_0* v0 = apThis->pEffectParamList_m_pBase->p0;
 	if (v0)
 	{
 	v0->V0(1);
-	if (0 >= apThis->u3a)
+	if (0 >= apThis->pEffectParamList_m_usSize)
 	{
-	apThis->u3a = 1;
+	apThis->pEffectParamList_m_usSize = 1;
 	}
 	else
 	{
-	if (apThis->p30->p0)
+	if (apThis->pEffectParamList_m_pBase->p0)
 	{
-	apThis->u3c = apThis->u3c + 0xffff;
+	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
 	}
 	}
-	apThis->p30->p0 = 0;
+	apThis->pEffectParamList_m_pBase->p0 = 0;
 	}
-	Type3_8* v1 = apThis->p30->p8;
+	Type3_8* v1 = apThis->pEffectParamList_m_pBase->p8;
 	if (v1)
 	{
 	v1->V0(1);
-	if (1 >= apThis->u3a)
+	if (1 >= apThis->pEffectParamList_m_usSize)
 	{
-	apThis->u3a = 2;
+	apThis->pEffectParamList_m_usSize = 2;
 	}
 	else
 	{
-	if (apThis->p30->p8)
+	if (apThis->pEffectParamList_m_pBase->p8)
 	{
-	apThis->u3c = apThis->u3c + 0xffff;
+	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
 	}
 	}
-	apThis->p30->p8 = 0;
+	apThis->pEffectParamList_m_pBase->p8 = 0;
 	}
 	ImageSpaceEffect_dtor(apThis);
 }
@@ -205,50 +205,50 @@ void* ImageSpaceEffectBlurCS_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1428d3740
 namespace ns_ImageSpaceEffectBlurCS_SetBlurHeight {
-struct Obj {
+struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xbc];
-    int m_value;
+    int iBlurHeight;
 };
 
-void ImageSpaceEffectBlurCS_SetBlurHeight(Obj* self, int v) { self->m_value = v; }
+void ImageSpaceEffectBlurCS_SetBlurHeight(ImageSpaceEffectBlurCS* self, int v) { self->iBlurHeight = v; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurHeight
 
 // @f4 0x1428d3750
 namespace ns_ImageSpaceEffectBlurCS_SetBlurWidth {
-struct Obj {
+struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb8];
-    int m_value;
+    int iBlurWidth;
 };
 
-void ImageSpaceEffectBlurCS_SetBlurWidth(Obj* self, int v) { self->m_value = v; }
+void ImageSpaceEffectBlurCS_SetBlurWidth(ImageSpaceEffectBlurCS* self, int v) { self->iBlurWidth = v; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurWidth
 
 // @f4 0x1428d3760
 namespace ns_ImageSpaceEffectBlurCS_SetBrightPass {
-struct Obj {
+struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb4];
-    unsigned char m_value;
+    unsigned char bBrightPass;
 };
 
-void ImageSpaceEffectBlurCS_SetBrightPass(Obj* self, unsigned char v) { self->m_value = v; }
+void ImageSpaceEffectBlurCS_SetBrightPass(ImageSpaceEffectBlurCS* self, unsigned char v) { self->bBrightPass = v; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBrightPass
 
 // @f4 0x1428d3770
 namespace ns_ImageSpaceEffectBlurCS_SetHDRPass {
-struct Obj {
+struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb5];
-    unsigned char m_value;
+    unsigned char bHDRPass;
 };
 
-void ImageSpaceEffectBlurCS_SetHDRPass(Obj* self, unsigned char v) { self->m_value = v; }
+void ImageSpaceEffectBlurCS_SetHDRPass(ImageSpaceEffectBlurCS* self, unsigned char v) { self->bHDRPass = v; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetHDRPass
 
 // @f4 0x1428d3780
 namespace ns_ImageSpaceEffectBlurCS_SetRadius {
-struct Obj {
+struct ImageSpaceEffectBlurCS {
     char m_pad_0x0[0xb0];
-    int m_value;
+    int iRadius;
 };
 
-void ImageSpaceEffectBlurCS_SetRadius(Obj* self, int v) { self->m_value = v; }
+void ImageSpaceEffectBlurCS_SetRadius(ImageSpaceEffectBlurCS* self, int v) { self->iRadius = v; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetRadius

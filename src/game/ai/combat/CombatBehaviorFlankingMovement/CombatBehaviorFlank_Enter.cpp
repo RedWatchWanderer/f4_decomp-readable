@@ -526,10 +526,10 @@ public:
 	BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, BSTScatterTableDefaultKVStorage> >, 8> > ScatterTable;
 };
 
-struct CombatPathingGoalData
+struct BSFastNavmeshTriLocation
 {
-	uint64_t unknown000;
-	uint16_t unknown008;
+	uint64_t pNavMesh;
+	uint16_t usTriangle;
 };
 
 class CombatPathingGoalPolicyFindTargetLocation
@@ -541,7 +541,7 @@ public:
 	}
 
 	uint64_t unknown000;
-	CombatPathingGoalData unknown008;
+	BSFastNavmeshTriLocation unknown008;
 	NiPoint3 TargetLocation;
 	NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
 };

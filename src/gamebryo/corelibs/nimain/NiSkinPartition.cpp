@@ -245,15 +245,15 @@ bool NiSkinPartition::IsEqual(NiObject* pkObject)
 
 // @f4 0x141bcac50
 namespace ns_NiSkinPartition_Partition_dtor {
-struct Object;
-struct Object2;
+struct Partition;
+struct BSGeometrySegmentData;
 struct Object3;
 
-struct Object
+struct Partition
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    Object2* m10; // +0x10
+    BSGeometrySegmentData* m10; // +0x10
     void* m18; // +0x18
     void* m20; // +0x20
     void* m28; // +0x28
@@ -262,11 +262,11 @@ struct Object
     void* m40; // +0x40
 };
 
-struct Object2
+struct BSGeometrySegmentData
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -285,13 +285,13 @@ struct Object3
 extern Object3* IRendererResourceManager_pInstance;
 void NiFree_NiMemoryDefines(void*);
 
-void NiSkinPartition_Partition_dtor(Object* apArg1)
+void NiSkinPartition_Partition_dtor(Partition* apArg1)
 {
     if (apArg1->m10 != 0)
     {
-        Object2* value = apArg1->m10;
+        BSGeometrySegmentData* value = apArg1->m10;
         apArg1->m10 = 0;
-        long count0 = _InterlockedDecrement((long*)&value->m8);
+        long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -310,8 +310,8 @@ void NiSkinPartition_Partition_dtor(Object* apArg1)
     }
     if (apArg1->m10 != 0)
     {
-        Object2* value10 = apArg1->m10;
-        if (_InterlockedDecrement((long*)&apArg1->m10->m8) == 0)
+        BSGeometrySegmentData* value10 = apArg1->m10;
+        if (_InterlockedDecrement((long*)&apArg1->m10->m_uiRefCount) == 0)
         {
             value10->vf1();
         }
@@ -321,16 +321,16 @@ void NiSkinPartition_Partition_dtor(Object* apArg1)
 
 // @f4 0x141bcb3f0
 namespace ns_NiSkinPartition_Partition_SaveBinary {
-struct BinaryOutput {
+struct NiBinaryStream {
     struct Methods {
         void* unknown[6];
-        size_t (*write)(BinaryOutput*, const void*, size_t);
+        size_t (*write)(NiBinaryStream*, const void*, size_t);
     };
     const Methods* methods;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void WriteBytes(const void* data, uint32_t bytes) {
-        position += methods->write(this, data, bytes);
+        m_uiAbsoluteCurrentPos += methods->write(this, data, bytes);
     }
     template<class T>
     void Write(const T& value) {
@@ -344,7 +344,7 @@ struct BinaryOutput {
 
 struct NiStream {
     uint8_t unknown00[0x3a0];
-    BinaryOutput* output;
+    NiBinaryStream* output;
 };
 struct PartitionObject {
     struct Methods {
@@ -525,7 +525,7 @@ bool NiSkinPartition::Partition::IsEqual(Partition const& kPartition)
 namespace ns_NiSkinPartition_Partition_PostPrecache {
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
-struct Cls {
+struct Partition {
     uint8_t unk00[0x20];
     void* unk20;
     void* unk28;
@@ -533,7 +533,7 @@ struct Cls {
     void* unk38;
 };
 
-extern "C" void NiSkinPartition_Partition_PostPrecache(Cls* self, uint8_t flag)
+extern "C" void NiSkinPartition_Partition_PostPrecache(Partition* self, uint8_t flag)
 {
     NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
@@ -593,32 +593,32 @@ unsigned int NiSkinPartition::Partition::GetStripLengthSum() const
 
 // @f4 0x141bcba30
 namespace ns_NiSkinPartition_ctor {
-struct Object
+struct NiSkinPartition
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_uiPartitions;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 m_pkPartitions;
+	unsigned __int64 pPositions;
 };
 extern void* NiSkinPartition_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(NiSkinPartition* apThis);
 
-Object* NiSkinPartition_ctor(Object* apThis)
+NiSkinPartition* NiSkinPartition_ctor(NiSkinPartition* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiSkinPartition_vftable;
-	apThis->u18 = 0;
-	apThis->u10 = 0;
-	apThis->u20 = 0;
+	apThis->m_pkPartitions = 0;
+	apThis->m_uiPartitions = 0;
+	apThis->pPositions = 0;
 	return apThis;
 }
 }   // namespace ns_NiSkinPartition_ctor
 
 // @f4 0x141bcba70
 namespace ns_NiSkinPartition_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiSkinPartition_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;struct Header{int count;int unknown;};struct Element{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void NiSkinPartition_Partition_dtor();};struct Object{void* vtable;void* field08;void* field10;Element* keys;void NiSkinPartition_dtor();};void Object::NiSkinPartition_dtor(){vtable=NiSkinPartition_vftable;Element* data=keys;if(data){Header* header=reinterpret_cast<Header*>(data)-1;int count=header->count;Element* end=data+count;for(--count;count>=0;--count)(--end)->NiSkinPartition_Partition_dtor();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(header,false);}vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiSkinPartition_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;struct Header{int count;int unknown;};struct Element{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void NiSkinPartition_Partition_dtor();};struct NiSkinPartition{void* vtable;void* field08;void* field10;Element* keys;void NiSkinPartition_dtor();};void NiSkinPartition::NiSkinPartition_dtor(){vtable=NiSkinPartition_vftable;Element* data=keys;if(data){Header* header=reinterpret_cast<Header*>(data)-1;int count=header->count;Element* end=data+count;for(--count;count>=0;--count)(--end)->NiSkinPartition_Partition_dtor();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(header,false);}vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);}
 }   // namespace ns_NiSkinPartition_dtor
 
 // @f4 0x141bcbb20
@@ -632,7 +632,7 @@ extern "C" void MemoryManager_Deallocate(void* manager, void* block, uint32_t fl
 extern "C" void NiSkinPartition_Partition_dtor(void* element);
 
 // One element of the managed array; only its stride is known here.  src: 0x58-byte stride in the destructor loop
-struct Element {
+struct Partition {
     uint8_t bytes[0x58];
 };
 
@@ -640,23 +640,23 @@ struct Element {
 struct ArrayBlock {
     int32_t count;   // 0x00
     uint32_t pad;    // 0x04
-    Element items[1]; // 0x08
+    Partition items[1]; // 0x08
 };
 
 // Owner of the counted array, kept as a pointer and a cached count.  src: reasoned name (layout from the stores)
-struct Owner {
+struct NiSkinPartition {
     uint64_t pad00[2]; // 0x00
-    int32_t count;     // 0x10
+    int32_t m_uiPartitions;     // 0x10
     uint32_t pad14;    // 0x14
-    Element* data;     // 0x18
+    Partition* m_pkPartitions;     // 0x18
 };
 
-void NiSkinPartition_ReplacePartitions(Owner* self, Element* data, int32_t count)
+void NiSkinPartition_ReplacePartitions(NiSkinPartition* self, Partition* data, int32_t count)
 {
-    if (self->data != NULL) {
-        ArrayBlock* block = (ArrayBlock*)((char*)self->data - 8);
+    if (self->m_pkPartitions != NULL) {
+        ArrayBlock* block = (ArrayBlock*)((char*)self->m_pkPartitions - 8);
         int32_t n = block->count;
-        Element* end = self->data + n;
+        Partition* end = self->m_pkPartitions + n;
         while (--n >= 0) {
             NiSkinPartition_Partition_dtor(--end);
         }
@@ -664,8 +664,8 @@ void NiSkinPartition_ReplacePartitions(Owner* self, Element* data, int32_t count
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
     }
-    self->count = count;
-    self->data = data;
+    self->m_uiPartitions = count;
+    self->m_pkPartitions = data;
 }
 }   // namespace ns_NiSkinPartition_ReplacePartitions
 
@@ -872,17 +872,17 @@ struct SearchSet {
 };
 
 // One group of keys to look up.  src: reasoned name
-struct Group {
-    void* entries;     // +0x00
+struct VertexInteractions {
+    void* m_pBase;     // +0x00
     char pad08[4];
-    uint32_t count;    // +0x0c
+    uint32_t m_uiUsed;    // +0x0c
 };
 
 // The lookup state.  src: reasoned name
-struct Lookup {
-    void* values;      // +0x00
+struct BoneSet {
+    void* m_pBase;      // +0x00
     char pad08[4];
-    uint32_t count;    // +0x0c
+    uint32_t m_uiUsed;    // +0x0c
 };
 
 extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const void* base, size_t count,
@@ -890,23 +890,23 @@ extern "C" __declspec(dllimport) void* __cdecl bsearch(const void* key, const vo
 
 // Tells whether every key of the three groups is present in the value table.
 // src: reasoned name
-bool NiSkinPartition_BoneSet_ContainsTriangle(Lookup* self, const uint16_t* keys, const Group* groups)
+bool NiSkinPartition_BoneSet_ContainsTriangle(BoneSet* self, const uint16_t* keys, const VertexInteractions* groups)
 {
     for (uint32_t i = 0; i < 3; ++i) {
-        const Group* group = &groups[keys[i]];
-        uint32_t count = group->count;
+        const VertexInteractions* group = &groups[keys[i]];
+        uint32_t m_uiUsed = group->m_uiUsed;
 
         uint32_t j = 0;
-        if (count != 0) {
+        if (m_uiUsed != 0) {
             uint64_t offset = 0;
             do {
-                uint16_t key = *(const uint16_t*)((const char*)group->entries + offset);
-                if (bsearch(&key, self->values, self->count, 2,
+                uint16_t key = *(const uint16_t*)((const char*)group->m_pBase + offset);
+                if (bsearch(&key, self->m_pBase, self->m_uiUsed, 2,
                             (int (__cdecl*)(const void*, const void*))(void*)NiSkinPartition_BoneSet_CompareBones) == NULL)
                     return false;
                 ++j;
                 offset += 8;
-            } while (j < count);
+            } while (j < m_uiUsed);
         }
     }
 
@@ -918,40 +918,40 @@ bool NiSkinPartition_BoneSet_ContainsTriangle(Lookup* self, const uint16_t* keys
 namespace ns_NiSkinPartition_BoneSet_ContainsVertex {
 int __cdecl NiSkinPartition_BoneSet_CompareBones(const void* a, const void* b);
 
-struct Entry
+struct Interaction
 {
     uint16_t id;
     char pad[6];
 };
 
-struct IdArray
+struct BoneSet
 {
-    uint16_t* data;             // 0x00
+    uint16_t* m_pBase;             // 0x00
     char pad08[4];
-    uint32_t size;              // 0x0c
+    uint32_t m_uiUsed;              // 0x0c
 };
 
-struct EntryArray
+struct VertexInteractions
 {
-    Entry* data;      // 0x00
+    Interaction* m_pBase;      // 0x00
     char pad08[4];
-    uint32_t size;              // 0x0c
+    uint32_t m_uiUsed;              // 0x0c
 };
 
-bool NiSkinPartition_BoneSet_ContainsVertex(IdArray* sorted, EntryArray* entries)
+bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions* entries)
 {
-    uint32_t count = entries->size;
+    uint32_t count = entries->m_uiUsed;
     uint32_t i = 0;
     if (count)
     {
         uint64_t offset = i;
         do
         {
-            uint16_t key = *(uint16_t*)((char*)entries->data + offset);
-            if (!bsearch(&key, sorted->data, sorted->size, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
+            uint16_t key = *(uint16_t*)((char*)entries->m_pBase + offset);
+            if (!bsearch(&key, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
                 return false;
             ++i;
-            offset += sizeof(Entry);
+            offset += sizeof(Interaction);
         } while (i < count);
     }
     return true;
@@ -1013,28 +1013,28 @@ void NiSkinPartition_VertexInteractions_Unitize(WeightList* list)
 
 // @f4 0x141bcc3b0
 namespace ns_NiSkinPartition_TriangleSet_AddTriangles {
-struct U16Array
+struct TriangleSet
 {
-    uint16_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint16_t* m_pBase;
+    uint32_t m_uiAlloced;
+    uint32_t m_uiUsed;
 
     void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(uint32_t newCapacity);
 };
 
-void NiSkinPartition_TriangleSet_AddTriangles(U16Array* self, uint32_t value, const uint32_t* values, uint32_t count)
+void NiSkinPartition_TriangleSet_AddTriangles(TriangleSet* self, uint32_t value, const uint32_t* values, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i)
     {
         if (values[i] == value)
         {
-            if (self->size == self->capacity)
+            if (self->m_uiUsed == self->m_uiAlloced)
             {
-                uint32_t newCapacity = self->capacity ? self->capacity * 2 : 1;
+                uint32_t newCapacity = self->m_uiAlloced ? self->m_uiAlloced * 2 : 1;
                 self->NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(newCapacity);
             }
-            self->data[self->size] = (uint16_t)i;
-            ++self->size;
+            self->m_pBase[self->m_uiUsed] = (uint16_t)i;
+            ++self->m_uiUsed;
         }
     }
 }
@@ -1167,14 +1167,14 @@ inline void ReleaseMemory(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-struct ResourceEntry
+struct Partition
 {
     std::aligned_storage<0x58, 8>::type entryState;
 
     void* NiSkinPartition_Partition_vector_deleting_dtor(unsigned deletionFlags);
 };
 
-void NiSkinPartition_Partition_dtor(ResourceEntry* entry);
+void NiSkinPartition_Partition_dtor(Partition* entry);
 
 struct ArrayAllocation
 {
@@ -1182,7 +1182,7 @@ struct ArrayAllocation
     uint32_t reserved;
 };
 
-void* ResourceEntry::NiSkinPartition_Partition_vector_deleting_dtor(unsigned deletionFlags)
+void* Partition::NiSkinPartition_Partition_vector_deleting_dtor(unsigned deletionFlags)
 {
     const unsigned freeStorage = 1;
     const unsigned destroyArray = 2;
@@ -1190,7 +1190,7 @@ void* ResourceEntry::NiSkinPartition_Partition_vector_deleting_dtor(unsigned del
     {
         ArrayAllocation* allocation = reinterpret_cast<ArrayAllocation*>(this) - 1;
         int32_t remaining = allocation->count;
-        ResourceEntry* end = this + remaining;
+        Partition* end = this + remaining;
         while (--remaining >= 0)
             NiSkinPartition_Partition_dtor(--end);
 

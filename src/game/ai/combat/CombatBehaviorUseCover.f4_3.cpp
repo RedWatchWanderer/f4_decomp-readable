@@ -2249,13 +2249,13 @@ public:
 	static void Fail();
 };
 
-class AITimer2
+class AITimer
 {
 public:
-	bool IsExpired() const { return AITimer_fTimer - fStart >= fEnd; }
-	void Start(float afTime) { fStart = AITimer_fTimer; fEnd = afTime; }
+	bool IsExpired() const { return AITimer_fTimer - fStartTime >= fEnd; }
+	void Start(float afTime) { fStartTime = AITimer_fTimer; fEnd = afTime; }
 
-	float fStart;
+	float fStartTime;
 	float fEnd;
 };
 
@@ -2275,7 +2275,7 @@ public:
 	NiPointer<CombatPath> spPath;
 	NiPointer<CombatCoverLocation> spCoverLocation;
 	unsigned int uiConnectedCoverDirection;
-	AITimer2 CheckCoverLocationTimer;
+	AITimer CheckCoverLocationTimer;
 };
 
 // src: PC_PDB_2019 0x1411c0540
@@ -2526,7 +2526,7 @@ struct CombatBehaviorStack
 	template <class T> T* GetData(uint32_t uiFrame) { return (T*)(pDataBuffer + GetFrames()[uiFrame].uiDataOffset); }
 };
 
-struct CombatBehaviorStackObjectPtr
+struct ObjectPtr
 {
 	CombatBehaviorStack* pStack;
 	uint32_t uiIndex;
@@ -2539,10 +2539,10 @@ class CombatBehaviorThread
 public:
 	bool GetInitialUpdate() const;
 	void Ascend();
-	CombatBehaviorStackObjectPtr GetCurrentObject() const { return kCurrentObject; }
+	ObjectPtr GetCurrentObject() const { return kCurrentObject; }
 
 	uint8_t pad00[0x128];
-	CombatBehaviorStackObjectPtr kCurrentObject;
+	ObjectPtr kCurrentObject;
 	uint8_t pad138[0x20];
 	CombatBehaviorTree* pTree;
 };
@@ -2587,20 +2587,20 @@ public:
 	static float CalcCoverBlindFireTime();
 };
 
-struct CombatBlindFireData
+struct CombatSuppressiveFireBehavior
 {
 	uint64_t unk00;
-	uint32_t uiCount;
+	uint32_t m_uiRefCount;
 	uint8_t pad0c[0x1c - 0xc];
-	uint32_t uiA;
-	uint32_t uiB;
+	uint32_t hSuppressor;
+	uint32_t hRequester;
 };
 
 class CombatBehaviorContextCover
 {
 public:
 	uint64_t spCoverLocation_m_pObject;
-	CombatBlindFireData* pData;
+	CombatSuppressiveFireBehavior* pData;
 };
 
 class CombatBehaviorBlindFireFromCover
@@ -2622,7 +2622,7 @@ void CombatBehaviorBlindFireFromCover::Update()
 		if (kBlindFireTimer.IsExpired())
 		{
 			CombatBehaviorContextCover* pContext = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextCover>();
-			if (pContext->pData && pContext->pData->uiA && pContext->pData->uiCount >= (uint32_t)(pContext->pData->uiA != pContext->pData->uiB) + 1)
+			if (pContext->pData && pContext->pData->hSuppressor && pContext->pData->m_uiRefCount >= (uint32_t)(pContext->pData->hSuppressor != pContext->pData->hRequester) + 1)
 				kBlindFireTimer.SetEndTime(AITimer_fTimer + fCombatCoverBlindFireSuppressUpdateTime_uValue_str);
 			else
 				CombatBehaviorController_pCurrentThread->Ascend();
@@ -2883,7 +2883,7 @@ public:
 	bool bFlag22;
 };
 
-class CombatCoverSearchStandIn
+class CombatAimController
 {
 public:
 	virtual void vf00();
@@ -2895,10 +2895,10 @@ public:
 	virtual void vf06();
 	virtual bool vf07(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
 
-	bool QFlag(uint32_t n) const { return (uiFlags >> n) & 1; }
+	bool QFlag(uint32_t n) const { return (Flags >> n) & 1; }
 
 	uint8_t pad08[0x34 - 0x8];
-	uint32_t uiFlags;
+	uint32_t Flags;
 };
 
 class CombatController
@@ -2908,7 +2908,7 @@ public:
 	BSPointerHandle<Actor> hAttacker;
 	BSPointerHandle<Actor> hTarget;
 	uint8_t pad70[0xb0 - 0x70];
-	CombatCoverSearchStandIn* pCoverSearch;
+	CombatAimController* pCoverSearch;
 	uint8_t padb8[0x178 - 0xb8];
 	Actor* pCachedAttacker;
 	Actor* pCachedTarget;
@@ -2998,7 +2998,7 @@ void CombatBehaviorChangeCoverStance::Enter()
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
 		ACTOR_STANCE eStance = (ACTOR_STANCE)spattacker.pPointer->kActorState.uiStance;
-		CombatCoverSearchStandIn* pSearch = CombatBehaviorController_pCurrentThread->pTree->pController->pCoverSearch;
+		CombatAimController* pSearch = CombatBehaviorController_pCurrentThread->pTree->pController->pCoverSearch;
 		const NiPoint3& kTargetLocation = sptarget.pPointer->kLocation;
 		if (eStance >= ACTOR_STANCE_2 && eStance <= ACTOR_STANCE_5 && pSearch && pSearch->QFlag(7)
 			&& (!spattacker.pPointer->kActorState.IsAttackingFromCover() || pContext->pCoverLocation->QFlag(10)))
@@ -4503,23 +4503,23 @@ struct SmartPtr {
     }
 };
 
-struct RefObj2 {
+struct CombatCoverSearch {
     virtual void V0();
     virtual void ReleaseThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct SmartPtr2 {
-    RefObj2* ptr;
+    CombatCoverSearch* ptr;
     SmartPtr2(const SmartPtr2& o) {
-        RefObj2* p = o.ptr;
+        CombatCoverSearch* p = o.ptr;
         if (p) {
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(&p->m_uiRefCount);
         }
         ptr = p;
     }
     ~SmartPtr2() {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
+        if (ptr && _InterlockedDecrement(&ptr->m_uiRefCount) == 0) {
             ptr->ReleaseThis();
         }
     }
@@ -4537,21 +4537,21 @@ struct DestNone {
     DestNone() {}
 };
 
-struct Goal {
+struct CombatPathingGoalPolicyFindFlankCover {
     uint64_t u00;
     SmartPtr2 sp08;
     float f10;
-    Goal(const Goal& o) : u00(o.u00), sp08(o.sp08), f10(o.f10) {}
+    CombatPathingGoalPolicyFindFlankCover(const CombatPathingGoalPolicyFindFlankCover& o) : u00(o.u00), sp08(o.sp08), f10(o.f10) {}
 };
 struct Req {
     SmartPtr sp;
-    Goal goal;
+    CombatPathingGoalPolicyFindFlankCover goal;
     SearchStd search;
-    Req(const Goal& g, const SearchStd& s) : sp(), goal(g), search(s) {}
+    Req(const CombatPathingGoalPolicyFindFlankCover& g, const SearchStd& s) : sp(), goal(g), search(s) {}
 };
 extern "C" void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover(void* actor, const Req& req, const DestNone& dest, Flags flags);
 // src: PC_PDB_2019 0x1411c6d70
-void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindFlankCover_CombatBehaviorUseCover(void* actor, const Goal& goal, Flags flags) {
+void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindFlankCover_CombatBehaviorUseCover(void* actor, const CombatPathingGoalPolicyFindFlankCover& goal, Flags flags) {
     Req req(goal, SearchStd());
     return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover(actor, req, DestNone(), flags);
 }
@@ -4704,15 +4704,15 @@ struct HashEntry {
 };
 
 // A hash table keyed by a 32-bit value, guarded by a spin lock.
-struct LockedHashTable {
+struct CombatEventSource {
     uint64_t header;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    HashEntry* endOfChain;
+    uint32_t Map_uiSize;
+    uint32_t Map_uiFree;
+    uint32_t Map_uiLastFree;
+    HashEntry* Map_pTerminator;
     uint64_t unk20;
-    HashEntry* entries;
+    HashEntry* Map_pTable;
     BSSpinLock lock;
 
     bool GetAt(uint32_t key, void*& value)
@@ -4720,8 +4720,8 @@ struct LockedHashTable {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
         HashEntry* result = 0;
-        if (entries) {
-            HashEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            HashEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -4729,7 +4729,7 @@ struct LockedHashTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != endOfChain);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         bool found = result != 0;
@@ -4740,7 +4740,7 @@ struct LockedHashTable {
     }
 };
 
-bool CombatEventSource_IsRegistered_CombatMovementEvent(LockedHashTable* table, void* argument)
+bool CombatEventSource_IsRegistered_CombatMovementEvent(CombatEventSource* table, void* argument)
 {
     ScopedSpinLock guard(&table->lock);
     uint32_t key = CombatEventT_CombatMovementEvent_uiEventID;
@@ -4756,7 +4756,7 @@ bool CombatEventSource_IsRegistered_CombatMovementEvent(LockedHashTable* table, 
 // @f4 0x1411c8a20
 namespace ns_CombatEventSource_NotifyInternal_CombatMovementEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -4764,7 +4764,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatMovementEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatMovementEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatMovementEvent_uiEventID;
 
@@ -4839,22 +4839,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -4862,7 +4862,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -4878,14 +4878,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatMovementEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatMovementEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatMovementEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatMovementEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatMovementEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -4897,7 +4897,7 @@ bool CombatEventSource_NotifyInternal_CombatMovementEvent(CallbackTable* table, 
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatMovementEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMovementEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }
@@ -5021,24 +5021,24 @@ struct SharedRef {
 };
 
 // The 0xB0-byte request object, reference counted at 0x00.
-struct Request {
-    uint32_t unk00;                 // 0x00  reference count
+struct BSPathingSolution {
+    uint32_t uiRefCount;                 // 0x00  reference count
 };
 
-Request* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
-void BSPathingSolution_dtor(Request* request);         // destroys the request
+BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs the request in memory
+void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
 struct RequestRef {
-    RequestRef(Request* target) : request(target)
+    RequestRef(BSPathingSolution* target) : request(target)
     {
         if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->unk00));
+            _InterlockedIncrement(reinterpret_cast<long*>(&request->uiRefCount));
     }
     ~RequestRef()
     {
-        Request* held = request;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->unk00)) == 0) {
+        BSPathingSolution* held = request;
+        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5046,7 +5046,7 @@ struct RequestRef {
         }
     }
 
-    Request* request;
+    BSPathingSolution* request;
 };
 
 // The object whose first field the request is made for.
@@ -5085,19 +5085,19 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
 
-struct SharedObject {
-    int refCount;
+struct BSPathingSolution {
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             Destroy();
         }
     }
     void Destroy();
 };
 
-void BSPathingSolution_dtor(SharedObject* object);
+void BSPathingSolution_dtor(BSPathingSolution* object);
 
-inline void SharedObject::Destroy()
+inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5107,7 +5107,7 @@ inline void SharedObject::Destroy()
 }
 
 struct SharedPointer {
-    SharedObject* object;
+    BSPathingSolution* object;
     void Release() {
         if (object) {
             object->Release();
@@ -5115,23 +5115,23 @@ struct SharedPointer {
     }
 };
 
-struct CountedBase {
+struct BSPathingRequest {
     virtual void* DeleteThis(uint32_t flags);
     virtual int GetType();
-    int field_08;
+    int uiRefCount;
     void Release() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&field_08)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
             DeleteThis(1);
         }
     }
 };
 
 struct CountedPointer {
-    CountedBase* object;
+    BSPathingRequest* object;
     CountedPointer(const CountedPointer& other) {
         object = other.object;
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->field_08));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     ~CountedPointer() {
@@ -5343,13 +5343,13 @@ BSPathingRequest* BSTDerivedCreator<FlankRequest, BSPathingRequest>::Create() co
 // @f4 0x1411d0580
 namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover {
 // Serialized behavior-tree node stream: grows by the node size, then the new record is built in place.
-struct Stream_1411d0580
+struct CombatBehaviorThread
 {
-    char* base;                     // 0x00
-    uint32_t pad08;
-    uint32_t pos;                   // 0x0c
+    char* Stack_pBuffer;                     // 0x00
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;                   // 0x0c
     char pad10[0x120 - 0x10];
-    uint32_t resultOffset;          // 0x120
+    uint32_t uiStackPosition;          // 0x120
 
     void CombatBehaviorStack_CheckBuffer(uint32_t size) throw();
 };
@@ -5396,17 +5396,17 @@ struct Node_1411d0580
     float (*func)(void*) throw();   // 0x28
     void* obj;                      // 0x30
 
-    void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover(Stream_1411d0580* s);
+    void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover(CombatBehaviorThread* s);
 };
 
-void Node_1411d0580::CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover(Stream_1411d0580* s)
+void Node_1411d0580::CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover(CombatBehaviorThread* s)
 {
-    uint32_t newPos = s->pos + 0x38;
+    uint32_t newPos = s->Stack_uiSize + 0x38;
     s->CombatBehaviorStack_CheckBuffer(newPos);
-    uint32_t old = s->pos;
-    s->pos = newPos;
-    new (s->base + old) Record_1411d0580(func(obj));
-    CombatBehaviorFindCover_Enter(s->base + s->resultOffset);
+    uint32_t old = s->Stack_uiSize;
+    s->Stack_uiSize = newPos;
+    new (s->Stack_pBuffer + old) Record_1411d0580(func(obj));
+    CombatBehaviorFindCover_Enter(s->Stack_pBuffer + s->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorFindCover
 
@@ -6022,35 +6022,35 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>::LoadGame(C
 
 // @f4 0x1411d46d0
 namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindFlankCover {
-struct RefCounted;
+struct CombatPathingRequest;
 
 struct RefCountedVtable
 {
-    void* (*destroy)(RefCounted* object, uint32_t flags);
+    void* (*destroy)(CombatPathingRequest* object, uint32_t flags);
 };
 
-struct RefCounted
+struct CombatPathingRequest
 {
     const RefCountedVtable* vtable;
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
 };
 
 struct RefPtr
 {
-    RefCounted* object;
+    CombatPathingRequest* object;
 
     RefPtr() : object(0) {}
     RefPtr(const RefPtr& other) : object(other.object)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
     RefPtr& operator=(const RefPtr& other)
     {
         RefPtr copy(other);
-        RefCounted* previous = object;
+        CombatPathingRequest* previous = object;
         if (previous != copy.object) {
             object = copy.object;
             copy.object = previous;
@@ -6059,9 +6059,9 @@ struct RefPtr
     }
     ~RefPtr() { Release(object); }
 
-    static void Release(RefCounted* target)
+    static void Release(CombatPathingRequest* target)
     {
-        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->refCount)) == 0) {
+        if (target && _InterlockedDecrement(reinterpret_cast<long*>(&target->uiRefCount)) == 0) {
             target->vtable->destroy(target, 1);
         }
     }

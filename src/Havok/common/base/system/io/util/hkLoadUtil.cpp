@@ -89,17 +89,17 @@ struct Obj
     unsigned short m_state;
 };
 
-struct Holder
+struct hkLoadUtil
 {
-    void* m_first;
-    void* m_second;
+    void* m_fileName;
+    void* m_reader;
 };
 
 // src: PC_PDB_2019 0x141a822e0
-void* hkLoadUtil_ctor_hkIstream(Holder* self, void* source)
+void* hkLoadUtil_ctor_hkIstream(hkLoadUtil* self, void* source)
 {
-    Holder* result = self;
-    result->m_first = 0;
+    hkLoadUtil* result = self;
+    result->m_fileName = 0;
     Obj* value = *(Obj**)((char*)source + 0x10);
     if (value && value->m_state != 0)
     {
@@ -112,10 +112,10 @@ void* hkLoadUtil_ctor_hkIstream(Holder* self, void* source)
             unsigned long mixed = (expected + 1) ^ expected;
             desired = (mixed & 0xffff) ^ expected;
         } while (_InterlockedCompareExchange(counter, (long)desired, (long)expected) != (long)expected);
-        result->m_second = value;
+        result->m_reader = value;
         return result;
     }
-    self->m_second = value;
+    self->m_reader = value;
     return result;
 }
 }   // namespace ns_hkLoadUtil_ctor_hkIstream
@@ -229,7 +229,7 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 
 bool hkLoadUtil_toArray_hkContainerTempAllocator(void* obj, hkArrayTemp* temp);
 
-class hkLoadUtil_a82850
+class hkLoadUtil
 {
 public:
     bool toString(hkStringPtr& buf);
@@ -238,7 +238,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141a82850
-bool hkLoadUtil_a82850::toString(hkStringPtr& buf)
+bool hkLoadUtil::toString(hkStringPtr& buf)
 {
     hkArrayTemp temp;
     temp.m_data = nullptr;

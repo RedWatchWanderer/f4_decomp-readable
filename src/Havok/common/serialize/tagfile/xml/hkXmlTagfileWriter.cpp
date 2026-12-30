@@ -15,7 +15,7 @@
 
 // @f4 0x1417f2020
 namespace ns_SeenObjects_dtor {
-struct Object;
+struct SeenObjects;
 struct Allocator;
 struct Entry;
 
@@ -34,37 +34,37 @@ struct Entry {
     int mc;
 };
 
-struct Object {
+struct SeenObjects {
     uint8_t pad0[0x10];
-    void* m10;
-    int m18;
-    int m1c;
+    void* m_objects_m_data;
+    int m_objects_m_size;
+    int m_objects_m_capacityAndFlags;
     uint8_t pad20[0x8];
-    void* m28;
-    int m30;
-    int m34;
-    void* m38;
-    int m40;
-    int m44;
+    void* m_cachedObjects_m_data;
+    int m_cachedObjects_m_size;
+    int m_cachedObjects_m_capacityAndFlags;
+    void* m_classes_m_data;
+    int m_classes_m_size;
+    int m_classes_m_capacityAndFlags;
     uint8_t m48;
 };
 
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*) throw();
-extern "C" void hkMapBase_hkDataObject_Handle_int_HandleOps_clearAndDeallocate(Object*, void*) throw();
+extern "C" void hkMapBase_hkDataObject_Handle_int_HandleOps_clearAndDeallocate(SeenObjects*, void*) throw();
 
-void SeenObjects_dtor(Object* apArg1)
+void SeenObjects_dtor(SeenObjects* apArg1)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint8_t*)apArg1 + 0x48);
-    int value2 = apArg1->m44;
-    apArg1->m40 = 0;
+    int value2 = apArg1->m_classes_m_capacityAndFlags;
+    apArg1->m_classes_m_size = 0;
     if (value2 >= 0)
-        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m38, (value2 & 0x3fffffff) * 8);
-    apArg1->m38 = 0;
-    (&apArg1->m44)[0] = 0x80000000;
+        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_classes_m_data, (value2 & 0x3fffffff) * 8);
+    apArg1->m_classes_m_data = 0;
+    (&apArg1->m_classes_m_capacityAndFlags)[0] = 0x80000000;
 
-    int count = apArg1->m30;
-    void** entries = (void**)apArg1->m28;
+    int count = apArg1->m_cachedObjects_m_size;
+    void** entries = (void**)apArg1->m_cachedObjects_m_data;
     for (int64_t index = (int64_t)(count - 1); index >= 0; --index)
     {
         Entry* entry = (Entry*)entries[index];
@@ -76,19 +76,19 @@ void SeenObjects_dtor(Object* apArg1)
         }
     }
 
-    int value12 = apArg1->m34;
-    apArg1->m30 = 0;
+    int value12 = apArg1->m_cachedObjects_m_capacityAndFlags;
+    apArg1->m_cachedObjects_m_size = 0;
     if (value12 >= 0)
-        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m28, (value12 & 0x3fffffff) * 8);
-    apArg1->m28 = 0;
-    (&apArg1->m34)[0] = 0x80000000;
+        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_cachedObjects_m_data, (value12 & 0x3fffffff) * 8);
+    apArg1->m_cachedObjects_m_data = 0;
+    (&apArg1->m_cachedObjects_m_capacityAndFlags)[0] = 0x80000000;
 
-    int value14 = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value14 = apArg1->m_objects_m_capacityAndFlags;
+    apArg1->m_objects_m_size = 0;
     if (value14 >= 0)
-        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m10, (value14 & 0x3fffffff) * 16);
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+        ((Allocator*)hkContainerHeapAllocator_s_alloc)->deallocate(apArg1->m_objects_m_data, (value14 & 0x3fffffff) * 16);
+    apArg1->m_objects_m_data = 0;
+    apArg1->m_objects_m_capacityAndFlags = 0x80000000;
 
     hkMapBase_hkDataObject_Handle_int_HandleOps_clearAndDeallocate(apArg1, hkContainerHeapAllocator_s_alloc);
 }
@@ -282,7 +282,7 @@ namespace ns_hkArrayBase_hkDataClass_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -291,7 +291,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -307,27 +307,27 @@ void hkArrayBase_hkDataClass_clearAndDeallocate(ValueBuffer* buffer, Allocator* 
 
 // @f4 0x1417f23d0
 namespace ns_hkArrayBase_hkDataObject_expandOne_hkXmlTagfileWriter {
-struct Entry
+struct hkDataObject
 {
-    uint64_t value;
+    uint64_t m_impl;
 };
 
 struct Array
 {
-    Entry* entries;
+    hkDataObject* entries;
     int32_t count;
     int32_t capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
 
-Entry* hkArrayBase_hkDataObject_expandOne(Array* array, void* allocator)
+hkDataObject* hkArrayBase_hkDataObject_expandOne(Array* array, void* allocator)
 {
     if (array->count == (array->capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(allocator, array, sizeof(Entry));
-    Entry* entry = array->entries + array->count;
+        hkArrayUtil_reserveMore(allocator, array, sizeof(hkDataObject));
+    hkDataObject* entry = array->entries + array->count;
     if (entry != nullptr)
-        entry->value = 0;
+        entry->m_impl = 0;
     return array->entries + array->count++;
 }
 }   // namespace ns_hkArrayBase_hkDataObject_expandOne_hkXmlTagfileWriter
@@ -335,7 +335,7 @@ Entry* hkArrayBase_hkDataObject_expandOne(Array* array, void* allocator)
 // @f4 0x1417f2430
 namespace ns_hkArrayBase_hkDataClass_pushBack {
 struct Object;
-struct Object2;
+struct hkDataClass;
 struct Object3;
 
 struct Object
@@ -345,7 +345,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct hkDataClass
 {
     void* m0; // +0x0
 };
@@ -357,7 +357,7 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkDataClass_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_hkDataClass_pushBack(Object* apArg1, void* apArg2, hkDataClass* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -741,7 +741,7 @@ template hkDataObject& hkArray<hkDataObject, hkContainerHeapAllocator>::expandOn
 // @f4 0x1417f2b60
 namespace ns_hkMap_findOrInsertKey_int_HandleOps {
 // The key a map stores: 16 bytes, always taken by value.
-class MapKey
+class hkDataObject_Handle
 {
 public:
     unsigned char Data[16];
@@ -760,20 +760,20 @@ extern MapGlobal hkContainerHeapAllocator_s_alloc;
 class MapBase
 {
 public:
-    void hkMapBase_hkDataObject_Handle_int_HandleOps_findOrInsertKey(MapGlobal& global, MapKey key, int value);
+    void hkMapBase_hkDataObject_Handle_int_HandleOps_findOrInsertKey(MapGlobal& global, hkDataObject_Handle key, int value);
 };
 
 // A map of one key type.
 class Map : public MapBase
 {
 public:
-    void hkMap_findOrInsertKey_int_HandleOps(MapKey key, int value);
+    void hkMap_findOrInsertKey_int_HandleOps(hkDataObject_Handle key, int value);
 };
 
 // src: PC_PDB_2019 0x1417f2b60
 
 // src: PC_PDB_2019 0x1417f2b60
-void Map::hkMap_findOrInsertKey_int_HandleOps(MapKey key, int value)
+void Map::hkMap_findOrInsertKey_int_HandleOps(hkDataObject_Handle key, int value)
 {
     hkMapBase_hkDataObject_Handle_int_HandleOps_findOrInsertKey(hkContainerHeapAllocator_s_alloc, key, value);
 }
@@ -1096,7 +1096,7 @@ void HandleMap::hkMapBase_hkDataObject_Handle_int_HandleOps_init(void* ptr, int 
 // @f4 0x1417f2ff0
 namespace ns_hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_insert {
 // The key a map stores: 16 bytes, always taken by value.
-class MapKey
+class hkDataObject_Handle
 {
 public:
     unsigned char Data[16];
@@ -1115,20 +1115,20 @@ extern MapGlobal hkContainerHeapAllocator_s_alloc;
 class MapBase
 {
 public:
-    void hkMapBase_hkDataObject_Handle_int_HandleOps_insert(MapGlobal& global, MapKey key, int value);
+    void hkMapBase_hkDataObject_Handle_int_HandleOps_insert(MapGlobal& global, hkDataObject_Handle key, int value);
 };
 
 // A map of one key type.
 class Map : public MapBase
 {
 public:
-    void hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_insert(MapKey key, int value);
+    void hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_insert(hkDataObject_Handle key, int value);
 };
 
 // src: PC_PDB_2019 0x1417f2ff0
 
 // src: PC_PDB_2019 0x1417f2ff0
-void Map::hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_insert(MapKey key, int value)
+void Map::hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_insert(hkDataObject_Handle key, int value)
 {
     hkMapBase_hkDataObject_Handle_int_HandleOps_insert(hkContainerHeapAllocator_s_alloc, key, value);
 }

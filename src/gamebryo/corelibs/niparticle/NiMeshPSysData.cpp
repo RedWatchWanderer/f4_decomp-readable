@@ -371,7 +371,7 @@ uint64_t NiMeshPSysData_LinkObject(uint64_t self, uint64_t kStream)
 // @f4 0x141c66540
 namespace ns_NiMeshPSysData_RegisterStreamables {
 class BinaryStream;
-class GeometryData {
+class NiNode {
 public:
     virtual void Slot0();
     virtual void Slot1();
@@ -405,19 +405,19 @@ public:
     virtual bool RegisterStreamables(BinaryStream* stream);
 };
 
-struct MeshParticleData {
+struct NiMeshPSysData {
     char base[0xb0];
-    GeometryData* geometry;
+    NiNode* m_spParticleMeshes;
 };
 
-extern bool NiPSysData_RegisterStreamables(MeshParticleData* particles, BinaryStream* stream);
+extern bool NiPSysData_RegisterStreamables(NiMeshPSysData* particles, BinaryStream* stream);
 
-bool NiMeshPSysData_RegisterStreamables(MeshParticleData* particles, BinaryStream* stream)
+bool NiMeshPSysData_RegisterStreamables(NiMeshPSysData* particles, BinaryStream* stream)
 {
     if (!NiPSysData_RegisterStreamables(particles, stream))
         return false;
 
-    particles->geometry->RegisterStreamables(stream);
+    particles->m_spParticleMeshes->RegisterStreamables(stream);
     return true;
 }
 }   // namespace ns_NiMeshPSysData_RegisterStreamables
@@ -594,13 +594,13 @@ bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData
 namespace ns_NiMeshPSysData_ResolveAddedParticles {
 
 // src: reasoned layout. The node holding the particle meshes (its child array storage at +0x128, NiNode's).
-struct ParticleMeshNode {
+struct NiNode {
     void* unk000;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -627,12 +627,12 @@ struct ParticleMeshNode {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
-    NiAVObject** children;  // 128
+    NiAVObject** m_kChildren_m_pBase;  // 128
 };
 
 // src: RTTI (.?AVNiMeshPSysData@@); fields from this function
@@ -663,7 +663,7 @@ public:
     uint16_t activeCount;       // A2
     uint32_t unkA4;
     void* unkA8;
-    ParticleMeshNode* meshes;   // B0
+    NiNode* meshes;   // B0
 };
 
 void NiPSysData_ResolveAddedParticles(NiMeshPSysData* data);  // the base data's reset
@@ -673,7 +673,7 @@ void NiPSysData_ResolveAddedParticles(NiMeshPSysData* data);  // the base data's
 void ResetMeshes(NiMeshPSysData* data)
 {
     for (uint16_t i = data->activeCount; i < data->addedCount + data->activeCount; ++i) {
-        NiAVObject* mesh = data->meshes->children[i];
+        NiAVObject* mesh = data->meshes->m_kChildren_m_pBase[i];
         if (mesh) {
             mesh->SetAppCulled(false);
         }
@@ -750,7 +750,7 @@ void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
 
 // @f4 0x141c67040
 namespace ns_NiMeshPSysData_ctor {
-struct Object
+struct NiMeshPSysData
 {
 	void** pVtable;
 	char pad08[0xa8];
@@ -763,11 +763,11 @@ struct Object
 	volatile unsigned int ud0;
 	volatile unsigned int ud4;
 };
-void NiPSysData_ctor(Object* apThis);
+void NiPSysData_ctor(NiMeshPSysData* apThis);
 extern void* NiMeshPSysData_vftable[];
 extern void* NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_vftable[];
 
-Object* NiMeshPSysData_ctor(Object* apThis)
+NiMeshPSysData* NiMeshPSysData_ctor(NiMeshPSysData* apThis)
 {
 	NiPSysData_ctor(apThis);
 	apThis->pVtable = NiMeshPSysData_vftable;

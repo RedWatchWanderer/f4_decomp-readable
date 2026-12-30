@@ -767,12 +767,12 @@ extern long NiRefObject_ms_uiObjects;
 struct CloneRegistry;
 extern CloneRegistry* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 
-struct CloneSource
+struct NiAVObject
 {
     const void** vtable;
     long referenceCount;
 
-    CloneSource(const void** finalVtable) : referenceCount(0)
+    NiAVObject(const void** finalVtable) : referenceCount(0)
     {
         vtable = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
@@ -780,13 +780,13 @@ struct CloneSource
     }
 };
 
-void BSClonePools_MakeClones(CloneRegistry* registry, CloneSource* source, uint32_t count);
+void BSClonePools_MakeClones(CloneRegistry* registry, NiAVObject* source, uint32_t count);
 
 struct CloneSourcePointer
 {
-    CloneSource* object;
+    NiAVObject* object;
 
-    CloneSourcePointer(CloneSource* source) : object(source)
+    CloneSourcePointer(NiAVObject* source) : object(source)
     {
         if (source)
             _InterlockedIncrement(&source->referenceCount);
@@ -795,23 +795,23 @@ struct CloneSourcePointer
 
 struct CloneReserver
 {
-    CloneSource header;
+    NiAVObject header;
     CloneSourcePointer source;
     uint32_t count;
 
-    CloneReserver(CloneSource* object, uint32_t reserveCount)
+    CloneReserver(NiAVObject* object, uint32_t reserveCount)
         : header(BSCloneReserver_vftable), source(object)
     {
-        CloneSource* reservedSource = source.object;
+        NiAVObject* reservedSource = source.object;
         count = reserveCount;
         if (reservedSource && reserveCount)
             BSClonePools_MakeClones(BSTSingletonSDMBase_pinstanceS_BSClonePools, reservedSource, reserveCount);
     }
 
-    CloneReserver* BSCloneReserver_ctor(CloneSource* object, uint32_t reserveCount);
+    CloneReserver* BSCloneReserver_ctor(NiAVObject* object, uint32_t reserveCount);
 };
 
-CloneReserver* CloneReserver::BSCloneReserver_ctor(CloneSource* object, uint32_t reserveCount)
+CloneReserver* CloneReserver::BSCloneReserver_ctor(NiAVObject* object, uint32_t reserveCount)
 {
     this->CloneReserver::CloneReserver(object, reserveCount);
     return this;
@@ -821,28 +821,28 @@ CloneReserver* CloneReserver::BSCloneReserver_ctor(CloneSource* object, uint32_t
 // @f4 0x1401caa30
 namespace ns_BSCloneReserver_dtor {
 struct ClonePool;
-struct CloneData
+struct NiAVObject
 {
     virtual void Destroy();
     virtual void Delete();
 
-    long references;
+    long m_uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&references) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
         {
             Delete();
         }
     }
 };
 
-struct CloneReservation
+struct BSCloneReserver
 {
     const void* virtualFunctions;
-    long references;
-    CloneData* data;
-    uint32_t reservedCount;
+    long m_uiRefCount;
+    NiAVObject* data;
+    uint32_t iCloneCount;
 
     void BSCloneReserver_dtor();
 };
@@ -852,15 +852,15 @@ extern const char NiRefObject_vftable;
 extern ClonePool* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 extern long NiRefObject_ms_uiObjects;
 
-void BSClonePools_KillClones(ClonePool* pool, CloneData* data, uint32_t count);
+void BSClonePools_KillClones(ClonePool* pool, NiAVObject* data, uint32_t count);
 
-void CloneReservation::BSCloneReserver_dtor()
+void BSCloneReserver::BSCloneReserver_dtor()
 {
-    CloneData* reserved = data;
+    NiAVObject* reserved = data;
     virtualFunctions = &BSCloneReserver_vftable;
-    if (reserved && reservedCount && BSTSingletonSDMBase_pinstanceS_BSClonePools)
+    if (reserved && iCloneCount && BSTSingletonSDMBase_pinstanceS_BSClonePools)
     {
-        BSClonePools_KillClones(BSTSingletonSDMBase_pinstanceS_BSClonePools, reserved, reservedCount);
+        BSClonePools_KillClones(BSTSingletonSDMBase_pinstanceS_BSClonePools, reserved, iCloneCount);
     }
 
     if (data)
@@ -874,19 +874,19 @@ void CloneReservation::BSCloneReserver_dtor()
 
 // @f4 0x1401cac60
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject {
-struct RefCounted {
+struct NiAVObject {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(NiAVObject* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->m_uiRefCount);
         }
     }
-    RefCounted* object;
+    NiAVObject* object;
 };
 
 struct RefArray {
@@ -895,7 +895,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(RefArray* array, RefCounted* item)
+unsigned int BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(RefArray* array, NiAVObject* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -1448,39 +1448,39 @@ struct OwnedArray {
 };
 
 // Ref-counted provider: vtable at +0, refcount at +8 (src: lock inc [reg+8]).
-struct RefProvider {
+struct NiAVObject {
     void* vftable;
     volatile long refCount;
 };
 
-struct TwoArrayOwner {
-    uint32_t initialized;               // +0x00
-    OwnedArray array1;                   // +0x08
-    OwnedArray array2;                   // +0x20
-    RefProvider* provider;               // +0x38
-    uint32_t count;                      // +0x40
+struct ClonePool {
+    uint32_t uiRefCount;               // +0x00
+    OwnedArray AvailableClones;                   // +0x08
+    OwnedArray UsedClones;                   // +0x20
+    NiAVObject* spBaseObject;               // +0x38
+    uint32_t uiDesiredClones;                      // +0x40
 };
 
-extern "C" TwoArrayOwner* BSClonePools_ClonePool_ctor(TwoArrayOwner* self, RefProvider* provider, uint32_t count)
+extern "C" ClonePool* BSClonePools_ClonePool_ctor(ClonePool* self, NiAVObject* provider, uint32_t count)
 {
-    self->initialized = 0;
+    self->uiRefCount = 0;
 
-    OwnedArray* a1 = &self->array1;
+    OwnedArray* a1 = &self->AvailableClones;
     BSTArrayHeapAllocator_ctor(&a1->allocator);
     BSTArrayBase_ctor(&a1->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor1(&a1->allocator);
     BSTArrayBase_InitialReserve(&a1->base, &functor1, count, sizeof(void*));
 
-    OwnedArray* a2 = &self->array2;
+    OwnedArray* a2 = &self->UsedClones;
     BSTArrayHeapAllocator_ctor(&a2->allocator);
     BSTArrayBase_ctor(&a2->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor2(&a2->allocator);
     BSTArrayBase_InitialReserve(&a2->base, &functor2, count, sizeof(void*));
 
-    self->provider = provider;
+    self->spBaseObject = provider;
     if (provider)
         _InterlockedIncrement(&provider->refCount);
-    self->count = count;
+    self->uiDesiredClones = count;
     return self;
 }
 }   // namespace ns_BSClonePools_ClonePool_ctor
@@ -1489,28 +1489,28 @@ extern "C" TwoArrayOwner* BSClonePools_ClonePool_ctor(TwoArrayOwner* self, RefPr
 namespace ns_BSClonePools_ClonePool_dtor {
 extern "C" void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void* self);
 
-struct BSClonePools_ClonePool_dtor_Ref {
+struct NiAVObject {
     void* vtable;
     volatile long refCount;
 };
 
-struct BSClonePools_ClonePool_dtor_Struct {
+struct ClonePool {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t AvailableClones_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t UsedClones_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    BSClonePools_ClonePool_dtor_Ref* unk38;
+    NiAVObject* spBaseObject;
 };
 
-extern "C" void BSClonePools_ClonePool_dtor(BSClonePools_ClonePool_dtor_Struct* self)
+extern "C" void BSClonePools_ClonePool_dtor(ClonePool* self)
 {
-    BSClonePools_ClonePool_dtor_Ref* ref = self->unk38;
+    NiAVObject* ref = self->spBaseObject;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            typedef void (*ReleaseFunc)(BSClonePools_ClonePool_dtor_Ref*);
+            typedef void (*ReleaseFunc)(NiAVObject*);
             ReleaseFunc func = *reinterpret_cast<ReleaseFunc*>(reinterpret_cast<uint8_t*>(ref->vtable) + 8);
             func(ref);
         }
@@ -1630,32 +1630,32 @@ public:
     long refc;          // +0x08
 };
 
-class Cls {
+class ClonePool {
 public:
     void* unk00;        // +0x00
-    uint64_t f08;       // +0x08
+    uint64_t AvailableClones_pBuffer;       // +0x08
     uint64_t u10;       // +0x10
     uint64_t u18;       // +0x18
-    uint64_t f20;       // +0x20
+    uint64_t UsedClones_pBuffer;       // +0x20
     uint64_t u28;       // +0x28
     uint64_t u30;       // +0x30
-    void* f38;          // +0x38
+    void* spBaseObject;          // +0x38
 
-    Cls* BSClonePools_ClonePool_scalar_deleting_dtor(int flags);
+    ClonePool* BSClonePools_ClonePool_scalar_deleting_dtor(int flags);
 };
 
 extern void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void*);
 
-Cls* Cls::BSClonePools_ClonePool_scalar_deleting_dtor(int flags)
+ClonePool* ClonePool::BSClonePools_ClonePool_scalar_deleting_dtor(int flags)
 {
-    void* p = f38;
+    void* p = spBaseObject;
     if (p != 0) {
         if (_InterlockedDecrement(&((Rel*)p)->refc) == 0) {
             ((Rel*)p)->Slot1();
         }
     }
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&f20);
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&f08);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&UsedClones_pBuffer);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&AvailableClones_pBuffer);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1962,15 +1962,15 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct ClonePool {
     volatile long refCount;
     uint8_t unk04[4];
     uint8_t unk08[0x18];
     uint8_t unk20[0x18];
-    void* unk38;
+    void* spBaseObject;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(Cls* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(ClonePool* self)
 {
     if (self == nullptr) {
         return;
@@ -1979,7 +1979,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSClonePools_ClonePool_Release(
     if (old != 0) {
         return;
     }
-    void* p = self->unk38;
+    void* p = self->spBaseObject;
     if (p != nullptr) {
         RefCounted* rc = static_cast<RefCounted*>(p);
         long o2 = _InterlockedDecrement(&rc->refCount);

@@ -98,11 +98,11 @@ void* CreateEffect(void* a, void* b, void* c) {
 namespace ns_SoulTrapEffect_CheckTarget {
 // src: PC_PDB_2019 0x140c83b30 (SoulTrapEffect::CheckTarget); stand-in types are private.
 
-struct LocalActor;
-extern LocalActor* TESObjectREFR_pPlayerRefr;        // the player
+struct Actor;
+extern Actor* TESObjectREFR_pPlayerRefr;        // the player
 
 
-struct LocalMagicTarget {
+struct MagicTarget {
     uint64_t unk00;
 };
 
@@ -112,7 +112,7 @@ struct HandleRefObject {
     long refCount;
 };
 
-struct LocalActor {
+struct Actor {
     bool IsPlayerRef() const { return this == TESObjectREFR_pPlayerRefr; }
     ActorHandle Actor_GetActorHandle();   // Actor::GetActorHandle
     void** vtable;
@@ -127,29 +127,29 @@ struct LocalActor {
 };
 
 struct CheckTargetArgs {
-    LocalMagicTarget* target;
-    LocalActor* caster;
+    MagicTarget* target;
+    Actor* caster;
 };
 
 struct NiPointer {
-    LocalActor* m_pObject;
+    Actor* m_pObject;
     NiPointer() : m_pObject(0) {}
-    operator LocalActor*() const { return m_pObject; }
+    operator Actor*() const { return m_pObject; }
 };
 
-typedef bool (*IsDead)(LocalActor* self, bool arg);
+typedef bool (*IsDead)(Actor* self, bool arg);
 
 extern ActorHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
-extern LocalActor* TESObjectREFR_pPlayerRefr;        // the player
+extern Actor* TESObjectREFR_pPlayerRefr;        // the player
 
-LocalActor* MagicTarget_GetTargetAsActor(LocalMagicTarget* target);                 // MagicTarget::GetTargetAsActor
+Actor* MagicTarget_GetTargetAsActor(MagicTarget* target);                 // MagicTarget::GetTargetAsActor
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& handle, NiPointer& out); // GetSmartPointer
-bool Actor_GetEssential(LocalActor* actor, bool arg);                           // Actor::GetEssential
-int Actor_GetSoulLevel(LocalActor* actor);                                      // Actor::GetSoulLevel
+bool Actor_GetEssential(Actor* actor, bool arg);                           // Actor::GetEssential
+int Actor_GetSoulLevel(Actor* actor);                                      // Actor::GetSoulLevel
 
 bool SoulTrapEffect_CheckTarget(CheckTargetArgs* args)
 {
-    LocalActor* target = args->target ? MagicTarget_GetTargetAsActor(args->target) : 0;
+    Actor* target = args->target ? MagicTarget_GetTargetAsActor(args->target) : 0;
     ActorHandle casterHandle = args->caster ? ActorHandle(args->caster->Actor_GetActorHandle()) : BSUntypedPointerHandle_21_5_hNull;
 
     NiPointer found;
@@ -176,18 +176,18 @@ bool SoulTrapEffect_CheckTarget(CheckTargetArgs* args)
 
 // @f4 0x140c83c40
 namespace ns_SoulTrapEffect_Update {
-struct Object;
+struct SoulTrapEffect;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct SoulTrapEffect
 {
     uint8_t pad0[0x38];
-    int m38;
+    int hCaster;
     uint8_t pad3c[0x1c];
-    void* m58;
+    void* pTarget;
 };
 
 struct Object2
@@ -601,7 +601,7 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 void* ActiveEffect_Dispel(void*, int);
 Object2* MagicTarget_GetTargetAsActor(void*);
 
-void SoulTrapEffect_Update(Object* apArg1, float delta)
+void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
 {
     void* tmp;
     int tmp2;
@@ -618,17 +618,17 @@ void SoulTrapEffect_Update(Object* apArg1, float delta)
     long result6;
     void* result7;
     Object2* value2;
-    if (apArg1->m58 != 0)
+    if (apArg1->pTarget != 0)
     {
-        result = MagicTarget_GetTargetAsActor(apArg1->m58);
+        result = MagicTarget_GetTargetAsActor(apArg1->pTarget);
         value2 = result;
     }
     else
     {
         value2 = 0;
     }
-    tmp2 = apArg1->m38;
-    value3 = apArg1->m38;
+    tmp2 = apArg1->hCaster;
+    value3 = apArg1->hCaster;
     tmp = 0;
     result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
     value8 = tmp;
@@ -664,16 +664,16 @@ L_83: ;
 
 // @f4 0x140c83d00
 namespace ns_SoulTrapEffect_Finish {
-struct Object;
+struct SoulTrapEffect;
 struct Object2;
 struct Object3;
 
-struct Object
+struct SoulTrapEffect
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int hCaster; // +0x38
     uint8_t pad3c[0x1c];
-    void* m58; // +0x58
+    void* pTarget; // +0x58
 };
 
 struct Object2
@@ -694,21 +694,21 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 void* MagicTarget_GetTargetAsActor(void*);
 void* Actor_TrapSoul(void*, void*);
 
-void SoulTrapEffect_Finish(Object* apArg1)
+void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
 {
     void* tmp;
     int tmp2;
     void* value2;
-    if (apArg1->m58 != 0)
+    if (apArg1->pTarget != 0)
     {
-        void* result = MagicTarget_GetTargetAsActor(apArg1->m58);
+        void* result = MagicTarget_GetTargetAsActor(apArg1->pTarget);
         value2 = result;
     }
     else
     {
         value2 = 0;
     }
-    tmp2 = apArg1->m38;
+    tmp2 = apArg1->hCaster;
     tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
     void* value11 = tmp;

@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x141e230e0
-struct CRITICAL_SECTION
+struct _RTL_CRITICAL_SECTION
 {
     void* DebugInfo;
     long LockCount;
@@ -43,7 +43,7 @@ public:
 
 struct BSCriticalSection
 {
-    CRITICAL_SECTION CriticalSection;
+    _RTL_CRITICAL_SECTION CriticalSection;
 };
 
 class bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap

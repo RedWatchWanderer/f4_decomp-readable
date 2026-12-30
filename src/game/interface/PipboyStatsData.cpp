@@ -80,10 +80,10 @@ extern char PipboyStatsData_vftable_BGSInventoryItemEvent[];   // BSTEventSink<B
 extern char BSTScatterTableKernel_deadbeef_MagicItem_PipboyObject[];
 extern char BSTScatterTableKernel_deadbeef_ActiveEffect[];
 
-struct LocalPipboyStatsData;
+struct PipboyStatsData;
 
 // PipboyDataGroup constructor
-LocalPipboyStatsData* PipboyDataGroup_ctor(LocalPipboyStatsData* apThis, PipboyThrottleManager& arThrottleManager, PipboyValue& arValue);
+PipboyStatsData* PipboyDataGroup_ctor(PipboyStatsData* apThis, PipboyThrottleManager& arThrottleManager, PipboyValue& arValue);
 
 struct ScatterTable
 {
@@ -96,7 +96,7 @@ struct ScatterTable
     uint64_t unk28;   // 28
 };
 
-struct LocalPipboyStatsData
+struct PipboyStatsData
 {
     void* vtbl00;                                  // 00
     uint8_t pad08[0x90];
@@ -112,7 +112,7 @@ struct LocalPipboyStatsData
     ScatterTable ActiveEffectEntriesMap;  // 108
 };
 
-LocalPipboyStatsData* PipboyStatsData_ctor(LocalPipboyStatsData* apThis, PipboyThrottleManager& arThrottleManager, PipboyValue& arStatsObject)
+PipboyStatsData* PipboyStatsData_ctor(PipboyStatsData* apThis, PipboyThrottleManager& arThrottleManager, PipboyValue& arStatsObject)
 {
     PipboyDataGroup_ctor(apThis, arThrottleManager, arStatsObject);
     apThis->vtbl00 = PipboyStatsData_vftable_PipboyDataGroup;
@@ -325,9 +325,9 @@ struct StatValue {
     uint32_t current;     // 0x18
 };
 
-struct Sink {
+struct PipboyStatsData {
     uint8_t unk00[0x28];
-    void* values;         // 0x28
+    void* pPendingRegistersA_pBuffer;         // 0x28
 };
 
 struct StatsData;
@@ -336,7 +336,7 @@ void PipboyDataGroup_UnlockDataGroup(StatsData* data);
 
 struct StatsData {
     uint8_t unk00[0xa0];
-    Sink sink;  // 0xa0
+    PipboyStatsData sink;  // 0xa0
 
     void Lock() { PipboyDataGroup_LockDataGroup(this); }
     void Unlock() { PipboyDataGroup_UnlockDataGroup(this); }
@@ -355,16 +355,16 @@ StatValue* PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInvent
 uint32_t TESObjectREFR_GetInventoryObjectCount(Player* player, FormRef* form);
 
 // Stores a new amount in the stat for KEY and notifies it when it changed.
-static inline void SetStat(Sink* sink, void* key, uint32_t amount)
+static inline void SetStat(PipboyStatsData* sink, void* key, uint32_t amount)
 {
-    StatValue* value = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(sink->values, key);
+    StatValue* value = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(sink->pPendingRegistersA_pBuffer, key);
     if (value->current != amount) {
         value->current = amount;
         value->unk28();
     }
 }
 
-int PipboyStatsData_ProcessEvent_BGSInventoryListEvent(Sink* sink, Event* event)
+int PipboyStatsData_ProcessEvent_BGSInventoryListEvent(PipboyStatsData* sink, Event* event)
 {
     if (event->signature == hPlayer_2 && event->kind != 4 && event->form) {
         StatsData* data = (StatsData*)((uint8_t*)sink - offsetof(StatsData, sink));
@@ -575,18 +575,18 @@ struct Unknown_Map {
 };
 
 // The owner of the map; the class is not identified yet.
-struct Unknown_Holder {
+struct PipboyObject {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pParentValue;
     Unknown_Map values;
 };
 
 // The event: two optional values sharing one flag; the type is not identified yet.
-struct Unknown_Event {
-    uint32_t first;
+struct ConditionBoyEvent {
+    uint32_t OptionalValue_AlignedBuffer__Val;
     uint32_t second;
-    bool valid;
+    bool OptionalValue_hasValue;
 };
 
 // Event sink interface.  src: RTTI
@@ -629,26 +629,26 @@ public:
 };
 
 // The receiver; the class is not identified yet.
-class Unknown : public Unknown_Base, public BSTEventSink<Unknown_Event> {
+class PipboyStatsData : public Unknown_Base, public BSTEventSink<ConditionBoyEvent> {
 public:
-    virtual int ProcessEvent(const Unknown_Event& event, void* source);
+    virtual int ProcessEvent(const ConditionBoyEvent& event, void* source);
 
     uint64_t unkb8;
     uint64_t unkc0;
-    Unknown_Holder* holder;
+    PipboyObject* rPlayerStatsObject;
 };
 
 // Copies the two values of the event into the two named entries, notifying each one that changes.
-int Unknown::ProcessEvent(const Unknown_Event& event, void* source)
+int PipboyStatsData::ProcessEvent(const ConditionBoyEvent& event, void* source)
 {
     PipboyDataGroup_LockDataGroup();
-    uint32_t first = event.valid ? event.first : 0;
+    uint32_t first = event.OptionalValue_hasValue ? event.OptionalValue_AlignedBuffer__Val : 0;
     Unknown_Value* firstValue = nullptr;
-    holder->values.Find(PipboyStatsData_BodyFlagKeySC, firstValue);
+    rPlayerStatsObject->values.Find(PipboyStatsData_BodyFlagKeySC, firstValue);
     firstValue->SetState(first);
-    uint32_t second = event.valid ? event.second : 0;
+    uint32_t second = event.OptionalValue_hasValue ? event.second : 0;
     Unknown_Value* secondValue = nullptr;
-    holder->values.Find(PipboyStatsData_HeadFlagKeySC, secondValue);
+    rPlayerStatsObject->values.Find(PipboyStatsData_HeadFlagKeySC, secondValue);
     secondValue->SetState(second);
     PipboyDataGroup_UnlockDataGroup();
     return 0;
@@ -1007,7 +1007,7 @@ extern "C" void* PipboyStatsData_GetKeyByActorValue(void* self, void* key)
 
 // @f4 0x140c41450
 namespace ns_PipboyStatsData_PopulateActiveEffects {
-struct PipboyOwner;
+struct PipboyStatsData;
 
 struct PipboyChild {
     uint8_t unk00[0x18];
@@ -1030,10 +1030,10 @@ struct Player {
     Holder holder;    // 0x110
 };
 
-struct PipboyOwner {
+struct PipboyStatsData {
     uint8_t unk00[0xc8];
-    void* unkC8;                // 0xc8
-    void* unkD0;                // 0xd0
+    void* rPlayerStatsObject;                // 0xc8
+    void* pActiveEffectsArray;                // 0xd0
 };
 
 struct LocalPlayer;
@@ -1046,11 +1046,11 @@ extern uint8_t PipboyStatsData_ActiveEffectsKeySC;
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void* PipboyArray_ctor(void* storage, void* owner);
 void PipboyObject_AddMember(void* owner, void* key, void* object);
-void BSTArray_ForEach_PipboyStatsData(PipboyChild* child, PipboyOwner** owner);
+void BSTArray_ForEach_PipboyStatsData(PipboyChild* child, PipboyStatsData** owner);
 
-void PipboyStatsData_PopulateActiveEffects(PipboyOwner* self)
+void PipboyStatsData_PopulateActiveEffects(PipboyStatsData* self)
 {
-    void* owner = self->unkC8;
+    void* owner = self->rPlayerStatsObject;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* storage = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x80, 0, false);
@@ -1060,8 +1060,8 @@ void PipboyStatsData_PopulateActiveEffects(PipboyOwner* self)
     else
         object = 0;
     PipboyObject_AddMember(owner, &PipboyStatsData_ActiveEffectsKeySC, object);
-    self->unkD0 = object;
-    PipboyOwner* target = self;
+    self->pActiveEffectsArray = object;
+    PipboyStatsData* target = self;
     PipboyChild* child = ((Player*)pPlayer_2)->holder.unk38();
     if (child) {
         ++child->holdCount;
@@ -1140,15 +1140,15 @@ template <class Key> struct ValueMap {
   }
   void BSTScatterTableKernel_ConditionalRemoveAt_ActiveEffect(Entry *, unsigned, const Key &, Visitor &);
 };
-struct PipboyEffectList {
+struct PipboyStatsData {
   char menuState[0xd0];
-  PipboyArray *groups;
+  PipboyArray *pActiveEffectsArray;
   char groupState[8];
   ValueMap<void *> groupMap;
   ValueMap<ActiveEffect *> effectMap;
 };
 // src: STRING Effects, removal from a grouped Pip-Boy effect list.
-void PipboyStatsData_RemoveEffect(PipboyEffectList *list, ActiveEffect *const &effect) {
+void PipboyStatsData_RemoveEffect(PipboyStatsData *list, ActiveEffect *const &effect) {
   PipboyValue *value = 0;
   list->effectMap.find(effect, value);
   if (value) {
@@ -1163,9 +1163,9 @@ void PipboyStatsData_RemoveEffect(PipboyEffectList *list, ActiveEffect *const &e
           break;
         }
       if (!children->GetSize()) {
-        for (unsigned i = 0; i < list->groups->GetSize(); ++i)
-          if (list->groups->items[i] == group) {
-            list->groups->RemoveElement(i);
+        for (unsigned i = 0; i < list->pActiveEffectsArray->GetSize(); ++i)
+          if (list->pActiveEffectsArray->items[i] == group) {
+            list->pActiveEffectsArray->RemoveElement(i);
             break;
           }
         do {
@@ -1573,23 +1573,23 @@ void PipboyStatsData::UpdateEffect(const BSTSmartPointer<ActiveEffect, BSTSmartP
 // @f4 0x140c421c0
 namespace ns_nsPipboyStatsData_GetEffectIconID {
 struct Object;
-struct Object2;
-struct Object3;
+struct ActiveEffect;
+struct MagicItem;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    ActiveEffect* m0; // +0x0
 };
 
-struct Object2
+struct ActiveEffect
 {
     uint8_t pad0[0x48];
-    Object3* m48; // +0x48
+    MagicItem* pSpell; // +0x48
     uint8_t pad50[0x20];
-    void* m70; // +0x70
+    void* pDisplacementSpell; // +0x70
 };
 
-struct Object3
+struct MagicItem
 {
     virtual void vf0();
     virtual void vf1();
@@ -1703,13 +1703,13 @@ int nsPipboyStatsData_GetEffectIconID(Object* apArg1)
 {
     if (apArg1->m0 != 0)
     {
-        void* value2 = apArg1->m0->m48;
-        if (apArg1->m0->m48 != 0)
+        void* value2 = apArg1->m0->pSpell;
+        if (apArg1->m0->pSpell != 0)
         {
-            void* value = apArg1->m0->m48;
-            if (apArg1->m0->m48->vf103() == 0xa)
+            void* value = apArg1->m0->pSpell;
+            if (apArg1->m0->pSpell->vf103() == 0xa)
             {
-                auto t1 = apArg1->m0->m70;
+                auto t1 = apArg1->m0->pDisplacementSpell;
                 return PipboyInventoryData_GetItemIconID(t1, 0);
             }
             value2 = value;
@@ -1801,30 +1801,30 @@ unsigned char nsPipboyStatsData_ShouldStoreEffectData(Object* apThis)
 namespace ns_nsPipboyStatsData_ShouldDisplayEffect {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 
-struct Obj
+struct ActiveEffect
 {
     char pad000[0x70];
     unsigned int m_u70;
     char pad074[0x10];
-    unsigned int m_u84;
+    unsigned int uiFlags;
     char pad088[0x08];
-    int m_i90;
+    int eCastingSource;
 };
 
 struct Self
 {
-    Obj* m_p0;
+    ActiveEffect* m_p0;
 };
 
 bool nsPipboyStatsData_ShouldDisplayEffect(Self* self, float aDuration)
 {
-    Obj* p = self->m_p0;
-    bool b = (p->m_u84 & 0x8000) == 0;
+    ActiveEffect* p = self->m_p0;
+    bool b = (p->uiFlags & 0x8000) == 0;
     if (b)
     {
-        if (p->m_i90 != 3 || aDuration > 0.0f)
+        if (p->eCastingSource != 3 || aDuration > 0.0f)
             return true;
-        Obj* r = (Obj*)ActiveEffect_QEffectSetting(p);
+        ActiveEffect* r = (ActiveEffect*)ActiveEffect_QEffectSetting(p);
         bool ok = (r->m_u70 >> 9) & 1;
         if (ok)
             return true;
@@ -2432,7 +2432,7 @@ struct Node {
 
 struct Arg;
 // Hands out its current node.  src: reasoned name
-struct Source {
+struct MagicTarget {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -2446,7 +2446,7 @@ struct Source {
 void BSTArray_ForEach_PipboyStatsData(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_PipboyStatsData(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_PipboyStatsData(MagicTarget* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
@@ -2644,13 +2644,13 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_MagicItem_PipboyObject_NoOpPre
 
 // @f4 0x140c42d10
 namespace ns_BSTScatterTableKernel_SetAt_PipboyStatsData {
-struct RefKey {
+struct ActiveEffect {
     uint64_t unk00;
     volatile long refCount;
 };
 
 struct SPKey {
-    RefKey* ptr;
+    ActiveEffect* ptr;
     SPKey(const SPKey& other) : ptr(other.ptr) {
         if (other.ptr) {
             _InterlockedIncrement(&other.ptr->refCount);
@@ -2668,7 +2668,7 @@ struct ScatterEntry {
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ActiveEffect(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, RefKey* key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, ActiveEffect* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;

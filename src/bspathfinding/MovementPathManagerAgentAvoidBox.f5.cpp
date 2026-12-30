@@ -305,10 +305,10 @@ public:
 };
 
 // src: PC_PDB_2019 (MovementAvoidBoxResult, 0x10 bytes)
-class MovementAvoidBoxResult
+class Result
 {
 public:
-    MovementAvoidBoxResult() : eResult(-1) {}
+    Result() : eResult(-1) {}
 
     int eResult;
     BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spDoor;
@@ -318,7 +318,7 @@ public:
 class MovementAvoidBoxResultSignal
 {
 public:
-    bool GetResult(MovementAvoidBoxResult& arResult)
+    bool GetResult(Result& arResult)
     {
         bool bReady = _InterlockedCompareExchange(&iSignal, -1, 1) == 1;
         if (bReady)
@@ -329,7 +329,7 @@ public:
         return bReady;
     }
 
-    MovementAvoidBoxResult Result;
+    Result Result;
     long iSignal;
 };
 
@@ -536,7 +536,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
     }
     case STATE_WAITING_FOR_RESULT:
     {
-        MovementAvoidBoxResult res;
+        Result res;
         if (AvoidBoxResult.GetResult(res))
         {
             bool bClear = res.eResult == 1;

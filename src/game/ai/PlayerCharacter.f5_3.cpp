@@ -190,9 +190,9 @@ struct GameState {
     bool QLoading() const { return ((uiFlags >> 1) & 1) != 0; }
 };
 
-struct LoadedRefData {
+struct LOADED_REF_DATA {
     char pad00[0x18];
-    float fWaterHeight;
+    float fRelevantWaterHeight;
 };
 
 class TESObjectCELL {
@@ -379,7 +379,7 @@ public:
     char padC0[0x10];
     NiPoint3 kLocation;           // 0xd0
     char padDC[0x14];
-    LoadedRefData* pLoadedData;   // 0xf0
+    LOADED_REF_DATA* pLoadedData;   // 0xf0
     char padF8[0x18];
     char kMagicTarget[0x1f0];     // 0x110
     AIProcess* pCurrentProcess;   // 0x300
@@ -475,7 +475,7 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
     float fwaterHeight = real_ff7fffff;
     float fOldWaterHeight = TESObjectREFR_GetRelevantWaterHeight(pPlayer_2);
     if (pPlayer_2->pLoadedData && TESObjectCELL_GetWaterHeight(apCell, kLocation, fwaterHeight, 0))
-        pPlayer_2->pLoadedData->fWaterHeight = fwaterHeight;
+        pPlayer_2->pLoadedData->fRelevantWaterHeight = fwaterHeight;
 
     if (pBiped) {
         ShadowSceneNode_ProcessQueuedLights(BSShaderManager_St, 0);
@@ -532,9 +532,9 @@ void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngl
             ShadowSceneNode_SetLocalSunLight(BSShaderManager_St, 0);
         }
     }
-    LoadedRefData* pLoadedData = pPlayer_2->pLoadedData;
+    LOADED_REF_DATA* pLoadedData = pPlayer_2->pLoadedData;
     if (pLoadedData)
-        pLoadedData->fWaterHeight = fOldWaterHeight;
+        pLoadedData->fRelevantWaterHeight = fOldWaterHeight;
     if (!pSaveLoadGame->QLoading())
         PlayerCharacter_ReAddLights(pPlayer_2);
     ImageSpaceManager_SetBaseData(ImageSpaceManager_pInstance, &TESObjectCELL_GetImageSpaceBaseData(apCell));

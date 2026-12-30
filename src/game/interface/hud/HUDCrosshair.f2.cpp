@@ -11,13 +11,13 @@
 
 // @f4 0x140a23a10
 namespace ns_HUDCrosshair_ctor {
-class GFxValue
+class Value
 {
 public:
-    void* unk00;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* object;
+    void* mValue;
     uint8_t unk18[0x8];
 };
 
@@ -80,27 +80,27 @@ struct Timer
     uint8_t unk00[0x1d0];
 };
 
-struct Crosshair
+struct HUDCrosshair
 {
     void* unk00;
-    GFxValue value;
+    Value value;
     uint8_t unk28[0x28];
     void* eventSinkVtable;
     uint8_t unk58[0x38];
-    PointerArray pointerArray;
+    PointerArray ShaderFXObjectsA;
     uint8_t unka8[0x50];
-    FXCrosshairBase fxBase;
-    CrosshairModeSink crosshairModeSink;
-    RolloverSink rolloverSink;
+    FXCrosshairBase CrosshairBase_mc;
+    CrosshairModeSink CrosshairModeEvent;
+    RolloverSink RolloverIsCrime;
     BSFixedStringCS fixedString;
-    uint64_t unk608;
-    uint64_t unk610;
-    float unk618;
-    float unk61c;
-    float unk620;
-    float unk624;
-    float unk628;
-    uint8_t unk62c;
+    uint64_t TopLeft;
+    uint64_t BottomRight;
+    float fScreenWidth;
+    float fMinRadius;
+    float fMaxRadius;
+    float fOldRadius;
+    float CrosshairAlphaPercent;
+    uint8_t CrosshairSettingEnabled;
 };
 
 extern "C" {
@@ -117,43 +117,43 @@ extern float fCrosshairAlphaPercent_uValue_str;
 extern float real_42c80000;
 extern uint8_t bCrosshairEnabled_uValue_str;
 
-const void* nsHUDModes_QCrosshairModesA(Crosshair* self, const GFxValue& value, const char* name);
-void HUDComponentBase_ctor(Crosshair* self, const GFxValue& value, const char* name, const void* params);
-GFxValue* GetChildElement(GFxValue* parent, GFxValue& result, const char* name);
-void HUDCrosshair_FXCrosshairBase_ctor(FXCrosshairBase* fxBase, GFxValue* value);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, GFxValue* value, void* object);
+const void* nsHUDModes_QCrosshairModesA(HUDCrosshair* self, const Value& value, const char* name);
+void HUDComponentBase_ctor(HUDCrosshair* self, const Value& value, const char* name, const void* params);
+Value* GetChildElement(Value* parent, Value& result, const char* name);
+void HUDCrosshair_FXCrosshairBase_ctor(FXCrosshairBase* fxBase, Value* value);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, Value* value, void* object);
 void BSTValueEventSink_PlayerCrosshairModeEvent_ctor(CrosshairModeSink* sink);
 void BSTValueEventSink_HUDRolloverIsCrime_ctor(RolloverSink* sink);
 void BSFixedStringCS_ctor_char(BSFixedStringCS* string, const char* text);
 void atexit_atonexit(void (*fn)());
 void BSFixedStringCS_ctor_2(BSFixedStringCS* dest, const BSFixedStringCS* source);
-Movie* BSGFxObject_GetParentMovie(GFxValue* value);
-void HUDComponentBase_SetWidgetDisplayEnabled(Crosshair* self, uint8_t mode);
+Movie* BSGFxObject_GetParentMovie(Value* value);
+void HUDComponentBase_SetWidgetDisplayEnabled(HUDCrosshair* self, uint8_t mode);
 void BSGFxDisplayObjectScopedUpdate_ctor(Timer* timer, FXCrosshairBase* fxBase);
 void BSGFxDisplayObjectScopedUpdate_SetAlpha(Timer* timer, float scale);
 void BSGFxDisplayObjectScopedUpdate_dtor(Timer* timer);
 
-Crosshair* HUDCrosshair_ctor(Crosshair* self, const GFxValue& value, const char* name)
+HUDCrosshair* HUDCrosshair_ctor(HUDCrosshair* self, const Value& value, const char* name)
 {
     const void* params = nsHUDModes_QCrosshairModesA(self, value, name);
     HUDComponentBase_ctor(self, value, name, params);
 
-    FXCrosshairBase* fxBase = &self->fxBase;
+    FXCrosshairBase* fxBase = &self->CrosshairBase_mc;
     self->unk00 = HUDCrosshair_vftable_BSGFxDisplayObject;
     self->eventSinkVtable = HUDCrosshair_vftable_BSTEventSink;
 
     {
-        GFxValue child;
-        GFxValue* childValue = GetChildElement(&self->value, child, str_CrosshairBase_mc);
+        Value child;
+        Value* childValue = GetChildElement(&self->value, child, str_CrosshairBase_mc);
         HUDCrosshair_FXCrosshairBase_ctor(fxBase, childValue);
-        unsigned int childFlags = child.flags >> 6;
+        unsigned int childFlags = child.Type >> 6;
         bool isRef = (childFlags & 1) != 0;
         if (isRef)
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(child.unk00, &child, child.object);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(child.pObjectInterface, &child, child.mValue);
     }
 
-    BSTValueEventSink_PlayerCrosshairModeEvent_ctor(&self->crosshairModeSink);
-    BSTValueEventSink_HUDRolloverIsCrime_ctor(&self->rolloverSink);
+    BSTValueEventSink_PlayerCrosshairModeEvent_ctor(&self->CrosshairModeEvent);
+    BSTValueEventSink_HUDRolloverIsCrime_ctor(&self->RolloverIsCrime);
 
     if ((S21_HUDCrosshair & 1) == 0)
     {
@@ -165,10 +165,10 @@ Crosshair* HUDCrosshair_ctor(Crosshair* self, const GFxValue& value, const char*
 
     uint64_t scaleBase = BSGraphics_gState_uiScreenWidth;
     float scale = static_cast<float>(scaleBase);
-    self->unk61c = 10.0f;
-    self->unk618 = scale;
-    self->unk620 = 100.0f;
-    self->unk624 = 10.0f;
+    self->fMinRadius = 10.0f;
+    self->fScreenWidth = scale;
+    self->fMaxRadius = 100.0f;
+    self->fOldRadius = 10.0f;
 
     float currentScale = fCrosshairAlphaPercent_uValue_str;
     float maxScale = real_42c80000;
@@ -179,22 +179,22 @@ Crosshair* HUDCrosshair_ctor(Crosshair* self, const GFxValue& value, const char*
         resultScale = 0.0f;
     else
         resultScale = currentScale;
-    self->unk628 = resultScale;
+    self->CrosshairAlphaPercent = resultScale;
 
-    self->unk62c = bCrosshairEnabled_uValue_str;
+    self->CrosshairSettingEnabled = bCrosshairEnabled_uValue_str;
 
     Movie* movie = BSGFxObject_GetParentMovie(&self->value);
     DisplayInfo display;
     movie->getDisplayInfo(&display);
     NiPoint2 bottomRight = { display.unk08, display.unk0c };
     NiPoint2 topLeft = { display.unk00, display.unk04 };
-    self->unk608 = *reinterpret_cast<uint64_t*>(&topLeft);
-    self->unk610 = *reinterpret_cast<uint64_t*>(&bottomRight);
+    self->TopLeft = *reinterpret_cast<uint64_t*>(&topLeft);
+    self->BottomRight = *reinterpret_cast<uint64_t*>(&bottomRight);
 
-    HUDComponentBase_SetWidgetDisplayEnabled(self, self->unk62c);
+    HUDComponentBase_SetWidgetDisplayEnabled(self, self->CrosshairSettingEnabled);
 
     {
-        PointerArray* array = &self->pointerArray;
+        PointerArray* array = &self->ShaderFXObjectsA;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
         uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
         if (index != 0xffffffff)
@@ -208,7 +208,7 @@ Crosshair* HUDCrosshair_ctor(Crosshair* self, const GFxValue& value, const char*
 
     Timer timer;
     BSGFxDisplayObjectScopedUpdate_ctor(&timer, fxBase);
-    BSGFxDisplayObjectScopedUpdate_SetAlpha(&timer, self->unk628);
+    BSGFxDisplayObjectScopedUpdate_SetAlpha(&timer, self->CrosshairAlphaPercent);
     BSGFxDisplayObjectScopedUpdate_dtor(&timer);
 
     return self;
@@ -223,16 +223,16 @@ extern "C" void BSGFxDisplayObjectScopedUpdate_dtor(void* self);
 extern "C" float fCrosshairAlphaPercent_uValue_str;
 extern "C" float real_42c80000;
 
-struct Cls {
+struct HUDCrosshair {
     uint8_t unk00[0xf8];
     uint8_t unk_f8[0x530];
-    float unk628;
+    float CrosshairAlphaPercent;
 };
 
-extern "C" void HUDCrosshair_UpdateCrosshairAlpha(Cls* self)
+extern "C" void HUDCrosshair_UpdateCrosshairAlpha(HUDCrosshair* self)
 {
     float xmm1 = fCrosshairAlphaPercent_uValue_str;
-    if (xmm1 == self->unk628) {
+    if (xmm1 == self->CrosshairAlphaPercent) {
         return;
     }
     float xmm0 = real_42c80000;
@@ -242,10 +242,10 @@ extern "C" void HUDCrosshair_UpdateCrosshairAlpha(Cls* self)
             xmm0 = xmm1;
         }
     }
-    self->unk628 = xmm0;
+    self->CrosshairAlphaPercent = xmm0;
     uint8_t local[0x1d0];
     BSGFxDisplayObjectScopedUpdate_ctor(local, &self->unk_f8);
-    BSGFxDisplayObjectScopedUpdate_SetAlpha(local, self->unk628);
+    BSGFxDisplayObjectScopedUpdate_SetAlpha(local, self->CrosshairAlphaPercent);
     BSGFxDisplayObjectScopedUpdate_dtor(local);
 }
 }   // namespace ns_HUDCrosshair_UpdateCrosshairAlpha

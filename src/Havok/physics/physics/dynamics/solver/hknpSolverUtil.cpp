@@ -359,20 +359,20 @@ void hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverUtil(un
 namespace ns_hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverUtil {
 // src: PDB 1.10.155 (hkAlgorithm::quickSortRecursive<unsigned char, JacGridPrioritySorter>, sort/hksort.inl)
 
-struct JacGridEntry
+struct hknpCsJacGridSchedulerInfo
 {
-    unsigned int unk00;
-    unsigned char priority;
+    unsigned int m_flags;
+    unsigned char m_priority;
     unsigned char unk05[3];
 };
 
 struct JacGridPrioritySorter
 {
-    const JacGridEntry* entries;
+    const hknpCsJacGridSchedulerInfo* entries;
 
     bool operator()(unsigned char a, unsigned char b) const
     {
-        return entries[a].priority < entries[b].priority;
+        return entries[a].m_priority < entries[b].m_priority;
     }
 };
 

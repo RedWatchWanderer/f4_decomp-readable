@@ -31,7 +31,7 @@
 
 // @f4 0x1426f3140
 namespace ns_BSScript_ObjectTypeInfo_dtor {
-struct Object;
+struct ObjectTypeInfo;
 class Type1_18;
 
 class BSFixedString
@@ -47,7 +47,7 @@ struct Member28_Object
 	char data[0x10];
 };
 
-struct Object
+struct ObjectTypeInfo
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -67,13 +67,13 @@ public:
 };
 
 extern void* BSScript_ObjectTypeInfo_vftable[];
-void BSScript_ObjectTypeInfo_Clear(Object*, unsigned int);
+void BSScript_ObjectTypeInfo_Clear(ObjectTypeInfo*, unsigned int);
 void BSTArray_Clear_TESScriptFunctions_Console(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
-void BSScript_IComplexType_dtor(Object*);
+void BSScript_IComplexType_dtor(ObjectTypeInfo*);
 
-void BSScript_ObjectTypeInfo_dtor(Object* apThis)
+void BSScript_ObjectTypeInfo_dtor(ObjectTypeInfo* apThis)
 {
 	apThis->pVtable = BSScript_ObjectTypeInfo_vftable;
 	BSScript_ObjectTypeInfo_Clear(apThis, 0);
@@ -207,9 +207,9 @@ bool ObjectTypeInfo::HasUserFlag(const BSFixedString& name, bool requireValid) c
 
 // @f4 0x1426f3240
 namespace ns_BSScript_ObjectTypeInfo_GetUserFlagValue {
-struct Object;
+struct ObjectTypeInfo;
 
-struct Object
+struct ObjectTypeInfo
 {
     bool pad0[0x40];
     int m40;
@@ -218,8 +218,8 @@ struct Object
 };
 
 void* BSFixedString_QString(void*, void*, unsigned char, int32_t);
-void* BSScript_ObjectTypeInfo_LinearSearch(Object*, void*, uint32_t, void*) throw();
-uint32_t BSScript_ObjectTypeInfo_GetUserFlagValue(Object* apArg1, void* apArg2, unsigned char apArg3)
+void* BSScript_ObjectTypeInfo_LinearSearch(ObjectTypeInfo*, void*, uint32_t, void*) throw();
+uint32_t BSScript_ObjectTypeInfo_GetUserFlagValue(ObjectTypeInfo* apArg1, void* apArg2, unsigned char apArg3)
 {
     void* result;
     void* result2;
@@ -547,10 +547,10 @@ struct Entry
     bool    value; // 0x10
 };
 
-struct Object;
-Entry* BSScript_ObjectTypeInfo_GetVariableFromIndex(Object* object, void* key, bool flag, uint32_t mode);
+struct ObjectTypeInfo;
+Entry* BSScript_ObjectTypeInfo_GetVariableFromIndex(ObjectTypeInfo* object, void* key, bool flag, uint32_t mode);
 
-struct Object
+struct ObjectTypeInfo
 {
     bool BSScript_ObjectTypeInfo_GetVariableIsConst(void* key, bool flag);
 
@@ -558,7 +558,7 @@ struct Object
     uint32_t mode; // 0x40, low two bits
 };
 
-bool Object::BSScript_ObjectTypeInfo_GetVariableIsConst(void* key, bool flag)
+bool ObjectTypeInfo::BSScript_ObjectTypeInfo_GetVariableIsConst(void* key, bool flag)
 {
     uint32_t m = mode & 3;
     if (m == 3 || (!flag && m == 2))
@@ -577,7 +577,7 @@ bool Object::BSScript_ObjectTypeInfo_GetVariableIsConst(void* key, bool flag)
 namespace ns_BSScript_ObjectTypeInfo_VariableHasUserFlag {
 struct Node;
 
-struct Container {
+struct ObjectTypeInfo {
     uint8_t unk00[0x40];
     uint32_t flags;
     uint8_t unk44[0xc];
@@ -585,10 +585,10 @@ struct Container {
 };
 
 void* BSFixedString_QString(void* arg);
-void* BSScript_ObjectTypeInfo_LinearSearch(Container* container, void* base, uint32_t index, void* arg);
-uint32_t BSScript_ObjectTypeInfo_GetVariableUserFlags(Container* container, Node* node, uint8_t flag);
+void* BSScript_ObjectTypeInfo_LinearSearch(ObjectTypeInfo* container, void* base, uint32_t index, void* arg);
+uint32_t BSScript_ObjectTypeInfo_GetVariableUserFlags(ObjectTypeInfo* container, Node* node, uint8_t flag);
 
-bool BSScript_ObjectTypeInfo_VariableHasUserFlag(Container* container, Node* node, void* arg, bool flag)
+bool BSScript_ObjectTypeInfo_VariableHasUserFlag(ObjectTypeInfo* container, Node* node, void* arg, bool flag)
 {
     uint32_t mode = container->flags & 3;
     uint32_t mask = 0;
@@ -806,7 +806,7 @@ struct Entry_BSScript_ObjectTypeInfo_GetProperty {
 	uint64_t value;
 };
 
-struct Grid_BSScript_ObjectTypeInfo_GetProperty {
+struct ObjectTypeInfo {
 	uint8_t unk00[0x40];
 	uint32_t packedA;
 	uint32_t packedB;
@@ -821,7 +821,7 @@ void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(Result_BSScript_O
 void* BSFixedString_QString(void* key);
 void BSScript_PropertyTypeInfo_operator_assign(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* value);
 
-Result_BSScript_ObjectTypeInfo_GetProperty* Grid_BSScript_ObjectTypeInfo_GetProperty::BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* key, bool strict)
+Result_BSScript_ObjectTypeInfo_GetProperty* ObjectTypeInfo::BSScript_ObjectTypeInfo_GetProperty(Result_BSScript_ObjectTypeInfo_GetProperty* out, void* key, bool strict)
 {
 	BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(out);
 	uint32_t kind = packedA & 3;
@@ -1156,25 +1156,25 @@ bool BSScript::ObjectTypeInfo::StaticFunctionHasUserFlag(BSFixedString const& as
 
 // @f4 0x1426f3e50
 namespace ns_BSScript_ObjectTypeInfo_HasState {
-struct Object;
-struct Object2;
+struct ObjectTypeInfo;
+struct BSFixedString;
 
-struct Object
+struct ObjectTypeInfo
 {
     uint8_t pad0[0x40];
     int m40; // +0x40
 };
 
-struct Object2
+struct BSFixedString
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern void* sEmptyStateNameC_BSScriptObjectTypeInfo;
-void* BSFixedString_QString(Object2*, Object2*, unsigned char, int);
-void* BSScript_ObjectTypeInfo_FindLinkedState(Object*, void*);
+void* BSFixedString_QString(BSFixedString*, BSFixedString*, unsigned char, int);
+void* BSScript_ObjectTypeInfo_FindLinkedState(ObjectTypeInfo*, void*);
 
-bool BSScript_ObjectTypeInfo_HasState(Object* apArg1, Object2* apArg2, unsigned char apArg3)
+bool BSScript_ObjectTypeInfo_HasState(ObjectTypeInfo* apArg1, BSFixedString* apArg2, unsigned char apArg3)
 {
     if ((apArg1->m40 & 3) != 3)
     {
@@ -1183,7 +1183,7 @@ bool BSScript_ObjectTypeInfo_HasState(Object* apArg1, Object2* apArg2, unsigned 
             return false;
         }
     }
-    if ((void*)sEmptyStateNameC_BSScriptObjectTypeInfo == (void*)apArg2->m0)
+    if ((void*)sEmptyStateNameC_BSScriptObjectTypeInfo == (void*)apArg2->pData)
     {
         return true;
     }
@@ -1500,7 +1500,7 @@ namespace ns_BSScript_ObjectTypeInfo_StateFunctionHasUserFlag {
 // A reference-counted game object.  Its vtable's first slot destroys the object
 // and slot twelve reports its flags; the reference count follows the vtable
 // pointer.  src: virtual calls at [vtable] and [vtable+0x60], lock dec at +8.
-class RefItem
+class IFunction
 {
 public:
     virtual void Release(int);
@@ -1523,7 +1523,7 @@ public:
 // The handle returned by the lookup: one object pointer.
 struct ItemHandle
 {
-    RefItem* item;
+    IFunction* item;
 };
 
 extern bool BSScript_ObjectTypeInfo_GetStateFunction(void* owner, void* key1, void* key2, ItemHandle* out, bool exact);
@@ -1538,7 +1538,7 @@ bool BSScript_ObjectTypeInfo_StateFunctionHasUserFlag(void* owner, void* key1, v
     ItemHandle handle;
     handle.item = nullptr;
     BSScript_ObjectTypeInfo_GetStateFunction(owner, key1, key2, &handle, true);
-    RefItem* item = handle.item;
+    IFunction* item = handle.item;
     if (item)
     {
         int flags = item->GetFlags();
@@ -1554,15 +1554,15 @@ bool BSScript_ObjectTypeInfo_StateFunctionHasUserFlag(void* owner, void* key1, v
 
 // @f4 0x1426f4290
 namespace ns_BSScript_ObjectTypeInfo_GetVariableCount {
-struct Node
+struct ObjectTypeInfo
 {
     char pad00[0x18];
-    Node* next;       // 0x18
+    ObjectTypeInfo* next;       // 0x18
     char pad20[0x40 - 0x20];
     uint32_t flags;             // 0x40
 };
 
-uint32_t BSScript_ObjectTypeInfo_GetVariableCount(Node* node)
+uint32_t BSScript_ObjectTypeInfo_GetVariableCount(ObjectTypeInfo* node)
 {
     uint32_t total = 0;
     while (node && (node->flags & 3) == 3)
@@ -2275,26 +2275,26 @@ void SwapNamedStateInfo(NamedStateInfo& lhs, NamedStateInfo& rhs) {
 
 // @f4 0x1426f8270
 namespace ns_BSSwap_BSScript_ObjectTypeInfo_VariableInfo {
-struct Base
+struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
-struct Entry
+struct VariableInfo
 {
-    Base base;    // 0x00
+    BSFixedString base;    // 0x00
     uint64_t value;         // 0x08
     uint8_t flag;           // 0x10
 };
 
-void BSFixedString_ctor_2(Base* self, const Base* source) throw();
-void BSFixedString_operator_assign(Base* self, const Base* source) throw();
-void BSFixedString_dtor(Base* self) throw();
+void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* source) throw();
+void BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* source) throw();
+void BSFixedString_dtor(BSFixedString* self) throw();
 
 // Swaps two entries through a temporary.
-void BSSwap_BSScript_ObjectTypeInfo_VariableInfo(Entry* a, Entry* b)
+void BSSwap_BSScript_ObjectTypeInfo_VariableInfo(VariableInfo* a, VariableInfo* b)
 {
-    Entry temp;
+    VariableInfo temp;
     BSFixedString_ctor_2(&temp.base, &b->base);
     temp.value = b->value;
     temp.flag = b->flag;
@@ -2310,21 +2310,21 @@ void BSSwap_BSScript_ObjectTypeInfo_VariableInfo(Entry* a, Entry* b)
 
 // @f4 0x1426f8330
 namespace ns_BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo {
-struct NamedEntry
+struct NamedStateInfo
 {
     const char* name;
     void* value;
 };
-const char* BSFixedString_QString(const NamedEntry* entry);
+const char* BSFixedString_QString(const NamedStateInfo* entry);
 
-struct NameIndex
+struct ObjectTypeInfo
 {
-    NamedEntry* BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(NamedEntry* entries, uint32_t count, const char* name);
+    NamedStateInfo* BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(NamedStateInfo* entries, uint32_t count, const char* name);
 };
 
-NamedEntry* NameIndex::BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(NamedEntry* entries, uint32_t count, const char* name)
+NamedStateInfo* ObjectTypeInfo::BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(NamedStateInfo* entries, uint32_t count, const char* name)
 {
-    NamedEntry* found = 0;
+    NamedStateInfo* found = 0;
     if (count != 0)
     {
         uint32_t lower = 0;
@@ -2332,7 +2332,7 @@ NamedEntry* NameIndex::BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(Named
         do
         {
             const uint32_t midpoint = (lower + upper) / 2;
-            NamedEntry* entry = entries + midpoint;
+            NamedStateInfo* entry = entries + midpoint;
             const char* entryName = BSFixedString_QString(entry);
             const int order = _stricmp(name, entryName);
             if (order < 0)
@@ -2350,17 +2350,17 @@ NamedEntry* NameIndex::BSScript_ObjectTypeInfo_BinarySearch_NamedStateInfo(Named
 // @f4 0x1426f83d0
 namespace ns_BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo {
 const char* BSFixedString_QString(const BSFixedString*);
-struct Entry { BSFixedString name; char pad[0x40]; };
-struct Finder {
-    Entry* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(Entry* entries, unsigned int count, const char* name);
+struct PropertyInfo { BSFixedString name; char pad[0x40]; };
+struct ObjectTypeInfo {
+    PropertyInfo* BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(PropertyInfo* entries, unsigned int count, const char* name);
 };
-Entry* Finder::BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(Entry* entries, unsigned int count, const char* name) {
-    Entry* found = 0;
+PropertyInfo* ObjectTypeInfo::BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(PropertyInfo* entries, unsigned int count, const char* name) {
+    PropertyInfo* found = 0;
     if (count) {
         unsigned int lo = 0, hi = count;
         do {
             unsigned int mid = (hi + lo) >> 1;
-            Entry* e = &entries[mid];
+            PropertyInfo* e = &entries[mid];
             int c = _stricmp(name, BSFixedString_QString(&e->name));
             if (c < 0) hi = mid;
             else if (c > 0) lo = mid + 1;
@@ -2375,21 +2375,21 @@ Entry* Finder::BSScript_ObjectTypeInfo_BinarySearch_PropertyInfo(Entry* entries,
 namespace ns_BSScript_ObjectTypeInfo_BinarySearch_VariableInfo {
 // One 24-byte element of the sorted name table.  The helper at 0x141b41fe0 reads
 // the display name from the record the first pointer refers to.
-struct NameEntry {
+struct VariableInfo {
     void* record;       // +0x00
     uint64_t field08;   // +0x08
     uint64_t field10;   // +0x10
 };
 
 // src: called helper at 0x141b41fe0
-const char* BSFixedString_QString(NameEntry* entry);
+const char* BSFixedString_QString(VariableInfo* entry);
 
 // Case-insensitive binary search of the name table; returns the matching entry
 // or null.  The exact game-side name of this routine is not known.
-NameEntry* BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(void* owner, NameEntry* entries, uint32_t count, const char* name)
+VariableInfo* BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(void* owner, VariableInfo* entries, uint32_t count, const char* name)
 {
     uint32_t lo = 0;
-    NameEntry* found = nullptr;
+    VariableInfo* found = nullptr;
     uint32_t hi = count;
     if (count != 0)
     {
@@ -2397,7 +2397,7 @@ NameEntry* BSScript_ObjectTypeInfo_BinarySearch_VariableInfo(void* owner, NameEn
         do
         {
             uint32_t mid = (lo + hi) >> 1;
-            NameEntry* entry = &entries[mid];
+            VariableInfo* entry = &entries[mid];
             int cmp = _stricmp(name, BSFixedString_QString(entry));
             if (cmp < 0)
                 hi = mid;
@@ -3726,9 +3726,9 @@ public:
     uint32_t scratch;
 };
 
-struct BSScrapArray {
-    BSScrapArrayAllocator allocator;
-    uint32_t size;
+struct MemberArrayBuilderFunctor {
+    BSScrapArrayAllocator MemberVariableArray;
+    uint32_t MemberVariableArray_iSize;
     uint32_t capacity;
 };
 
@@ -3736,17 +3736,17 @@ void BSTArrayBase_ctor(void* arrayBase);
 
 void BSTArrayBase_InitialReserve(void* arrayBase, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t itemSize);
 
-void* BSScript_MemberArrayBuilderFunctor_ctor(BSScrapArray* array, uint32_t capacity)
+void* BSScript_MemberArrayBuilderFunctor_ctor(MemberArrayBuilderFunctor* array, uint32_t capacity)
 {
-    array->allocator.vtable = 0;
-    array->allocator.owner = 0;
-    array->allocator.scratch = 0;
+    array->MemberVariableArray.vtable = 0;
+    array->MemberVariableArray.owner = 0;
+    array->MemberVariableArray.scratch = 0;
 
-    BSTArrayBase_ctor(&array->size);
+    BSTArrayBase_ctor(&array->MemberVariableArray_iSize);
 
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->MemberVariableArray);
     BSTArrayBase::IAllocatorFunctor* baseFunctor = &functor;
-    BSTArrayBase_InitialReserve(&array->size, baseFunctor, capacity, 8);
+    BSTArrayBase_InitialReserve(&array->MemberVariableArray_iSize, baseFunctor, capacity, 8);
     return array;
 }
 }   // namespace ns_BSScript_MemberArrayBuilderFunctor_ctor
@@ -3761,14 +3761,14 @@ struct Bits {
     uint32_t low : 9;
     uint32_t high : 23;
 };
-struct Object {
+struct NamedStateInfo {
     char head[8];
     Bits bits;  // 08
 };
 void BSFixedString_ctor_2(LocalObject* object);
 
 // Copy-constructs the object: its head through BSFixedString_ctor_2, then both bit fields at +8.
-Object* BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo(Object* object, const Object* other)
+NamedStateInfo* BSScript_ObjectTypeInfo_NamedStateInfo_ctor_BSScriptObjectTypeInfo(NamedStateInfo* object, const NamedStateInfo* other)
 {
     BSFixedString_ctor_2(reinterpret_cast<LocalObject*>(object));
     object->bits.low = other->bits.low;
@@ -3794,7 +3794,7 @@ extern "C" void BSFixedString_ctor_2(void* self, void* src);
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 
-struct Cls {
+struct PropertyGroupInfo {
     uint32_t unk00;
     uint32_t unk04;
     uint64_t unk08;
@@ -3809,7 +3809,7 @@ struct Cls {
     uint32_t unk34;
 };
 
-extern "C" Cls* BSScript_PropertyGroupInfo_ctor(Cls* self, void* asGroupName, void* asDocString, uint32_t auiUserFlags)
+extern "C" PropertyGroupInfo* BSScript_PropertyGroupInfo_ctor(PropertyGroupInfo* self, void* asGroupName, void* asDocString, uint32_t auiUserFlags)
 {
     self->unk00 = 0;
     BSFixedString_ctor_2(&self->unk08, asGroupName);
@@ -3823,15 +3823,15 @@ extern "C" Cls* BSScript_PropertyGroupInfo_ctor(Cls* self, void* asGroupName, vo
 
 // @f4 0x1426f9f70
 namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo {
-struct LocalObject {
+struct PropertyInfo {
     char head[8];
     char value[1];  // 08
 };
-void BSFixedString_ctor_2(LocalObject* object);
+void BSFixedString_ctor_2(PropertyInfo* object);
 void BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(void* value, void* source);
 
 // Copy-constructs the object: its head through BSFixedString_ctor_2, its value at +8 through BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo.
-LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo(LocalObject* object, LocalObject* other)
+PropertyInfo* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo(PropertyInfo* object, PropertyInfo* other)
 {
     BSFixedString_ctor_2(object);
     BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(object->value, other->value);
@@ -3843,21 +3843,21 @@ LocalObject* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo(Lo
 namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2 {
 // BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2: runs BSFixedString_ctor on itself and BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct PropertyTypeInfo {
+    uint64_t sParentObjName;  // 00
 
     void BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console();
 };
 
-struct Object {
+struct PropertyInfo {
     uint64_t unk00;  // 00
-    Part part;  // 08
+    PropertyTypeInfo part;  // 08
 
     void BSFixedString_ctor();
-    Object* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2();
+    PropertyInfo* BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2();
 };
 
-Object* Object::BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2()
+PropertyInfo* PropertyInfo::BSScript_ObjectTypeInfo_PropertyInfo_ctor_BSScriptObjectTypeInfo_2()
 {
     BSFixedString_ctor();
     part.BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console();
@@ -4340,25 +4340,25 @@ namespace ns_BSScript_ObjectTypeInfo_UnlinkedNativeFunction_scalar_deleting_dtor
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
-struct RefCountedObject
+struct IFunction
 {
     virtual void DeleteThis(unsigned int a_flags);
-    long refCount;
+    long uiRefCount;
 };
 
-struct RefHolder
+struct UnlinkedNativeFunction
 {
-    void* owner;
-    RefCountedObject* object;
+    void* pNext;
+    IFunction* spFunc;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, unsigned int* a_state);
 
-RefHolder* BSScript_ObjectTypeInfo_UnlinkedNativeFunction_scalar_deleting_dtor(RefHolder* a_this, unsigned int a_flags)
+UnlinkedNativeFunction* BSScript_ObjectTypeInfo_UnlinkedNativeFunction_scalar_deleting_dtor(UnlinkedNativeFunction* a_this, unsigned int a_flags)
 {
-    RefCountedObject* object = a_this->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    IFunction* object = a_this->spFunc;
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         object->DeleteThis(1);
     if (a_flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4384,12 +4384,12 @@ public:
 };
 
 // An object that starts with a string whose lowest pointer bit is used as a mark.
-struct MarkedName {
+struct UserFlagInfo {
     BSFixedString name;
 };
 
 // Deleting destructor: releases the string and, when bit 0 of flags is set, returns the object's memory to the heap.
-void* BSScript_ObjectTypeInfo_UserFlagInfo_scalar_deleting_dtor(MarkedName* object, uint32_t flags)
+void* BSScript_ObjectTypeInfo_UserFlagInfo_scalar_deleting_dtor(UserFlagInfo* object, uint32_t flags)
 {
     object->name.data &= ~(uintptr_t)1;
     object->name.~BSFixedString();
@@ -4548,7 +4548,7 @@ void* target(Obj* self, void* arg) {
 
 // @f4 0x1426fb3e0
 namespace ns_BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo_2 {
-struct Obj {
+struct ObjectTypeInfo {
     uint8_t unk00[0x40];
     uint32_t f40;
     uint32_t f44;
@@ -4557,9 +4557,9 @@ struct Obj {
     uint64_t* table;
 };
 
-extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(Obj* self, uint64_t* slot, uint32_t c, void* arg);
+extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(ObjectTypeInfo* self, uint64_t* slot, uint32_t c, void* arg);
 
-void* BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo_2(Obj* self, void* arg) {
+void* BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction_BSScriptObjectTypeInfo_2(ObjectTypeInfo* self, void* arg) {
     uint64_t a = (self->f44 >> 10) & 0x3FF;
     uint64_t b = (self->f40 >> 8) & 0x3FF;
     uint64_t c = self->f44 & 0x3FF;
@@ -4638,24 +4638,24 @@ const BSScript::ObjectTypeInfo::NamedStateInfo* BSScript::ObjectTypeInfo::FindLi
 
 // @f4 0x1426fb590
 namespace ns_BSScript_ObjectTypeInfo_FindLinkedStaticFunction_BSScriptObjectTypeInfo {
-struct Obj {
+struct ObjectTypeInfo {
     uint8_t unk00[0x40];
     uint32_t f40;
     uint32_t f44;
     uint32_t f48;
     uint32_t unk4C;
-    uint64_t* table;
+    uint64_t* pData;
 };
 
-extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(Obj* self, uint64_t* slot, uint32_t d, void* arg);
+extern "C" void* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(ObjectTypeInfo* self, uint64_t* slot, uint32_t d, void* arg);
 
-void* BSScript_ObjectTypeInfo_FindLinkedStaticFunction(Obj* self, void* arg) {
+void* BSScript_ObjectTypeInfo_FindLinkedStaticFunction(ObjectTypeInfo* self, void* arg) {
     uint64_t a = (self->f44 >> 10) & 0x3FF;
     uint64_t b = (self->f40 >> 8) & 0x3FF;
     uint64_t e = (self->f40 >> 3) & 0x1F;
     uint64_t c = self->f44 & 0x3FF;
     uint64_t idx = (a * 3 + b + c) * 3 + e;
-    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->table[idx], (self->f44 >> 20) & 0x1FF, arg);
+    return BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(self, &self->pData[idx], (self->f44 >> 20) & 0x1FF, arg);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_FindLinkedStaticFunction_BSScriptObjectTypeInfo
 

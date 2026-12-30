@@ -79,7 +79,7 @@ struct hknpContactImpulseEvent : public hknpBinaryBodyEvent
     hkVector4 m_contactImpulses;                   // 30
 };
 
-class LocalHkBlockStreamCommandWriter : public hkReferencedObject
+class hkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     virtual void exec(const LocalHkCommand& command);   // 20
@@ -91,7 +91,7 @@ public:
     uint8_t unk000[0x40];
     int m_solverStep;                                // 40
     uint8_t unk044[0x3a0 - 0x44];
-    LocalHkBlockStreamCommandWriter* m_commandWriter;     // 3a0
+    hkBlockStreamCommandWriter* m_commandWriter;     // 3a0
 };
 
 

@@ -36,7 +36,7 @@ void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apArg2)
 }
 
 // @f4 0x14018b510
-struct Record
+struct BGSDirectionalAmbientLightingColors
 {
     void* first;        // 0x00
     void* second;       // 0x08
@@ -45,7 +45,7 @@ struct Record
 };
 
 // Copies the record.
-void BGSDirectionalAmbientLightingColors_Copy(Record* destination, const Record* source)
+void BGSDirectionalAmbientLightingColors_Copy(BGSDirectionalAmbientLightingColors* destination, const BGSDirectionalAmbientLightingColors* source)
 {
     destination->first = source->first;
     destination->second = source->second;

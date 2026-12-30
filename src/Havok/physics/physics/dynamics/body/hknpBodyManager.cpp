@@ -126,12 +126,12 @@ struct ThreadContext {
 };
 
 // src: reasoned; a block that starts with its own size
-struct Block {
+struct PropertyBuffer {
     unsigned int size;  // 00
 };
 
 // src: Windows import (TlsGetValue); returns the block (with its recorded size) to this thread allocator (slot 2). Name unknown.
-void hknpBodyManager_PropertyBuffer_destruct(Block* block)
+void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* block)
 {
     unsigned int size = block->size;
     ThreadContext* context = static_cast<ThreadContext*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -723,48 +723,48 @@ int hknpBodyManager::freeDestroyedBodyIds()
 
 // @f4 0x1416e4550
 namespace ns_hknpBodyManager_rebuildFreeList {
-struct Object {
+struct hknpBody {
     uint32_t next;
     uint8_t unk04[0x3c];
     uint8_t flags;
     uint8_t unk41[0x4f];
 };
 
-struct Table {
+struct hknpBodyManager {
     uint8_t unk00[0x10];
-    Object* entries;
+    hknpBody* m_bodies_m_data;
     uint8_t unk18[4];
-    uint32_t count;
+    uint32_t m_bodies_m_capacityAndFlags;
     uint32_t unk20;
-    uint32_t unk24;
+    uint32_t m_firstFreeBodyId;
     uint8_t unk28[0x38];
-    uint32_t unk60;
+    uint32_t m_peakBodyIndex;
 };
 
-void hknpBodyManager_rebuildFreeList(Table* table)
+void hknpBodyManager_rebuildFreeList(hknpBodyManager* table)
 {
-    uint32_t* maxSlot = &table->unk24;
+    uint32_t* maxSlot = &table->m_firstFreeBodyId;
     *maxSlot = 0x7fffffff;
-    uint32_t limit = table->count & 0x3fffffff;
+    uint32_t limit = table->m_bodies_m_capacityAndFlags & 0x3fffffff;
     int index = 0;
-    table->unk60 = 0;
+    table->m_peakBodyIndex = 0;
 
     for (uint32_t i = 1; i < limit; ++i) {
-        if ((table->entries[i].flags & 3) != 0) {
-            table->unk60 = i;
+        if ((table->m_bodies_m_data[i].flags & 3) != 0) {
+            table->m_peakBodyIndex = i;
             continue;
         }
 
-        if (table->unk24 != 0x7fffffff)
-            table->entries[index].next = i;
+        if (table->m_firstFreeBodyId != 0x7fffffff)
+            table->m_bodies_m_data[index].next = i;
         else
-            table->unk24 = i;
+            table->m_firstFreeBodyId = i;
 
         index = (int)i;
     }
 
     if (index != 0)
-        table->entries[index].next = 0x7fffffff;
+        table->m_bodies_m_data[index].next = 0x7fffffff;
 }
 }   // namespace ns_hknpBodyManager_rebuildFreeList
 
@@ -875,7 +875,7 @@ __forceinline int32_t CompareNames(const char* a, const char* b) {
     return b ? -1 : 0;
 }
 
-struct SlotInfo {
+struct hknpBody {
     uint8_t unk00[0x40];
     uint8_t flags;
     uint8_t unk41[0x4f];
@@ -885,26 +885,26 @@ struct SlotIndex {
     int32_t value;
 };
 
-struct SlotTable {
+struct hknpBodyManager {
     SlotIndex hknpBodyManager_findBodyByName(const char* name) const;
 
     uint8_t unk00[0x10];
-    SlotInfo* slots;
-    int32_t slotCount;
+    hknpBody* slots;
+    int32_t m_bodies_m_size;
     uint8_t unk1c[0x1c];
-    uintptr_t* names;
-    int32_t nameCount;
+    uintptr_t* m_bodyNames_m_data;
+    int32_t m_bodyNames_m_size;
 };
 
 // Finds the active slot with the given name.
-SlotIndex SlotTable::hknpBodyManager_findBodyByName(const char* name) const {
-    int32_t count = nameCount;
-    if (slotCount < count) {
-        count = slotCount;
+SlotIndex hknpBodyManager::hknpBodyManager_findBodyByName(const char* name) const {
+    int32_t count = m_bodyNames_m_size;
+    if (m_bodies_m_size < count) {
+        count = m_bodies_m_size;
     }
     for (int32_t i = 0; i < count; ++i) {
         if (slots[i].flags & 3) {
-            const char* slotName = reinterpret_cast<const char*>(names[i] & ~static_cast<uintptr_t>(1));
+            const char* slotName = reinterpret_cast<const char*>(m_bodyNames_m_data[i] & ~static_cast<uintptr_t>(1));
             if (CompareNames(slotName, name) == 0) {
                 SlotIndex result = { i };
                 return result;
@@ -968,23 +968,23 @@ struct Key {
     uint32_t unk00;
 };
 
-struct Table {
+struct hknpBodyManager {
     uint8_t unk00[0x48];
     uint8_t lookup[1];
 };
 
-struct Entry {
+struct PropertyBuffer {
     uint64_t unk00;
 };
 
-Key* hkMapBase_get(void* table, uint32_t* keyOut, uint16_t key, Entry** entryOut);
+Key* hkMapBase_get(void* table, uint32_t* keyOut, uint16_t key, PropertyBuffer** entryOut);
 void hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_hkMapOperations(void* table, uint32_t* keyOut, uint16_t key);
-void hknpBodyManager_PropertyBuffer_destruct(Entry* entry);
+void hknpBodyManager_PropertyBuffer_destruct(PropertyBuffer* entry);
 
-void hknpBodyManager_clearPropertyFromAllBodies(Table* table, uint16_t key)
+void hknpBodyManager_clearPropertyFromAllBodies(hknpBodyManager* table, uint16_t key)
 {
     uint32_t keyValue;
-    Entry* entry;
+    PropertyBuffer* entry;
 
     Key* found = hkMapBase_get(&table->lookup, &keyValue, key, &entry);
     if (found->unk00 == 0) {
@@ -1093,27 +1093,27 @@ ActiveBodyArray* hknpBodyManager_getActiveBodies(BodyManager* self)
 
 // @f4 0x1416e4b50
 namespace ns_hknpBodyManager_prefetchActiveBodies {
-struct Element
+struct hknpBody
 {
     uint8_t unknown000[0x90];
 };
 
-struct Object
+struct hknpBodyManager
 {
     uint8_t unknown000[0x10];
-    Element* array;
+    hknpBody* m_bodies_m_data;
     uint8_t unknown018[0x50];
-    uint32_t* indices;
-    int32_t count;
+    uint32_t* m_activeBodyIds_m_data;
+    int32_t m_activeBodyIds_m_size;
 };
 
-void hknpBodyManager_prefetchActiveBodies(Object* object)
+void hknpBodyManager_prefetchActiveBodies(hknpBodyManager* object)
 {
-    int64_t remaining = object->count;
-    Element* array = object->array;
+    int64_t remaining = object->m_activeBodyIds_m_size;
+    hknpBody* array = object->m_bodies_m_data;
     if (remaining <= 0)
         return;
-    uint32_t* indices = object->indices;
+    uint32_t* indices = object->m_activeBodyIds_m_data;
     do
     {
         uint32_t index = *indices;
@@ -1125,38 +1125,38 @@ void hknpBodyManager_prefetchActiveBodies(Object* object)
 
 // @f4 0x1416e4b80
 namespace ns_hknpBodyManager_rebuildActiveBodyArray {
-struct SlotEntry {
+struct hknpBody {
     uint8_t unk00[0x40];
     uint8_t flags;
     uint8_t unk41[0x2b];
-    int32_t tag;
+    int32_t m_broadPhaseId;
     uint8_t unk70[0x08];
-    int32_t index;
+    int32_t m_indexIntoActiveListOrDeactivatedIslandId;
     uint8_t unk7c[0x14];
 };
 
-struct SlotTable {
+struct hknpBodyManager {
     uint8_t unk00[0x10];
-    SlotEntry* entries;
-    int32_t count;
+    hknpBody* m_bodies_m_data;
+    int32_t m_bodies_m_size;
     uint8_t unk1c[0x4c];
-    int32_t* output;
-    int32_t outputCount;
+    int32_t* m_activeBodyIds_m_data;
+    int32_t m_activeBodyIds_m_size;
 };
 
-void hknpBodyManager_rebuildActiveBodyArray(SlotTable* table)
+void hknpBodyManager_rebuildActiveBodyArray(hknpBodyManager* table)
 {
-    table->outputCount = 0;
-    for (int32_t i = 0; i < table->count; ++i)
+    table->m_activeBodyIds_m_size = 0;
+    for (int32_t i = 0; i < table->m_bodies_m_size; ++i)
     {
-        SlotEntry* entry = &table->entries[i];
-        if (entry->tag + 1 != 0 && (entry->flags & 8))
+        hknpBody* entry = &table->m_bodies_m_data[i];
+        if (entry->m_broadPhaseId + 1 != 0 && (entry->flags & 8))
         {
-            entry->index = table->outputCount;
-            int32_t* slot = &table->output[table->outputCount];
+            entry->m_indexIntoActiveListOrDeactivatedIslandId = table->m_activeBodyIds_m_size;
+            int32_t* slot = &table->m_activeBodyIds_m_data[table->m_activeBodyIds_m_size];
             if (slot)
                 *slot = i;
-            ++table->outputCount;
+            ++table->m_activeBodyIds_m_size;
         }
     }
 }
@@ -1164,48 +1164,48 @@ void hknpBodyManager_rebuildActiveBodyArray(SlotTable* table)
 
 // @f4 0x1416e4be0
 namespace ns_hknpBodyManager_rebuildBodyIdToCellIndexMap {
-struct Slot
+struct hknpBody
 {
     char pad00[0x40];
-    uint32_t flags;         // 0x40
+    uint32_t m_flags;         // 0x40
     char pad44[0x24];
     int index;              // 0x68
-    uint32_t link;             // 0x6c
+    uint32_t m_broadPhaseId;             // 0x6c
     char pad70[0x20];
 };
 
-struct Entry
+struct hknpMotion
 {
     char pad00[0x3e];
     uint8_t value;          // 0x3e
     char pad3f[0x41];
 };
 
-struct Table
+struct hknpMotionManager
 {
     char pad00[8];
-    Entry* entries;   // 0x08
+    hknpMotion* entries;   // 0x08
 };
 
-struct Owner
+struct hknpBodyManager
 {
     char pad00[8];
-    Table* table;     // 0x08
-    Slot* slots;      // 0x10
-    int count;                  // 0x18
+    hknpMotionManager* m_motionManager;     // 0x08
+    hknpBody* m_bodies_m_data;      // 0x10
+    int m_bodies_m_size;                  // 0x18
     char pad1c[0x5c];
-    uint8_t* output;            // 0x78
+    uint8_t* m_bodyIdToCellIndexMap_m_data;            // 0x78
 
     void hknpBodyManager_rebuildBodyIdToCellIndexMap();
 };
 
-void Owner::hknpBodyManager_rebuildBodyIdToCellIndexMap()
+void hknpBodyManager::hknpBodyManager_rebuildBodyIdToCellIndexMap()
 {
-    for (int i = 0; i < count; ++i)
+    for (int i = 0; i < m_bodies_m_size; ++i)
     {
-        Slot& slot = slots[i];
-        if (slot.link + 1 && (slot.flags & 8))
-            output[i] = table->entries[slot.index].value;
+        hknpBody& slot = m_bodies_m_data[i];
+        if (slot.m_broadPhaseId + 1 && (slot.m_flags & 8))
+            m_bodyIdToCellIndexMap_m_data[i] = m_motionManager->entries[slot.index].value;
     }
 }
 }   // namespace ns_hknpBodyManager_rebuildBodyIdToCellIndexMap
@@ -1330,7 +1330,7 @@ void hknpBodyManager_checkConsistency()
 
 // @f4 0x1416e4dc0
 namespace ns_hknpBodyManager_ScheduledBodyChange_clear {
-struct Object
+struct ScheduledBodyChange
 {
 	volatile unsigned int u0;
 	volatile unsigned short u4;
@@ -1339,7 +1339,7 @@ struct Object
 };
 
 
-void hknpBodyManager_ScheduledBodyChange_clear(Object* apThis)
+void hknpBodyManager_ScheduledBodyChange_clear(ScheduledBodyChange* apThis)
 {
 	apThis->u0 = 0x7fffffff;
 	apThis->u8 = 0x7fffffff;
@@ -1629,67 +1629,67 @@ void hknpBodyManager::addSingleBodyToActiveGroup(hknpBodyId bodyId)
 
 // @f4 0x1416e4f80
 namespace ns_hknpBodyManager_addBodyGroupToActiveGroup {
-struct Node
+struct hknpBody
 {
     char pad00[0x40];
-    uint32_t flags;             // 0x40
+    uint32_t m_flags;             // 0x40
     char pad44[0x60 - 0x44];
-    int32_t id;                 // 0x60
-    int32_t next;               // 0x64
+    int32_t m_id;                 // 0x60
+    int32_t m_nextAttachedBodyId;               // 0x64
     int32_t item;               // 0x68
     char pad6c[0x78 - 0x6c];
-    int32_t order;              // 0x78
+    int32_t m_indexIntoActiveListOrDeactivatedIslandId;              // 0x78
     char pad7c[0x90 - 0x7c];
 };
 
-struct Item
+struct hknpMotion
 {
     char pad00[0x3e];
-    uint8_t value;              // 0x3e
+    uint8_t m_cellIndex;              // 0x3e
     char pad3f[0x80 - 0x3f];
 };
 
-struct Holder
+struct hknpMotionManager
 {
     char pad00[8];
-    Item* items;      // 0x08
+    hknpMotion* items;      // 0x08
 };
 
-struct NodeIndex
+struct hknpBodyId
 {
-    int32_t value;
+    int32_t m_value;
 };
 
-struct Mesh
+struct hknpBodyManager
 {
     char pad00[8];
-    Holder* holder;   // 0x08
-    Node* nodes;      // 0x10
+    hknpMotionManager* m_motionManager;   // 0x08
+    hknpBody* m_bodies_m_data;      // 0x10
     char pad18[0x68 - 0x18];
-    int32_t* ids;               // 0x68
-    int32_t idCount;            // 0x70
+    int32_t* m_activeBodyIds_m_data;               // 0x68
+    int32_t m_activeBodyIds_m_size;            // 0x70
     char pad74[4];
-    uint8_t* bytes;             // 0x78
+    uint8_t* m_bodyIdToCellIndexMap_m_data;             // 0x78
 
-    void hknpBodyManager_addBodyGroupToActiveGroup(NodeIndex start);
+    void hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId start);
 };
 
-void Mesh::hknpBodyManager_addBodyGroupToActiveGroup(NodeIndex start)
+void hknpBodyManager::hknpBodyManager_addBodyGroupToActiveGroup(hknpBodyId start)
 {
-    Item* item = &holder->items[nodes[start.value].item];
-    int32_t index = start.value;
+    hknpMotion* item = &m_motionManager->items[m_bodies_m_data[start.m_value].item];
+    int32_t index = start.m_value;
     do
     {
-        Node* node = &nodes[index];
-        node->flags |= 0x1008;
-        node->order = idCount;
-        int32_t* slot = &ids[idCount];
+        hknpBody* node = &m_bodies_m_data[index];
+        node->m_flags |= 0x1008;
+        node->m_indexIntoActiveListOrDeactivatedIslandId = m_activeBodyIds_m_size;
+        int32_t* slot = &m_activeBodyIds_m_data[m_activeBodyIds_m_size];
         if (slot)
-            *slot = node->id;
-        ++idCount;
-        bytes[node->id] = item->value;
-        index = node->next;
-    } while (index != start.value);
+            *slot = node->m_id;
+        ++m_activeBodyIds_m_size;
+        m_bodyIdToCellIndexMap_m_data[node->m_id] = item->m_cellIndex;
+        index = node->m_nextAttachedBodyId;
+    } while (index != start.m_value);
 }
 }   // namespace ns_hknpBodyManager_addBodyGroupToActiveGroup
 
@@ -1909,33 +1909,33 @@ void hknpBodyManager::clearPendingAddLists()
 
 // @f4 0x1416e5250
 namespace ns_hknpBodyManager_clearAllScheduledBodyChanges {
-struct Node
+struct hknpBodyManager
 {
     uint8_t unk00[0x88];
-    void* items;
-    int32_t count;
+    void* m_scheduledBodyChanges_m_data;
+    int32_t m_scheduledBodyChanges_m_size;
     uint8_t unk94[4];
-    int32_t* indices;
+    int32_t* m_scheduledBodyChangeIndices_m_data;
 };
 
-void hknpBodyManager_clearAllScheduledBodyChanges(Node* node)
+void hknpBodyManager_clearAllScheduledBodyChanges(hknpBodyManager* node)
 {
-    int64_t count = node->count;
+    int64_t count = node->m_scheduledBodyChanges_m_size;
     if (count > 0)
     {
         int32_t i = 0;
         do
         {
-            int32_t index = *(int32_t*)((uint8_t*)node->items + i);
-            node->indices[index] = 0x7fffffff;
+            int32_t index = *(int32_t*)((uint8_t*)node->m_scheduledBodyChanges_m_data + i);
+            node->m_scheduledBodyChangeIndices_m_data[index] = 0x7fffffff;
             i += 0xc;
             --count;
         } while (count != 0);
-        node->count = (int32_t)count;
+        node->m_scheduledBodyChanges_m_size = (int32_t)count;
     }
     else
     {
-        node->count = 0;
+        node->m_scheduledBodyChanges_m_size = 0;
     }
 }
 }   // namespace ns_hknpBodyManager_clearAllScheduledBodyChanges
@@ -2319,15 +2319,15 @@ void hkMapBase_operator_delete_ushort(void* p)
 // @f4 0x1416e5850
 namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
-struct MemoryInterface {
+struct hkMemoryAllocator {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
- void hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(MemoryInterface& memory);
+ void hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(MemoryInterface& memory) {
+void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& memory) {
  used=0;
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*12);
  storage=0; capacityFlags=0x80000000;
@@ -2336,9 +2336,9 @@ void Buffer::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(
 
 // @f4 0x1416e58a0
 namespace ns_hkArrayBase_hkAabb16_clearAndDeallocate {
-struct Element { void* agent; void* collidable; };
+struct hkAabb16 { void* agent; void* collidable; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -2348,17 +2348,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    hkAabb16* data;
     int count;
     int capacity;
-    void hkArrayBase_hkAabb16_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hkAabb16_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(hkAabb16));
     data = 0;
     capacity = 0x80000000;
 }
@@ -2367,15 +2367,15 @@ void Array::hkArrayBase_hkAabb16_clearAndDeallocate(Allocator& allocator)
 // @f4 0x1416e5900
 namespace ns_hkArrayBase_hknpBody_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
-struct MemoryInterface {
+struct hkMemoryAllocator {
  virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {
  void* storage; int used; int capacityFlags;
- void hkArrayBase_hknpBody_clearAndDeallocate(MemoryInterface& memory);
+ void hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& memory);
 };
-void Buffer::hkArrayBase_hknpBody_clearAndDeallocate(MemoryInterface& memory) {
+void Buffer::hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& memory) {
  used=0;
  if((capacityFlags&0x80000000)==0) memory.returnStorage(storage,(capacityFlags&0x3fffffff)*144);
  storage=0; capacityFlags=0x80000000;
@@ -3075,13 +3075,13 @@ void* hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
 namespace ns_hkMapBase_resizeTable_ushort {
 // src: PC_PDB_2019 0x1416e6550 hkMapBase<u16,PropertyBuffer*,...>::resizeTable
 struct hkResult { int res; };
-struct hkAllocObj;
-struct hkAllocVT { void* v0; void* (*bufAlloc)(hkAllocObj*, int); void (*bufFree)(hkAllocObj*, void*, int); };
-struct hkAllocObj { hkAllocVT* vt; };
+struct hkMemoryAllocator;
+struct hkAllocVT { void* v0; void* (*bufAlloc)(hkMemoryAllocator*, int); void (*bufFree)(hkMemoryAllocator*, void*, int); };
+struct hkMemoryAllocator { hkAllocVT* vt; };
 struct hkPair { uint16_t key; uint64_t value; };
 struct hkMapU16 { hkPair* m_elem; int m_numElems; int m_hashMod; };
-void hkMapBase_insert_ushort(hkMapU16* self, hkAllocObj* alloc, uint16_t key, uint64_t value);
-hkResult* hkMapBase_resizeTable_ushort(hkMapU16* self, hkResult* ret, hkAllocObj* alloc, int newcap)
+void hkMapBase_insert_ushort(hkMapU16* self, hkMemoryAllocator* alloc, uint16_t key, uint64_t value);
+hkResult* hkMapBase_resizeTable_ushort(hkMapU16* self, hkResult* ret, hkMemoryAllocator* alloc, int newcap)
 {
   int flags = self->m_numElems;
   int hashMod = self->m_hashMod;
@@ -3122,22 +3122,22 @@ void hkArray_hkAabb16_hkContainerHeapAllocator_setSize(hkArray16* self, int numE
 
 // @f4 0x1416e6710
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hknpBodyManager {
-struct Elem {
-    void* ptr;
+struct hkStringPtr {
+    void* m_stringAndFlag;
 };
 
 struct hkArray {
-    Elem* data;        // 0x00
+    hkStringPtr* data;        // 0x00
     int32_t size;                // 0x08
     uint32_t capacityAndFlags;   // 0x0c
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(uint32_t* result, void* info, hkArray* self, int newCapacity, int elemSize);
-void hkStringPtr_ctor_2(Elem* self, const Elem* other) throw();
-void hkStringPtr_dtor(Elem* self) throw();
+void hkStringPtr_ctor_2(hkStringPtr* self, const hkStringPtr* other) throw();
+void hkStringPtr_dtor(hkStringPtr* self) throw();
 
-void hkArray_hkStringPtr_hkContainerHeapAllocator_setSize(hkArray* self, int newSize, const Elem* fill)
+void hkArray_hkStringPtr_hkContainerHeapAllocator_setSize(hkArray* self, int newSize, const hkStringPtr* fill)
 {
     int capacity = self->capacityAndFlags & 0x3fffffff;
     if (capacity < newSize)
@@ -3148,12 +3148,12 @@ void hkArray_hkStringPtr_hkContainerHeapAllocator_setSize(hkArray* self, int new
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, self, newCapacity, 8);
     }
     int last = self->size - newSize - 1;
-    Elem* tail = self->data + newSize;
+    hkStringPtr* tail = self->data + newSize;
     for (int i = last; i >= 0; --i)
         hkStringPtr_dtor(&tail[i]);
     int oldSize = self->size;
     int count = newSize - oldSize;
-    Elem* e = self->data + oldSize;
+    hkStringPtr* e = self->data + oldSize;
     if (count > 0) {
         uint64_t n = (uint32_t)count;
         do {

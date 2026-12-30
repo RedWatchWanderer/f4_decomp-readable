@@ -597,12 +597,12 @@ namespace ns_ActorStateManager_lambda_90ece5ea_operator_call {
 // allowed amount (scaled by two looked-up multipliers, capped by the item's limit),
 // writes the answer to the caller's flag and returns 1 (keep going) while the flag is clear.
 
-class RefCountedObject
+class TBO_InstanceData
 {
 public:
     virtual void DeleteThis(uint32_t flags);  // 00
 
-    long refCount;                       // 08
+    long uiRefCount;                       // 08
 };
 
 struct CountTarget
@@ -652,10 +652,10 @@ struct FloatSink
     float* value;                // 00
 };
 
-struct ModifierSource
+struct BGSObjectInstance
 {
-    void* unk00;                 // 00
-    RefCountedObject* object;    // 08
+    void* pObject;                 // 00
+    TBO_InstanceData* spInstanceData;    // 08
 };
 
 extern void* TESObjectREFR_pPlayerRefr;
@@ -663,8 +663,8 @@ extern float real_3f800000;
 bool TESAmmo_GetReloadsWithAmmoRef(CountTarget* target);
 void* TESObjectREFR_GetInventoryItem(void* actor, CountTarget* target);
 void BGSInventoryItem_ForEachStack_lambda_81e8e7cb(void* entry, FloatSink* sink);
-void BGSObjectInstance_ctor_TESForm(ModifierSource* source, CountTarget* target, void* extra);
-void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* actor, ModifierSource* source, float* value);
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* source, CountTarget* target, void* extra);
+void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* actor, BGSObjectInstance* source, float* value);
 uint32_t TESObjectREFR_GetInventoryObjectCount(void* actor, CountTarget* target);
 void SendHUDMessage_OnPlayerReloaded(void* player);
 
@@ -694,7 +694,7 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
             sink.value = &scale;
             BGSInventoryItem_ForEachStack_lambda_81e8e7cb(entry, &sink);
             float multiplier = real_3f800000;
-            ModifierSource source;
+            BGSObjectInstance source;
             BGSObjectInstance_ctor_TESForm(&source, target, 0);
             BGSEntryPoint_HandleEntryPoint(0x7d, *self->actor, &source, &multiplier);
             uint32_t allowed = (uint32_t)(multiplier * scale * (float)target->count);
@@ -705,8 +705,8 @@ uint32_t ActorStateManager_lambda_90ece5ea_operator_call(CountCallback* self, Co
                     allowed = cap;
             }
             *self->result = allowed > args->limit->amount;
-            RefCountedObject* object = source.object;
-            if (object && _InterlockedDecrement(&object->refCount) == 0)
+            TBO_InstanceData* object = source.spInstanceData;
+            if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
                 object->DeleteThis(1);
         }
     }
@@ -1146,7 +1146,7 @@ struct EntryArray
 
 int ActorStateManager_lambda_90ece5ea_operator_call(Visitor* visitor, Entry* entry) throw();
 
-struct Owner
+struct AIProcess
 {
     BSSpinLock* AIProcess_GetEquippedItemArrayLock() throw();
     EntryArray* AIProcess_GetEquippedItemArray() throw();
@@ -1155,7 +1155,7 @@ struct Owner
 };
 
 // Under the owner's lock, visits every entry whose target has this type until the visitor stops (result other than 1).
-int Owner::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t type, Visitor** visitor)
+int AIProcess::AIProcess_ForEachEquippedItem_lambda_febc7d42(uint8_t type, Visitor** visitor)
 {
     BSAutoLock guard(AIProcess_GetEquippedItemArrayLock());
     EntryArray* entries = AIProcess_GetEquippedItemArray();
@@ -1312,24 +1312,24 @@ public:
 
 inline void* operator new(size_t, void* where) { return where; }
 
-struct HandlePair {
-    uint64_t first;
+struct IDLE_REPLAY_DELAY {
+    uint64_t pIdleForm;
     uint64_t second;
 };
 
 struct HandlePairList {
-    uint32_t BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const HandlePair* pair);
+    uint32_t BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* pair);
 
     BSTSmallArrayHeapAllocator<16> allocator;
     BSTArrayBase base;
 };
 
 // Appends a copy of pair; returns its index.
-uint32_t HandlePairList::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const HandlePair* pair) {
+uint32_t HandlePairList::BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add(const IDLE_REPLAY_DELAY* pair) {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > functor(&allocator);
-    uint32_t index = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(HandlePair));
+    uint32_t index = base.AddUninitialized(functor, allocator.GetCapacity(), sizeof(IDLE_REPLAY_DELAY));
     if (index != 0xffffffff) {
-        new (&static_cast<HandlePair*>(allocator.GetData())[index]) HandlePair(*pair);
+        new (&static_cast<IDLE_REPLAY_DELAY*>(allocator.GetData())[index]) IDLE_REPLAY_DELAY(*pair);
     }
     return index;
 }

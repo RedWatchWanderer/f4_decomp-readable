@@ -318,7 +318,7 @@ void BSSystemMonitorMessageMemoryCaptureBegin_DoEndianConvert(uint8_t* data)
 
 // @f4 0x14292ade0
 namespace ns_BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert {
-struct ByteSwapTarget
+struct BSSystemMonitorMessageMemoryCaptureContainer
 {
     uint8_t unk00;
     uint8_t unk01;
@@ -413,7 +413,7 @@ static inline void SwapBytes(uint8_t& a, uint8_t& b)
     b = temp;
 }
 
-void BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert(ByteSwapTarget* target)
+void BSSystemMonitorMessageMemoryCaptureContainer_DoEndianConvert(BSSystemMonitorMessageMemoryCaptureContainer* target)
 {
     SwapBytes(target->unk00, target->unk03);
     SwapBytes(target->unk01, target->unk02);
@@ -566,7 +566,7 @@ void BSSystemMonitorMessageMemoryCaptureAddressSpace::DoEndianConvert()
 
 // @f4 0x14292b130
 namespace ns_BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert {
-struct ByteBlock {
+struct BSSystemMonitorMessageMemoryCaptureReserve {
     uint8_t unk00;
     uint8_t unk01;
     uint8_t unk02;
@@ -605,7 +605,7 @@ static inline void Swap(T& a, T& b)
     b = temp;
 }
 
-void BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert(ByteBlock* block)
+void BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert(BSSystemMonitorMessageMemoryCaptureReserve* block)
 {
     Swap(block->unk00, block->unk03);
     Swap(block->unk01, block->unk02);
@@ -624,7 +624,7 @@ void BSSystemMonitorMessageMemoryCaptureReserve_DoEndianConvert(ByteBlock* block
 
 // @f4 0x14292b210
 namespace ns_BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert {
-struct Bytes {
+struct BSSystemMonitorMessageMemoryCapturePool {
     uint8_t data[0xa4];
 };
 
@@ -641,7 +641,7 @@ static inline void Reverse4(uint8_t* p)
     SwapBytes(p + 1, p + 2);
 }
 
-void BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert(Bytes* self)
+void BSSystemMonitorMessageMemoryCapturePool_DoEndianConvert(BSSystemMonitorMessageMemoryCapturePool* self)
 {
     uint8_t* p = self->data;
     Reverse4(p + 0x00);
@@ -669,7 +669,7 @@ __forceinline void SwapEndian32(uint8_t* bytes) {
     SwapBytes(bytes[1], bytes[2]);
 }
 
-struct PackedHeader {
+struct BSSystemMonitorMessageMemoryCaptureWalkingBlocks {
     void BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert();
 
     uint8_t magic[4];
@@ -682,7 +682,7 @@ struct PackedHeader {
 };
 
 // Converts the big-endian header fields in place.
-void PackedHeader::BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert() {
+void BSSystemMonitorMessageMemoryCaptureWalkingBlocks::BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert() {
     SwapEndian32(magic);
     SwapEndian32(version);
     SwapEndian32(size);
@@ -693,7 +693,7 @@ void PackedHeader::BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConv
 
 // @f4 0x14292b3f0
 namespace ns_BSSystemMonitorMessageMemoryCaptureOverlayBlocks_Block_EndianConvert {
-struct ByteSwapTarget
+struct Block
 {
     uint8_t unk00;
     uint8_t unk01;
@@ -724,7 +724,7 @@ static inline void SwapBytes(uint8_t& a, uint8_t& b)
     b = temp;
 }
 
-void BSSystemMonitorMessageMemoryCaptureOverlayBlocks_Block_EndianConvert(ByteSwapTarget* target)
+void BSSystemMonitorMessageMemoryCaptureOverlayBlocks_Block_EndianConvert(Block* target)
 {
     SwapBytes(target->unk00, target->unk03);
     SwapBytes(target->unk01, target->unk02);

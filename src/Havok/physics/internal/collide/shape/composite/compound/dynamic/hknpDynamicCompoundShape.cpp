@@ -172,7 +172,7 @@ struct hknpDynamicCompoundShapeInstanceStandIn
 typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> hkcdDynamicTree16;
 
 // Private stand-in for the referenced object holding the instance bounding volume tree.
-struct hknpDynamicCompoundShapeTreeStandIn : public hkReferencedObject
+struct hknpDynamicCompoundShapeData : public hkReferencedObject
 {
     hkcdDynamicTree16 m_tree;
 };
@@ -185,7 +185,7 @@ public:
     hkUint8 m_pad0[0x60];
     hknpDynamicCompoundShapeInstanceStandIn* m_instances;
     hkUint8 m_pad68[0x58];
-    hknpDynamicCompoundShapeTreeStandIn* m_boundingVolumeData;
+    hknpDynamicCompoundShapeData* m_boundingVolumeData;
 };
 
 struct hknpDynamicCompoundShapeInternals
@@ -243,33 +243,33 @@ struct Record {
     uint64_t unk78;
 };
 
-struct Value {
+struct hkAabb {
     __m128 head;
     uint32_t unk10;
     uint32_t unk14;
     uint32_t unk18;
 };
 
-struct Table {
+struct hknpDynamicCompoundShapeData {
     uint64_t unk00;
     uint64_t unk08;
-    Value* values;
+    hkAabb* m_aabbTree_m_nodes_m_data;
 };
 
-struct Source {
+struct hknpDynamicCompoundShape {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
+    uint64_t m_properties;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
-    Record* records;
+    Record* m_instances_m_elements_m_data;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -278,16 +278,16 @@ struct Source {
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t m_mutationSignals_m_shapeMutated;
+    uint64_t m_mutationSignals_m_shapeDestroyed;
     uint64_t unkb8;
-    Table* table;
+    hknpDynamicCompoundShapeData* m_boundingVolumeData;
 };
 
-void hknpDynamicCompoundShape_getInstanceAabb(Source* source, int16_t index, Value* out)
+void hknpDynamicCompoundShape_getInstanceAabb(hknpDynamicCompoundShape* source, int16_t index, hkAabb* out)
 {
-    uint16_t tableIndex = source->records[index].unk3c;
-    const Value& value = source->table->values[tableIndex];
+    uint16_t tableIndex = source->m_instances_m_elements_m_data[index].unk3c;
+    const hkAabb& value = source->m_boundingVolumeData->m_aabbTree_m_nodes_m_data[tableIndex];
 
     __m128i tail = _mm_load_si128(reinterpret_cast<const __m128i*>(&value.unk10));
     _mm_store_ps(reinterpret_cast<float*>(&out->unk10),
@@ -1884,7 +1884,7 @@ namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpDynamicCompoundShape {
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
 // A sub-shape key and the number of bits it uses so far.
-struct KeyPath
+struct hknpShapeKeyPath
 {
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
@@ -1899,7 +1899,7 @@ struct KeyPath
 };
 
 // The query being run (0x38 bytes).
-struct Query
+struct hknpClosestPointsQuery
 {
     void* unk00;                // 0x00
     void* unk08;                // 0x08
@@ -1911,9 +1911,9 @@ struct Query
 };
 
 // The per-shape context of the query (0x60 bytes).
-struct Context
+struct hknpShapeQueryInfo
 {
-    Context(const Context& other)
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
         : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
           unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
     {
@@ -1924,7 +1924,7 @@ struct Context
     void* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
-    KeyPath path;     // 0x18
+    hknpShapeKeyPath path;     // 0x18
     void* unk20;                // 0x20
     void* unk28;                // 0x28
     int unk30;                  // 0x30
@@ -1936,10 +1936,10 @@ struct Context
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
                    ChildData* out1);
-void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpDynamicCompoundShape(Walker* walker, const Query* query, const Context* context,
+void hknpClosestPointFuncs_externMeshVsShape_hknpDynamicCompoundShape(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
                    const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
@@ -1953,10 +1953,10 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpDynamicCompoundShape(Walker* wa
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        Context childContext(*context);
+        hknpShapeQueryInfo childContext(*context);
         childContext.path.Append(i, shape->keyBits);
 
-        Query childQuery = *query;
+        hknpClosestPointsQuery childQuery = *query;
         childQuery.shape = child;
 
         if (walker->listener)
@@ -1982,15 +1982,15 @@ struct hkVector4 {
 };
 
 // stand-in: hkTransform (rotation columns, then the translation)
-struct hkTransform {
+struct hkTransformf {
     // sets this to the transform from the query space into the instance space (not bound yet)
-    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+    void hkTransformf_setMul(const hkTransformf& a, const hkTransformf& b);
 
     hkVector4 m_col[4];
 };
 
 // aTc = aTb * bTc
-inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+inline void SetMul(hkTransformf& out, const hkTransformf& aTb, const hkTransformf& bTc)
 {
     const __m128 c0 = aTb.m_col[0].m_quad;
     const __m128 c1 = aTb.m_col[1].m_quad;
@@ -2019,7 +2019,7 @@ struct hknpShape {
 
 // stand-in: hknpShapeInstance (0x80 bytes)
 struct hknpShapeInstance {
-    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkTransformf m_transform;            // 00 (w of the first column holds flags)
     hkVector4 m_scale;                  // 40
     const hknpShape* m_shape;           // 50
     uint16_t m_shapeTag;                // 58
@@ -2101,7 +2101,7 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_rootShape;       // 08
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
-    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
     hkPadSpu<const void*> m_shapeAabb;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
@@ -2116,13 +2116,13 @@ struct hknpQueryFilterData {
     uint64_t q1;
 };
 
-struct QueryTarget {
-    uint64_t q00;                       // 00
+struct hknpClosestPointsQuery {
+    uint64_t m_filter;                       // 00
     hknpQueryFilterData m_filterData;   // 08
     uint64_t q18;                       // 18
     const hknpShape* m_shape;           // 20
     uint64_t q28;                       // 28
-    uint64_t q30;                       // 30
+    uint64_t m_body;                       // 30
 };
 
 // stand-in: hknpShapeTagCodec
@@ -2141,8 +2141,8 @@ struct hknpCollisionQueryContext;
 // stand-in: the dispatcher of shape queries
 struct hknpCollisionQueryDispatcher {
     // runs the query against a shape (not bound yet)
-    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget,
         bool swapped, void* collector);
 };
 
@@ -2152,18 +2152,18 @@ struct hknpCollisionQueryContext {
 };
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
-void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
     void* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
         const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
 
-        hkTransform queryToInstance;
+        hkTransformf queryToInstance;
         queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
 
-        hkTransform instanceToWorld;
+        hkTransformf instanceToWorld;
         SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
 
         const hknpShape* childShape = instance.m_shape;
@@ -2183,7 +2183,7 @@ void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(hknpCollisio
             instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
 
-        QueryTarget instanceTarget = target;
+        hknpClosestPointsQuery instanceTarget = target;
         instanceTarget.m_shape = childShape;
         if (context->m_shapeTagCodec)
             context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
@@ -2547,7 +2547,7 @@ struct hkcdRay
     hkVector4f m_invDirection;
 };
 
-struct hknpCollisionQueryCollector_
+struct hknpCollisionQueryCollector
 {
     void* vfptr;
     int m_hints;
@@ -2557,7 +2557,7 @@ struct hknpCollisionQueryCollector_
 struct ShapeCastQueryUnscaled
 {
     unsigned char pad[0x48];
-    hknpCollisionQueryCollector_* m_collector;
+    hknpCollisionQueryCollector* m_collector;
 };
 
 struct AabbCastWrapperExternal
@@ -2742,7 +2742,7 @@ struct hkcdRay
     hkVector4f m_invDirection;
 };
 
-struct hknpCollisionQueryCollector_
+struct hknpCollisionQueryCollector
 {
     void* vfptr;
     int m_hints;
@@ -2752,7 +2752,7 @@ struct hknpCollisionQueryCollector_
 struct ShapeCastQueryUnscaled
 {
     unsigned char pad[0x48];
-    hknpCollisionQueryCollector_* m_collector;
+    hknpCollisionQueryCollector* m_collector;
 };
 
 struct AabbCastWrapperExternal
@@ -3003,19 +3003,19 @@ int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperExt, hknpDynamicCompou
 namespace ns_hknpCompoundShapeInternals_castRayImpl_hknpDynamicCompoundShapeInternals {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct Context {
+struct hknpCollisionQueryContext {
     uint8_t field_00[8];
-    void* field_08;
+    void* m_shapeTagCodec;
 };
 
-struct Source {
+struct hknpRayCastQuery {
     uint8_t field_00[0x20];
     uint8_t field_20[0x10];
 };
 
-struct Settings {
+struct hknpShapeQueryInfo {
     uint8_t field_00[0x28];
-    void* field_28;
+    void* m_shapeKeyMask;
 };
 
 struct Flagged {
@@ -3023,14 +3023,14 @@ struct Flagged {
     uint8_t flags;
 };
 
-struct Table {
+struct hknpDynamicCompoundShapeData {
     uint8_t field_00[0x10];
     uint8_t field_10[0x10];
 };
 
-struct Target {
+struct hknpDynamicCompoundShape {
     uint8_t field_00[0xc0];
-    Table* table;
+    hknpDynamicCompoundShapeData* m_boundingVolumeData;
 };
 
 extern char str_Et;
@@ -3041,12 +3041,12 @@ extern uint32_t hkMonitorStream_m_instance;
 
 // Query state laid out before the polymorphic part of the object.
 struct hknpCollisionQueryCollector {
-    Target* target;
+    hknpDynamicCompoundShape* target;
     void* field_08;
-    Context* context;
-    Source* source;
+    hknpCollisionQueryContext* context;
+    hknpRayCastQuery* source;
     void* field_20;
-    Settings* settings;
+    hknpShapeQueryInfo* settings;
     void* field_30;
     Flagged* field_38;
 };
@@ -3078,7 +3078,7 @@ inline void RecordTimer(TimerBuffer* timers, const char* label)
     }
 }
 
-void hknpCompoundShapeInternals_castRayImpl_hknpDynamicCompoundShapeInternals(Context* context, Source* source, Target* target, Settings* settings, void* first, Flagged* flagged)
+void hknpCompoundShapeInternals_castRayImpl_hknpDynamicCompoundShapeInternals(hknpCollisionQueryContext* context, hknpRayCastQuery* source, hknpDynamicCompoundShape* target, hknpShapeQueryInfo* settings, void* first, Flagged* flagged)
 {
     TimerBuffer* timers = (TimerBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     RecordTimer(timers, "TtCompoundCastRay");
@@ -3086,19 +3086,19 @@ void hknpCompoundShapeInternals_castRayImpl_hknpDynamicCompoundShapeInternals(Co
     ScaleAndTransformCollector collector;
     collector.vtable = &hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpDynamicCompoundShapeInternals;
     collector.field_50 = g_vectorfConstants_34_m128_f32_0;
-    collector.field_08 = settings->field_28;
+    collector.field_08 = settings->m_shapeKeyMask;
     collector.field_38 = flagged;
     collector.field_30 = first;
-    collector.field_20 = context->field_08;
+    collector.field_20 = context->m_shapeTagCodec;
     collector.field_48 = 0;
     collector.target = target;
     collector.source = source;
     collector.context = context;
     collector.settings = settings;
     if (flagged->flags & 1)
-        hkcdTreeQueries_visible_hknpDynamicCompoundShapeTree(target->table->field_10, source->field_20, &collector);
+        hkcdTreeQueries_visible_hknpDynamicCompoundShapeTree(target->m_boundingVolumeData->field_10, source->field_20, &collector);
     else
-        hkcdTreeQueries_rayCastExternal_hknpDynamicCompoundShapeTree(target->table->field_10, source->field_20, &collector);
+        hkcdTreeQueries_rayCastExternal_hknpDynamicCompoundShapeTree(target->m_boundingVolumeData->field_10, source->field_20, &collector);
     collector.vtable = &hkBaseObject_vftable;
 
     RecordTimer(timers, &str_Et);
@@ -3112,40 +3112,40 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 // Thread-local slot of the per-thread memory router.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct SimdReal
+struct hkSimdFloat32
 {
     __m128 real;
-    SimdReal() {}
-    void operator=(const SimdReal& v) { real = v.real; }
+    hkSimdFloat32() {}
+    void operator=(const hkSimdFloat32& v) { real = v.real; }
 };
 
 // Constant 0.5 in every lane.
-extern SimdReal g_vectorfConstants_18_m128_f32_0;
+extern hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
 
-struct Vector4
+struct hkVector4f
 {
     __m128 quad;
-    Vector4() {}
-    void operator=(const Vector4& v) { quad = v.quad; }
-    void SetAdd(const Vector4& a, const Vector4& b) { quad = _mm_add_ps(a.quad, b.quad); }
-    void SetSub(const Vector4& a, const Vector4& b) { quad = _mm_sub_ps(a.quad, b.quad); }
-    void SetMul(const Vector4& v, const SimdReal& s) { quad = _mm_mul_ps(v.quad, s.real); }
+    hkVector4f() {}
+    void operator=(const hkVector4f& v) { quad = v.quad; }
+    void SetAdd(const hkVector4f& a, const hkVector4f& b) { quad = _mm_add_ps(a.quad, b.quad); }
+    void SetSub(const hkVector4f& a, const hkVector4f& b) { quad = _mm_sub_ps(a.quad, b.quad); }
+    void SetMul(const hkVector4f& v, const hkSimdFloat32& s) { quad = _mm_mul_ps(v.quad, s.real); }
 };
 
-struct Aabb
+struct hkAabb
 {
-    Vector4 min;
-    Vector4 max;
-    void GetCenter(Vector4& center) const
+    hkVector4f m_min;
+    hkVector4f m_max;
+    void GetCenter(hkVector4f& center) const
     {
-        Vector4 sum;
-        sum.SetAdd(min, max);
+        hkVector4f sum;
+        sum.SetAdd(m_min, m_max);
         center.SetMul(sum, g_vectorfConstants_18_m128_f32_0);
     }
-    void GetHalfExtents(Vector4& halfExtents) const
+    void GetHalfExtents(hkVector4f& halfExtents) const
     {
-        Vector4 extents;
-        extents.SetSub(max, min);
+        hkVector4f extents;
+        extents.SetSub(m_max, m_min);
         halfExtents.SetMul(extents, g_vectorfConstants_18_m128_f32_0);
     }
 };
@@ -3267,16 +3267,16 @@ struct ClosestCollector;
 struct AabbClosestQuery
 {
     ClosestCollector* collector;
-    Aabb aabb;
-    Vector4 center;
-    Vector4 halfExtents;
-    SimdReal distance;
+    hkAabb aabb;
+    hkVector4f center;
+    hkVector4f halfExtents;
+    hkSimdFloat32 distance;
     int hits;
 };
 
 void hkcdTreeQueries_unary_ushort_ClosestPointsToConvexQuery(const DynamicTree* tree, NodeStack& stack, AabbClosestQuery& query);
 
-SimdReal hkcdTreeQueries_closest_hknpDynamicCompoundShapeTree(const DynamicTree* tree, const Aabb& aabb, ClosestCollector* collector, const SimdReal& maxDistance)
+hkSimdFloat32 hkcdTreeQueries_closest_hknpDynamicCompoundShapeTree(const DynamicTree* tree, const hkAabb& aabb, ClosestCollector* collector, const hkSimdFloat32& maxDistance)
 {
     AabbClosestQuery query;
     query.collector = collector;
@@ -3523,11 +3523,11 @@ struct hkVector4
     __m128 m_quad;
 };
 
-struct hkTransform
+struct hkTransformf
 {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
+    hkVector4 m_rotation;
+    hkVector4 m_rotation_m_col1;
+    hkVector4 m_rotation_m_col2;
     hkVector4 m_translation;
 };
 
@@ -3562,17 +3562,17 @@ public:
 };
 
 void hknpClosestPointFuncs_compoundVsShape_hknpDynamicCompoundShape(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
-                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransformf* queryToTarget, bool flipped,
                    hknpCollisionQueryCollector* collector);
 
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
-                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransformf* queryToTarget,
                    bool flipped, hknpCollisionQueryCollector* collector)
 {
-    hkTransform targetToQuery;
-    __m128 c0 = queryToTarget->m_col0.m_quad;
-    __m128 c1 = queryToTarget->m_col1.m_quad;
-    __m128 c2 = queryToTarget->m_col2.m_quad;
+    hkTransformf targetToQuery;
+    __m128 c0 = queryToTarget->m_rotation.m_quad;
+    __m128 c1 = queryToTarget->m_rotation_m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_rotation_m_col2.m_quad;
     __m128 lo = _mm_unpacklo_ps(c0, c1);
     __m128 hi = _mm_unpackhi_ps(c0, c1);
     c0 = _mm_movelh_ps(lo, c2);
@@ -3580,9 +3580,9 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_hknpDynamicCompoundShape(Coll
     c1 = _mm_movehl_ps(c0, lo);
     c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
     c2 = hi;
-    targetToQuery.m_col0.m_quad = c0;
-    targetToQuery.m_col1.m_quad = c1;
-    targetToQuery.m_col2.m_quad = c2;
+    targetToQuery.m_rotation.m_quad = c0;
+    targetToQuery.m_rotation_m_col1.m_quad = c1;
+    targetToQuery.m_rotation_m_col2.m_quad = c2;
 
     __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
     __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
@@ -4433,14 +4433,14 @@ public:
 };
 
 // src: Havok (hkVector4f, SSE)
-class hkVector4
+class hkVector4f
 {
 public:
-    __forceinline void setAdd(const hkVector4& a, const hkVector4& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
-    __forceinline void setSub(const hkVector4& a, const hkVector4& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
-    __forceinline void add(const hkVector4& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
-    __forceinline void sub(const hkVector4& a) { m_quad = _mm_sub_ps(m_quad, a.m_quad); }
-    __forceinline void setXYZ_0(const hkVector4& xyz) { m_quad = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(xyz.m_quad), 4), 4)); }
+    __forceinline void setAdd(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_add_ps(a.m_quad, b.m_quad); }
+    __forceinline void setSub(const hkVector4f& a, const hkVector4f& b) { m_quad = _mm_sub_ps(a.m_quad, b.m_quad); }
+    __forceinline void add(const hkVector4f& a) { m_quad = _mm_add_ps(m_quad, a.m_quad); }
+    __forceinline void sub(const hkVector4f& a) { m_quad = _mm_sub_ps(m_quad, a.m_quad); }
+    __forceinline void setXYZ_0(const hkVector4f& xyz) { m_quad = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(xyz.m_quad), 4), 4)); }
 
     __forceinline hkSimdReal horizontalAdd3() const
     {
@@ -4454,7 +4454,7 @@ public:
 
     __forceinline hkSimdReal lengthSquared3() const
     {
-        hkVector4 sq;
+        hkVector4f sq;
         sq.m_quad = _mm_mul_ps(m_quad, m_quad);
         return sq.horizontalAdd3();
     }
@@ -4465,11 +4465,11 @@ public:
 // src: Havok (hkAabb)
 struct hkAabb
 {
-    __forceinline void getCenter2(hkVector4& c) const { c.setAdd(m_min, m_max); }
-    __forceinline void getExtents(hkVector4& e) const { e.setSub(m_max, m_min); }
+    __forceinline void getCenter2(hkVector4f& c) const { c.setAdd(m_min, m_max); }
+    __forceinline void getExtents(hkVector4f& e) const { e.setSub(m_max, m_min); }
 
-    hkVector4 m_min;    // 00
-    hkVector4 m_max;    // 10
+    hkVector4f m_min;    // 00
+    hkVector4f m_max;    // 10
 };
 
 // src: PC_PDB_2019 (hkcdDynamicTree, Havok/Physics/Internal/Collide/Shape/Composite/Compound/Dynamic/hknpDynamicCompoundShape.cpp)
@@ -4492,8 +4492,8 @@ struct hkcdDynamicTree
     {
         struct MetricData
         {
-            hkVector4 m_center;    // 00
-            hkVector4 m_extent;    // 10
+            hkVector4f m_center;    // 00
+            hkVector4f m_extent;    // 10
         };
 
         template <class CODEC>
@@ -4510,13 +4510,13 @@ int hkcdDynamicTree::AnisotropicMetric::metricSelect(const MetricData& metricDat
     hkAabb xAabb; x->getAabb(xAabb);
     hkAabb yAabb; y->getAabb(yAabb);
 
-    hkVector4 cx; xAabb.getCenter2(cx);
+    hkVector4f cx; xAabb.getCenter2(cx);
     cx.sub(metricData.m_center);
-    hkVector4 cy; yAabb.getCenter2(cy);
+    hkVector4f cy; yAabb.getCenter2(cy);
     cy.sub(metricData.m_center);
-    hkVector4 ey; yAabb.getExtents(ey);
+    hkVector4f ey; yAabb.getExtents(ey);
     ey.add(metricData.m_extent);
-    hkVector4 ex; xAabb.getExtents(ex);
+    hkVector4f ex; xAabb.getExtents(ex);
     ex.add(metricData.m_extent);
 
     return (cx.lengthSquared3() * ex.horizontalAdd3()) > (cy.lengthSquared3() * ey.horizontalAdd3()) ? 1 : 0;
@@ -4540,7 +4540,7 @@ struct hkcdRay
     hkVector4f m_invDirection;
 };
 
-struct hknpCollisionQueryCollector_
+struct hknpCollisionQueryCollector
 {
     void* vfptr;
     int m_hints;
@@ -4550,7 +4550,7 @@ struct hknpCollisionQueryCollector_
 struct ShapeCastQueryUnscaled
 {
     unsigned char pad[0x48];
-    hknpCollisionQueryCollector_* m_collector;
+    hknpCollisionQueryCollector* m_collector;
 };
 
 struct AabbCastWrapperExternal
@@ -22350,7 +22350,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 v0;
     __m128 v1;
     __m128 v2;
@@ -22359,13 +22359,13 @@ struct Ray {
 struct Wrapper {
     void* collector;
     uint64_t pad08;
-    Ray ray;
+    hkcdRay ray;
     bool isVisible;
 };
 
 // Allocates a LIFO-backed traversal stack and tests ray visibility against the tree.
 // src: PC_PDB_2019 0x14153a6c0
-bool hkcdTreeQueries_visible(const void* tree, const Ray& ray, void* collector) {
+bool hkcdTreeQueries_visible(const void* tree, const hkcdRay& ray, void* collector) {
     Wrapper w;
     w.collector = collector;
     w.ray = ray;
@@ -22646,24 +22646,24 @@ struct Element
 };
 
 // An owner of such an array, a 16-bit counter and a pointer-sized value.
-struct ElementArrayOwner
+struct DefaultTree32Storage
 {
 	hkArray<Element> m_elements;  // 00
-	uint16_t m_count;                       // 10
+	uint16_t m_firstFree;                       // 10
 	uint64_t m_value;                       // 18
-	uint16_t m_flags;                       // 20
+	uint16_t m_root;                       // 20
 
-	ElementArrayOwner* hkcdDynamicTree_DefaultTree32Storage_ctor();
+	DefaultTree32Storage* hkcdDynamicTree_DefaultTree32Storage_ctor();
 };
 
-ElementArrayOwner* ElementArrayOwner::hkcdDynamicTree_DefaultTree32Storage_ctor()
+DefaultTree32Storage* DefaultTree32Storage::hkcdDynamicTree_DefaultTree32Storage_ctor()
 {
 	m_elements.m_capacityAndFlags = hkArray<Element>::DONT_DEALLOCATE_FLAG;
 	m_elements.m_data = 0;
-	m_count = 0;
+	m_firstFree = 0;
 	m_elements.clearAndDeallocate();
-	m_count = 0;
-	m_flags = 0;
+	m_firstFree = 0;
+	m_root = 0;
 	m_value = 0;
 	return this;
 }
@@ -22671,26 +22671,26 @@ ElementArrayOwner* ElementArrayOwner::hkcdDynamicTree_DefaultTree32Storage_ctor(
 
 // @f4 0x14153ad90
 namespace ns_hknpDynamicCompoundShapeData_ctor {
-struct Member10
+struct hknpDynamicCompoundShapeTree
 {
 	char data[0x8];
 };
 
-struct Object
+struct hknpDynamicCompoundShapeData
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	Member10 k10;
+	hknpDynamicCompoundShapeTree m_aabbTree;
 };
 extern void* hknpDynamicCompoundShapeData_vftable[];
 void hkcdDynamicTree_DefaultTree32Storage_ctor(void* apThis);
 
-Object* hknpDynamicCompoundShapeData_ctor(Object* apThis)
+hknpDynamicCompoundShapeData* hknpDynamicCompoundShapeData_ctor(hknpDynamicCompoundShapeData* apThis)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hknpDynamicCompoundShapeData_vftable;
-	hkcdDynamicTree_DefaultTree32Storage_ctor(&apThis->k10);
+	hkcdDynamicTree_DefaultTree32Storage_ctor(&apThis->m_aabbTree);
 	return apThis;
 }
 }   // namespace ns_hknpDynamicCompoundShapeData_ctor
@@ -23208,29 +23208,29 @@ void hkLocalArray_unsigned_short_dtor(hkTempArray* self)
 
 // @f4 0x14153b3d0
 namespace ns_hkcdDynamicTree_DefaultTree32Storage_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct DefaultTree32Storage {
+    void* m_nodes_m_data;
+    int32_t m_nodes_m_size;
+    int32_t m_nodes_m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkcdDynamicTree_DefaultTree32Storage_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkcdDynamicTree_DefaultTree32Storage_dtor(DefaultTree32Storage* array) {
+    const int32_t capacityAndFlags = array->m_nodes_m_capacityAndFlags;
+    array->m_nodes_m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_nodes_m_data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_nodes_m_data = nullptr;
+    array->m_nodes_m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkcdDynamicTree_DefaultTree32Storage_dtor
 
 // @f4 0x14153b430
 namespace ns_hkcdDynamicTree_DynamicStorage16_dtor {
-struct PhysicsArrayStorage {
+struct DynamicStorage16 {
     void* data;
     int32_t size;
     int32_t capacityAndFlags;
@@ -23239,7 +23239,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkcdDynamicTree_DynamicStorage16_dtor(PhysicsArrayStorage* array) {
+void hkcdDynamicTree_DynamicStorage16_dtor(DynamicStorage16* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -23911,20 +23911,20 @@ void* DeleteHknpCompoundShapeInternalsHknpDynamicCompoundShapeInternalsScaleAndT
 
 // @f4 0x14153bae0
 namespace ns_hknpDynamicCompoundShapeData_scalar_deleting_dtor {
-struct Object;
+struct hknpDynamicCompoundShapeData;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hknpDynamicCompoundShapeData
 {
     void* m0; // +0x0
     uint8_t pad8[0x2];
     unsigned short ma; // +0xa
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    int m18; // +0x18
-    int m1c; // +0x1c
+    void* m_aabbTree_m_nodes_m_data; // +0x10
+    int m_aabbTree_m_nodes_m_size; // +0x18
+    int m_aabbTree_m_nodes_m_capacityAndFlags; // +0x1c
 };
 
 struct Object2
@@ -23946,7 +23946,7 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(Object*, int);
+    virtual void* vf2(hknpDynamicCompoundShapeData*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -23954,16 +23954,16 @@ extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-Object* hknpDynamicCompoundShapeData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hknpDynamicCompoundShapeData* hknpDynamicCompoundShapeData_scalar_deleting_dtor(hknpDynamicCompoundShapeData* apArg1, int apArg2)
 {
-    int value = apArg1->m1c;
-    apArg1->m18 = 0;
+    int value = apArg1->m_aabbTree_m_nodes_m_capacityAndFlags;
+    apArg1->m_aabbTree_m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m10, (value & 0x3fffffff) * 0x20);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_aabbTree_m_nodes_m_data, (value & 0x3fffffff) * 0x20);
     }
-    apArg1->m10 = 0;
-    apArg1->m1c = 0x80000000;
+    apArg1->m_aabbTree_m_nodes_m_data = 0;
+    apArg1->m_aabbTree_m_nodes_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     int value6 = apArg2;
     if ((apArg2 & 1) != 0)
@@ -23983,9 +23983,9 @@ Object* hknpDynamicCompoundShapeData_scalar_deleting_dtor(Object* apArg1, int ap
 
 // @f4 0x14153bbc0
 namespace ns_hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate {
-struct Element { const char* name; int type; const char* valueClass; int flags; };
+struct Codec32 { const char* name; int type; const char* valueClass; int flags; };
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -23995,17 +23995,17 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
+    Codec32* data;
     int count;
     int capacity;
-    void hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate(Allocator& allocator)
+void Array::hkArrayBase_hkcdDynamicTree_Codec32_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Codec32));
     data = 0;
     capacity = 0x80000000;
 }
@@ -24251,13 +24251,13 @@ struct AllocatorVTable
 };
 
 // An allocator object: its first member is the vtable pointer. // src: PDB 1.10.155
-struct HeapAllocator
+struct hkMemoryAllocator
 {
     AllocatorVTable* vtable;
 };
 
 // Container heap allocator singleton. // src: PDB 1.10.155
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // One work item: an array of pending nodes followed by bookkeeping. // src: PDB 1.10.155
 struct SAHTask
@@ -24277,7 +24277,7 @@ struct TaskArray
 };
 
 // hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask>::_clearAndDeallocate // src: PDB 1.10.155
-void hkArrayBase_clearAndDeallocate_DynamicStorage16_SAHTask(TaskArray* array, HeapAllocator* alloc)
+void hkArrayBase_clearAndDeallocate_DynamicStorage16_SAHTask(TaskArray* array, hkMemoryAllocator* alloc)
 {
     SAHTask* tasks = array->m_data;
     int remaining = array->m_size - 1;
@@ -24309,17 +24309,17 @@ void hkArrayBase_clearAndDeallocate_DynamicStorage16_SAHTask(TaskArray* array, H
 // @f4 0x14153be10
 namespace ns_hkArrayBase_hkcdDynamicTree_Codec32_expandBy {
 // src: reasoned name
-struct Element20 {
+struct Codec32 {
     char unknown00[0x20];
 };
 
 // A growable array: data, size, then capacity with two flag bits on top.  src: modding community (Scaleform ArrayData)
 struct ArrayData20 {
-    Element20* data;
+    Codec32* data;
     int size;
     int capacity;
 
-    Element20* hkArrayBase_hkcdDynamicTree_Codec32_expandBy(void* heap, int count);
+    Codec32* hkArrayBase_hkcdDynamicTree_Codec32_expandBy(void* heap, int count);
 };
 
 // The array's allocation policy (stateless).  src: reasoned name
@@ -24328,7 +24328,7 @@ struct ArrayAllocator {
 };
 
 // Appends `count` uninitialised elements and returns the first of them.
-Element20* ArrayData20::hkArrayBase_hkcdDynamicTree_Codec32_expandBy(void* heap, int count)
+Codec32* ArrayData20::hkArrayBase_hkcdDynamicTree_Codec32_expandBy(void* heap, int count)
 {
     int oldSize = size;
     int needed = oldSize + count;
@@ -24338,7 +24338,7 @@ Element20* ArrayData20::hkArrayBase_hkcdDynamicTree_Codec32_expandBy(void* heap,
         if (needed < grown)
             needed = grown;
         ArrayAllocator allocator;
-        allocator.hkArrayUtil_reserve(heap, this, needed, sizeof(Element20));
+        allocator.hkArrayUtil_reserve(heap, this, needed, sizeof(Codec32));
     }
     size += count;
     return data + oldSize;
@@ -24620,7 +24620,7 @@ void hkArrayBase_unsigned_short_setSize(WordArray* array, ArrayAllocator* alloca
 // @f4 0x14153c400
 namespace ns_hkcdDynamicTree_DynamicStorage_allocateNode_Codec32 {
 // A 32-byte slot; free slots link through their first word.
-struct Slot
+struct Codec32
 {
     uint16_t next;
     uint8_t  unk02[0x1E];
@@ -24631,7 +24631,7 @@ struct Pool
     uint16_t hkcdDynamicTree_DynamicStorage_allocateNode_Codec32();
     void     hkcdDynamicTree_DynamicStorage_reserveNodes_Codec32(uint32_t* added, uint32_t count); // grows the pool
 
-    Slot* slots;    // 0x00
+    Codec32* slots;    // 0x00
     uint64_t        unk08;
     uint16_t        freeHead; // 0x10
 };
@@ -25413,7 +25413,7 @@ SlotRecord* SlotTable::append() {
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals {
 // hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals: calls virtual function 6 of the object held at +0x48.
 // src: reasoned (name unknown)
-class Inner {
+class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -25434,7 +25434,7 @@ struct Object {
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    Inner* inner;  // 48
+    hknpCollisionQueryCollector* inner;  // 48
 
     void hknpCompoundShapeInternals_ScaleAndTransformCollector_getHits_hknpDynamicCompoundShapeInternals();
 };
@@ -25459,24 +25459,24 @@ unsigned short hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getIndex(Un
 // @f4 0x14153d030
 namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals {
 // src: reasoned; a 128-byte entry
-struct Entry {
+struct hknpShapeInstance {
     char data[0x80];
 };
 
 // src: reasoned layout: the entry array pointer at +0x60
-struct Table {
+struct hknpDynamicCompoundShape {
     char unk00[0x60];
-    Entry* entries;  // 60
+    hknpShapeInstance* m_instances_m_elements_m_data;  // 60
 };
 
 struct Handle {
-    Table* table;  // 00
+    hknpDynamicCompoundShape* table;  // 00
 };
 
 // src: reasoned; address of entry i (a 16-bit index) of the held table. Name unknown.
-Entry* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals(const Handle* handle, short i)
+hknpShapeInstance* hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals(const Handle* handle, short i)
 {
-    return &handle->table->entries[i];
+    return &handle->table->m_instances_m_elements_m_data[i];
 }
 }   // namespace ns_hknpCompoundShapeInternals_Accessor_0_getInstance_hknpDynamicCompoundShapeInternals
 
@@ -25506,7 +25506,7 @@ uint32_t MaskDwordAt3CByC0FFFFFF(const uint32_t* fields) {
 // @f4 0x14153d070
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape {
 // One 0x20-byte slot of the table below (its contents are not known here).
-struct TableSlot
+struct Codec32
 {
 	void* unk00;
 	void* unk08;
@@ -25517,14 +25517,14 @@ struct TableSlot
 // A table whose slots start at the pointer at +0x0, indexed by a 16-bit slot number.
 struct SlotTable
 {
-	TableSlot* m_slots;  // 00
+	Codec32* m_slots;  // 00
 
-	TableSlot* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index);
-	const TableSlot* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const;
+	Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index);
+	const Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const;
 };
 
 // Address of slot a_index.
-TableSlot* SlotTable::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index)
+Codec32* SlotTable::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index)
 {
 	return &m_slots[a_index];
 }
@@ -25533,7 +25533,7 @@ TableSlot* SlotTable::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getN
 // @f4 0x14153d080
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool {
 // One 0x20-byte slot of the table below (its contents are not known here).
-struct TableSlot
+struct Codec32
 {
 	void* unk00;
 	void* unk08;
@@ -25544,15 +25544,15 @@ struct TableSlot
 // A table whose slots start at the pointer at +0x0, indexed by a 16-bit slot number.
 struct SlotTable
 {
-	TableSlot* m_slots;  // 00
+	Codec32* m_slots;  // 00
 
-	TableSlot* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index);
-	const TableSlot* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const;
+	Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_hknpDynamicCompoundShape(unsigned short a_index);
+	const Codec32* hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const;
 };
 
 
 // Address of slot a_index (read-only).
-const TableSlot* SlotTable::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const
+const Codec32* SlotTable::hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_getNode_bool(unsigned short a_index) const
 {
 	return &m_slots[a_index];
 }
@@ -25602,7 +25602,7 @@ __int64 hkcdDynamicTree_DynamicStorage_getNodesBuffer_hknpDynamicCompoundShape_2
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals {
 // hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals: calls virtual function 5 of the object held at +0x48.
 // src: reasoned (name unknown)
-class Inner {
+class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -25622,7 +25622,7 @@ struct Object {
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    Inner* inner;  // 48
+    hknpCollisionQueryCollector* inner;  // 48
 
     void hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hknpDynamicCompoundShapeInternals();
 };
@@ -25635,13 +25635,13 @@ void Object::hknpCompoundShapeInternals_ScaleAndTransformCollector_getNumHits_hk
 
 // @f4 0x14153d0e0
 namespace ns_hkcdDynamicTree_Codec32_getParent {
-struct UnkObject {
+struct Codec32 {
     uint64_t unk00;
     uint32_t unk08;
     uint16_t unk0C;
 };
 
-unsigned int hkcdDynamicTree_Codec32_getParent(UnkObject* self) {
+unsigned int hkcdDynamicTree_Codec32_getParent(Codec32* self) {
     return self->unk0C;
 }
 }   // namespace ns_hkcdDynamicTree_Codec32_getParent
@@ -25721,30 +25721,30 @@ int hkArrayBase_getSize_DynamicStorage16_SAHTask(const UnknownRecord* record)
 namespace ns_hknpDynamicCompoundShapeInternals_getTree {
 // hknpDynamicCompoundShapeInternals_getTree: returns the address of the part at +0x10 of the object held at +0xC0.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct hknpDynamicCompoundShapeTree {
+    uint64_t m_nodes_m_data;  // 00
 };
 
-struct Inner {
+struct hknpDynamicCompoundShapeData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Part part;  // 10
+    hknpDynamicCompoundShapeTree part;  // 10
 };
 
-struct Object {
+struct hknpDynamicCompoundShape {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_userData;  // 18
+    uint64_t m_properties;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t m_instances_m_elements_m_data;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
@@ -25753,17 +25753,17 @@ struct Object {
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t m_mutationSignals_m_shapeMutated;  // A8
+    uint64_t m_mutationSignals_m_shapeDestroyed;  // B0
     uint64_t unkB8;  // B8
-    Inner* inner;  // C0
+    hknpDynamicCompoundShapeData* m_boundingVolumeData;  // C0
 
-    Part* hknpDynamicCompoundShapeInternals_getTree();
+    hknpDynamicCompoundShapeTree* hknpDynamicCompoundShapeInternals_getTree();
 };
 
-Part* Object::hknpDynamicCompoundShapeInternals_getTree()
+hknpDynamicCompoundShapeTree* hknpDynamicCompoundShape::hknpDynamicCompoundShapeInternals_getTree()
 {
-    return &inner->part;
+    return &m_boundingVolumeData->part;
 }
 }   // namespace ns_hknpDynamicCompoundShapeInternals_getTree
 
@@ -25771,30 +25771,30 @@ Part* Object::hknpDynamicCompoundShapeInternals_getTree()
 namespace ns_hknpDynamicCompoundShapeInternals_getTree_2 {
 // hknpDynamicCompoundShapeInternals_getTree_2: returns the address of the part at +0x10 of the object held at +0xC0.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct hknpDynamicCompoundShapeTree {
+    uint64_t m_nodes_m_data;  // 00
 };
 
-struct Inner {
+struct hknpDynamicCompoundShapeData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    Part part;  // 10
+    hknpDynamicCompoundShapeTree part;  // 10
 };
 
-struct Object {
+struct hknpDynamicCompoundShape {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_userData;  // 18
+    uint64_t m_properties;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t m_edgeWeldingMap_m_primaryKeyToIndex_m_data;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t m_instances_m_elements_m_data;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
@@ -25803,17 +25803,17 @@ struct Object {
     uint64_t unk90;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t m_mutationSignals_m_shapeMutated;  // A8
+    uint64_t m_mutationSignals_m_shapeDestroyed;  // B0
     uint64_t unkB8;  // B8
-    Inner* inner;  // C0
+    hknpDynamicCompoundShapeData* m_boundingVolumeData;  // C0
 
-    Part* hknpDynamicCompoundShapeInternals_getTree_2();
+    hknpDynamicCompoundShapeTree* hknpDynamicCompoundShapeInternals_getTree_2();
 };
 
-Part* Object::hknpDynamicCompoundShapeInternals_getTree_2()
+hknpDynamicCompoundShapeTree* hknpDynamicCompoundShape::hknpDynamicCompoundShapeInternals_getTree_2()
 {
-    return &inner->part;
+    return &m_boundingVolumeData->part;
 }
 }   // namespace ns_hknpDynamicCompoundShapeInternals_getTree_2
 
@@ -25827,7 +25827,7 @@ uint32_t ReadSignedIndexDword(const uint32_t* values, int32_t index) {
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals {
 // hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals: calls virtual function 4 of the object held at +0x48.
 // src: reasoned (name unknown)
-class Inner {
+class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -25846,7 +25846,7 @@ struct Object {
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    Inner* inner;  // 48
+    hknpCollisionQueryCollector* inner;  // 48
 
     void hknpCompoundShapeInternals_ScaleAndTransformCollector_hasHit_hknpDynamicCompoundShapeInternals();
 };
@@ -25982,13 +25982,13 @@ void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShape
 // @f4 0x14153d240
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector {
 // src: reasoned name
-struct Source {
+struct hknpCollisionQueryContext {
     char unknown000[0x8];
     void* value;
 };
 
 // src: reasoned name
-struct Context {
+struct hknpShapeQueryInfo {
     char unknown000[0x28];
     void* value;
 };
@@ -25999,18 +25999,18 @@ struct CallRecord {
     void* contextValue;
     void* last;
     char unknown018[0x28];
-    Source* source;
+    hknpCollisionQueryContext* source;
     void* arg2;
     void* arg3;
     void* arg6;
-    Context* context;
+    hknpShapeQueryInfo* context;
     void* sourceValue;
 
-    void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector(Source* source, void* arg2, void* arg3, void* first, Context* context, void* arg6, void* last);
+    void hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector(hknpCollisionQueryContext* source, void* arg2, void* arg3, void* first, hknpShapeQueryInfo* context, void* arg6, void* last);
 };
 
 // Captures the arguments.
-void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector(Source* source, void* queryContext, void* query, void* first, Context* context, void* targetShapeInfo, void* last)
+void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpDynamicCompoundShapeInternals_0_hknpCollisionQueryCollector(hknpCollisionQueryContext* source, void* queryContext, void* query, void* first, hknpShapeQueryInfo* context, void* targetShapeInfo, void* last)
 {
     void* value = context->value;
     this->first = first;
@@ -26076,45 +26076,45 @@ void hknpCompoundShapeInternals_RayCast_0_initialize_hknpDynamicCompoundShapeInt
 
 // @f4 0x14153d350
 namespace ns_hknpCompoundShapeInternals_ShapeCast_0_initialize_hknpDynamicCompoundShapeInternals {
-struct Source
+struct hknpCollisionQueryContext
 {
     uint8_t unknown000[8];
-    uint64_t unknown008;
+    uint64_t m_shapeTagCodec;
 };
 
-struct Other
+struct hknpShapeQueryInfo
 {
     uint8_t unknown000[0x28];
-    uint64_t unknown028;
+    uint64_t m_shapeKeyMask;
 };
 
 struct Destination
 {
     uint64_t unknown000;
     uint64_t unknown008;
-    const Source* unknown010;
+    const hknpCollisionQueryContext* unknown010;
     uint64_t unknown018;
     uint64_t unknown020;
     uint64_t unknown028;
-    const Other* unknown030;
+    const hknpShapeQueryInfo* unknown030;
     uint64_t unknown038;
     uint8_t unknown040;
     uint64_t unknown048;
     uint64_t unknown050;
 };
 
-void hknpCompoundShapeInternals_ShapeCast_0_initialize_hknpDynamicCompoundShapeInternals(Destination* object, const Source* source, uint64_t firstValue, uint64_t secondValue, uint64_t thirdValue, uint64_t fourthValue, const Other* other, uint8_t fifthValue, uint64_t sixthValue, uint64_t seventhValue)
+void hknpCompoundShapeInternals_ShapeCast_0_initialize_hknpDynamicCompoundShapeInternals(Destination* object, const hknpCollisionQueryContext* source, uint64_t firstValue, uint64_t secondValue, uint64_t thirdValue, uint64_t fourthValue, const hknpShapeQueryInfo* other, uint8_t fifthValue, uint64_t sixthValue, uint64_t seventhValue)
 {
-    const Other* otherObject = other;
+    const hknpShapeQueryInfo* otherObject = other;
     uint64_t third = thirdValue;
-    uint64_t otherField = otherObject->unknown028;
+    uint64_t otherField = otherObject->m_shapeKeyMask;
     object->unknown000 = third;
     object->unknown028 = fourthValue;
     object->unknown008 = otherField;
     object->unknown010 = source;
     object->unknown018 = firstValue;
     object->unknown020 = secondValue;
-    uint64_t sourceField = source->unknown008;
+    uint64_t sourceField = source->m_shapeTagCodec;
     object->unknown038 = sourceField;
     uint8_t fifth = fifthValue;
     object->unknown030 = otherObject;
@@ -26126,7 +26126,7 @@ void hknpCompoundShapeInternals_ShapeCast_0_initialize_hknpDynamicCompoundShapeI
 
 // @f4 0x14153d3b0
 namespace ns_hkcdDynamicTree_Tree_initializeRootContext {
-struct __declspec(align(16)) Entry
+struct __declspec(align(16)) Codec32
 {
     __m128 first;       // 0x00
     __m128 second;      // 0x10
@@ -26136,13 +26136,13 @@ struct Cursor
 {
     __m128 first;               // 0x00
     __m128 second;              // 0x10
-    Entry* entry;     // 0x20
+    Codec32* entry;     // 0x20
     uint16_t index;             // 0x28
 };
 
 struct Array
 {
-    Entry* entries;   // 0x00
+    Codec32* entries;   // 0x00
     char pad[0x18];
     uint16_t current;           // 0x20
 
@@ -26152,7 +26152,7 @@ struct Array
 void Array::hkcdDynamicTree_Tree_initializeRootContext(Cursor* out) const
 {
     out->index = current;
-    Entry* entry = out->entry = &entries[current];
+    Codec32* entry = out->entry = &entries[current];
     out->second = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(entry->second), 4), 4));
     out->first = entry->first;
 }
@@ -26160,7 +26160,7 @@ void Array::hkcdDynamicTree_Tree_initializeRootContext(Cursor* out) const
 
 // @f4 0x14153d3f0
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_internalIndex {
-struct Entry
+struct Codec32
 {
     char pad[0x1e];
     uint16_t value;     // 0x1e
@@ -26168,7 +26168,7 @@ struct Entry
 
 struct Table
 {
-    Entry* entries;   // 0x00
+    Codec32* entries;   // 0x00
 
     int hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_internalIndex(uint16_t index, uint16_t expected);
 };
@@ -27763,7 +27763,7 @@ namespace hkcdDynamicTree
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals {
 // hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals: calls virtual function 2 of the object held at +0x48.
 // src: reasoned (name unknown)
-class Inner {
+class hknpCollisionQueryCollector {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -27780,7 +27780,7 @@ struct Object {
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    Inner* inner;  // 48
+    hknpCollisionQueryCollector* inner;  // 48
 
     void hknpCompoundShapeInternals_ScaleAndTransformCollector_reset_hknpDynamicCompoundShapeInternals();
 };
@@ -27834,7 +27834,7 @@ void SetIndexedWord(unsigned short* values, int index, unsigned short value)
 namespace ns_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_setContextFromSlot {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct Node
+struct Codec32
 {
     __m128 unknown000;
     __m128 unknown010;
@@ -27844,13 +27844,13 @@ struct NodeContext
 {
     __m128 unknown000;
     __m128 unknown010;
-    const Node* node;
+    const Codec32* node;
     uint16_t slot;
 };
 
 struct Tree
 {
-    const Node* nodes;
+    const Codec32* nodes;
 };
 
 void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_setContextFromSlot(const Tree* tree, const uint16_t& slot, NodeContext& context, bool)
@@ -27864,15 +27864,15 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_setContextFromSlot(co
 
 // @f4 0x141541ba0
 namespace ns_hknpShapeInstance_setLeafIndex {
-struct Object;
+struct hknpShapeInstance;
 
-struct Object
+struct hknpShapeInstance
 {
 	char pad00[0x3c];
 	unsigned int u3c;
 };
 
-void hknpShapeInstance_setLeafIndex(Object* apThis, unsigned int auiArg1)
+void hknpShapeInstance_setLeafIndex(hknpShapeInstance* apThis, unsigned int auiArg1)
 {
 	apThis->u3c = (unsigned int)auiArg1 | 0x3f000000;
 }

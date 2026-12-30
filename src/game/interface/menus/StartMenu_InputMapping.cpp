@@ -16,27 +16,27 @@
 namespace ns_StartMenuBase_SendInputMappings {
 // StartMenuBase_SendInputMappings: passes the call on to the object held at +0x40.
 // src: reasoned (name unknown)
-struct Inner {
+struct Movie {
     uint64_t unk00;  // 00
 
     void nsStartMenu_InputMapping_DoSendInputMappings();
 };
 
-struct Object {
+struct StartMenuBase {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t MenuObj_pObjectInterface;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    Inner* inner;  // 40
+    uint64_t MenuObj_mValue;  // 30
+    uint64_t MenuObj_DataAux;  // 38
+    Movie* inner;  // 40
 
     void StartMenuBase_SendInputMappings();
 };
 
-void Object::StartMenuBase_SendInputMappings()
+void StartMenuBase::StartMenuBase_SendInputMappings()
 {
     inner->nsStartMenu_InputMapping_DoSendInputMappings();
 }
@@ -283,7 +283,7 @@ struct Entry
     uint8_t pad0e[10];
 };
 
-struct Group
+struct InputContext
 {
     Entry* data;      // 0x00
     uint32_t capacity;          // 0x08
@@ -295,25 +295,25 @@ struct Group
     Entry* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Request
+struct InputMappingCollector
 {
     char pad00[8];
-    int index;                  // 0x08
+    int eDevice;                  // 0x08
 };
 
-void nsStartMenu_InputMapping_InputMappingCollector_operator_call(Request* request, Entry* entry, uint32_t value, uint8_t flag);
+void nsStartMenu_InputMapping_InputMappingCollector_operator_call(InputMappingCollector* request, Entry* entry, uint32_t value, uint8_t flag);
 
-struct Table
+struct ControlMap
 {
     char pad00[8];
-    Group* groups;    // 0x08
+    InputContext* groups;    // 0x08
 
-    void ControlMap_ForEachRemappableEntry(Request* request);
+    void ControlMap_ForEachRemappableEntry(InputMappingCollector* request);
 };
 
-void Table::ControlMap_ForEachRemappableEntry(Request* request)
+void ControlMap::ControlMap_ForEachRemappableEntry(InputMappingCollector* request)
 {
-    Group& group = groups[request->index];
+    InputContext& group = groups[request->eDevice];
     Entry* it = group.begin();
     Entry* last = group.end();
     for (; it != last; ++it)
@@ -414,14 +414,14 @@ void* __fastcall BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValueP
 void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-struct FixedStr {
-    const char* data;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
+struct BSFixedString {
+    const char* pData;
+    __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
 };
 struct ScatterEntry {
-    FixedStr key;
+    BSFixedString key;
     ScatterEntry* next;
-    __forceinline ScatterEntry(const FixedStr& k, ScatterEntry* n) : key(k), next(n) {}
+    __forceinline ScatterEntry(const BSFixedString& k, ScatterEntry* n) : key(k), next(n) {}
 };
 
 struct ScatterTable {
@@ -432,10 +432,10 @@ struct ScatterTable {
     ScatterEntry* sentinel;
 
     // src: PC_PDB_2019 0x140bbffc0
-    int SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const FixedStr& key, const FixedStr& val, void* functor);
+    int SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const BSFixedString& val, void* functor);
 };
 
-int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const FixedStr& key, const FixedStr& val, void* functor) {
+int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const BSFixedString& val, void* functor) {
     (void)val;
     (void)functor;
     int result = 0;
@@ -447,10 +447,10 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
             result = 1;
         } else {
             ScatterEntry* cur = slot;
-            const char* k = key.data;
+            const char* k = key.pData;
             bool found = false;
             do {
-                if (cur->key.data == k) {
+                if (cur->key.pData == k) {
                     found = true;
                     break;
                 }
@@ -462,7 +462,7 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                 ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(this, entries));
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.data), 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.pData), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
                         new (spare) ScatterEntry(key, slot->next);
@@ -548,30 +548,30 @@ OptionalByte* OptionalByte::ControlsRemappedEvent_ctor(unsigned char a_value)
 
 // @f4 0x140bc02b0
 namespace ns_nsStartMenu_InputMapping_InputMappingCollector_ctor {
-struct Object;
+struct InputMappingCollector;
 
-struct Object
+struct InputMappingCollector
 {
-	unsigned __int64 u0;
-	unsigned int u8;
+	unsigned __int64 rMovie;
+	unsigned int eDevice;
 	char pad0c[0x4];
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 rEntryList;
+	unsigned char bUsePCKey;
 };
 
-Object* nsStartMenu_InputMapping_InputMappingCollector_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(InputMappingCollector* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
 {
-	apThis->u0 = auiArg1;
-	apThis->u8 = (unsigned int)auiArg2;
-	apThis->u18 = (unsigned char)((unsigned char)auiArg4);
-	apThis->u10 = auiArg3;
+	apThis->rMovie = auiArg1;
+	apThis->eDevice = (unsigned int)auiArg2;
+	apThis->bUsePCKey = (unsigned char)((unsigned char)auiArg4);
+	apThis->rEntryList = auiArg3;
 	return apThis;
 }
 }   // namespace ns_nsStartMenu_InputMapping_InputMappingCollector_ctor
 
 // @f4 0x140bc02d0
 namespace ns_nsStartMenu_InputMapping_RemapHandler_ctor {
-struct Object
+struct RemapHandler
 {
 	void** pVtable;
 	volatile unsigned int u8;
@@ -586,7 +586,7 @@ struct Object
 };
 extern void* nsStartMenu_InputMapping_RemapHandler_vftable[];
 
-Object* nsStartMenu_InputMapping_RemapHandler_ctor(Object* apThis)
+RemapHandler* nsStartMenu_InputMapping_RemapHandler_ctor(RemapHandler* apThis)
 {
 	apThis->u8 = 0xffffffff;
 	apThis->pVtable = nsStartMenu_InputMapping_RemapHandler_vftable;
@@ -627,18 +627,18 @@ void BSTArrayIterator_ControlMap_UserEventMapping_dtor()
 // @f4 0x140bc0340
 namespace ns_ControlsRemappedEvent_dtor {
 // An object with a flag at +0x1.  src: reasoned name
-struct Object {
+struct ControlsRemappedEvent {
     char unknown000[0x1];
-    bool flag;
+    bool OptionalValue_hasValue;
 
     void ControlsRemappedEvent_dtor();
 };
 
 // Clears the flag if it is set.
-void Object::ControlsRemappedEvent_dtor()
+void ControlsRemappedEvent::ControlsRemappedEvent_dtor()
 {
-    if (flag)
-        flag = false;
+    if (OptionalValue_hasValue)
+        OptionalValue_hasValue = false;
 }
 }   // namespace ns_ControlsRemappedEvent_dtor
 

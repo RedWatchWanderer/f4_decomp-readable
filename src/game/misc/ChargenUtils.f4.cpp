@@ -365,13 +365,13 @@ public:
 };
 }
 // What a race offers for the faces of one sex.
-struct RaceFaceData
+struct FaceRelatedData
 {
-    void* pModel;
-    const BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>* pComplexionsA;
-    void* pTexture;
-    const BSTArray<TESNPC*, BSTArrayHeapAllocator>* pPresetsA;
-    const BSTArray<BGSColorForm*, BSTArrayHeapAllocator>* pHairColorsA;
+    void* pTintingTemplate;
+    const BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>* pFaceDetailsTextureSetsA;
+    void* pDefaultFaceDetailsTextureSet;
+    const BSTArray<TESNPC*, BSTArrayHeapAllocator>* pPresetNPCsA;
+    const BSTArray<BGSColorForm*, BSTArrayHeapAllocator>* pAvailableHairColorsA;
     void* unknown028[2];
     const BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>* pFacialBoneRegionsA;
     const BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>* pMorphGroupsA;
@@ -439,9 +439,9 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;
     BGSCharacterMorph::FacialBoneRegion* GetFacialBoneRegion(unsigned aiID) const;
-    const BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>* GetComplexions(SEX aeSex) const { return pFaceData[aeSex] ? pFaceData[aeSex]->pComplexionsA : nullptr; }
-    const BSTArray<TESNPC*, BSTArrayHeapAllocator>* GetPresets(SEX aeSex) const { return pFaceData[aeSex] ? pFaceData[aeSex]->pPresetsA : nullptr; }
-    const BSTArray<BGSColorForm*, BSTArrayHeapAllocator>* GetHairColors(SEX aeSex) const { return pFaceData[aeSex] ? pFaceData[aeSex]->pHairColorsA : nullptr; }
+    const BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>* GetComplexions(SEX aeSex) const { return pFaceData[aeSex] ? pFaceData[aeSex]->pFaceDetailsTextureSetsA : nullptr; }
+    const BSTArray<TESNPC*, BSTArrayHeapAllocator>* GetPresets(SEX aeSex) const { return pFaceData[aeSex] ? pFaceData[aeSex]->pPresetNPCsA : nullptr; }
+    const BSTArray<BGSColorForm*, BSTArrayHeapAllocator>* GetHairColors(SEX aeSex) const { return pFaceData[aeSex] ? pFaceData[aeSex]->pAvailableHairColorsA : nullptr; }
     template <class F> void ForEachFacialBoneRegion(SEX aeSex, F& aFunction) const
     {
         if (pFaceData[aeSex] && pFaceData[aeSex]->pFacialBoneRegionsA)
@@ -453,7 +453,7 @@ public:
             pFaceData[aeSex]->pMorphGroupsA->ForEach(aFunction);
     }
     unsigned char unknown008[0x690];
-    RaceFaceData* pFaceData[2];
+    FaceRelatedData* pFaceData[2];
 };
 class TESNPC
 {
@@ -1245,18 +1245,18 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 
 // @f4 0x140cb5620
 namespace ns_BSTScatterTableKernel_SetAt_BGSChargenUtils_AxisRemappingData_NoOpPreviousValueFunctor {
-struct AxisRemap {
+struct AxisRemappingData {
     uint32_t a, b, c, d, e, f;
 };
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const AxisRemap* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BGSChargenUtils(ScatterEntry* dst, ScatterEntry* next, const uint32_t* key, const AxisRemappingData* value);
 
 struct ScatterEntry {
     uint32_t key;
-    AxisRemap value;
+    AxisRemappingData value;
     ScatterEntry* next;
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint32_t& newKey, const AxisRemap& newValue)
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const uint32_t& newKey, const AxisRemappingData& newValue)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -1270,11 +1270,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const AxisRemap* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const AxisRemappingData* value);
 };
 
 // src: PC_PDB_2019 0x140cb5620
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const AxisRemap* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const AxisRemappingData* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];

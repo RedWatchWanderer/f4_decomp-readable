@@ -214,16 +214,16 @@ typedef unsigned long DWORD;
 typedef void* HANDLE;
 #define INVALID_HANDLE_VALUE ((HANDLE)(hkInt64)-1)
 
-struct FILETIME {
+struct _FILETIME {
     DWORD dwLowDateTime;
     DWORD dwHighDateTime;
 };
 
-struct WIN32_FIND_DATAW {
+struct _WIN32_FIND_DATAW {
     DWORD dwFileAttributes;
-    FILETIME ftCreationTime;
-    FILETIME ftLastAccessTime;
-    FILETIME ftLastWriteTime;
+    _FILETIME ftCreationTime;
+    _FILETIME ftLastAccessTime;
+    _FILETIME ftLastWriteTime;
     DWORD nFileSizeHigh;
     DWORD nFileSizeLow;
     DWORD dwReserved0;
@@ -233,13 +233,13 @@ struct WIN32_FIND_DATAW {
 };
 
 extern "C" {
-    __declspec(dllimport) HANDLE __stdcall FindFirstFileW(const wchar_t* lpFileName, WIN32_FIND_DATAW* lpFindFileData);
-    __declspec(dllimport) int __stdcall FindNextFileW(HANDLE hFindFile, WIN32_FIND_DATAW* lpFindFileData);
+    __declspec(dllimport) HANDLE __stdcall FindFirstFileW(const wchar_t* lpFileName, _WIN32_FIND_DATAW* lpFindFileData);
+    __declspec(dllimport) int __stdcall FindNextFileW(HANDLE hFindFile, _WIN32_FIND_DATAW* lpFindFileData);
     __declspec(dllimport) int __stdcall FindClose(HANDLE hFindFile);
 }
 
 extern "C" void s_convertFileNameToNative(hkStringBuf* s);
-extern "C" void s_entryFromFindData(void* entryOut, void* fs, const char* dir, const WIN32_FIND_DATAW* fd);
+extern "C" void s_entryFromFindData(void* entryOut, void* fs, const char* dir, const _WIN32_FIND_DATAW* fd);
 
 namespace hkUtf8 {
     struct WideFromUtf8 {
@@ -275,7 +275,7 @@ public:
 };
 
 bool hkWin32FileSystemIterator::next(hkFileSystem::Entry& entryOut) {
-    WIN32_FIND_DATAW fd;
+    _WIN32_FIND_DATAW fd;
     if (m_handle == 0) {
         hkStringBuf pattern(m_dir);
         pattern.pathAppend((m_wildcard.cString() ? hkStringPtr(m_wildcard) : hkStringPtr("*")).cString(), 0, 0);

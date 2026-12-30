@@ -276,28 +276,28 @@ public:
     uint8_t  sound[0x10];        // +0x78
 };
 
-class NoteModel
+class TESModel
 {
 public:
     virtual void Unk00();
     uint64_t unk08[5];
 };
 
-class NoteFullName
+class TESFullName
 {
 public:
     virtual void Unk00();
-    uint64_t name;
+    uint64_t strFullName;
 };
 
-class NoteIcon
+class TESTexture
 {
 public:
     virtual void Unk00();
-    uint64_t path;
+    uint64_t TextureName;
 };
 
-class BGSNote : public NoteFormBase, public NoteWeightForm, public NoteModel, public NoteFullName, public NoteIcon
+class BGSNote : public NoteFormBase, public NoteWeightForm, public TESModel, public TESFullName, public TESTexture
 {
 public:
     virtual bool Load(TESFile* apFile);
@@ -327,9 +327,9 @@ void    TESForm_LoadSoundTagComponent(BGSNote* form, TESFile* file);
 void    TESForm_LoadData(BGSNote* form, TESFile* file, void* a, void* b);
 void    BGSNote_SetNoteType(BGSNote* form, uint8_t type);
 void    TESValueForm_SetFormValue(void* sound, uint32_t value);
-void    TESModel_LoadModelChunk(NoteModel* model, TESFile* file);
-void    TESFullName_LoadFullNameChunk(NoteFullName* fullName, TESFile* file);
-void    TESTexture_LoadTextureChunk(NoteIcon* icon, TESFile* file);
+void    TESModel_LoadModelChunk(TESModel* model, TESFile* file);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
+void    TESTexture_LoadTextureChunk(TESTexture* icon, TESFile* file);
 
 // src: PC_PDB_2019 0x14056e560
 bool BGSNote::Load(TESFile* apFile)

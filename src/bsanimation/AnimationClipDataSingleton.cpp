@@ -285,15 +285,15 @@ void AnimationClipDataSingleton_ReadSubgraphAndOffsetData(void* a, void* b, void
 namespace ns_AnimationClipDataSingleton_AddBoundAnimationDataHelper {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct TrackedObject {
+struct BoundAnimationData {
     uint8_t unk00[0x28];
     uint64_t key;
     uint8_t unk30[5];
-    bool registered;
+    bool bBindingsAddedToSingleton;
 };
 
 struct ObjectHandle {
-    TrackedObject* object;
+    BoundAnimationData* object;
 };
 
 struct ObjectEntry {
@@ -303,31 +303,31 @@ struct ObjectEntry {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
-void AnimationClipDataSingleton_AddAnimationOffsetData(void* registry, const uint64_t* key, TrackedObject* object);
+void AnimationClipDataSingleton_AddAnimationOffsetData(void* registry, const uint64_t* key, BoundAnimationData* object);
 void BSTSmartPointer_operator_assign_AnimationClipDataSingleton_2(ObjectHandle* handle, void* value);
 
-struct ObjectTracker {
+struct AnimationClipDataSingleton {
     bool AnimationClipDataSingleton_AddBoundAnimationDataHelper(ObjectHandle* handle);
 
     uint8_t unk00[0x54];
-    uint32_t capacity;
+    uint32_t mAnimationOffsetData_uiSize;
     uint64_t unk58;
-    ObjectEntry* sentinel;
+    ObjectEntry* mAnimationOffsetData_pTerminator;
     uint64_t unk68;
-    ObjectEntry* entries;
+    ObjectEntry* mAnimationOffsetData_pTable;
 };
 
 // Hands an already tracked object's value to the handle (false); otherwise registers the object once (true).
-bool ObjectTracker::AnimationClipDataSingleton_AddBoundAnimationDataHelper(ObjectHandle* handle) {
-    TrackedObject* object = handle->object;
+bool AnimationClipDataSingleton::AnimationClipDataSingleton_AddBoundAnimationDataHelper(ObjectHandle* handle) {
+    BoundAnimationData* object = handle->object;
     if (!object) {
         return false;
     }
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, object->key, 0);
     ObjectEntry* found = 0;
-    if (entries) {
-        ObjectEntry* entry = &entries[hash & (capacity - 1)];
+    if (mAnimationOffsetData_pTable) {
+        ObjectEntry* entry = &mAnimationOffsetData_pTable[hash & (mAnimationOffsetData_uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == object->key) {
@@ -335,7 +335,7 @@ bool ObjectTracker::AnimationClipDataSingleton_AddBoundAnimationDataHelper(Objec
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != mAnimationOffsetData_pTerminator);
         }
     }
     void* value = 0;
@@ -347,15 +347,15 @@ bool ObjectTracker::AnimationClipDataSingleton_AddBoundAnimationDataHelper(Objec
         BSTSmartPointer_operator_assign_AnimationClipDataSingleton_2(handle, value);
         return false;
     }
-    TrackedObject* current = handle->object;
+    BoundAnimationData* current = handle->object;
     if (!current) {
         return false;
     }
-    if (!current->registered) {
+    if (!current->bBindingsAddedToSingleton) {
         if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton) {
             AnimationClipDataSingleton_AddAnimationOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &current->key, current);
         }
-        current->registered = true;
+        current->bBindingsAddedToSingleton = true;
     }
     return true;
 }
@@ -706,16 +706,16 @@ bool ClipGeneratorData::GetClipGeneratorEvent(const BSFixedString& arEventNameC,
 // @f4 0x141610550
 namespace ns_BoundAnimationData_dtor {
 // The object being destroyed.
-struct Self
+struct BoundAnimationData
 {
     unsigned char pad08[8];
-    void* field08;            // 0x08
+    void* Translation_InterpolatorDataA;            // 0x08
     unsigned char pad10[8];
-    void* field18;            // 0x18
+    void* Rotation_InterpolatorDataA;            // 0x18
     unsigned char pad20[8];
-    void* field28;            // 0x28
+    void* AnimationFilepath;            // 0x28
     unsigned char pad30[5];
-    uint8_t field35;          // 0x35
+    uint8_t bBindingsAddedToSingleton;          // 0x35
 };
 
 extern "C" void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
@@ -727,19 +727,19 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern "C" void BSFixedString_dtor(void* string);
 
 // Releases the object's strings and tagged allocations.
-extern "C" void BoundAnimationData_dtor(Self* self)
+extern "C" void BoundAnimationData_dtor(BoundAnimationData* self)
 {
-    if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton != 0 && self->field35 != 0)
-        AnimationClipDataSingleton_RemoveAnimationOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &self->field28, self);
+    if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton != 0 && self->bBindingsAddedToSingleton != 0)
+        AnimationClipDataSingleton_RemoveAnimationOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &self->AnimationFilepath, self);
 
-    BSFixedString_dtor(&self->field28);
+    BSFixedString_dtor(&self->AnimationFilepath);
 
-    void* first = (void*)((uintptr_t)self->field18 & ~(uintptr_t)1);
+    void* first = (void*)((uintptr_t)self->Rotation_InterpolatorDataA & ~(uintptr_t)1);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(first, false);
 
-    void* second = (void*)((uintptr_t)self->field08 & ~(uintptr_t)1);
+    void* second = (void*)((uintptr_t)self->Translation_InterpolatorDataA & ~(uintptr_t)1);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(second, false);
@@ -2078,9 +2078,9 @@ void ArrayQuickSortRecursive_BSFixedString_FirstObjectSortingFunctor(SortArray* 
 
 // @f4 0x141612f60
 namespace ns_BSLinearInterpolate {
-struct Point3 {
+struct NiPoint3 {
     float x, y, z;
-    Point3 &operator=(const Point3 &p) {
+    NiPoint3 &operator=(const NiPoint3 &p) {
         x = p.x;
         y = p.y;
         z = p.z;
@@ -2091,41 +2091,41 @@ struct Point3 {
         y *= n;
         z *= n;
     }
-    Point3 operator*(float n) const {
-        Point3 result = {x * n, y * n, z * n};
+    NiPoint3 operator*(float n) const {
+        NiPoint3 result = {x * n, y * n, z * n};
         return result;
     }
-    void add(const Point3 &p) {
+    void add(const NiPoint3 &p) {
         x += p.x;
         y += p.y;
         z += p.z;
     }
 };
 extern float BSUtilities_ConvertHalfToFloat(unsigned short value);
-extern const Point3 NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 struct PointTrack {
     uintptr_t taggedPoints;
     unsigned count;
     bool startsAtZero() const { return (taggedPoints & 1) != 0; }
     bool valid() const { return count > static_cast<unsigned>(!startsAtZero()); }
-    const Point3 *points() const {
-        return reinterpret_cast<const Point3 *>(taggedPoints & ~uintptr_t(1));
+    const NiPoint3 *points() const {
+        return reinterpret_cast<const NiPoint3 *>(taggedPoints & ~uintptr_t(1));
     }
     const unsigned short *times() const {
         return reinterpret_cast<const unsigned short *>(points() + count);
     }
     float lastTime() const { return count ? BSUtilities_ConvertHalfToFloat(times()[count - 1]) : 0.0f; }
     float timeAt(unsigned i) const { return count ? BSUtilities_ConvertHalfToFloat(times()[i]) : 0.0f; }
-    const Point3 &point(unsigned i) const { return valid() ? points()[i] : NiPoint3_ZERO; }
+    const NiPoint3 &point(unsigned i) const { return valid() ? points()[i] : NiPoint3_ZERO; }
 };
 struct PointInterpolator {
-    void operator()(Point3 &result, const Point3 &left, const Point3 &right, float t) const {
+    void operator()(NiPoint3 &result, const NiPoint3 &left, const NiPoint3 &right, float t) const {
         result = left;
         result.scale(1.0f - t);
         result.add(right * t);
     }
 };
-void BSLinearInterpolate(const PointTrack *track, float time, Point3 &out,
+void BSLinearInterpolate(const PointTrack *track, float time, NiPoint3 &out,
                    const PointInterpolator &interpolate) {
     if (!track->valid())
         return;
@@ -2153,7 +2153,7 @@ void BSLinearInterpolate(const PointTrack *track, float time, Point3 &out,
             float interval = end - start;
             if (interval > FLT_EPSILON)
                 fraction = (time - start) / interval;
-            const Point3 *points = track->points();
+            const NiPoint3 *points = track->points();
             interpolate(out, index == 0 ? NiPoint3_ZERO : points[index - 1], points[index],
                         fraction);
         }
@@ -3167,23 +3167,23 @@ namespace ns_BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer {
 // src: PDB 1.10.155
 
 // BSFixedString holds a reference-counted string pointer. // src: PDB 1.10.155
-struct KillTableFixedString
+struct BSFixedString
 {
-    const char *data;
+    const char *pData;
 };
 
 // ClipGeneratorData begins with its BoundAnimationName. // src: PDB 1.10.155
-struct KillTableFixedStringValue
+struct ClipGeneratorData
 {
-    KillTableFixedString BoundAnimationName;
+    BSFixedString BoundAnimationName;
 };
 
 // BSTScatterTableEntry<BSFixedString, ClipGeneratorData const *, BSTScatterTableDefaultKVStorage>
 // src: PDB 1.10.155
 struct KillTableEntry
 {
-    KillTableFixedString Key;              // +0
-    const KillTableFixedStringValue *Value; // +8
+    BSFixedString Key;              // +0
+    const ClipGeneratorData *Value; // +8
     KillTableEntry *pNext;                 // +0x10
 };
 
@@ -3202,7 +3202,7 @@ struct KillTableScatterTable
 extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager::Instance storage // src: PDB 1.10.155
 extern unsigned MemoryManager_Instance_uiinitFence;        // MemoryManager init fence // src: PDB 1.10.155
 
-void __fastcall BSFixedString_dtor(const KillTableFixedString *str); // BSFixedString::~BSFixedString // src: PDB 1.10.155
+void __fastcall BSFixedString_dtor(const BSFixedString *str); // BSFixedString::~BSFixedString // src: PDB 1.10.155
 void __fastcall MemoryManager_UpdateInitState(unsigned char *buffer, unsigned *fence); // MemoryManager::UpdateInitState // src: PDB 1.10.155
 void __fastcall MemoryManager_Deallocate(unsigned char *buffer, const void *ptr, bool b); // MemoryManager::Deallocate // src: PDB 1.10.155
 
@@ -3217,7 +3217,7 @@ void __fastcall BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer(Kill
             --i;
             if (pTable->pNext != nullptr)
             {
-                const KillTableFixedStringValue *Value = pTable->Value;
+                const ClipGeneratorData *Value = pTable->Value;
                 if (Value != nullptr)
                 {
                     BSFixedString_dtor(&Value->BoundAnimationName);
@@ -3251,7 +3251,7 @@ void __fastcall BSTScatterTableBase_KillTable_ClipGeneratorData_BSContainer(Kill
 
 // @f4 0x141614360
 namespace ns_NiBinaryStreamLoad_int {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -3259,18 +3259,18 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_int(Object* object, uint64_t value, uint32_t count)
+void NiBinaryStreamLoad_int(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->total += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_int
 
 // @f4 0x141614380
 namespace ns_NiBinaryStreamLoad_bool {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -3278,18 +3278,18 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_bool(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_bool(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, auiCount);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, auiCount);
 }
 }   // namespace ns_NiBinaryStreamLoad_bool
 
 // @f4 0x1416143a0
 namespace ns_NiStreamLoadBinary_int_NiBinaryStream {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -3298,12 +3298,12 @@ struct Stream
 	virtual void F4();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiStreamLoadBinary_int_NiBinaryStream(Stream* apThis, void* apValue)
+void NiStreamLoadBinary_int_NiBinaryStream(NiBinaryStream* apThis, void* apValue)
 {
-	apThis->iPos += apThis->Read(apValue, 4);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Read(apValue, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_int_NiBinaryStream
 
@@ -5680,16 +5680,16 @@ void BSTSmartPointer_BoundAnimationData_BSTSmartPointerIntrusiveRefCount_dtor(Re
 
 // @f4 0x141616dd0
 namespace ns_LoadedGraphData_dtor {
-struct Object;
+struct LoadedGraphData;
 struct Object2;
 struct Object3;
 
-struct Object
+struct LoadedGraphData
 {
     uint8_t pad0[0x8];
     Object2* m8;
     uint8_t pad10[0x18];
-    Object3* m28;
+    Object3* mClipGenerators_pTable;
 };
 
 struct Object2
@@ -5722,9 +5722,9 @@ static inline void FreeMemory(void* ptr)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void LoadedGraphData_dtor(Object* object)
+void LoadedGraphData_dtor(LoadedGraphData* object)
 {
-    Object3* entries = object->m28;
+    Object3* entries = object->mClipGenerators_pTable;
     Object2* table = (Object2*)((uint8_t*)object + 8);
     if (entries) {
         uint32_t count = table->m4;
@@ -5789,12 +5789,12 @@ struct Registration
     void* owner;
 };
 
-struct RegisteredResources
+struct SubgraphClipData
 {
     FixedString name;
     void* owner;
     Registration registration;
-    ResourceList resources;
+    ResourceList spBoundAnimHolderA;
     ListState resourceState;
 };
 
@@ -5805,11 +5805,11 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTScatterTableHeapAllocato
 void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(Registration* registration, void (*callback)(), bool remove);
 void BSFixedString_dtor(FixedString* name);
 
-void SubgraphClipData_dtor(RegisteredResources* entry)
+void SubgraphClipData_dtor(SubgraphClipData* entry)
 {
-    BSTArray_Clear_BoundAnimationData(&entry->resources, true);
+    BSTArray_Clear_BoundAnimationData(&entry->spBoundAnimHolderA, true);
     BSTArrayBase_dtor(&entry->resourceState);
-    BSTArrayHeapAllocator_dtor(&entry->resources);
+    BSTArrayHeapAllocator_dtor(&entry->spBoundAnimHolderA);
     BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(&entry->registration, BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTScatterTableHeapAllocator, true);
     BSFixedString_dtor(&entry->name);
 }
@@ -6557,20 +6557,20 @@ extern char MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(volatile long* value);
 
-struct RefCounted {
-    long refCount;
+struct BoundAnimationData {
+    long uiRefCount;
 };
 
 struct ManagedPointer {
-    RefCounted* object;
+    BoundAnimationData* object;
 
     ManagedPointer* BSTSmartPointer_scalar_deleting_dtor_BoundAnimationData(unsigned int flags);
 };
 
 ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_BoundAnimationData(unsigned int flags) {
-    RefCounted* object = this->object;
+    BoundAnimationData* object = this->object;
     if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
+        if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             BoundAnimationData_dtor(object);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6647,15 +6647,15 @@ struct HeapPool
 extern HeapPool MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-struct PooledObject
+struct AnimBoundDataTemp
 {
 	void AnimBoundDataTemp_dtor();
-	PooledObject* AnimBoundDataTemp_scalar_deleting_dtor(uint32_t a_flags);
+	AnimBoundDataTemp* AnimBoundDataTemp_scalar_deleting_dtor(uint32_t a_flags);
 
-	uint64_t unk00;  // 00
+	uint64_t AnimationName;  // 00
 };
 
-PooledObject* PooledObject::AnimBoundDataTemp_scalar_deleting_dtor(uint32_t a_flags)
+AnimBoundDataTemp* AnimBoundDataTemp::AnimBoundDataTemp_scalar_deleting_dtor(uint32_t a_flags)
 {
 	AnimBoundDataTemp_dtor();
 	if (a_flags & 1) {
@@ -6774,12 +6774,12 @@ void* LoadedGraphData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141617a50
 namespace ns_SubgraphAndOffsetDBData_scalar_deleting_dtor {
-struct Object;
+struct SubgraphAndOffsetDBData;
 
-struct Object
+struct SubgraphAndOffsetDBData
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* IdentifierForData; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -6791,12 +6791,12 @@ void* AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(void*, void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* SubgraphAndOffsetDBData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* SubgraphAndOffsetDBData_scalar_deleting_dtor(SubgraphAndOffsetDBData* apArg1, int apArg2)
 {
     apArg1->m0 = SubgraphAndOffsetDBData_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton != 0 && apArg1->m8 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton != 0 && apArg1->IdentifierForData != 0)
     {
-        AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &apArg1->m8);
+        AnimationClipDataSingleton_RemoveSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &apArg1->IdentifierForData);
     }
     BSAnimationDBData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -6829,9 +6829,9 @@ public:
     const char* data;
 };
 
-struct Holder
+struct SubgraphClipData
 {
-    BSFixedString name;        // 0x00
+    BSFixedString RootBehaviorName;        // 0x00
     char pad08[8];
     char list[0x28];           // 0x10
     char alloc[0x10];          // 0x38
@@ -6846,13 +6846,13 @@ struct Holder
     }
 };
 
-void* Holder::SubgraphClipData_scalar_deleting_dtor(uint32_t flags)
+void* SubgraphClipData::SubgraphClipData_scalar_deleting_dtor(uint32_t flags)
 {
     BSTArray_Clear_BoundAnimationData(alloc, true);
     BSTArrayBase_dtor(base);
     BSTArrayHeapAllocator_dtor(alloc);
     BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(list, BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTScatterTableHeapAllocator, true);
-    name.~BSFixedString();
+    RootBehaviorName.~BSFixedString();
     if (flags & 1)
         operator delete(this);
     return this;
@@ -9252,19 +9252,19 @@ void BSTScatterTableBase_Rehash_BSFixedString_BSTScatterTableHeapAllocator(Scatt
 namespace ns_BSTSmartPointerIntrusiveRefCount_BoundAnimationData_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorag {
+struct BoundAnimationData {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BoundAnimationData_dtor(ReferencedResourceStorag* resource);
+void BoundAnimationData_dtor(BoundAnimationData* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+void ReleaseReferencedResourceStorage(BoundAnimationData* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BoundAnimationData_dtor(resource);

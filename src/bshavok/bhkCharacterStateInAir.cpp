@@ -20,19 +20,19 @@ __m128 hkMath_quadReciprocalSquareRoot_bhkCharacterStateInAir(const Vector4* vec
 }
 
 // @f4 0x141e14e00
-struct Object
+struct bhkCharacterStateInAir
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	unsigned int u10;
+	unsigned int fMaxVelocityDelta;
 };
 extern void* bhkCharacterStateInAir_vftable[];
 
-Object* bhkCharacterStateInAir_ctor(Object* apThis)
+bhkCharacterStateInAir* bhkCharacterStateInAir_ctor(bhkCharacterStateInAir* apThis)
 {
-	apThis->u8 = 0xffff0001;
-	apThis->u10 = 0x44fa0000;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
+	apThis->fMaxVelocityDelta = 0x44fa0000;
 	apThis->pVtable = bhkCharacterStateInAir_vftable;
 	return apThis;
 }

@@ -113,25 +113,25 @@ uint64_t ImageSpaceShaderParam_dtor(uint64_t self)
 
 // @f4 0x14282c2f0
 namespace ns_ImageSpaceShaderParam_ClearConstantGroup {
-struct Object;
+struct ImageSpaceShaderParam;
 
-struct Object
+struct ImageSpaceShaderParam
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned int u38;
+	unsigned __int64 pfVertexConstantGroup;
+	unsigned int iVSize;
 	char pad3c[0x4];
-	unsigned __int64 u40;
-	unsigned int u48;
+	unsigned __int64 pfPixelConstantGroup;
+	unsigned int iPSize;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ImageSpaceShaderParam_ClearConstantGroup(Object* apThis)
+void ImageSpaceShaderParam_ClearConstantGroup(ImageSpaceShaderParam* apThis)
 {
-	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u302 = apThis->pfVertexConstantGroup;
 	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -139,10 +139,10 @@ void ImageSpaceShaderParam_ClearConstantGroup(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
-	apThis->u30 = 0;
-	apThis->u38 = 0;
+	apThis->pfVertexConstantGroup = 0;
+	apThis->iVSize = 0;
 	}
-	unsigned __int64 u402 = apThis->u40;
+	unsigned __int64 u402 = apThis->pfPixelConstantGroup;
 	if (u402)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -150,8 +150,8 @@ void ImageSpaceShaderParam_ClearConstantGroup(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, false);
-	apThis->u40 = 0;
-	apThis->u48 = 0;
+	apThis->pfPixelConstantGroup = 0;
+	apThis->iPSize = 0;
 	}
 }
 }   // namespace ns_ImageSpaceShaderParam_ClearConstantGroup
@@ -202,30 +202,30 @@ void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam_SetPixelCons
 
 // @f4 0x14282c4a0
 namespace ns_ImageSpaceShaderParam_SetPixelConstant_3 {
-struct Object {
+struct ImageSpaceShaderParam {
     char pad00[0x40];
-    uint32_t* data;  // 40
+    uint32_t* pfPixelConstantGroup;  // 40
 };
 
 // Copies size bytes into the data at row index (4 values per row).
-void ImageSpaceShaderParam_SetPixelConstant_3(Object* object, int32_t row, const void* source, int32_t size)
+void ImageSpaceShaderParam_SetPixelConstant_3(ImageSpaceShaderParam* object, int32_t row, const void* source, int32_t size)
 {
-    memcpy(&object->data[row * 4], source, size);
+    memcpy(&object->pfPixelConstantGroup[row * 4], source, size);
 }
 }   // namespace ns_ImageSpaceShaderParam_SetPixelConstant_3
 
 // @f4 0x14282c4d0
 namespace ns_ImageSpaceShaderParam_SetBlurClearMode {
 extern bool BSShaderManager_bSLIMode;
-struct Object {
+struct ImageSpaceShaderParam {
     char pad00[0xc];
-    bool enabled;  // 0C
+    bool bClear;  // 0C
 };
 
 // Copies the global flag at 0x146721acb into the object's flag at +0xc.
-void ImageSpaceShaderParam_SetBlurClearMode(Object* object)
+void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceShaderParam* object)
 {
-    object->enabled = BSShaderManager_bSLIMode != 0;
+    object->bClear = BSShaderManager_bSLIMode != 0;
 }
 }   // namespace ns_ImageSpaceShaderParam_SetBlurClearMode
 

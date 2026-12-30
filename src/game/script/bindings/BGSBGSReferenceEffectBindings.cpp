@@ -161,20 +161,20 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_BGSReferenceEffect(void* apA
 
 // @f4 0x1413b5370
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect {
-union ScriptType
+union TypeInfo
 {
     uint64_t encoding;
     uint32_t tag;
 
-    ScriptType() : encoding(0) { tag = 0; }
+    TypeInfo() : encoding(0) { tag = 0; }
 };
 
-struct ScriptValue
+struct Variable
 {
-    ScriptType type;
+    TypeInfo type;
     uint64_t payload;
 
-    ScriptValue() : type(), payload(0) {}
+    Variable() : type(), payload(0) {}
 };
 
 struct ScriptObject;
@@ -184,17 +184,17 @@ struct ScriptArguments;
 typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId,
     ScriptObject* target, ScriptArguments* arguments);
 
-extern ScriptValue BSScript_Variable_QNoneValue_noneVar;
+extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(const ScriptValue* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 int atexit_atonexit(void (*cleanup)());
-void BSScript_Variable_Assign(ScriptValue* destination, const ScriptValue* source);
-void BSScript_Variable_Cleanup(ScriptValue* value);
+void BSScript_Variable_Assign(Variable* destination, const Variable* source);
+void BSScript_Variable_Cleanup(Variable* value);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(const ScriptValue* receiver, NativeCallback callback,
-    ScriptArguments* arguments, ScriptVm* vm, uint32_t stackId, ScriptValue* result)
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(const Variable* receiver, NativeCallback callback,
+    ScriptArguments* arguments, ScriptVm* vm, uint32_t stackId, Variable* result)
 {
     bool invoked = true;
     ScriptObject* target = BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(receiver, vm);
@@ -213,7 +213,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSReferenceEffect(const Scri
         atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
 
-    ScriptValue temporary;
+    Variable temporary;
     BSScript_Variable_Assign(&temporary, &BSScript_Variable_QNoneValue_noneVar);
     std::swap(result->type.encoding, temporary.type.encoding);
     std::swap(temporary.payload, result->payload);

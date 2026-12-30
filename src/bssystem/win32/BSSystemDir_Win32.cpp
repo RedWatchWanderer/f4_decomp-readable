@@ -13,31 +13,31 @@ extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void* handle, void*
 extern "C" __declspec(dllimport) uint32_t __stdcall GetLastError();
 extern "C" uint32_t BSTranslateFileError_ulong(uint32_t code);
 
-struct Cls {
+struct BSSystemDir {
     uint8_t unk00[0x108];
-    void* unk108;
+    void* Handle_;
     uint8_t unk110[0x140];
-    uint8_t unk250;
-    uint32_t unk254;
+    uint8_t bFirstFile;
+    uint32_t eLastError;
 };
 
-extern "C" uint32_t BSSystemDir_NextEntry(Cls* self, uint8_t* out)
+extern "C" uint32_t BSSystemDir_NextEntry(BSSystemDir* self, uint8_t* out)
 {
-    if (self->unk250 != 0) {
-        self->unk250 = 0;
+    if (self->bFirstFile != 0) {
+        self->bFirstFile = 0;
         *out = 0;
-        return self->unk254;
+        return self->eLastError;
     }
-    void* handle = self->unk108;
+    void* handle = self->Handle_;
     if (handle != reinterpret_cast<void*>(static_cast<intptr_t>(-1))) {
         int r = FindNextFileA(handle, &self->unk110);
         *out = (r == 0);
         uint32_t err = GetLastError();
         if (*out != 0 && err != 0x12) {
-            self->unk254 = BSTranslateFileError_ulong(err);
+            self->eLastError = BSTranslateFileError_ulong(err);
         }
     }
-    return self->unk254;
+    return self->eLastError;
 }
 }   // namespace ns_BSSystemDir_NextEntry
 
@@ -75,23 +75,23 @@ struct PathBuffer
 uint32_t BSTranslateFileError_ulong(uint32_t winError);
 void FilePathUtilities_Join(const char* name, const char* pattern, PathBuffer* out);
 
-struct FindContext
+struct BSSystemDir
 {
     char path[0x104];
     char pad104[4];
-    void* handle;
+    void* Handle_;
     char findData[0x140];
-    uint8_t first;
+    uint8_t bFirstFile;
     char pad251[3];
     volatile uint32_t error;
 
     uint32_t BSSystemDir_DoOpen(const char* name);
 };
 
-uint32_t FindContext::BSSystemDir_DoOpen(const char* name)
+uint32_t BSSystemDir::BSSystemDir_DoOpen(const char* name)
 {
-    handle = (void*)-1;
-    first = 1;
+    Handle_ = (void*)-1;
+    bFirstFile = 1;
     if (!name)
     {
         error = 4;
@@ -103,8 +103,8 @@ uint32_t FindContext::BSSystemDir_DoOpen(const char* name)
     buf.length = 0;
     FilePathUtilities_Join(name, str_empty_4, &buf);
     imp_strcpy_s(path, 0x104, buf.str ? buf.str : str_empty);
-    handle = imp_FindFirstFileA(path, findData);
-    if (handle == (void*)-1)
+    Handle_ = imp_FindFirstFileA(path, findData);
+    if (Handle_ == (void*)-1)
         result = BSTranslateFileError_ulong(imp_GetLastError());
     error = result;
     return result;

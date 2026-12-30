@@ -937,7 +937,7 @@ struct BSFixedString
     void BSFixedStringCS_ctor_2(const BSFixedString& other);
 };
 
-struct NamedEntry
+struct SubtitleInfo
 {
     uint32_t key;
     BSFixedString name;
@@ -945,7 +945,7 @@ struct NamedEntry
     uint32_t unk18;
     uint32_t unk1C;
 
-    NamedEntry(const NamedEntry& other)
+    SubtitleInfo(const SubtitleInfo& other)
         : key(other.key), name(other.name), unk10(other.unk10), unk18(other.unk18), unk1C(other.unk1C)
     {
     }
@@ -953,21 +953,21 @@ struct NamedEntry
 
 struct NamedEntryArray
 {
-    NamedEntry* data;
+    SubtitleInfo* data;
     uint32_t capacity;
     uint32_t unk0C;
     uint32_t size;
 
-    void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t index, uint32_t count, const NamedEntry& value);
+    void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t index, uint32_t count, const SubtitleInfo& value);
 };
 
 // Copy-constructs count entries from value, starting at index.
-void NamedEntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t index, uint32_t count, const NamedEntry& value)
+void NamedEntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t index, uint32_t count, const SubtitleInfo& value)
 {
-    NamedEntry* entry = data + index;
+    SubtitleInfo* entry = data + index;
     for (uint32_t i = 0; i < count; ++i)
     {
-        new (entry) NamedEntry(value);
+        new (entry) SubtitleInfo(value);
         ++entry;
     }
 }

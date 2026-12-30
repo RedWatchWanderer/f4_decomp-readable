@@ -99,16 +99,16 @@ float CombatAIFormulas_CalcModifiedOffensiveMult();
 float LerpByFactor(float a, float b, float factor);
 float BSRandom_Float(float a, float b);
 
-struct AnimData {
+struct MagicItem {
     void* vtable;
 };
 
 struct VTable {
     void* unk00[0x3c0 / 8];
-    float (*getFloat)(AnimData* obj);
+    float (*getFloat)(MagicItem* obj);
 };
 
-float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float unused, AnimData* anim)
+float CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(float unused, MagicItem* anim)
 {
     float start = CombatAIFormulas_CalcModifiedOffensiveMult();
     float blended = LerpByFactor(start, fCombatCastConcentrationOffensiveMagicWaitTimeMax_uValue_str, fCombatCastConcentrationOffensiveMagicWaitTimeMin_uValue_str);

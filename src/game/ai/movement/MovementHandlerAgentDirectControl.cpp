@@ -39,8 +39,8 @@ struct Position {
     void Set(const float& a, const float& b, const float& c) { x = a; y = b; z = c; }
 };
 
-struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock {
-    BSSpinLock_BSReadWriteLock_ctor() throw();
+struct BSReadWriteLock : BSSpinLock {
+    BSReadWriteLock() throw();
 };
 
 #pragma pack(push, 4)
@@ -65,7 +65,7 @@ private:
     uint32_t firstTag;                  // 0x2c
     Position second;                    // 0x30
     ZeroBlock zeros;          // 0x3c
-    BSSpinLock_BSReadWriteLock_ctor lock;                    // 0x50
+    BSReadWriteLock lock;                    // 0x50
     Position third;                     // 0x58
     uint32_t thirdTag;                  // 0x64
     Position fourth;                    // 0x68
@@ -109,30 +109,30 @@ void MovementHandlerAgentDirectControl_UnregisterWithController(Obj* self) { if 
 
 // @f4 0x140f37d30
 namespace ns_MovementHandlerAgentDirectControl_Init {
-struct Object;
-class Type1_10;
+struct MovementHandlerAgentDirectControl;
+class IMovementState;
 
-struct Member20_Object
+struct StateData
 {
 	char data[0xc];
 };
 
-struct Member30_Object
+struct NiPoint3
 {
 	char data[0x8];
 };
 
-struct Object
+struct MovementHandlerAgentDirectControl
 {
 	char pad00[0x10];
-	Type1_10* p10;
+	IMovementState* pMovementState;
 	char pad18[0x8];
-	Member20_Object k20;
-	float f2c;
-	Member30_Object k30;
+	StateData State;
+	float State_fMovementSpeedMult;
+	NiPoint3 State_MovementRotationSpeedMult;
 };
 
-class Type1_10
+class IMovementState
 {
 
 public:
@@ -148,16 +148,16 @@ public:
 	virtual void V9(void*);
 };
 
-float IMovementState_NormalizeSpeed(Type1_10*, float);
+float IMovementState_NormalizeSpeed(IMovementState*, float);
 
-void MovementHandlerAgentDirectControl_Init(Object* apThis)
+void MovementHandlerAgentDirectControl_Init(MovementHandlerAgentDirectControl* apThis)
 {
-	apThis->p10->V9(&apThis->k20);
-	float r1 = apThis->p10->V5();
-	float normalizeSpeed = IMovementState_NormalizeSpeed(apThis->p10, r1);
-	Type1_10* p102 = apThis->p10;
-	apThis->f2c = normalizeSpeed;
-	p102->V8(&apThis->k30);
+	apThis->pMovementState->V9(&apThis->State);
+	float r1 = apThis->pMovementState->V5();
+	float normalizeSpeed = IMovementState_NormalizeSpeed(apThis->pMovementState, r1);
+	IMovementState* p102 = apThis->pMovementState;
+	apThis->State_fMovementSpeedMult = normalizeSpeed;
+	p102->V8(&apThis->State_MovementRotationSpeedMult);
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_Init
 
@@ -247,44 +247,44 @@ struct BSAutoReadLock
     }
 };
 
-struct LockedData
+struct NiPoint3
 {
     uint64_t unk00;
 };
 
-struct LockedOwner
+struct MovementHandlerAgentDirectControl
 {
     uint8_t unk00[0x20];
-    LockedData data;
+    NiPoint3 State;
     uint8_t unk28[0x28];
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
 
-    LockedData* MovementHandlerAgentDirectControl_GetMovementDirectionEuler();
+    NiPoint3* MovementHandlerAgentDirectControl_GetMovementDirectionEuler();
 };
 
-LockedData* LockedOwner::MovementHandlerAgentDirectControl_GetMovementDirectionEuler()
+NiPoint3* MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_GetMovementDirectionEuler()
 {
-    BSAutoReadLock locker(&lock);
-    return &data;
+    BSAutoReadLock locker(&Lock);
+    return &State;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_GetMovementDirectionEuler
 
 // @f4 0x140f380e0
 namespace ns_MovementHandlerAgentDirectControl_GetMovementSpeed {
-struct SpinLock
+struct BSReadWriteLock
 {
-    uint32_t ownerThread;
-    uint32_t depth;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
-void BSReadWriteLock_LockForRead(SpinLock* lock);
-void BSReadWriteLock_UnlockRead(SpinLock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 
 struct LockedScope
 {
-    SpinLock* lock;
+    BSReadWriteLock* lock;
 
-    void Enter(SpinLock* target)
+    void Enter(BSReadWriteLock* target)
     {
         lock = target;
         BSReadWriteLock_LockForRead(target);
@@ -297,19 +297,19 @@ struct LockedScope
     }
 };
 
-struct State
+struct MovementHandlerAgentDirectControl
 {
     uint8_t inheritedState[0x2c];
-    float value;
+    float State_fMovementSpeedMult;
     uint8_t synchronizedState[0x20];
-    SpinLock lock;
+    BSReadWriteLock Lock;
 };
 
-float MovementHandlerAgentDirectControl_GetMovementSpeed(State* state)
+float MovementHandlerAgentDirectControl_GetMovementSpeed(MovementHandlerAgentDirectControl* state)
 {
     LockedScope scope;
-    scope.Enter(&state->lock);
-    float value = state->value;
+    scope.Enter(&state->Lock);
+    float value = state->State_fMovementSpeedMult;
     scope.Leave();
     return value;
 }
@@ -337,20 +337,20 @@ struct ReadLocker
 };
 
 // Reasoned: an object whose data at 0x30 is guarded by the lock at 0x50.
-struct MovementHandlerAgentDirectControl_GetMovementRotationSpeed_Owner
+struct MovementHandlerAgentDirectControl
 {
     void* MovementHandlerAgentDirectControl_GetMovementRotationSpeed();
 
     uint8_t                   unk00[0x30];
     uint8_t                   data[0x20]; // 0x30
-    BSReadWriteLock lock;       // 0x50
+    BSReadWriteLock Lock;       // 0x50
 };
 
 // Waits for any writer by taking the read lock once, then returns the data.
-void* MovementHandlerAgentDirectControl_GetMovementRotationSpeed_Owner::MovementHandlerAgentDirectControl_GetMovementRotationSpeed()
+void* MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_GetMovementRotationSpeed()
 {
     {
-        ReadLocker locker(&lock);
+        ReadLocker locker(&Lock);
     }
     return data;
 }
@@ -377,13 +377,13 @@ struct ScopedLock
     void* held;
 };
 
-struct SourceData
+struct NiPoint3
 {
     uint32_t x;
     uint32_t y;
     uint32_t z;
 
-    SourceData& operator=(const SourceData& other)
+    NiPoint3& operator=(const NiPoint3& other)
     {
         x = other.x;
         y = other.y;
@@ -392,24 +392,24 @@ struct SourceData
     }
 };
 
-struct TargetObject
+struct MovementHandlerAgentDirectControl
 {
     char pad00[0x20];
-    SourceData current;
+    NiPoint3 State;
     char pad2c[0x10];
-    uint32_t flags;
+    uint32_t State_fMovementDirectionEulerTimeLeft;
     char pad40[0x10];
-    void* unk50;
-    SourceData saved;
+    void* Lock;
+    NiPoint3 TargetMovementDirectionEuler;
 };
 
-void MovementHandlerAgentDirectControl_SetMovementDirection(TargetObject* self, const SourceData* source)
+void MovementHandlerAgentDirectControl_SetMovementDirection(MovementHandlerAgentDirectControl* self, const NiPoint3* source)
 {
-    ScopedLock lock((void*)&self->unk50);
+    ScopedLock lock((void*)&self->Lock);
 
-    self->current = *source;
-    self->saved = *source;
-    self->flags = 0;
+    self->State = *source;
+    self->TargetMovementDirectionEuler = *source;
+    self->State_fMovementDirectionEulerTimeLeft = 0;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetMovementDirection
 
@@ -461,39 +461,39 @@ struct WriteGuard {
 };
 
 // Source triple copied by the setter.
-struct SourceTriple {
+struct NiPoint3 {
     int x;
     int y;
     int z;
 };
 
 // Stand-in for the object that owns the lock and the copied position fields.
-struct Target {
+struct MovementHandlerAgentDirectControl {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    int posX;
-    int posY;
-    int posZ;
-    int unk3c;
-    int unk40;
-    int state;
-    uint64_t unk48;
-    BSReadWriteLock lock;
-    int cachedX;
-    int cachedY;
-    int cachedZ;
+    int State_MovementRotationSpeedMult_x;
+    int State_MovementRotationSpeedMult_y;
+    int State_MovementRotationSpeedMult_z;
+    int State_fMovementDirectionEulerTimeLeft;
+    int State_fMovementSpeedMultTimeLeft;
+    int State_fMovementRotationSpeedMultTimeLeft;
+    uint64_t pRegisterInterface;
+    BSReadWriteLock Lock;
+    int TargetMovementRotationSpeedMult_x;
+    int TargetMovementRotationSpeedMult_y;
+    int TargetMovementRotationSpeedMult_z;
 };
 
 // MovementHandlerAgentDirectControl_SetRotationSpeed
-void MovementHandlerAgentDirectControl_SetRotationSpeed(Target* self, const SourceTriple* src) {
-    WriteGuard guard(&self->lock);
-    self->posX = src->x; self->posY = src->y; self->posZ = src->z;
-    self->cachedX = src->x; self->cachedY = src->y; self->cachedZ = src->z;
-    int& s = self->state;
+void MovementHandlerAgentDirectControl_SetRotationSpeed(MovementHandlerAgentDirectControl* self, const NiPoint3* src) {
+    WriteGuard guard(&self->Lock);
+    self->State_MovementRotationSpeedMult_x = src->x; self->State_MovementRotationSpeedMult_y = src->y; self->State_MovementRotationSpeedMult_z = src->z;
+    self->TargetMovementRotationSpeedMult_x = src->x; self->TargetMovementRotationSpeedMult_y = src->y; self->TargetMovementRotationSpeedMult_z = src->z;
+    int& s = self->State_fMovementRotationSpeedMultTimeLeft;
     s = 0;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetRotationSpeed
@@ -504,7 +504,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-struct Vec3
+struct NiPoint3
 {
     float x;
     float y;
@@ -513,48 +513,48 @@ struct Vec3
 
 struct StateData
 {
-    Vec3 direction;
+    NiPoint3 direction;
     uint32_t flags;
-    Vec3 rotation;
+    NiPoint3 rotation;
     uint32_t unk3c;
     uint32_t unk40;
     uint32_t unk44;
 };
 
-struct Agent
+struct MovementHandlerAgentDirectControl
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
-    StateData state;
+    StateData State;
     uint64_t pRegisterInterface;
-    uint64_t lock;
-    Vec3 targetDirection;
-    float targetSpeedMult;
-    Vec3 targetRotationSpeed;
+    uint64_t Lock;
+    NiPoint3 TargetMovementDirectionEuler;
+    float fTargetMovementSpeedMult;
+    NiPoint3 TargetMovementRotationSpeedMult;
 };
 
 // src: PC_PDB_2019 0x140f385d0
-void MovementHandlerAgentDirectControl_ClearForcedMovement(Agent* agent)
+void MovementHandlerAgentDirectControl_ClearForcedMovement(MovementHandlerAgentDirectControl* agent)
 {
-    agent->state.direction.x = NiPoint3_ZERO;
-    agent->state.direction.y = NiPoint3_ZERO_y;
-    agent->state.direction.z = NiPoint3_ZERO_z;
-    (&agent->state.flags)[0] = 0;
-    agent->state.rotation.x = NiPoint3_ZERO;
-    agent->state.rotation.y = NiPoint3_ZERO_y;
-    agent->state.rotation.z = NiPoint3_ZERO_z;
-    agent->targetDirection.x = NiPoint3_ZERO;
-    agent->targetDirection.y = NiPoint3_ZERO_y;
-    agent->targetDirection.z = NiPoint3_ZERO_z;
-    (&agent->targetSpeedMult)[0] = 0;
-    agent->targetRotationSpeed.x = NiPoint3_ZERO;
-    agent->targetRotationSpeed.y = NiPoint3_ZERO_y;
-    (&agent->targetRotationSpeed.z)[0] = NiPoint3_ZERO_z;
-    agent->state.unk3c = 0;
-    agent->state.unk40 = 0;
-    agent->state.unk44 = 0;
+    agent->State.direction.x = NiPoint3_ZERO;
+    agent->State.direction.y = NiPoint3_ZERO_y;
+    agent->State.direction.z = NiPoint3_ZERO_z;
+    (&agent->State.flags)[0] = 0;
+    agent->State.rotation.x = NiPoint3_ZERO;
+    agent->State.rotation.y = NiPoint3_ZERO_y;
+    agent->State.rotation.z = NiPoint3_ZERO_z;
+    agent->TargetMovementDirectionEuler.x = NiPoint3_ZERO;
+    agent->TargetMovementDirectionEuler.y = NiPoint3_ZERO_y;
+    agent->TargetMovementDirectionEuler.z = NiPoint3_ZERO_z;
+    (&agent->fTargetMovementSpeedMult)[0] = 0;
+    agent->TargetMovementRotationSpeedMult.x = NiPoint3_ZERO;
+    agent->TargetMovementRotationSpeedMult.y = NiPoint3_ZERO_y;
+    (&agent->TargetMovementRotationSpeedMult.z)[0] = NiPoint3_ZERO_z;
+    agent->State.unk3c = 0;
+    agent->State.unk40 = 0;
+    agent->State.unk44 = 0;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_ClearForcedMovement
 
@@ -1000,32 +1000,32 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentDirectContr
 
 // @f4 0x140f38ac0
 namespace ns_MovementHandlerAgentDirectControl_scalar_deleting_dtor {
-struct Object;
+struct MovementHandlerAgentDirectControl;
 
-struct Object
+struct MovementHandlerAgentDirectControl
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
     uint8_t pad20[0x28];
-    void* m48; // +0x48
+    void* pRegisterInterface; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementHandlerAgentDirectControl_vftable_MovementAgent[];
 extern unsigned char MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, MovementHandlerAgentDirectControl*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* MovementHandlerAgent_dtor(Object*, int);
+void* MovementHandlerAgent_dtor(MovementHandlerAgentDirectControl*, int);
 
-Object* MovementHandlerAgentDirectControl_scalar_deleting_dtor(Object* apArg1, int apArg2)
+MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl_scalar_deleting_dtor(MovementHandlerAgentDirectControl* apArg1, int apArg2)
 {
     apArg1->m0 = MovementHandlerAgentDirectControl_vftable_MovementAgent;
     apArg1->m18 = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
-    if (apArg1->m48 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
-        apArg1->m48 = 0;
+        apArg1->pRegisterInterface = 0;
     }
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)

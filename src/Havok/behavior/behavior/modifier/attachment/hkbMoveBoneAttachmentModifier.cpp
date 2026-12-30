@@ -12,15 +12,15 @@
 
 // @f4 0x141ef1190
 namespace ns_hkbMoveBoneAttachmentModifier_ctor {
-struct Object;
+struct hkbMoveBoneAttachmentModifier;
 
-struct Object
+struct hkbMoveBoneAttachmentModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    unsigned int m58; // +0x58
+    unsigned int m_activateEventId; // +0x58
     uint8_t pad5c[0x4];
     uint8_t m60; // +0x60
     uint8_t pad61[0x7];
@@ -31,12 +31,12 @@ extern unsigned char hkbMoveBoneAttachmentModifier_vftable[];
 void hkStringPtr_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbMoveBoneAttachmentModifier_ctor(Object* apArg1)
+void* hkbMoveBoneAttachmentModifier_ctor(hkbMoveBoneAttachmentModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x53);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     (&apArg1->m0)[0] = hkbMoveBoneAttachmentModifier_vftable;
-    (&apArg1->m58)[0] = 0xffffffff;
+    (&apArg1->m_activateEventId)[0] = 0xffffffff;
     hkStringPtr_ctor(&apArg1->m60);
     hkStringPtr_ctor(&apArg1->m68);
     return apArg1;
@@ -45,10 +45,10 @@ void* hkbMoveBoneAttachmentModifier_ctor(Object* apArg1)
 
 // @f4 0x141ef11e0
 namespace ns_hkbMoveBoneAttachmentModifier_ctor_2 {
-struct Object;
+struct hkbMoveBoneAttachmentModifier;
 struct Object2;
 
-struct Object
+struct hkbMoveBoneAttachmentModifier
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -78,7 +78,7 @@ extern unsigned char hkbMoveBoneAttachmentModifier_vftable[];
 void hkStringPtr_ctor_2(void*, void*);
 void hkbNode_ctor(void*, void*);
 
-void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, Object* apArg2)
+void* hkbMoveBoneAttachmentModifier_ctor_2(Object2* apArg1, hkbMoveBoneAttachmentModifier* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
@@ -206,9 +206,9 @@ hkbMoveBoneAttachmentModifier::hkbMoveBoneAttachmentModifier(hkFinishLoadedObjec
 
 // @f4 0x141ef1560
 namespace ns_hkbMoveBoneAttachmentModifier_dtor {
-struct Object;
+struct hkbMoveBoneAttachmentModifier;
 
-struct Object
+struct hkbMoveBoneAttachmentModifier
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -219,7 +219,7 @@ struct Object
 void hkStringPtr_dtor(void*);
 void hkbNode_dtor(void*);
 
-void hkbMoveBoneAttachmentModifier_dtor(Object* apArg1)
+void hkbMoveBoneAttachmentModifier_dtor(hkbMoveBoneAttachmentModifier* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m68);
     hkStringPtr_dtor(&apArg1->m60);
@@ -274,25 +274,25 @@ void hkbMoveBoneAttachmentModifier_operator_delete(GameObject* object, uint64_t 
 
 // @f4 0x141ef1630
 namespace ns_hkbMoveBoneAttachmentModifier_scalar_deleting_dtor {
-struct Object
+struct hkbMoveBoneAttachmentModifier
 {
     void* vtable;
     uint8_t unk08[2];
     uint16_t allocSize;
     uint8_t unk0c[0x54];
-    void* member60;
+    void* m_attachment;
     uint8_t unk68[0x08];
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkStringPtr_dtor(void* member);
-void hkbNode_dtor(Object* object);
+void hkbNode_dtor(hkbMoveBoneAttachmentModifier* object);
 
-Object* hkbMoveBoneAttachmentModifier_scalar_deleting_dtor(Object* object, unsigned int deleteFlags)
+hkbMoveBoneAttachmentModifier* hkbMoveBoneAttachmentModifier_scalar_deleting_dtor(hkbMoveBoneAttachmentModifier* object, unsigned int deleteFlags)
 {
     hkStringPtr_dtor(&object->unk68[0]);
-    hkStringPtr_dtor(&object->member60);
+    hkStringPtr_dtor(&object->m_attachment);
     hkbNode_dtor(object);
     if (deleteFlags & 1)
     {
@@ -302,7 +302,7 @@ Object* hkbMoveBoneAttachmentModifier_scalar_deleting_dtor(Object* object, unsig
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = *(void**)((char*)tls + 0x58);
         void** vtbl = *(void***)allocator;
-        ((void(__fastcall*)(void*, Object*, uint32_t))vtbl[2])(allocator, object, size);
+        ((void(__fastcall*)(void*, hkbMoveBoneAttachmentModifier*, uint32_t))vtbl[2])(allocator, object, size);
     }
     return object;
 }

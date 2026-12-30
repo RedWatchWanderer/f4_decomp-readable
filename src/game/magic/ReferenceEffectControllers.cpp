@@ -656,22 +656,22 @@ public:
     long referenceCount;
 };
 
-struct CameraTarget {
+struct TESObjectREFR {
     char base[0x20];
     CameraTargetHandle handle;
 };
 
-struct CameraEffectController {
+struct OwnedController {
     char base[0x20];
-    unsigned int ownerHandle;
+    unsigned int hTarget;
 };
 
-extern void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(unsigned int* handle, CameraTarget** target);
+extern void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(unsigned int* handle, TESObjectREFR** target);
 
-CameraTarget* OwnedController_GetTargetReference(CameraEffectController* controller)
+TESObjectREFR* OwnedController_GetTargetReference(OwnedController* controller)
 {
-    CameraTarget* target = NULL;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&controller->ownerHandle, &target);
+    TESObjectREFR* target = NULL;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&controller->hTarget, &target);
 
     if (target) {
         CameraTargetHandle* handle = &target->handle;
@@ -685,26 +685,26 @@ CameraTarget* OwnedController_GetTargetReference(CameraEffectController* control
 
 // @f4 0x140c7d1d0
 namespace ns_OwnedController_GetHitEffectArt {
-struct UnkObject {
+struct OwnedController {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pShader;
+    void* pArt;
 };
 
-void* OwnedController_GetHitEffectArt(UnkObject* self) {
-    return self->unk10;
+void* OwnedController_GetHitEffectArt(OwnedController* self) {
+    return self->pArt;
 }
 }   // namespace ns_OwnedController_GetHitEffectArt
 
 // @f4 0x140c7d1e0
 namespace ns_OwnedController_GetHitEffectShader {
-struct UnkObject {
+struct OwnedController {
     uint64_t unk00;
-    void* unk08;
+    void* pShader;
 };
 
-void* OwnedController_GetHitEffectShader(UnkObject* self) {
-    return self->unk08;
+void* OwnedController_GetHitEffectShader(OwnedController* self) {
+    return self->pShader;
 }
 }   // namespace ns_OwnedController_GetHitEffectShader
 
@@ -793,54 +793,54 @@ inline TESForm* ReadForm(Reader* reader)
     return TESForm_GetFormByNumericID(formID);
 }
 
-struct EffectData
+struct OwnedController
 {
     uint8_t          unk00[8];
-    TESEffectShader* effectShader;
-    BGSArtObject*    artObject;
+    TESEffectShader* pShader;
+    BGSArtObject*    pArt;
     uint32_t         unk18;
     uint32_t         unk1c;
-    uint32_t         unk20;
-    uint32_t         unk24;
+    uint32_t         hTarget;
+    uint32_t         hFacingTarget;
 };
 
-void OwnedController_LoadGame(EffectData* data, Reader* reader)
+void OwnedController_LoadGame(OwnedController* data, Reader* reader)
 {
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->unk20);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->hTarget);
 
-    data->effectShader = dynamic_cast<TESEffectShader*>(ReadForm(reader));
-    data->artObject = dynamic_cast<BGSArtObject*>(ReadForm(reader));
+    data->pShader = dynamic_cast<TESEffectShader*>(ReadForm(reader));
+    data->pArt = dynamic_cast<BGSArtObject*>(ReadForm(reader));
 
-    return BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->unk24);
+    return BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->hFacingTarget);
 }
 }   // namespace ns_OwnedController_LoadGame
 
 // @f4 0x140c7d550
 namespace ns_OwnedController_SetTargetReference {
-struct Source
+struct TESObjectREFR
 {
     uint8_t unknown000[0x28];
-    uint32_t unknown028;
+    uint32_t m_uiRefCount;
 };
 
-struct Object
+struct OwnedController
 {
     uint8_t unknown000[0x20];
-    uint32_t unknown020;
+    uint32_t hTarget;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* result);
 
-void OwnedController_SetTargetReference(Object* object, const Source* source)
+void OwnedController_SetTargetReference(OwnedController* object, const TESObjectREFR* source)
 {
     uint32_t field;
-    if (source && (source->unknown028 & 0x3ff) == 0)
+    if (source && (source->m_uiRefCount & 0x3ff) == 0)
         field = BSUntypedPointerHandle_21_5_hNull;
     else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&field);
-    object->unknown020 = field;
+    object->hTarget = field;
 }
 }   // namespace ns_OwnedController_SetTargetReference
 
@@ -850,7 +850,7 @@ struct BGSArtObject;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct RefCountedObject {
+struct NiAVObject {
     void* vtable;
     volatile long refCount;
     uint8_t pad10[0x18];
@@ -858,8 +858,8 @@ struct RefCountedObject {
     uint32_t flags;
 };
 
-extern RefCountedObject* Main_spWeatherRoot;
-extern RefCountedObject* pPlayer_2;
+extern NiAVObject* Main_spWeatherRoot;
+extern NiAVObject* pPlayer_2;
 
 struct BSPointerHandle {
     uint32_t handle;
@@ -875,7 +875,7 @@ public:
     void* vtable;
     uint64_t pShader;
     BGSArtObject* art;
-    RefCountedObject* refObject;
+    NiAVObject* refObject;
     uint64_t handles;
     uint8_t unk28;
 };
@@ -893,8 +893,8 @@ extern "C" void OwnedController_UpdateAttachRootOverride(OwnedController* contro
 OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bool abInheritRotation)
 {
     OwnedController* base = this;
-    RefCountedObject* ref = Main_spWeatherRoot;
-    RefCountedObject* attachRoot = pPlayer_2;
+    NiAVObject* ref = Main_spWeatherRoot;
+    NiAVObject* attachRoot = pPlayer_2;
     uint8_t inherit = abInheritRotation;
 
     base->vtable = &OwnedController_vftable;
@@ -937,17 +937,17 @@ bool OwnedCameraEffectController_EffectAttachesToCamera(const OwnedCameraEffectC
 
 // @f4 0x140c7d670
 namespace ns_OwnedCameraEffectController_EffectRotatesWithCamera {
-struct UnkObject {
+struct OwnedCameraEffectController {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pShader;
+    uint64_t pArt;
+    uint64_t spAttachRootOverride;
     uint64_t unk20;
-    uint8_t unk28;
+    uint8_t bInheritRotation;
 };
 
-unsigned int OwnedCameraEffectController_EffectRotatesWithCamera(UnkObject* self) {
-    return self->unk28;
+unsigned int OwnedCameraEffectController_EffectRotatesWithCamera(OwnedCameraEffectController* self) {
+    return self->bInheritRotation;
 }
 }   // namespace ns_OwnedCameraEffectController_EffectRotatesWithCamera
 
@@ -1045,32 +1045,32 @@ struct Handle {
 };
 
 // An object with flag bits at +0x28.  src: reasoned name
-struct Target {
+struct TESObjectREFR {
     char unknown000[0x28];
-    uint32_t flags;
+    uint32_t m_uiRefCount;
 };
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, Target* target);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
 // An object holding a handle at +0x1c.  src: reasoned name
-struct HandleHolder {
+struct ActiveEffectReferenceEffectController {
     char unknown000[0x1c];
-    Handle handle;
+    Handle hTarget;
 
-    void ActiveEffectReferenceEffectController_SetTarget(Target* target);
+    void ActiveEffectReferenceEffectController_SetTarget(TESObjectREFR* target);
 };
 
 // Stores the target's handle, or the null handle for a target with none of flag bits 0x3ff.
-void HandleHolder::ActiveEffectReferenceEffectController_SetTarget(Target* target)
+void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_SetTarget(TESObjectREFR* target)
 {
-    HandleHolder* self = this;
-    if (target && !(target->flags & 0x3ff)) {
-        self->handle = BSUntypedPointerHandle_21_5_hNull;
+    ActiveEffectReferenceEffectController* self = this;
+    if (target && !(target->m_uiRefCount & 0x3ff)) {
+        self->hTarget = BSUntypedPointerHandle_21_5_hNull;
     } else {
         Handle made;
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&made, target);
-        self->handle = made;
+        self->hTarget = made;
     }
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_SetTarget
@@ -1079,7 +1079,7 @@ void HandleHolder::ActiveEffectReferenceEffectController_SetTarget(Target* targe
 namespace ns_ActiveEffectReferenceEffectController_HandleEvent {
 // ActiveEffectReferenceEffectController_HandleEvent: calls virtual function 16 of the object held at +0x08.
 // src: reasoned (name unknown)
-class Inner {
+class ActiveEffect {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1100,14 +1100,14 @@ public:
     virtual void Unk10();  // 80
 };
 
-struct Object {
+struct ActiveEffectReferenceEffectController {
     uint64_t unk00;  // 00
-    Inner* inner;  // 08
+    ActiveEffect* inner;  // 08
 
     void ActiveEffectReferenceEffectController_HandleEvent();
 };
 
-void Object::ActiveEffectReferenceEffectController_HandleEvent()
+void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_HandleEvent()
 {
     inner->Unk10();
 }
@@ -1115,24 +1115,24 @@ void Object::ActiveEffectReferenceEffectController_HandleEvent()
 
 // @f4 0x140c7d800
 namespace ns_ActiveEffectReferenceEffectController_GetElapsedTime {
-struct Inner
+struct ActiveEffect
 {
     uint8_t unk00[0x78];
     float value; // 0x78
 };
 
-struct Object
+struct ActiveEffectReferenceEffectController
 {
     float ActiveEffectReferenceEffectController_GetElapsedTime() const;
 
     uint8_t unk00[0x8];
-    Inner* inner; // 0x08
+    ActiveEffect* pEffect; // 0x08
 };
 
 // Returns the inner object's value.
-float Object::ActiveEffectReferenceEffectController_GetElapsedTime() const
+float ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_GetElapsedTime() const
 {
-    return inner->value;
+    return pEffect->value;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetElapsedTime
 
@@ -1168,7 +1168,7 @@ float ActiveEffectReferenceEffectController_GetScale(uint64_t self)
 namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot {
 // ActiveEffectReferenceEffectController_SwitchAttachedRoot: calls virtual function 17 of the object held at +0x08.
 // src: reasoned (name unknown)
-class Inner {
+class ActiveEffect {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1190,14 +1190,14 @@ public:
     virtual void Unk11();  // 88
 };
 
-struct Object {
+struct ActiveEffectReferenceEffectController {
     uint64_t unk00;  // 00
-    Inner* inner;  // 08
+    ActiveEffect* inner;  // 08
 
     void ActiveEffectReferenceEffectController_SwitchAttachedRoot();
 };
 
-void Object::ActiveEffectReferenceEffectController_SwitchAttachedRoot()
+void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_SwitchAttachedRoot()
 {
     inner->Unk11();
 }
@@ -1407,13 +1407,13 @@ bool ActiveEffectReferenceEffectController::GetNoInitialFlare()
 
 // @f4 0x140c7d940
 namespace ns_ActiveEffectReferenceEffectController_GetEffectPersists {
-struct Object;
+struct ActiveEffectReferenceEffectController;
 struct Result0;
 
-struct Object
+struct ActiveEffectReferenceEffectController
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pEffect;
 };
 
 struct Result0
@@ -1424,22 +1424,22 @@ struct Result0
 
 Result0* ActiveEffect_QEffectSetting(unsigned __int64);
 
-unsigned int ActiveEffectReferenceEffectController_GetEffectPersists(Object* apThis)
+unsigned int ActiveEffectReferenceEffectController_GetEffectPersists(ActiveEffectReferenceEffectController* apThis)
 {
-	Result0* r0 = ActiveEffect_QEffectSetting(apThis->u8);
+	Result0* r0 = ActiveEffect_QEffectSetting(apThis->pEffect);
 	return (r0->u70 >> 0xc) & 1;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetEffectPersists
 
 // @f4 0x140c7d970
 namespace ns_ActiveEffectReferenceEffectController_GetGoryVisuals {
-struct Object;
+struct ActiveEffectReferenceEffectController;
 struct Result0;
 
-struct Object
+struct ActiveEffectReferenceEffectController
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pEffect;
 };
 
 struct Result0
@@ -1450,9 +1450,9 @@ struct Result0
 
 Result0* ActiveEffect_QEffectSetting(unsigned __int64);
 
-unsigned int ActiveEffectReferenceEffectController_GetGoryVisuals(Object* apThis)
+unsigned int ActiveEffectReferenceEffectController_GetGoryVisuals(ActiveEffectReferenceEffectController* apThis)
 {
-	Result0* r0 = ActiveEffect_QEffectSetting(apThis->u8);
+	Result0* r0 = ActiveEffect_QEffectSetting(apThis->pEffect);
 	return (r0->u70 >> 0xe) & 1;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetGoryVisuals
@@ -1677,14 +1677,14 @@ public:
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
-struct EffectTargetReference {
+struct TESObjectREFR {
     uint8_t unk00[0x20];
     EffectHandleRefObject handleRef;  // 20
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
 struct EffectTargetPointer {
-    EffectTargetReference* object;
+    TESObjectREFR* object;
 
     // src: modding community (the reference's handle reference released without clearing the pointer)
     void Release()
@@ -1707,15 +1707,15 @@ struct EffectRefHandle {
 };
 
 // src: reasoned layout from this function: the active effect, its target's handle at +0x38
-struct ControllerActiveEffectView {
+struct ActiveEffect {
     uint8_t unk00[0x38];
-    uint32_t targetHandle;  // 38
+    uint32_t hCaster;  // 38
 };
 
 // src: RTTI (.?AVActiveEffectReferenceEffectController@@); fields from this function
-struct ActiveEffectControllerView {
+struct ActiveEffectReferenceEffectController {
     void* vtable;
-    ControllerActiveEffectView* effect;  // 08
+    ActiveEffect* pEffect;  // 08
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the null reference handle
@@ -1723,9 +1723,9 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 
 // src: RTTI (slot 24 of ActiveEffectReferenceEffectController's vtable); the function's name is not known. Returns
 // the reference the effect is on, looked up from the effect's target handle (the null handle without an effect).
-EffectTargetReference* ActiveEffectReferenceEffectController_GetFacingTarget(ActiveEffectControllerView* controller)
+TESObjectREFR* ActiveEffectReferenceEffectController_GetFacingTarget(ActiveEffectReferenceEffectController* controller)
 {
-    EffectRefHandle handle = controller->effect ? EffectRefHandle(controller->effect->targetHandle) : EffectRefHandle(BSUntypedPointerHandle_21_5_hNull);
+    EffectRefHandle handle = controller->pEffect ? EffectRefHandle(controller->pEffect->hCaster) : EffectRefHandle(BSUntypedPointerHandle_21_5_hNull);
     EffectTargetPointer reference;
     reference.object = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, reference);
@@ -1762,13 +1762,13 @@ extern "C" void ActiveEffectReferenceEffectController_SetWindPoint(TargetStruct*
 
 // @f4 0x140c7dbe0
 namespace ns_ActiveEffectReferenceEffectController_GetWindPoint {
-struct UnkObject {
+struct ActiveEffectReferenceEffectController {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pEffect;
     uint8_t unk10;
 };
 
-void* ActiveEffectReferenceEffectController_GetWindPoint(UnkObject* self) {
+void* ActiveEffectReferenceEffectController_GetWindPoint(ActiveEffectReferenceEffectController* self) {
     return &self->unk10;
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_GetWindPoint
@@ -2076,43 +2076,43 @@ WeaponEnchantmentController::WeaponEnchantmentController(void* ownerArg, Actor* 
 
 // @f4 0x140c7ddc0
 namespace ns_WeaponEnchantmentController_GetTargetReference {
-struct UnkObject {
+struct WeaponEnchantmentController {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t pCaster;
+    void* pTarget;
 };
 
-void* WeaponEnchantmentController_GetTargetReference(UnkObject* self) {
-    return self->unk10;
+void* WeaponEnchantmentController_GetTargetReference(WeaponEnchantmentController* self) {
+    return self->pTarget;
 }
 }   // namespace ns_WeaponEnchantmentController_GetTargetReference
 
 // @f4 0x140c7ddd0
 namespace ns_WeaponEnchantmentController_GetHitEffectArt {
-struct UnkObject {
+struct WeaponEnchantmentController {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t pCaster;
+    uint64_t pTarget;
+    uint64_t pShader;
+    void* pArt;
 };
 
-void* WeaponEnchantmentController_GetHitEffectArt(UnkObject* self) {
-    return self->unk20;
+void* WeaponEnchantmentController_GetHitEffectArt(WeaponEnchantmentController* self) {
+    return self->pArt;
 }
 }   // namespace ns_WeaponEnchantmentController_GetHitEffectArt
 
 // @f4 0x140c7dde0
 namespace ns_WeaponEnchantmentController_GetHitEffectShader {
-struct UnkObject {
+struct WeaponEnchantmentController {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
+    uint64_t pCaster;
+    uint64_t pTarget;
+    void* pShader;
 };
 
-void* WeaponEnchantmentController_GetHitEffectShader(UnkObject* self) {
-    return self->unk18;
+void* WeaponEnchantmentController_GetHitEffectShader(WeaponEnchantmentController* self) {
+    return self->pShader;
 }
 }   // namespace ns_WeaponEnchantmentController_GetHitEffectShader
 
@@ -2272,17 +2272,17 @@ bool WeaponEnchantmentController_GetAllowTargetRoot(const WeaponEnchantmentContr
 
 // @f4 0x140c7e070
 namespace ns_WeaponEnchantmentController_IsReadyForAttach {
-struct Object;
-class Type1_28;
+struct WeaponEnchantmentController;
+class NiAVObject;
 struct Result0;
 
-struct Object
+struct WeaponEnchantmentController
 {
 	char pad00[0x28];
-	Type1_28* p28;
+	NiAVObject* pAttachRoot;
 };
 
-class Type1_28
+class NiAVObject
 {
 
 public:
@@ -2299,9 +2299,9 @@ struct Result0
 	unsigned short u134;
 };
 
-unsigned char WeaponEnchantmentController_IsReadyForAttach(Object* apThis)
+unsigned char WeaponEnchantmentController_IsReadyForAttach(WeaponEnchantmentController* apThis)
 {
-	Type1_28* p282 = apThis->p28;
+	NiAVObject* p282 = apThis->pAttachRoot;
 	if (p282)
 	{
 	Result0* r0 = p282->V4();
@@ -2849,19 +2849,19 @@ void BSSimpleList_ReferenceEffect_Remove(ListNode* list, void** itemPointer, Nod
 
 // @f4 0x140c7ea20
 namespace ns_ActiveEffect_RemoveHitEffect {
-struct Object;
+struct ActiveEffect;
 
-struct Object
+struct ActiveEffect
 {
 	char pad00[0x68];
-	unsigned __int64 u68;
+	unsigned __int64 pHitEffects;
 };
 
 void BSSimpleList_ReferenceEffect_Remove(unsigned __int64, void*, unsigned int, unsigned int);
 
-void ActiveEffect_RemoveHitEffect(Object* apThis, unsigned __int64 auiArg1)
+void ActiveEffect_RemoveHitEffect(ActiveEffect* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u682 = apThis->u68;
+	unsigned __int64 u682 = apThis->pHitEffects;
 	if (u682)
 	{
 	BSSimpleList_ReferenceEffect_Remove(u682, &auiArg1, 0, 0);

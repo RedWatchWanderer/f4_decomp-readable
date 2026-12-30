@@ -148,13 +148,13 @@ void SaveBinary(NiBSplineTransformInterpolatorStreamView* interpolator, SplineSt
 
 // @f4 0x141c39580
 namespace ns_NiBSplineTransformInterpolator_IsEqual {
-struct Part {
+struct NiQuatTransform {
     unsigned __int64 unk00, unk08, unk10, unk18;
-    bool NiQuatTransform_operator_ne(Part* other);
+    bool NiQuatTransform_operator_ne(NiQuatTransform* other);
 };
 struct NiBSplineTransformInterpolator {
     unsigned __int64 unk00, unk08, unk10, unk18, unk20, unk28;
-    Part part30;
+    NiQuatTransform part30;
     unsigned int unk50, unk54, unk58;
     bool NiBSplineInterpolator_IsEqual(NiBSplineTransformInterpolator* other);
     bool IsEqual(NiBSplineTransformInterpolator* other);
@@ -283,11 +283,11 @@ struct NiBSplineTransformInterpolator;
 void NiBSplineInterpolator_ctor(NiBSplineTransformInterpolator* interpolator, void* data, void* basisData); // base class constructor
 
 // src: modding community (NiQuatTransform)
-struct QuatTransform
+struct NiQuatTransform
 {
     float translate[3];
     float rotate[4];
-    float scale;
+    float m_fScale;
 };
 
 // src: RTTI
@@ -297,15 +297,15 @@ struct NiBSplineTransformInterpolator
     NiBSplineTransformInterpolator() {}
     virtual void unk00();
 
-    NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_NiQuatTransform(const QuatTransform& transform);
+    NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_NiQuatTransform(const NiQuatTransform& transform);
 
     uint8_t                 unk08[0x28];
-    QuatTransform transform;       // 0x30
+    NiQuatTransform transform;       // 0x30
     uint32_t                handles[3];      // 0x50, translate, rotate, scale
 };
 
 // Constructor, written out by hand: a fixed pose with no spline channels.
-NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_ctor_NiQuatTransform(const QuatTransform& transform)
+NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_ctor_NiQuatTransform(const NiQuatTransform& transform)
 {
     NiBSplineInterpolator_ctor(this, NULL, NULL);
     this->NiBSplineTransformInterpolator::NiBSplineTransformInterpolator();
@@ -327,72 +327,72 @@ bool NiBSplineTransformInterpolator_IsTransformValueSupported(const NiBSplineCom
 
 // @f4 0x141c39a10
 namespace ns_NiBSplineTransformInterpolator_SetPoseTranslate {
-struct Point {
-    float x;
-    float y;
-    float z;
+struct NiQuatTransform {
+    float m_kTranslate_x;
+    float m_kTranslate_y;
+    float m_kTranslate_z;
 
-    Point& operator=(const Point& other)
+    NiQuatTransform& operator=(const NiQuatTransform& other)
     {
-        x = other.x;
-        y = other.y;
-        z = other.z;
+        m_kTranslate_x = other.m_kTranslate_x;
+        m_kTranslate_y = other.m_kTranslate_y;
+        m_kTranslate_z = other.m_kTranslate_z;
         return *this;
     }
 };
 
-struct Interpolator {
+struct NiBSplineTransformInterpolator {
     char unk00[0x20];
-    void* data;              // 20
+    void* m_spData;              // 20
     char unk28[8];
-    Point value;   // 30
+    NiQuatTransform m_kTransformValue;   // 30
     char unk3c[0x14];
-    unsigned int cache;      // 50
+    unsigned int m_kTransCPHandle;      // 50
 };
 
 // src: reasoned; stores the pose point and invalidates the cache when there is key data. Name unknown.
-void NiBSplineTransformInterpolator_SetPoseTranslate(Interpolator* interpolator, const Point* value)
+void NiBSplineTransformInterpolator_SetPoseTranslate(NiBSplineTransformInterpolator* interpolator, const NiQuatTransform* value)
 {
-    interpolator->value = *value;
-    if (interpolator->data) {
-        interpolator->cache = 0xffff;
+    interpolator->m_kTransformValue = *value;
+    if (interpolator->m_spData) {
+        interpolator->m_kTransCPHandle = 0xffff;
     }
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseTranslate
 
 // @f4 0x141c39a40
 namespace ns_NiBSplineTransformInterpolator_SetPoseRotate {
-struct Color {
-    float r;
-    float g;
-    float b;
-    float a;
+struct NiQuaternion {
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 
-    Color& operator=(const Color& other)
+    NiQuaternion& operator=(const NiQuaternion& other)
     {
-        r = other.r;
-        g = other.g;
-        b = other.b;
-        a = other.a;
+        m_fW = other.m_fW;
+        m_fX = other.m_fX;
+        m_fY = other.m_fY;
+        m_fZ = other.m_fZ;
         return *this;
     }
 };
 
-struct Interpolator {
+struct NiBSplineTransformInterpolator {
     char unk00[0x20];
-    void* data;              // 20
+    void* m_spData;              // 20
     char unk28[0x14];
-    Color value;   // 3c
+    NiQuaternion m_kTransformValue_m_kRotate;   // 3c
     char unk4c[8];
-    unsigned int cache;      // 54
+    unsigned int m_kRotCPHandle;      // 54
 };
 
 // src: reasoned; stores the pose colour and invalidates the cache when there is key data. Name unknown.
-void NiBSplineTransformInterpolator_SetPoseRotate(Interpolator* interpolator, const Color* value)
+void NiBSplineTransformInterpolator_SetPoseRotate(NiBSplineTransformInterpolator* interpolator, const NiQuaternion* value)
 {
-    interpolator->value = *value;
-    if (interpolator->data) {
-        interpolator->cache = 0xffff;
+    interpolator->m_kTransformValue_m_kRotate = *value;
+    if (interpolator->m_spData) {
+        interpolator->m_kRotCPHandle = 0xffff;
     }
 }
 }   // namespace ns_NiBSplineTransformInterpolator_SetPoseRotate

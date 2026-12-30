@@ -36,13 +36,13 @@ extern "C" hkbAttachmentSetup* hkbAttachmentSetup_ctor(hkbAttachmentSetup* self)
 
 // @f4 0x141fc8770
 namespace ns_hkbAttachmentSetup_ctor_2 {
-struct Object;
+struct hkbAttachmentSetup;
 struct Arg1;
 
-struct Object
+struct hkbAttachmentSetup
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
 	Member10_Object k10;
 };
@@ -61,9 +61,9 @@ struct Arg1
 extern void* hkbAttachmentSetup_vftable[];
 void hkString_memCpy(void*, void*, unsigned int);
 
-Object* hkbAttachmentSetup_ctor_2(Object* apThis, Arg1* apArg1)
+hkbAttachmentSetup* hkbAttachmentSetup_ctor_2(hkbAttachmentSetup* apThis, Arg1* apArg1)
 {
-	apThis->u8 = 0xffff0001;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hkbAttachmentSetup_vftable;
 	hkString_memCpy(&apThis->k10, &apArg1->k10, 0x1d);
 	return apThis;

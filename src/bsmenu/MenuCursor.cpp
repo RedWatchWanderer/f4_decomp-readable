@@ -122,25 +122,25 @@ void MenuCursor::CenterCursor()
 
 // @f4 0x142113c20
 namespace ns_MenuCursor_SetCursorBounds {
-struct Object
+struct MenuCursor
 {
     void MenuCursor_SetCursorBounds(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
     void MenuCursor_CenterCursor(); // applies the settings
 
     uint8_t  unk00[0x2C];
-    uint32_t unk2C; // 0x2C
-    uint32_t unk30; // 0x30
-    uint32_t unk34; // 0x34
-    uint32_t unk38; // 0x38
+    uint32_t iMinCursorX; // 0x2C
+    uint32_t iMinCursorY; // 0x30
+    uint32_t iMaxCursorX; // 0x34
+    uint32_t iMaxCursorY; // 0x38
 };
 
 // Stores the four settings and applies them.
-void Object::MenuCursor_SetCursorBounds(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+void MenuCursor::MenuCursor_SetCursorBounds(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
 {
-    unk2C = a;
-    unk30 = b;
-    unk38 = d;
-    unk34 = c;
+    iMinCursorX = a;
+    iMinCursorY = b;
+    iMaxCursorY = d;
+    iMaxCursorX = c;
     MenuCursor_CenterCursor();
 }
 }   // namespace ns_MenuCursor_SetCursorBounds
@@ -182,20 +182,20 @@ void MenuCursor::RefreshCursorPos()
 // @f4 0x142113cb0
 namespace ns_MenuCursor_ForceCursorPos {
 // An object with a byte flag at +0x54.  src: reasoned name
-struct Object {
+struct MenuCursor {
     char unknown000[0x54];
-    uint8_t flag;
+    uint8_t bForceOSCursorPos;
 
     void MenuCursor_ForceCursorPos();
 };
 
-void MenuCursor_SetCursorPos(Object* object);
+void MenuCursor_SetCursorPos(MenuCursor* object);
 
 // Runs the shared step, then sets the flag to 1.
-void Object::MenuCursor_ForceCursorPos()
+void MenuCursor::MenuCursor_ForceCursorPos()
 {
     MenuCursor_SetCursorPos(this);
-    flag = 1;
+    bForceOSCursorPos = 1;
 }
 }   // namespace ns_MenuCursor_ForceCursorPos
 
@@ -203,40 +203,40 @@ void Object::MenuCursor_ForceCursorPos()
 namespace ns_MenuCursor_ForceCenterCursor {
 extern "C" void MenuCursor_SetCursorPos(void* self, int32_t x, int32_t y);
 
-struct MenuCursor_ForceCenterCursor_Struct {
+struct MenuCursor {
     uint8_t unk00[0x2c];
-    int32_t unk2c;
-    int32_t unk30;
-    int32_t unk34;
-    int32_t unk38;
+    int32_t iMinCursorX;
+    int32_t iMinCursorY;
+    int32_t iMaxCursorX;
+    int32_t iMaxCursorY;
     uint8_t unk3c[0x18];
-    uint8_t unk54;
+    uint8_t bForceOSCursorPos;
 };
 
-extern "C" void MenuCursor_ForceCenterCursor(MenuCursor_ForceCenterCursor_Struct* self)
+extern "C" void MenuCursor_ForceCenterCursor(MenuCursor* self)
 {
-    int32_t y = (self->unk38 + self->unk30) / 2;
-    int32_t x = (self->unk34 + self->unk2c) / 2;
+    int32_t y = (self->iMaxCursorY + self->iMinCursorY) / 2;
+    int32_t x = (self->iMaxCursorX + self->iMinCursorX) / 2;
     MenuCursor_SetCursorPos(self, x, y);
-    self->unk54 = 1;
+    self->bForceOSCursorPos = 1;
 }
 }   // namespace ns_MenuCursor_ForceCenterCursor
 
 // @f4 0x142113d10
 namespace ns_MenuCursor_GetCursorConstraints {
-struct Object;
+struct MenuCursor;
 struct Arg1;
 struct Arg2;
 struct Arg3;
 struct Arg4;
 
-struct Object
+struct MenuCursor
 {
 	char pad00[0x3c];
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
+	unsigned int fLeftConstraintPct;
+	unsigned int fRightConstraintPct;
+	unsigned int fTopConstraintPct;
+	unsigned int fBottomConstraintPct;
 };
 
 struct Arg1
@@ -259,12 +259,12 @@ struct Arg4
 	unsigned int u0;
 };
 
-Arg4* MenuCursor_GetCursorConstraints(Object* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
+Arg4* MenuCursor_GetCursorConstraints(MenuCursor* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
 {
-	apArg1->u0 = apThis->u3c;
-	apArg2->u0 = apThis->u40;
-	apArg3->u0 = apThis->u44;
-	apArg4->u0 = apThis->u48;
+	apArg1->u0 = apThis->fLeftConstraintPct;
+	apArg2->u0 = apThis->fRightConstraintPct;
+	apArg3->u0 = apThis->fTopConstraintPct;
+	apArg4->u0 = apThis->fBottomConstraintPct;
 	return apArg4;
 }
 }   // namespace ns_MenuCursor_GetCursorConstraints
@@ -305,7 +305,7 @@ void MenuCursor::SetCursorConstraintsRaw(uint32_t tLX, uint32_t tLY, uint32_t wi
 // @f4 0x142113e30
 namespace ns_MenuCursor_ClearConstraints {
 #pragma pack(push, 1)
-struct Object
+struct MenuCursor
 {
 	char pad00[0x3c];
 	unsigned __int64 u3c;
@@ -313,7 +313,7 @@ struct Object
 };
 #pragma pack(pop)
 
-void MenuCursor_ClearConstraints(Object* apThis)
+void MenuCursor_ClearConstraints(MenuCursor* apThis)
 {
 	apThis->u3c = 0;
 	apThis->u44 = 0;
@@ -340,12 +340,12 @@ struct InputEvent {
     uint32_t eventType;  // 10
 };
 
-struct LocalMenuCursor {
+struct MenuCursor {
     bool MenuCursor_ShouldHandleEvent(InputEvent* event);
 };
 
 // src: RTTI - MenuCursor, virtual function slot 1: handle mouse-move events (type 2) and the "Cursor" user event.
-bool LocalMenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* event)
+bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* event)
 {
     if (event->eventType != 2)
     {
@@ -415,11 +415,11 @@ namespace ns_MenuCursor_HandleEvent_ThumbstickEvent {
 extern float fGamepadCursorDeadzone_uValue_str;     // mouse dead zone
 extern float appTimer_fDelta;     // mouse scale
 
-struct MouseEvent
+struct ThumbstickEvent
 {
     char pad00[0x38];
-    float deltaX;               // 0x38
-    float deltaY;               // 0x3C
+    float fXValue;               // 0x38
+    float fYValue;               // 0x3C
 };
 
 class MenuCursor;
@@ -429,7 +429,7 @@ class BSInputEventUser
 {
 public:
     virtual ~BSInputEventUser() {}
-    void MenuCursor_HandleEvent(const MouseEvent* event);
+    void MenuCursor_HandleEvent(const ThumbstickEvent* event);
 
     uint64_t pad08;
     char pad10[4];
@@ -453,11 +453,11 @@ protected:
     friend class BSInputEventUser;
 };
 
-void BSInputEventUser::MenuCursor_HandleEvent(const MouseEvent* event)
+void BSInputEventUser::MenuCursor_HandleEvent(const ThumbstickEvent* event)
 {
     MenuCursor* cursor = (MenuCursor*)((char*)this - 0x10);
-    float dx = event->deltaX;
-    float dy = -event->deltaY;
+    float dx = event->fXValue;
+    float dy = -event->fYValue;
     if (!((dx < 0.0f ? -dx : dx) >= fGamepadCursorDeadzone_uValue_str))
         dx = 0.0f;
     if (!((dy < 0.0f ? -dy : dy) >= fGamepadCursorDeadzone_uValue_str))
@@ -475,21 +475,21 @@ extern "C" void* BSGFxEventBuffer_GetMouseEvent(void* a, int b, int c, int d, in
 extern "C" void* InterfaceStrings_QTopMenu();
 extern "C" void BSUIScaleformData_SendUIScaleformEvent(void* a, void* b);
 
-struct Cls {
+struct MenuCursor {
     uint8_t unk00[0x24];
-    int unk24;
-    int unk28;
+    int iCursorPosX;
+    int iCursorPosY;
     uint8_t unk2c[0x24];
-    int unk50;
+    int uiRegisteredCursors;
 };
 
-extern "C" void MenuCursor_RegisterCursor(Cls* self)
+extern "C" void MenuCursor_RegisterCursor(MenuCursor* self)
 {
-    if (++self->unk50 == 0) {
+    if (++self->uiRegisteredCursors == 0) {
         return;
     }
-    int eax = self->unk28;
-    int r9d = self->unk24;
+    int eax = self->iCursorPosY;
+    int r9d = self->iCursorPosX;
     void* rcx = BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
     void* rbx = BSGFxEventBuffer_GetMouseEvent(rcx, 1, 0, r9d, eax, 0.0f, 0);
     void* rax = InterfaceStrings_QTopMenu();
@@ -505,19 +505,19 @@ void* BSGFxEventBuffer_GetMouseEvent(void* manager, int a, int b, int c, int d, 
 void* InterfaceStrings_QTopMenu();
 void BSUIScaleformData_SendUIScaleformEvent(void* menu, void* arg);
 
-struct Counter
+struct MenuCursor
 {
     char pad[0x50];
-    uint32_t count;
+    uint32_t uiRegisteredCursors;
 
     void MenuCursor_UnregisterCursor();
 };
 
-void Counter::MenuCursor_UnregisterCursor()
+void MenuCursor::MenuCursor_UnregisterCursor()
 {
-    if (count != 0) {
-        --count;
-        if (count == 0) {
+    if (uiRegisteredCursors != 0) {
+        --uiRegisteredCursors;
+        if (uiRegisteredCursors == 0) {
             void* arg = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, 1, 0, -1, -1, 0.0f, 0);
             BSUIScaleformData_SendUIScaleformEvent(InterfaceStrings_QTopMenu(), arg);
         }
@@ -527,20 +527,20 @@ void Counter::MenuCursor_UnregisterCursor()
 
 // @f4 0x1421140b0
 namespace ns_MenuCursor_RestoreDefaultGamepadCursorSpeed {
-struct Object;
+struct MenuCursor;
 
-struct Object
+struct MenuCursor
 {
 	char pad00[0x4c];
-	float f4c;
+	float fGamepadCursorSpeed;
 };
 
 extern float fDefaultGamepadCursorSpeed_G_uValue_str;
 
-void MenuCursor_RestoreDefaultGamepadCursorSpeed(Object* apThis)
+void MenuCursor_RestoreDefaultGamepadCursorSpeed(MenuCursor* apThis)
 {
 	float v0 = fDefaultGamepadCursorSpeed_G_uValue_str;
-	apThis->f4c = v0;
+	apThis->fGamepadCursorSpeed = v0;
 }
 }   // namespace ns_MenuCursor_RestoreDefaultGamepadCursorSpeed
 
@@ -566,32 +566,32 @@ static inline int ClampToMargins(int value, int minimum, int maximum, float lowM
     return value;
 }
 
-struct Cursor
+struct MenuCursor
 {
     char pad00[0x24];
-    int x;                      // 0x24
-    int y;                      // 0x28
-    int minX;                   // 0x2c
-    int minY;                   // 0x30
-    int maxX;                   // 0x34
-    int maxY;                   // 0x38
-    float lowMarginX;           // 0x3c
-    float highMarginX;          // 0x40
-    float lowMarginY;           // 0x44
-    float highMarginY;          // 0x48
+    int iCursorPosX;                      // 0x24
+    int iCursorPosY;                      // 0x28
+    int iMinCursorX;                   // 0x2c
+    int iMinCursorY;                   // 0x30
+    int iMaxCursorX;                   // 0x34
+    int iMaxCursorY;                   // 0x38
+    float fLeftConstraintPct;           // 0x3c
+    float fRightConstraintPct;          // 0x40
+    float fTopConstraintPct;           // 0x44
+    float fBottomConstraintPct;          // 0x48
     char pad4c[0x50 - 0x4c];
-    uint32_t listenerCount;     // 0x50
+    uint32_t uiRegisteredCursors;     // 0x50
 
     void MenuCursor_SetCursorPos(int newX, int newY);
 };
 
-void Cursor::MenuCursor_SetCursorPos(int newX, int newY)
+void MenuCursor::MenuCursor_SetCursorPos(int newX, int newY)
 {
-    x = ClampToMargins(newX, minX, maxX, lowMarginX, highMarginX);
-    y = ClampToMargins(newY, minY, maxY, lowMarginY, highMarginY);
-    if (listenerCount > 0)
+    iCursorPosX = ClampToMargins(newX, iMinCursorX, iMaxCursorX, fLeftConstraintPct, fRightConstraintPct);
+    iCursorPosY = ClampToMargins(newY, iMinCursorY, iMaxCursorY, fTopConstraintPct, fBottomConstraintPct);
+    if (uiRegisteredCursors > 0)
     {
-        Event* event = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, 1, 0, x, y, 0.0f, 0);
+        Event* event = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, 1, 0, iCursorPosX, iCursorPosY, 0.0f, 0);
         BSUIScaleformData_SendUIScaleformEvent(InterfaceStrings_QTopMenu(), event);
     }
 }

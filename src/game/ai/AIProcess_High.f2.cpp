@@ -72,14 +72,14 @@ extern float AITimer_fTimer;
 extern float real_ff7fffff;
 extern float fBumpReactionSmallDelayTime_uValue_str;
 
-struct Inner {
+struct HighProcessData {
     char pad0[0x2c0];
     union {
         float lastTime;
-        uint32_t lastBits;
+        uint32_t fBumpTimer;
     };
-    int pad2c4;
-    int index;
+    int fBumpReactionTimer;
+    int eBumped;
 };
 
 union FloatBits {
@@ -87,18 +87,18 @@ union FloatBits {
     uint32_t u;
 };
 
-struct Obj {
+struct AIProcess {
     char pad0[0x10];
-    Inner* inner;
+    HighProcessData* pHigh;
 };
 
 void Actor_InitiateBumpReactionPackage(void* a, void* b, uint64_t c, uint64_t d);
 
-void AIProcess_RespondToSmallBump(Obj* self, void* a, void* b)
+void AIProcess_RespondToSmallBump(AIProcess* self, void* a, void* b)
 {
-    Inner* inner = self->inner;
+    HighProcessData* inner = self->pHigh;
     if (inner) {
-        if (inner->index != -1) {
+        if (inner->eBumped != -1) {
             float last = inner->lastTime;
             float now = AITimer_fTimer;
             if (last == real_ff7fffff) {
@@ -110,7 +110,7 @@ void AIProcess_RespondToSmallBump(Obj* self, void* a, void* b)
         } else {
             FloatBits bits;
             bits.f = real_ff7fffff;
-            inner->lastBits = bits.u;
+            inner->fBumpTimer = bits.u;
         }
     }
 }
@@ -119,9 +119,9 @@ void AIProcess_RespondToSmallBump(Obj* self, void* a, void* b)
 // @f4 0x140e44b80
 namespace ns_AIProcess_FadeOut {
 // The object that owns the actor.  src: reasoned name
-struct ActorOwner {
+struct AIProcess {
     char pad00[0x10];
-    void* actor;  // +0x10
+    void* pHigh;  // +0x10
 };
 
 // The part of the actor this routine touches.  src: reasoned name
@@ -134,22 +134,22 @@ struct ActorState {
 
 // Updates the actor's mode and its target, clamping the value.
 // src: reasoned name
-void AIProcess_FadeOut(ActorOwner* self, void* unused, void* target, bool alternate)
+void AIProcess_FadeOut(AIProcess* self, void* unused, void* target, bool alternate)
 {
-    if (self->actor == NULL)
+    if (self->pHigh == NULL)
         return;
 
-    uint32_t mode = static_cast<ActorState*>(self->actor)->mode;
+    uint32_t mode = static_cast<ActorState*>(self->pHigh)->mode;
     if (mode - 5 <= 1)
         return;
 
-    static_cast<ActorState*>(self->actor)->mode = alternate ? 4 : 2;
+    static_cast<ActorState*>(self->pHigh)->mode = alternate ? 4 : 2;
 
     if (target != NULL)
-        static_cast<ActorState*>(self->actor)->target = target;
+        static_cast<ActorState*>(self->pHigh)->target = target;
 
-    if (!(0.0F < static_cast<ActorState*>(self->actor)->value))
-        static_cast<ActorState*>(self->actor)->value = 1.0F;
+    if (!(0.0F < static_cast<ActorState*>(self->pHigh)->value))
+        static_cast<ActorState*>(self->pHigh)->value = 1.0F;
 }
 }   // namespace ns_AIProcess_FadeOut
 
@@ -158,9 +158,9 @@ namespace ns_AIProcess_FadeAndDisable {
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    uint8_t* ptr10;
+    uint8_t* pHigh;
 };
 
 struct Sub {
@@ -170,17 +170,17 @@ struct Sub {
     uint64_t field228;
 };
 
-extern "C" void AIProcess_FadeAndDisable(Cls* self, void* arg)
+extern "C" void AIProcess_FadeAndDisable(AIProcess* self, void* arg)
 {
-    uint8_t* p = self->ptr10;
+    uint8_t* p = self->pHigh;
     if (p == nullptr) {
         return;
     }
     Sub* sub = reinterpret_cast<Sub*>(p);
     sub->field220 = 5;
-    sub = reinterpret_cast<Sub*>(self->ptr10);
+    sub = reinterpret_cast<Sub*>(self->pHigh);
     sub->field228 = 0;
-    sub = reinterpret_cast<Sub*>(self->ptr10);
+    sub = reinterpret_cast<Sub*>(self->pHigh);
     if (!(0.0f < sub->field224)) {
         sub->field224 = 1.0f;
     }
@@ -193,9 +193,9 @@ namespace ns_AIProcess_FadeAndDelete {
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pHigh;
 };
 
 struct Obj {
@@ -205,14 +205,14 @@ struct Obj {
     uint64_t unk228;
 };
 
-extern "C" void AIProcess_FadeAndDelete(Cls* self, void* obj)
+extern "C" void AIProcess_FadeAndDelete(AIProcess* self, void* obj)
 {
-    Obj* p = static_cast<Obj*>(self->unk10);
+    Obj* p = static_cast<Obj*>(self->pHigh);
     if (p != nullptr) {
         p->unk220 = 6;
-        p = static_cast<Obj*>(self->unk10);
+        p = static_cast<Obj*>(self->pHigh);
         p->unk228 = 0;
-        p = static_cast<Obj*>(self->unk10);
+        p = static_cast<Obj*>(self->pHigh);
         if (!(0.0f < p->unk224)) {
             p->unk224 = 1.0f;
         }

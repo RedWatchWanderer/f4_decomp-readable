@@ -370,26 +370,26 @@ extern "C" void* BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtr
 
 // @f4 0x142845770
 namespace ns_BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra_2 {
-struct Member90
+struct BSSystemFile
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSPackedSharedGeometryBuilder
 {
 	void** pVtable;
 	char pad08[0x88];
-	Member90 k90;
+	BSSystemFile OutFile;
 };
-void BSStaticTriShapeDB_Builder_ctor_BSSystemFile(Object* apThis);
+void BSStaticTriShapeDB_Builder_ctor_BSSystemFile(BSPackedSharedGeometryBuilder* apThis);
 extern void* BSPackedSharedGeometryBuilder_vftable[];
 void BSSystemFile_ctor_BSSystemFile_Win32(void* apThis);
 
-Object* BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra_2(Object* apThis)
+BSPackedSharedGeometryBuilder* BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra_2(BSPackedSharedGeometryBuilder* apThis)
 {
 	BSStaticTriShapeDB_Builder_ctor_BSSystemFile(apThis);
 	apThis->pVtable = BSPackedSharedGeometryBuilder_vftable;
-	BSSystemFile_ctor_BSSystemFile_Win32(&apThis->k90);
+	BSSystemFile_ctor_BSSystemFile_Win32(&apThis->OutFile);
 	return apThis;
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra_2
@@ -485,7 +485,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-struct Slot
+struct ShapeID
 {
     void* value;
 
@@ -497,39 +497,39 @@ struct Slot
     }
 };
 
-struct Source
+struct BSPackedCombinedSharedGeomDataExtra
 {
     char pad00[0x50];
     char sub50[0x38];
-    uint32_t count;             // 0x88
+    uint32_t ShapeDataA_iSize;             // 0x88
     char pad8c[0xb0 - 0x8c];
-    Slot* slots;      // 0xb0
+    ShapeID* pGeomDataIDA;      // 0xb0
 };
 
 struct Capture
 {
-    Source* source;
+    BSPackedCombinedSharedGeomDataExtra* source;
     struct Capture* self;
     void* owner;
     uint8_t* failed;
-    Source* source2;
+    BSPackedCombinedSharedGeomDataExtra* source2;
     int* counter;
 };
 
-class Owner
+class BSPackedSharedGeometryBuilder
 {
 public:
     char pad00[0xa0];
-    bool ok;                    // 0xa0
+    bool bAnyFailure;                    // 0xa0
 
-    void BSPackedSharedGeometryBuilder_Build(Source* src);
+    void BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra* src);
 };
 
 void BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(void* sub, Capture* capture);
 
-void Owner::BSPackedSharedGeometryBuilder_Build(Source* src)
+void BSPackedSharedGeometryBuilder::BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra* src)
 {
-    src->slots = new Slot[src->count];
+    src->pGeomDataIDA = new ShapeID[src->ShapeDataA_iSize];
     int counter = 0;
     uint8_t failed = 0;
     Capture capture;
@@ -540,7 +540,7 @@ void Owner::BSPackedSharedGeometryBuilder_Build(Source* src)
     capture.source = src;
     capture.self = (Capture*)&capture.owner;
     BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(src->sub50, &capture);
-    ok = failed == 0;
+    bAnyFailure = failed == 0;
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_Build
 
@@ -632,20 +632,20 @@ bool BSPackedCombinedSharedGeomDataExtra_IsEqual(const BSPackedCombinedSharedGeo
 
 // @f4 0x142846440
 namespace ns_BSPackedCombinedSharedGeomDataExtra_ctor {
-struct Object
+struct BSPackedCombinedSharedGeomDataExtra
 {
 	void** pVtable;
 	char pad08[0xa8];
-	unsigned __int64 uiValue;
+	unsigned __int64 pGeomDataIDA;
 };
 extern void* BSPackedCombinedSharedGeomDataExtra_vftable[];
-void BSPackedCombinedGeomDataExtra_ctor(Object* apThis);
+void BSPackedCombinedGeomDataExtra_ctor(BSPackedCombinedSharedGeomDataExtra* apThis);
 
-Object* BSPackedCombinedSharedGeomDataExtra_ctor(Object* apThis)
+BSPackedCombinedSharedGeomDataExtra* BSPackedCombinedSharedGeomDataExtra_ctor(BSPackedCombinedSharedGeomDataExtra* apThis)
 {
 	BSPackedCombinedGeomDataExtra_ctor(apThis);
 	apThis->pVtable = BSPackedCombinedSharedGeomDataExtra_vftable;
-	apThis->uiValue = 0;
+	apThis->pGeomDataIDA = 0;
 	return apThis;
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_ctor
@@ -762,7 +762,7 @@ struct Data {
     char pad34[0x84];
     float weight;    // B8
 };
-class Object {
+class BSShaderProperty {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -820,18 +820,18 @@ public:
     virtual void Unk53();
     virtual int Kind();  // slot 54
     char pad08[0x50];
-    Data* data;  // 58
+    Data* pMaterial;  // 58
 };
-void BSShaderProperty_SetMaterial(Object* object, Data* data, bool flag);
+void BSShaderProperty_SetMaterial(BSShaderProperty* object, Data* data, bool flag);
 
 // For kind 8: runs BSShaderProperty_SetMaterial when the data's state is 0, then sets its weight to 1.
-void UpdatePropertyMaterialForColor(Object* object)
+void UpdatePropertyMaterialForColor(BSShaderProperty* object)
 {
     if (object->Kind() == 8) {
-        if (object->data->state == 0) {
-            BSShaderProperty_SetMaterial(object, object->data, true);
+        if (object->pMaterial->state == 0) {
+            BSShaderProperty_SetMaterial(object, object->pMaterial, true);
         }
-        object->data->weight = 1.0f;
+        object->pMaterial->weight = 1.0f;
     }
 }
 }   // namespace ns_UpdatePropertyMaterialForColor
@@ -1926,27 +1926,27 @@ struct Record {
     uint64_t unk20;
 };
 
-struct RecordOwner {
+struct BSPackedCombinedGeomDataExtra {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t DataMap_pTerminator;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t DataMap_pTable;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t SrcDataMap_pTerminator;
     uint64_t unk68;
-    uint64_t unk70;
-    Record* records;
+    uint64_t SrcDataMap_pTable;
+    Record* ShapeDataA_pBuffer;
 };
 
 struct VisitContext {
-    RecordOwner* owner;
+    BSPackedCombinedGeomDataExtra* owner;
     void* target;
 };
 
@@ -1960,7 +1960,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_113c176a(HashTable* table, VisitCont
     int result = 1;
     for (; it != last && result == 1; ++it) {
         uint64_t key = it.current->key;
-        Record* records = context->owner->records;
+        Record* records = context->owner->ShapeDataA_pBuffer;
         result = BSPackedCombinedGeomDataExtra_lambda_77732676_operator_call(context->target, key, &records[it.current->value]);
     }
 }
@@ -2567,14 +2567,14 @@ struct Pair {
     void* object;
     void* argument;
 };
-struct Object {
+struct BSPackedCombinedGeomDataExtra {
     char pad00[0x20];
     char member[1];  // 20
 };
 void* BSTScatterTableBase_ForEachImpl_lambda_d13fd16f(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_d13fd16f on the member at +0x20 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(Object* object, void* argument)
+void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_5b59a855(BSPackedCombinedGeomDataExtra* object, void* argument)
 {
     Pair pair;
     pair.object = object;
@@ -2589,14 +2589,14 @@ struct Pair {
     void* object;
     void* argument;
 };
-struct Object {
+struct BSPackedCombinedGeomDataExtra {
     char pad00[0x20];
     char member[1];  // 20
 };
 void* BSTScatterTableBase_ForEachImpl_lambda_4b97420e(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_4b97420e on the member at +0x20 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(Object* object, void* argument)
+void* BSPackedCombinedGeomDataExtra_ForEachShape_lambda_68707ef3(BSPackedCombinedGeomDataExtra* object, void* argument)
 {
     Pair pair;
     pair.object = object;
@@ -2611,14 +2611,14 @@ struct Pair {
     void* object;
     void* argument;
 };
-struct Object {
+struct BSPackedCombinedGeomDataExtra {
     char pad00[0x50];
     char member[1];  // 50
 };
 void* BSTScatterTableBase_ForEachImpl_lambda_113c176a(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_113c176a on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(Object* object, void* argument)
+void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_77732676(BSPackedCombinedGeomDataExtra* object, void* argument)
 {
     Pair pair;
     pair.object = object;
@@ -2633,14 +2633,14 @@ struct Pair {
     void* object;
     void* argument;
 };
-struct Object {
+struct BSPackedCombinedGeomDataExtra {
     char pad00[0x50];
     char member[1];  // 50
 };
 void* BSTScatterTableBase_ForEachImpl_lambda_989cd099(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_989cd099 on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(Object* object, void* argument)
+void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_af23bc16(BSPackedCombinedGeomDataExtra* object, void* argument)
 {
     Pair pair;
     pair.object = object;
@@ -2655,14 +2655,14 @@ struct Pair {
     void* object;
     void* argument;
 };
-struct Object {
+struct BSPackedCombinedGeomDataExtra {
     char pad00[0x50];
     char member[1];  // 50
 };
 void* BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(void* member, Pair* pair);
 
 // Calls BSTScatterTableBase_ForEachImpl_lambda_992ea5f0 on the member at +0x50 with the object and argument as a pair.
-void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(Object* object, void* argument)
+void* BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedCombinedGeomDataExtra* object, void* argument)
 {
     Pair pair;
     pair.object = object;
@@ -2816,10 +2816,10 @@ public:
 
 extern Renderer* IRendererResourceManager_pInstance;
 
-struct Owner
+struct BSPackedCombinedGeomDataExtra
 {
     uint8_t unk00[0xa8];
-    bool bReleaseShapes;
+    bool bOwnShapeData;
 };
 
 // The KillTable functor (a lambda capturing its owner).
@@ -2827,11 +2827,11 @@ struct Killer
 {
     void operator()(BSGraphics::TriShape* apKey, unsigned int) const
     {
-        if (pOwner->bReleaseShapes)
+        if (pOwner->bOwnShapeData)
             IRendererResourceManager_pInstance->ReleaseTriShape(apKey);
     }
 
-    Owner* pOwner;
+    BSPackedCombinedGeomDataExtra* pOwner;
 };
 
 struct Entry
@@ -3259,34 +3259,34 @@ struct Functor {
     void* allocator;
 };
 
-struct Elem {
-    uint32_t m_o0;
-    uint32_t m_o4;
-    uint32_t m_o8;
-    uint32_t m_oc;
+struct NiBound {
+    uint32_t m_kCenter_x;
+    uint32_t m_kCenter_y;
+    uint32_t m_kCenter_z;
+    uint32_t m_fRadius;
 };
 
 struct Array {
-    Elem* m_o0;
+    NiBound* m_o0;
     uint32_t m_o8;
     uint32_t m_pad;
     uint8_t m_o10;
 };
 
-uint32_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add(Array* pThis, Elem* pVal) {
+uint32_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Add(Array* pThis, NiBound* pVal) {
     Functor functor;
     functor.vftable = &BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     functor.allocator = pThis;
 
     uint32_t idx = BSTArrayBase_AddUninitialized(&pThis->m_o10, &functor, pThis->m_o8, 16);
     if (idx != 0xFFFFFFFF) {
-        Elem* pElem = pThis->m_o0 + idx;
+        NiBound* pElem = pThis->m_o0 + idx;
         if (pElem) {
-            pElem->m_o0 = pVal->m_o0;
-            pElem->m_o4 = pVal->m_o4;
-            pElem->m_o8 = pVal->m_o8;
-            pElem->m_oc = pVal->m_oc;
-            pElem->m_oc = pVal->m_oc;
+            pElem->m_kCenter_x = pVal->m_kCenter_x;
+            pElem->m_kCenter_y = pVal->m_kCenter_y;
+            pElem->m_kCenter_z = pVal->m_kCenter_z;
+            pElem->m_fRadius = pVal->m_fRadius;
+            pElem->m_fRadius = pVal->m_fRadius;
         }
     }
     return idx;

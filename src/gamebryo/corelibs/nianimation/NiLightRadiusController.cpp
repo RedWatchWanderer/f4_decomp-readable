@@ -175,19 +175,19 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct NiLightRadiusController
 {
 	void** pVtable;
 	char pad08[0x40];
-	NiRefObject* p48;
+	NiRefObject* m_spInterpolator;
 };
 extern void* NiLightRadiusController_vftable[];
-void NiTimeController_dtor(Object* apThis);
+void NiTimeController_dtor(NiLightRadiusController* apThis);
 
-void NiLightRadiusController_dtor(Object* apThis)
+void NiLightRadiusController_dtor(NiLightRadiusController* apThis)
 {
 	apThis->pVtable = NiLightRadiusController_vftable;
-	if (NiRefObject* p48 = apThis->p48)
+	if (NiRefObject* p48 = apThis->m_spInterpolator)
 	{
 		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
 			p48->DeleteThis();
@@ -200,10 +200,10 @@ void NiLightRadiusController_dtor(Object* apThis)
 namespace ns_NiLightRadiusController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo NiLight_ms_RTTI;
-struct Object { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
-struct Controller { bool NiLightRadiusController_InterpTargetIsCorrectType(Object* object) const; };
+struct NiObjectNET { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
+struct NiLightRadiusController { bool NiLightRadiusController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool Controller::NiLightRadiusController_InterpTargetIsCorrectType(Object* object) const {
+bool NiLightRadiusController::NiLightRadiusController_InterpTargetIsCorrectType(NiObjectNET* object) const {
  if(object) {
   TypeInfo* type=object->getType();
   if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
@@ -254,19 +254,19 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct NiLightRadiusController
 {
 	void** pVtable;
 	char pad08[0x40];
-	NiRefObject* p48;
+	NiRefObject* m_spInterpolator;
 };
 extern void* NiLightRadiusController_vftable[];
-void NiTimeController_dtor(Object* apThis);
+void NiTimeController_dtor(NiLightRadiusController* apThis);
 
-Object* NiLightRadiusController_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+NiLightRadiusController* NiLightRadiusController_scalar_deleting_dtor(NiLightRadiusController* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = NiLightRadiusController_vftable;
-	if (NiRefObject* p48 = apThis->p48)
+	if (NiRefObject* p48 = apThis->m_spInterpolator)
 	{
 		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
 			p48->DeleteThis();

@@ -63,7 +63,7 @@ bool Scaleform_HashNode_operator_eq_FontGlyphPacker(void* self, void** src)
 // @f4 0x14239e470
 namespace ns_Scaleform_HashSetBase_GetAlt_FontGlyphPacker {
 // src: reasoned (a key: a pointer and a 32-bit id)
-struct Key
+struct GlyphGeometryKey
 {
     uint64_t pointer; // 0x00
     uint64_t unk08;
@@ -82,14 +82,14 @@ struct Table
 // src: reasoned
 struct Map
 {
-    void*   Scaleform_HashSetBase_GetAlt_FontGlyphPacker(const Key* key);
-    int64_t Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(const Key* key, uint64_t hash);
+    void*   Scaleform_HashSetBase_GetAlt_FontGlyphPacker(const GlyphGeometryKey* key);
+    int64_t Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(const GlyphGeometryKey* key, uint64_t hash);
 
     Table* table; // 0x00
 };
 
 // The entry for the key, or NULL.
-void* Map::Scaleform_HashSetBase_GetAlt_FontGlyphPacker(const Key* key)
+void* Map::Scaleform_HashSetBase_GetAlt_FontGlyphPacker(const GlyphGeometryKey* key)
 {
     if (table)
     {
@@ -638,15 +638,15 @@ intptr_t GeometryHashSet::findIndexCore<GeometryKey>(const GeometryKey& key, siz
 
 // @f4 0x14239eb20
 namespace ns_Scaleform_GFx_FontGlyphPacker_ctor {
-struct Object;
-struct Object2;
+struct FontGlyphPacker;
+struct FontPackParams;
 
-struct Object
+struct FontGlyphPacker
 {
     void* m0; // +0x0
     int m8; // +0x8
     uint8_t padc[0x4];
-    Object2* m10; // +0x10
+    FontPackParams* m10; // +0x10
     int m18; // +0x18
     int m1c; // +0x1c
     int m20; // +0x20
@@ -664,7 +664,7 @@ struct Object
     unsigned char m400; // +0x400
 };
 
-struct Object2
+struct FontPackParams
 {
     uint8_t pad0[0x18];
     int m18; // +0x18
@@ -679,10 +679,10 @@ void* Scaleform_RefCountImpl_AddRef(void*);
 void* Scaleform_Render_RectPacker_ctor(void*);
 void* Scaleform_Render_Rasterizer_ctor(void*, void*);
 
-Object* Scaleform_GFx_FontGlyphPacker_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, unsigned char apArg7)
+FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, unsigned char apArg7)
 {
     apArg1->m8 = 1;
-    apArg1->m10 = (Object2*)apArg2;
+    apArg1->m10 = (FontPackParams*)apArg2;
     apArg1->m0 = Scaleform_GFx_FontGlyphPacker_vftable;
     (&apArg1->m18)[0] = 0x30;
     (&apArg1->m1c)[0] = 3;
@@ -703,7 +703,7 @@ Object* Scaleform_GFx_FontGlyphPacker_ctor(Object* apArg1, void* apArg2, void* a
     Scaleform_Render_RectPacker_ctor(&apArg1->m48);
     Scaleform_Render_Rasterizer_ctor(&apArg1->m128, Scaleform_Memory_pGlobalHeap);
     apArg1->m3f8 = 0;
-    Object2* value5 = (&apArg1->m10)[0];
+    FontPackParams* value5 = (&apArg1->m10)[0];
     apArg1->m400 = apArg7;
     if (0 != value5)
     {
@@ -982,7 +982,7 @@ struct TableRef
     }
 };
 
-struct Object
+struct FontGlyphPacker
 {
     const void* vtable;
     uint64_t unk08;
@@ -1021,7 +1021,7 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_RectType(void* member);
 void Scaleform_RefCountImpl_Release(void* object);
 void Scaleform_RefCountNTSImplCore_dtor(void* object);
 
-void Scaleform_GFx_FontGlyphPacker_dtor(Object* object)
+void Scaleform_GFx_FontGlyphPacker_dtor(FontGlyphPacker* object)
 {
     object->vtable = &Scaleform_GFx_FontGlyphPacker_vftable;
     object->tableRef.Clear();
@@ -1046,29 +1046,29 @@ void Scaleform_GFx_FontGlyphPacker_dtor(Object* object)
 
 // @f4 0x14239f030
 namespace ns_Scaleform_Render_Rasterizer_dtor {
-struct Member8
+struct LinearHeap
 {
 	char data[0x8];
 };
 
-struct Object
+struct Rasterizer
 {
 	void** pVtable;
-	Member8 k8;
+	LinearHeap LHeap;
 };
 void Scaleform_Render_LinearHeap_ClearAndRelease(void* apThis);
 extern void* Scaleform_Render_TessBase_vftable[];
 
-void Scaleform_Render_Rasterizer_dtor(Object* apThis)
+void Scaleform_Render_Rasterizer_dtor(Rasterizer* apThis)
 {
-	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->k8);
+	Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->LHeap);
 	apThis->pVtable = Scaleform_Render_TessBase_vftable;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_dtor
 
 // @f4 0x14239f060
 namespace ns_Scaleform_Render_RectPacker_dtor {
-struct Object;
+struct RectPacker;
 
 struct Member18_Object
 {
@@ -1095,7 +1095,7 @@ struct Memberb8_Object
 	char data[0x8];
 };
 
-struct Object
+struct RectPacker
 {
 	char pad00[0x18];
 	Member18_Object k18;
@@ -1110,7 +1110,7 @@ void Scaleform_ArrayPagedBase_ClearAndRelease_NodeType(void*);
 void Scaleform_ArrayPagedBase_ClearAndRelease_PackType(void*);
 void Scaleform_ArrayPagedBase_ClearAndRelease_RectType(void*);
 
-void Scaleform_Render_RectPacker_dtor(Object* apThis)
+void Scaleform_Render_RectPacker_dtor(RectPacker* apThis)
 {
 	Scaleform_ArrayPagedBase_ClearAndRelease_uint(&apThis->kb8);
 	Scaleform_ArrayPagedBase_ClearAndRelease_NodeType(&apThis->k90);
@@ -1706,7 +1706,7 @@ void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* fonts, void* pimage
 
 // @f4 0x14239fd20
 namespace ns_Scaleform_Hash_Get_FontGlyphPacker {
-struct Key
+struct GlyphGeometryKey
 {
     uint64_t id;            // 0x00
     uint64_t pad08;         // 0x08
@@ -1729,16 +1729,16 @@ struct Header
 };
 
 struct Table;
-int64_t Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(Table* self, const Key* key, uint64_t hash);
+int64_t Scaleform_HashSetBase_findIndexCore_FontGlyphPacker(Table* self, const GlyphGeometryKey* key, uint64_t hash);
 
 struct Table
 {
-    void* Scaleform_Hash_Get_FontGlyphPacker(const Key* key);
+    void* Scaleform_Hash_Get_FontGlyphPacker(const GlyphGeometryKey* key);
 
     Header* header;   // 0x00
 };
 
-void* Table::Scaleform_Hash_Get_FontGlyphPacker(const Key* key)
+void* Table::Scaleform_Hash_Get_FontGlyphPacker(const GlyphGeometryKey* key)
 {
     if (header)
     {

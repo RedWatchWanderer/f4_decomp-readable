@@ -41,16 +41,16 @@ uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_2(uint64_t *self)
 
 // @f4 0x141f2a860
 namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkcdPlanarGeometryPolygonCollection;
 
-struct Object
+struct hkcdPlanarGeometryPolygonCollection
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkcdPlanarGeometryPolygonCollection_vftable[];
 
-Object* hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkcdPlanarGeometryPolygonCollection* hkcdPlanarGeometryPolygonCollection_ctor_hkFinishLoadedObjectFlag(hkcdPlanarGeometryPolygonCollection* apArg1)
 {
     apArg1->m0 = hkcdPlanarGeometryPolygonCollection_vftable;
     return apArg1;
@@ -74,26 +74,26 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct IntBuffer {
+struct hkcdPlanarGeometryPolygonCollection {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_storage_m_data;
+    uint32_t m_storage_m_size;
+    int32_t m_storage_m_capacityAndFlags;
 };
 
-void hkcdPlanarGeometryPolygonCollection_dtor(IntBuffer* buffer)
+void hkcdPlanarGeometryPolygonCollection_dtor(hkcdPlanarGeometryPolygonCollection* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_storage_m_capacityAndFlags;
+    buffer->m_storage_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_storage_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_storage_m_data = 0;
+    buffer->m_storage_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_dtor
@@ -127,17 +127,17 @@ extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
 struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
-struct hkDerivedStub {
+struct hkcdPlanarGeometryPolygonCollection {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
-    char *m_data; int m_size; int m_capacityAndFlags;
+    char *m_storage_m_data; int m_size; int m_capacityAndFlags;
 };
-void *hkcdPlanarGeometryPolygonCollection_scalar_deleting_dtor(hkDerivedStub *self, unsigned int flags)
+void *hkcdPlanarGeometryPolygonCollection_scalar_deleting_dtor(hkcdPlanarGeometryPolygonCollection *self, unsigned int flags)
 {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
+        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_storage_m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
     ::new (self) hkBaseObject();
-    self->m_data = 0;
+    self->m_storage_m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
     if (flags & 1) {
         int size = self->memSizeAndFlags == 0xffff ? 0xd90 : self->memSizeAndFlags;

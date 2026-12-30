@@ -54,30 +54,30 @@ bool PathingLockData_lambda_4b841932_operator_call(void* context, ManagedObject*
 
 // @f4 0x140779cb0
 namespace ns_PathingLockData_ctor {
-struct Member18
+struct ActorLockData
 {
 	char data[0x28];
 };
 
-struct Object
+struct PathingLockData
 {
 	void** pVtable;
 	volatile unsigned int u8;
 	char pad0c[0x4];
 	volatile unsigned int u10;
 	char pad14[0x4];
-	Member18 k18;
+	ActorLockData LockData;
 	volatile unsigned char u40;
 };
 extern void* PathingLockData_vftable[];
 void ActorLockData_ctor_DoorLock(void* apThis);
 
-Object* PathingLockData_ctor(Object* apThis)
+PathingLockData* PathingLockData_ctor(PathingLockData* apThis)
 {
 	apThis->u8 = 0;
 	apThis->pVtable = PathingLockData_vftable;
 	apThis->u10 = 0;
-	ActorLockData_ctor_DoorLock(&apThis->k18);
+	ActorLockData_ctor_DoorLock(&apThis->LockData);
 	apThis->u40 = 1;
 	return apThis;
 }
@@ -151,25 +151,25 @@ PathingLockData::PathingLockData(const uint32_t* id, bool lockedFlag) throw() : 
 
 // @f4 0x140779db0
 namespace ns_PathingLockData_dtor {
-struct Member18
+struct ActorLockData
 {
 	char data[0x8];
 };
 
-struct Object
+struct PathingLockData
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	ActorLockData LockData;
 };
 extern void* PathingLockData_vftable[];
 void ActorLockData_dtor(void* apThis);
 extern void* BSPathingLockData_vftable[];
 
-void PathingLockData_dtor(Object* apThis)
+void PathingLockData_dtor(PathingLockData* apThis)
 {
 	apThis->pVtable = PathingLockData_vftable;
-	ActorLockData_dtor(&apThis->k18);
+	ActorLockData_dtor(&apThis->LockData);
 	apThis->pVtable = BSPathingLockData_vftable;
 }
 }   // namespace ns_PathingLockData_dtor
@@ -210,12 +210,12 @@ void* MemoryManager_Allocate(void*, size_t, int, bool);
 void ActorLockData_ctor_DoorLock(void*);
 void ActorLockData_operator_assign(void*, void*);
 
-struct Source {
+struct PathingLockData {
     uint8_t pad0[0x10];
-    uint32_t value;
+    uint32_t hActor;
 };
 
-void* PathingLockData_Copy(Source* src)
+void* PathingLockData_Copy(PathingLockData* src)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -236,7 +236,7 @@ void* PathingLockData_Copy(Source* src)
     {
         obj = nullptr;
     }
-    *(uint32_t*)(obj + 0x10) = src->value;
+    *(uint32_t*)(obj + 0x10) = src->hActor;
     ActorLockData_operator_assign(obj + 0x18, (uint8_t*)src + 0x18);
     return obj;
 }
@@ -245,7 +245,7 @@ void* PathingLockData_Copy(Source* src)
 // @f4 0x140779ef0
 namespace ns_PathingLockData_CanTraverse {
 // Reasoned: calls the fourth virtual with a zero value.
-class PathingLockData_CanTraverse_Object
+class PathingLockData
 {
 public:
     virtual void Unk000();
@@ -255,7 +255,7 @@ public:
     void PathingLockData_CanTraverse(void* arg);
 };
 
-void PathingLockData_CanTraverse_Object::PathingLockData_CanTraverse(void* arg)
+void PathingLockData::PathingLockData_CanTraverse(void* arg)
 {
     float value = 0.0f;
     Apply(arg, &value);
@@ -265,7 +265,7 @@ void PathingLockData_CanTraverse_Object::PathingLockData_CanTraverse(void* arg)
 // @f4 0x140779f20
 namespace ns_PathingLockData_CanTraverse_float {
 // Reasoned: virtual 0x10 with an output flag that starts false.
-class PathingLockData_CanTraverse_float_Object
+class PathingLockData
 {
 public:
     virtual void Unk00();
@@ -275,7 +275,7 @@ public:
     void* PathingLockData_CanTraverse_float(void* a, void* b);
 };
 
-void* PathingLockData_CanTraverse_float_Object::PathingLockData_CanTraverse_float(void* a, void* b)
+void* PathingLockData::PathingLockData_CanTraverse_float(void* a, void* b)
 {
     bool found = false;
     return Query(a, b, &found);
@@ -296,25 +296,25 @@ struct Object
     uint64_t unk00;
 };
 
-struct Record
+struct TESForm
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct Block
+struct ActorLockData
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pActorBase;
+    uint64_t pKey1;
+    uint64_t pKey2;
+    uint64_t pOtherKeysA;
     uint64_t unk20;
 };
 
-struct Stream
+struct BSPathingStreamRead
 {
     virtual void unk00();
     virtual void unk08();
@@ -331,26 +331,26 @@ struct Stream
     virtual void unk60(uint32_t& value);
 };
 
-struct Part
+struct PathingLockData
 {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t hActor;
     uint32_t unk14;
-    Block LockData;
+    ActorLockData LockData;
     bool bRespectMinUse;
 
 // src: PC_PDB_2019 0x14077a200
-    void PathingLockData_Read(Stream* arStream);
+    void PathingLockData_Read(BSPathingStreamRead* arStream);
 };
 
-Record* TESForm_GetFormByNumericID(uint32_t id);
+TESForm* TESForm_GetFormByNumericID(uint32_t id);
 Handle* Actor_GetActorHandle(Object* actor, Handle* handle);
-Block* ActorLockData_ctor_DoorLock(Block* p);
+ActorLockData* ActorLockData_ctor_DoorLock(ActorLockData* p);
 void ActorLockData_operator_assign(void* dest, const void* src);
 void ActorLockData_dtor(void* p);
 
-void Part::PathingLockData_Read(Stream* arStream)
+void PathingLockData::PathingLockData_Read(BSPathingStreamRead* arStream)
 {
     hActor = BSUntypedPointerHandle_21_5_hNull;
     (this)[0].bRespectMinUse = true;
@@ -362,17 +362,17 @@ void Part::PathingLockData_Read(Stream* arStream)
         uint32_t uiactorID = 0;
         arStream->unk60(uiactorID);
 
-        Record* form = TESForm_GetFormByNumericID(uiactorID);
+        TESForm* form = TESForm_GetFormByNumericID(uiactorID);
         if (form != 0)
         {
-            Object* actor = (form->formType == 0x41) ? (Object*)form : 0;
+            Object* actor = (form->cFormType == 0x41) ? (Object*)form : 0;
             if (actor != 0)
             {
                 Handle handle;
                 hActor = Actor_GetActorHandle(actor, &handle)->value;
 
-                Block lockData;
-                Block* lockDataPtr = ActorLockData_ctor_DoorLock(&lockData);
+                ActorLockData lockData;
+                ActorLockData* lockDataPtr = ActorLockData_ctor_DoorLock(&lockData);
                 ActorLockData_operator_assign(&LockData, lockDataPtr);
                 ActorLockData_dtor(&lockData);
             }
@@ -952,16 +952,16 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-struct PathingLockList;
+struct ActorLockData;
 
-void ActorLockData_dtor(PathingLockList* list) throw();
+void ActorLockData_dtor(ActorLockData* list) throw();
 
 // Container of lock entries released by its destructor.
-struct PathingLockList
+struct ActorLockData
 {
     uint8_t data[0x10];
 
-    ~PathingLockList() { ActorLockData_dtor(this); }
+    ~ActorLockData() { ActorLockData_dtor(this); }
 };
 
 // Base of pathing lock data.
@@ -981,7 +981,7 @@ public:
 
     PathingLockData* PathingLockData_scalar_deleting_dtor(uint32_t flags);
 
-    PathingLockList locks;  // 0x18
+    ActorLockData locks;  // 0x18
 };
 
 // Deleting destructor: destroys the object and frees it when asked to.
@@ -997,24 +997,24 @@ PathingLockData* PathingLockData::PathingLockData_scalar_deleting_dtor(uint32_t 
 // @f4 0x14077ae30
 namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Create {
 struct MemoryManager;
-struct PathingLockStorage;
+struct ActorLockData;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void ActorLockData_ctor_DoorLock(PathingLockStorage* storage) throw();
+void ActorLockData_ctor_DoorLock(ActorLockData* storage) throw();
 
-struct PathingLockStorage
+struct ActorLockData
 {
-    void* entries;
-    uint64_t capacity;
-    void* pendingEntries;
-    uint64_t pendingCapacity;
+    void* pActorBase;
+    uint64_t pKey1;
+    void* pKey2;
+    uint64_t pOtherKeysA;
     uint32_t count;
 
-    PathingLockStorage() throw() { ActorLockData_ctor_DoorLock(this); }
+    ActorLockData() throw() { ActorLockData_ctor_DoorLock(this); }
 };
 
 struct RefCountedPathingData
@@ -1029,7 +1029,7 @@ struct PathingLockData : RefCountedPathingData
 {
     virtual void DeleteThis();
     uint32_t ownerThread;
-    PathingLockStorage storage;
+    ActorLockData storage;
     bool enabled;
 
     PathingLockData() throw() : ownerThread(0), enabled(true) {}

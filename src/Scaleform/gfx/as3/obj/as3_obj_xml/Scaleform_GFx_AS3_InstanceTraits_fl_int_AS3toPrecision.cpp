@@ -14,11 +14,11 @@ struct ASString {
     __forceinline ~ASString();
 };
 
-struct VMError {
+struct Error {
     int32_t ID;
     uint32_t pad04;
-    ASStringNode* pMessageNode;
-    __forceinline ~VMError();
+    ASStringNode* Message;
+    __forceinline ~Error();
 };
 
 struct StringDataPtr {
@@ -26,26 +26,26 @@ struct StringDataPtr {
     size_t Size;
 };
 
-struct LocalValue {
+struct Value {
     uint8_t pad00[0x10];
     union {
         int32_t VInt;
-        uint32_t VUint;
-        double VNumber;
+        uint32_t value_VS__1_VInt;
+        double value_VNumber;
     };
 };
 
-struct StringManagerHolder {
+struct StringManager {
     uint8_t pad00[0x208];
     void* pStringManager;
 };
 
-struct LocalVM {
+struct VM {
     uint8_t pad00[0x10];
-    StringManagerHolder* pStringManagerHolder;
+    StringManager* StringManagerRef;
 };
 
-struct LocalDoubleFormatter {
+struct DoubleFormatter {
     void** vtable;
     uint8_t pad08[0x10];
     void* numericVtable;
@@ -55,25 +55,25 @@ struct LocalDoubleFormatter {
     uint32_t Type;
     uint32_t pad34;
     double Value;
-    uint64_t pad40;
+    uint64_t Len;
     char buf[0x15c];
 
-    __forceinline LocalDoubleFormatter(double v);
-    __forceinline ~LocalDoubleFormatter();
+    __forceinline DoubleFormatter(double v);
+    __forceinline ~DoubleFormatter();
 };
 
 extern "C" {
 extern void* Scaleform_String_InitStruct_vftable[];
-CheckResult* __fastcall Scaleform_GFx_AS3_Value_Convert2UInt32(const LocalValue* self, CheckResult* ret, uint32_t* out);
-void __fastcall Scaleform_DoubleFormatter_ctor(LocalDoubleFormatter* self, double v);
-StringDataPtr* __fastcall Scaleform_DoubleFormatter_GetResult(const LocalDoubleFormatter* self, StringDataPtr* ret);
-size_t __fastcall Scaleform_DoubleFormatter_GetSize(const LocalDoubleFormatter* self);
+CheckResult* __fastcall Scaleform_GFx_AS3_Value_Convert2UInt32(const Value* self, CheckResult* ret, uint32_t* out);
+void __fastcall Scaleform_DoubleFormatter_ctor(DoubleFormatter* self, double v);
+StringDataPtr* __fastcall Scaleform_DoubleFormatter_GetResult(const DoubleFormatter* self, StringDataPtr* ret);
+size_t __fastcall Scaleform_DoubleFormatter_GetSize(const DoubleFormatter* self);
 ASStringNode* __fastcall Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* mgr, const char* str, size_t len);
-void __fastcall Scaleform_GFx_AS3_Value_Assign_ASString(LocalValue* dst, const ASString* str);
+void __fastcall Scaleform_GFx_AS3_Value_Assign_ASString(Value* dst, const ASString* str);
 void __fastcall Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
-void __fastcall Scaleform_Formatter_dtor(LocalDoubleFormatter* self);
-VMError* __fastcall Scaleform_GFx_AS3_VM_Error_ctor(VMError* err, int32_t id, LocalVM* vm);
-void __fastcall Scaleform_GFx_AS3_VM_ThrowRangeError(LocalVM* vm, const VMError* err);
+void __fastcall Scaleform_Formatter_dtor(DoubleFormatter* self);
+Error* __fastcall Scaleform_GFx_AS3_VM_Error_ctor(Error* err, int32_t id, VM* vm);
+void __fastcall Scaleform_GFx_AS3_VM_ThrowRangeError(VM* vm, const Error* err);
 }
 
 __forceinline ASString::~ASString() {
@@ -83,25 +83,25 @@ __forceinline ASString::~ASString() {
     }
 }
 
-__forceinline VMError::~VMError() {
-    ASStringNode* n = pMessageNode;
+__forceinline Error::~Error() {
+    ASStringNode* n = Message;
     if (--n->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(n);
     }
 }
 
-__forceinline LocalDoubleFormatter::LocalDoubleFormatter(double v) {
+__forceinline DoubleFormatter::DoubleFormatter(double v) {
     Scaleform_DoubleFormatter_ctor(this, v);
 }
 
-__forceinline LocalDoubleFormatter::~LocalDoubleFormatter() {
+__forceinline DoubleFormatter::~DoubleFormatter() {
     numericVtable = Scaleform_String_InitStruct_vftable;
     Scaleform_Formatter_dtor(this);
 }
 
 // Formats a signed 32-bit integer AS3 value using DoubleFormatter for toPrecision and assigns the resulting string.
 // src: PC_PDB_2019 0x14217df60
-void AS3toPrecision_int(const void* ti, LocalVM* vm, const LocalValue* _this, LocalValue* result, uint32_t argc, const LocalValue* argv) {
+void AS3toPrecision_int(const void* ti, VM* vm, const Value* _this, Value* result, uint32_t argc, const Value* argv) {
     (void)ti;
     uint32_t precision = 0;
     if (argc > 0) {
@@ -111,14 +111,14 @@ void AS3toPrecision_int(const void* ti, LocalVM* vm, const LocalValue* _this, Lo
         }
     }
     if (precision >= 1 && precision <= 21) {
-        LocalDoubleFormatter f((double)_this->VInt);
+        DoubleFormatter f((double)_this->VInt);
         f.Type = 2;
         f.Precision = precision;
         typedef void (__fastcall *ConvertFn)(void*);
         ((ConvertFn)f.vtable[3])(&f);
         StringDataPtr res;
         StringDataPtr* r = Scaleform_DoubleFormatter_GetResult(&f, &res);
-        StringManagerHolder* holder = vm->pStringManagerHolder;
+        StringManager* holder = vm->StringManagerRef;
         const char* pStr = r->pStr;
         size_t len = Scaleform_DoubleFormatter_GetSize(&f);
         void* mgr = holder->pStringManager;
@@ -126,7 +126,7 @@ void AS3toPrecision_int(const void* ti, LocalVM* vm, const LocalValue* _this, Lo
         ASString str(node);
         Scaleform_GFx_AS3_Value_Assign_ASString(result, &str);
     } else {
-        VMError err;
+        Error err;
         Scaleform_GFx_AS3_VM_ThrowRangeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&err, 0x3ea, vm));
     }
 }

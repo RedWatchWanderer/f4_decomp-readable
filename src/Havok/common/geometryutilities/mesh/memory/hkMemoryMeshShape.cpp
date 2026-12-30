@@ -16,24 +16,24 @@
 
 // @f4 0x141f5c0c0
 namespace ns_hkMemoryMeshShape_ctor_hkFinishLoadedObjectFlag {
-struct Member40
+struct hkStringPtr
 {
 	char data[0x8];
 };
 
-struct Object
+struct hkMemoryMeshShape
 {
 	void** pVtable;
 	char pad08[0x38];
-	Member40 k40;
+	hkStringPtr m_name;
 };
 extern void* hkMemoryMeshShape_vftable[];
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
-Object* hkMemoryMeshShape_ctor(Object* apThis)
+hkMemoryMeshShape* hkMemoryMeshShape_ctor(hkMemoryMeshShape* apThis)
 {
 	apThis->pVtable = hkMemoryMeshShape_vftable;
-	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k40);
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
 	return apThis;
 }
 }   // namespace ns_hkMemoryMeshShape_ctor_hkFinishLoadedObjectFlag
@@ -54,22 +54,22 @@ int hkMemoryMeshShape::getNumSections() const
 
 // @f4 0x141f5c3e0
 namespace ns_hkMemoryMeshShape_unlockSection {
-struct Object;
-struct Object2;
+struct hkMeshSection;
+struct hkMemoryMeshShape;
 struct Object3;
 
-struct Object
+struct hkMeshSection
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* m_material; // +0x28
     uint8_t pad30[0x8];
-    int m38; // +0x38
+    int m_sectionIndex; // +0x38
 };
 
-struct Object2
+struct hkMemoryMeshShape
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_sections_m_data; // +0x10
 };
 
 struct Object3
@@ -112,15 +112,15 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkMemoryMeshShape_unlockSection(Object2* apArg1, Object* apArg2)
+void hkMemoryMeshShape_unlockSection(hkMemoryMeshShape* apArg1, hkMeshSection* apArg2)
 {
-    Object3* value3 = (Object3*)((uint8_t*)apArg1->m10 + ((__int64)apArg2->m38 * 0x38));
-    void* value4 = apArg2->m28;
-    if (apArg2->m28 != 0)
+    Object3* value3 = (Object3*)((uint8_t*)apArg1->m_sections_m_data + ((__int64)apArg2->m_sectionIndex * 0x38));
+    void* value4 = apArg2->m_material;
+    if (apArg2->m_material != 0)
     {
-        void* value = (uint8_t*)apArg1->m10 + ((__int64)apArg2->m38 * 0x38);
-        void* value2 = apArg2->m28;
-        HkAddReference(apArg2->m28);
+        void* value = (uint8_t*)apArg1->m_sections_m_data + ((__int64)apArg2->m_sectionIndex * 0x38);
+        void* value2 = apArg2->m_material;
+        HkAddReference(apArg2->m_material);
         value3 = (Object3*)value;
         value4 = value2;
     }
@@ -812,9 +812,9 @@ template class hkArrayBase<hkMemoryMeshShape::Section>;
 
 // @f4 0x141f5cd00
 namespace ns_hkMemoryMeshShape_setName {
-struct Object;
+struct hkMemoryMeshShape;
 
-struct Object
+struct hkMemoryMeshShape
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
@@ -822,7 +822,7 @@ struct Object
 
 void hkStringPtr_operator_assign_char(void*);
 
-void hkMemoryMeshShape_setName(Object* apArg1)
+void hkMemoryMeshShape_setName(hkMemoryMeshShape* apArg1)
 {
     hkStringPtr_operator_assign_char(&apArg1->m40);
 }

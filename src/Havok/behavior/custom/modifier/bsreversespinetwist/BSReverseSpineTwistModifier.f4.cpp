@@ -23,9 +23,9 @@ public:
 
 unsigned char* InitializeFields0And8And10(unsigned char* p);
 
-struct Spring_f73b70 {
+struct BSSpringState {
     unsigned char m_data[0x18];
-    Spring_f73b70() {
+    BSSpringState() {
         InitializeFields0And8And10(m_data);
     }
 };
@@ -52,7 +52,7 @@ public:
     float m_MaxTurnDeltaRun;
     float m_MaxTurnDeltaWalk;
     int m_IN_Speed;
-    Spring_f73b70 m_d0;
+    BSSpringState m_d0;
     hkArray<int> m_e8;
 
     BSReverseSpineTwistModifier();

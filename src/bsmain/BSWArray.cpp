@@ -138,27 +138,27 @@ Object* BSWArray_CreateObject()
 
 // @f4 0x141cfce50
 namespace ns_BSWArray_ctor {
-struct Object;
+struct BSWArray;
 
-struct Object
+struct BSWArray
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_uiSize;
 	char pad1c[0x4];
-	unsigned __int64 u20;
+	unsigned __int64 m_piValue;
 };
 
 extern char BSWArray_TagS[];
 extern void* BSWArray_vftable[];
 void NiExtraData_ctor();
-void NiExtraData_SetName(Object*, void*);
+void NiExtraData_SetName(BSWArray*, void*);
 
-Object* BSWArray_ctor(Object* apThis)
+BSWArray* BSWArray_ctor(BSWArray* apThis)
 {
 	NiExtraData_ctor();
-	apThis->u20 = 0;
-	apThis->u18 = 0;
+	apThis->m_piValue = 0;
+	apThis->m_uiSize = 0;
 	apThis->pVtable = BSWArray_vftable;
 	NiExtraData_SetName(apThis, BSWArray_TagS);
 	return apThis;
@@ -167,9 +167,9 @@ Object* BSWArray_ctor(Object* apThis)
 
 // @f4 0x141cfce90
 namespace ns_BSWArray_ctor_uint {
-struct Object;
+struct BSWArray;
 
-struct Object
+struct BSWArray
 {
 	void** pVtable;
 };
@@ -177,9 +177,9 @@ struct Object
 extern char BSWArray_TagS[];
 extern void* BSWArray_vftable[];
 void NiIntegersExtraData_ctor_uint();
-void NiExtraData_SetName(Object*, void*);
+void NiExtraData_SetName(BSWArray*, void*);
 
-Object* BSWArray_ctor_uint(Object* apThis)
+BSWArray* BSWArray_ctor_uint(BSWArray* apThis)
 {
 	NiIntegersExtraData_ctor_uint();
 	apThis->pVtable = BSWArray_vftable;
@@ -220,16 +220,16 @@ struct NiFixedName;
 extern RTTIEntry BSWArray_ms_RTTI;
 extern NiFixedName BSWArray_TagS;
 
-struct ListOwner
+struct BSWArray
 {
     virtual void*      Unknown0();
     virtual void*      Unknown1() throw();
     virtual RTTIEntry* GetList();
 };
 
-ListOwner* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
+BSWArray* NiObjectNET_GetExtraData(NiObjectNET* object, NiFixedName* name) throw();
 
-inline bool HasEntry(ListOwner* owner)
+inline bool HasEntry(BSWArray* owner)
 {
     RTTIEntry* entry = owner->GetList();
     if (entry != nullptr)
@@ -244,16 +244,16 @@ inline bool HasEntry(ListOwner* owner)
     return false;
 }
 
-inline ListOwner* DynamicCast(ListOwner* owner)
+inline BSWArray* DynamicCast(BSWArray* owner)
 {
     if (!owner)
         return 0;
     return HasEntry(owner) ? owner : 0;
 }
 
-ListOwner* BSWArray_Find(NiObjectNET* object)
+BSWArray* BSWArray_Find(NiObjectNET* object)
 {
-    ListOwner* result = 0;
+    BSWArray* result = 0;
 
     if (object)
         result = DynamicCast(NiObjectNET_GetExtraData(object, &BSWArray_TagS));

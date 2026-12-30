@@ -62,23 +62,23 @@ struct HavokModifierBase
 
 // hkFinishLoadingFlag: Havok's finish-loading constructor tag (m_finishing is non-zero when an object loaded in place
 // is being finished).
-struct HavokFinishLoadingFlag
+struct hkFinishLoadedObjectFlag
 {
 	int m_finishing;  // 00
 };
 
 // The base constructor taking the finish-loading flag.
-void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, HavokFinishLoadingFlag a_flag);
+void hkbNode_ctor_hkFinishLoadedObjectFlag(HavokModifierBase* a_modifier, hkFinishLoadedObjectFlag a_flag);
 
 // BSIsActiveModifier: the modifier with nothing of its own touched here.
-struct IsActiveModifier : HavokModifierBase
+struct BSIsActiveModifier : HavokModifierBase
 {
-	IsActiveModifier* BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag);
+	BSIsActiveModifier* BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag);
 };
 
 // The finish-loading constructor: builds the base, sets this class's flag bits, installs this class's vtable and, when
 // finishing, writes the node type.
-IsActiveModifier* IsActiveModifier::BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(HavokFinishLoadingFlag a_flag)
+BSIsActiveModifier* BSIsActiveModifier::BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag a_flag)
 {
 	hkbNode_ctor_hkFinishLoadedObjectFlag(this, a_flag);
 	m_flags |= 2;
@@ -178,27 +178,27 @@ bool BSIsActiveModifier_isValid(const BSIsActiveModifier*)
 
 // @f4 0x141f68c60
 namespace ns_BSIsActiveModifier_ctor_2 {
-struct Object;
+struct BSIsActiveModifier;
 struct Arg1;
 
-struct Object
+struct BSIsActiveModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_userData;
 	char pad38[0x18];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned char u58;
-	unsigned char u59;
-	unsigned char u5a;
-	unsigned char u5b;
-	unsigned char u5c;
-	unsigned char u5d;
-	unsigned char u5e;
-	unsigned char u5f;
-	unsigned char u60;
-	unsigned char u61;
+	unsigned char m_bIsActive0;
+	unsigned char m_bInvertActive0;
+	unsigned char m_bIsActive1;
+	unsigned char m_bInvertActive1;
+	unsigned char m_bIsActive2;
+	unsigned char m_bInvertActive2;
+	unsigned char m_bIsActive3;
+	unsigned char m_bInvertActive3;
+	unsigned char m_bIsActive4;
+	unsigned char m_bInvertActive4;
 };
 
 struct Arg1
@@ -222,24 +222,24 @@ extern void* hkbModifier_vftable[];
 extern void* BSIsActiveModifier_vftable[];
 void hkbNode_ctor();
 
-Object* BSIsActiveModifier_ctor(Object* apThis, Arg1* apArg1)
+BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, Arg1* apArg1)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->u50 = (unsigned char)apArg1->u50;
+	apThis->m_enable = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSIsActiveModifier_vftable;
-	apThis->u58 = (unsigned char)apArg1->u58;
-	apThis->u59 = (unsigned char)apArg1->u59;
-	apThis->u5a = (unsigned char)apArg1->u5a;
-	apThis->u5b = (unsigned char)apArg1->u5b;
-	apThis->u5c = (unsigned char)apArg1->u5c;
-	apThis->u5d = (unsigned char)apArg1->u5d;
-	apThis->u5e = (unsigned char)apArg1->u5e;
-	apThis->u5f = (unsigned char)apArg1->u5f;
-	apThis->u60 = (unsigned char)apArg1->u60;
+	apThis->m_bIsActive0 = (unsigned char)apArg1->u58;
+	apThis->m_bInvertActive0 = (unsigned char)apArg1->u59;
+	apThis->m_bIsActive1 = (unsigned char)apArg1->u5a;
+	apThis->m_bInvertActive1 = (unsigned char)apArg1->u5b;
+	apThis->m_bIsActive2 = (unsigned char)apArg1->u5c;
+	apThis->m_bInvertActive2 = (unsigned char)apArg1->u5d;
+	apThis->m_bIsActive3 = (unsigned char)apArg1->u5e;
+	apThis->m_bInvertActive3 = (unsigned char)apArg1->u5f;
+	apThis->m_bIsActive4 = (unsigned char)apArg1->u60;
 	unsigned char u612 = apArg1->u61;
-	apThis->u30 = apThis->u30 | 2;
-	apThis->u61 = (unsigned char)u612;
+	apThis->m_userData = apThis->m_userData | 2;
+	apThis->m_bInvertActive4 = (unsigned char)u612;
 	return apThis;
 }
 }   // namespace ns_BSIsActiveModifier_ctor_2

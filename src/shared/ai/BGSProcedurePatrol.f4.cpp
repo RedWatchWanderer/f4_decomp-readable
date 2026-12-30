@@ -317,18 +317,18 @@ protected:
   friend class BGSProcedurePatrol;
   float GetPatrolPointRadius() const;
 };
-struct BGSProcessContextData {
-  Actor *pActor;
-  void *pPackage;
-  BGSPackageDataList *pPackageDataList;
+struct BGSProcessParams {
+  Actor *rProcessingActor;
+  void *pQuest;
+  BGSPackageDataList *PackageData;
   char processState[0x1b];
-  bool bProcedureRunning;
+  bool bProcedureControlsSpeedAtPathEnd;
 };
 class BGSProcessContext {
 public:
-  BGSProcessContextData *pData;
+  BGSProcessParams *pData;
   BGSProcedurePatrolExecState *pExecState;
-  BGSPackageDataList &GetPackageDataList() const { return *pData->pPackageDataList; }
+  BGSPackageDataList &GetPackageDataList() const { return *pData->PackageData; }
   void SetNodeFailed();
 };
 class BGSAIWorldLocationRefRadius : public BGSAIWorldLocation {
@@ -377,7 +377,7 @@ protected:
 
 // src: PC_PDB_2019 0x1406ec780
 void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
-  Actor *pActor = arContext.pData->pActor;
+  Actor *pActor = arContext.pData->rProcessingActor;
   BGSProcedurePatrolExecState *pState = arContext.pExecState;
   AIProcess *pProcess = pActor->pCurrentProcess;
   if (!pProcess)
@@ -499,7 +499,7 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
     }
   }
   if (!pState->bComplete)
-    arContext.pData->bProcedureRunning = true;
+    arContext.pData->bProcedureControlsSpeedAtPathEnd = true;
 }
 }   // namespace ns_BGSProcedurePatrol_ProcessHigh
 
@@ -973,17 +973,17 @@ private:
     bool atReference;
 };
 
-struct BGSProcessContextData {
-    Actor* actor;
-    void* actorPackage;
-    const BGSPackageDataList* packageDataList;
+struct BGSProcessParams {
+    Actor* rProcessingActor;
+    void* pQuest;
+    const BGSPackageDataList* PackageData;
 };
 
 class BGSProcessContext {
 public:
     void SetNodeSucceeded();
 
-    BGSProcessContextData* data;
+    BGSProcessParams* data;
     BGSProcedurePatrolExecState* execState;
 };
 
@@ -1052,10 +1052,10 @@ extern const float real_43340000;
 
 void* PackageDataArray_GetAt(void*, unsigned int, void*);
 
-struct PackageDataArray {
-    uint64_t* entries;
+struct ParameterArray {
+    uint64_t* ParametersA_pBuffer;
     unsigned char arrayData[0x10];
-    bool usePointers;
+    bool bPointerMode;
 
     bool GetRepeatPatrol(const BGSPackageDataList* dataList) {
         const BGSPackageDataBool* repeat = static_cast<const BGSPackageDataBool*>(
@@ -1083,13 +1083,13 @@ protected:
     void CreateQueueAndBuildPathToNextAndPathToFuture(BGSProcessContext&, bool) const;
 
 private:
-    mutable PackageDataArray packageData;
+    mutable ParameterArray packageData;
 };
 
 // src: reasoned name from the patrol procedure and its travel-phase callees
 void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& context, bool allowPathing) const {
     BGSProcedurePatrolExecState& state = *context.execState;
-    Actor* actor = context.data->actor;
+    Actor* actor = context.data->rProcessingActor;
     BSTSmartPointer<BSPathingRequest> currentRequest;
     Actor_GetCurrentPathingRequest(actor, currentRequest);
     if (state.travelRequest.get() == currentRequest.get() && Actor_DidPathingFail(actor)) {
@@ -1123,8 +1123,8 @@ void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& context, bool all
 
         if (!state.furnitureState) {
             if (reference.get() && state.pathingActive) {
-                PackageDataArray& patrolParameters = packageData;
-                const bool repeatPatrol = patrolParameters.GetRepeatPatrol(context.data->packageDataList);
+                ParameterArray& patrolParameters = packageData;
+                const bool repeatPatrol = patrolParameters.GetRepeatPatrol(context.data->PackageData);
                 const bool clearQueue = !UpdateBuildQueue(context, *reference.get(), repeatPatrol);
                 bool startedTravel = false;
                 const bool pathingComplete = Actor_IsPathingComplete(actor);
@@ -1151,7 +1151,7 @@ void BGSProcedurePatrol::TravelingToNextRef(BGSProcessContext& context, bool all
 
                 if (!state.queuedRequest.get()) {
                 advancePatrol:
-                    const bool repeat = patrolParameters.GetRepeatPatrol(context.data->packageDataList);
+                    const bool repeat = patrolParameters.GetRepeatPatrol(context.data->PackageData);
                     if (state.patrolData->SetNextReferenceForPatrol(repeat, true)) {
                         StartTravelToRef(context, allowPathing, false);
                         startedTravel = true;
@@ -1922,15 +1922,15 @@ public:
     bool bPathThroughReference;
 };
 
-struct ProcedureContextData {
-    Actor* pActor;
+struct BGSProcessParams {
+    Actor* rProcessingActor;
     uint8_t pad08[0x10];
-    void* pPackage;
+    void* rActorPackage;
 };
 
 class BGSProcessContext {
 public:
-    ProcedureContextData* pData;
+    BGSProcessParams* pData;
     BGSProcedurePatrolExecState* pExecState;
 };
 
@@ -1947,11 +1947,11 @@ protected:
 
 // src: PC_PDB_2019 0x1406eedf0
 bool BGSProcedurePatrol::StartUsingQueuedBuiltPath(BGSProcessContext& arContext, bool abAllowMount) const {
-    Actor* actor = arContext.pData->pActor;
+    Actor* actor = arContext.pData->rProcessingActor;
     BGSProcedurePatrolExecState* state = arContext.pExecState;
     AIProcess* process = actor->currentProcess;
     if (state->pSubState) {
-        ProcedureExecArgs args = {actor, arContext.pData->pPackage};
+        ProcedureExecArgs args = {actor, arContext.pData->rActorPackage};
         state->pSubState->Exit(args);
         IProcedureTreeExecState* subState = state->pSubState;
         if (subState) {

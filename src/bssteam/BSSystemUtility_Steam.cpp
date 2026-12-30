@@ -187,17 +187,17 @@ int CCallback_GetCallbackSizeBytes()
 // @f4 0x1414815a0
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam {
 // src: RTTI (CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>); Steamworks SDK layout
-class LocalBSSteamSystemUtility {
+class BSSteamSystemUtility {
 };
 
-typedef void (LocalBSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
+typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
 
 struct CCallResultView {
     void* vtable;                           // 00
     unsigned char callbackFlags;            // 08
     int callback;                           // 0c
     unsigned long long apiCall;             // 10
-    LocalBSSteamSystemUtility* object; // 18
+    BSSteamSystemUtility* object; // 18
     CallResultFunc func;          // 20
 };
 
@@ -212,17 +212,17 @@ void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemU
 // @f4 0x1414815c0
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool {
 // src: RTTI (CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>); Steamworks SDK layout
-class LocalBSSteamSystemUtility {
+class BSSteamSystemUtility {
 };
 
-typedef void (LocalBSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
+typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailure);
 
 struct CCallResultView {
     void* vtable;                           // 00
     unsigned char callbackFlags;            // 08
     int callback;                           // 0c
     unsigned long long apiCall;             // 10
-    LocalBSSteamSystemUtility* object; // 18
+    BSSteamSystemUtility* object; // 18
     CallResultFunc func;          // 20
 };
 

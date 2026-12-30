@@ -72,10 +72,10 @@ Obj::Obj() {
 // @f4 0x14038e840
 namespace ns_BGSShaderParticleGeometryData_dtor {
 struct ParticleProperties;
-struct ParticleTexture;
-struct ParticleTextureName
+struct TESTexture;
+struct BSFixedString
 {
-    const char* pooledString;
+    const char* pData;
 };
 struct BGSShaderParticleGeometryData;
 
@@ -93,15 +93,15 @@ struct ParticlePropertyCount
 void BSTArrayHeapAllocator_Deallocate(ParticlePropertyStorage* storage);
 void BSTArrayBase_dtor(ParticlePropertyCount* count);
 void BSTArrayHeapAllocator_dtor(ParticlePropertyStorage* storage);
-void TESTexture_dtor(ParticleTexture* texture);
-void BSFixedString_dtor(ParticleTextureName* name);
+void TESTexture_dtor(TESTexture* texture);
+void BSFixedString_dtor(BSFixedString* name);
 void TESForm_dtor(BGSShaderParticleGeometryData* form);
 extern void* const BGSShaderParticleGeometryData_vftable[];
 
-struct ParticleTexture
+struct TESTexture
 {
     void* vtable;
-    const char* path;
+    const char* TextureName;
 };
 
 struct ParticlePropertyArray
@@ -131,8 +131,8 @@ struct BGSShaderParticleGeometryData
     uint16_t loadState;
     uint8_t formType;
     ParticlePropertyArray properties;
-    ParticleTexture texture;
-    ParticleTextureName textureName;
+    TESTexture texture;
+    BSFixedString textureName;
 
     void BGSShaderParticleGeometryData_dtor();
 };
@@ -631,24 +631,24 @@ extern const void* const BSParticleShaderCubeEmitter_vftable[];
 
 void BSParticleShaderEmitter_ctor(void* self);
 
-struct Object
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 };
 
-struct CubeEmitter
+struct BSParticleShaderCubeEmitter
 {
     const void* dispatch;
     uint8_t unk08[0xf08];
-    Object points[6];
+    NiPoint3 points[6];
     uint64_t unkF58;
-    uint32_t unkF60;
-    float unkF64;
+    uint32_t fDensity;
+    float fEnvCubeSize;
 };
 
-CubeEmitter* BSParticleShaderCubeEmitter_ctor(CubeEmitter* self)
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_ctor(BSParticleShaderCubeEmitter* self)
 {
     BSParticleShaderEmitter_ctor(self);
     self->dispatch = BSParticleShaderCubeEmitter_vftable;
@@ -661,8 +661,8 @@ CubeEmitter* BSParticleShaderCubeEmitter_ctor(CubeEmitter* self)
     }
 
     self->unkF58 = 0;
-    self->unkF60 = 0;
-    self->unkF64 = 1.0f;
+    self->fDensity = 0;
+    self->fEnvCubeSize = 1.0f;
     return self;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_ctor
@@ -680,8 +680,8 @@ public:
     uint32_t m_uiRefCount;
 };
 
-struct BSParticleShaderEmitterSlot {
-    BSParticleShaderEmitterSlot()
+struct ParticleData {
+    ParticleData()
         : f00(0.0f), f04(0.0f), f08(0.0f), f0c(0.0f), f10(0.0f), f14(0.0f), f18(0.0f), f1c(0.0f), f20(0.0f), f24(0.0f),
           f28(0.0f), f2c(0.0f) {}
 
@@ -718,7 +718,7 @@ public:
     float fGenerateRemainder;
     float fMaxParticleRatio;
     void* pTextureAnims;
-    BSParticleShaderEmitterSlot slots[78];
+    ParticleData slots[78];
 };
 
 // src: PC_PDB_2019 0x14038fee0
@@ -728,17 +728,17 @@ BSParticleShaderEmitter::BSParticleShaderEmitter(EMITTER_TYPE eType)
 
 // @f4 0x14038ff60
 namespace ns_BSParticleShaderRainEmitter_ctor {
-struct Object;
+struct BSParticleShaderRainEmitter;
 
-struct Object
+struct BSParticleShaderRainEmitter
 {
 	void** pVtable;
 };
 
 extern void* BSParticleShaderRainEmitter_vftable[];
-void BSParticleShaderCubeEmitter_ctor(Object*, unsigned int);
+void BSParticleShaderCubeEmitter_ctor(BSParticleShaderRainEmitter*, unsigned int);
 
-Object* BSParticleShaderRainEmitter_ctor(Object* apThis)
+BSParticleShaderRainEmitter* BSParticleShaderRainEmitter_ctor(BSParticleShaderRainEmitter* apThis)
 {
 	BSParticleShaderCubeEmitter_ctor(apThis, 4);
 	apThis->pVtable = BSParticleShaderRainEmitter_vftable;
@@ -748,17 +748,17 @@ Object* BSParticleShaderRainEmitter_ctor(Object* apThis)
 
 // @f4 0x14038ff90
 namespace ns_BSParticleShaderSnowEmitter_ctor {
-struct Object;
+struct BSParticleShaderSnowEmitter;
 
-struct Object
+struct BSParticleShaderSnowEmitter
 {
 	void** pVtable;
 };
 
 extern void* BSParticleShaderSnowEmitter_vftable[];
-void BSParticleShaderCubeEmitter_ctor(Object*, unsigned int);
+void BSParticleShaderCubeEmitter_ctor(BSParticleShaderSnowEmitter*, unsigned int);
 
-Object* BSParticleShaderSnowEmitter_ctor(Object* apThis)
+BSParticleShaderSnowEmitter* BSParticleShaderSnowEmitter_ctor(BSParticleShaderSnowEmitter* apThis)
 {
 	BSParticleShaderCubeEmitter_ctor(apThis, 3);
 	apThis->pVtable = BSParticleShaderSnowEmitter_vftable;
@@ -945,7 +945,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory()
 // @f4 0x1403901f0
 namespace ns_BSShaderData_dtor {
 struct BSShaderData;
-struct Object2;
+struct BSShaderTextureSet;
 
 struct BSShaderData
 {
@@ -974,14 +974,14 @@ struct BSShaderData
     uint8_t pad130[0x8];
     int pEffectColorControllerA_iSize; // +0x138
     uint8_t pad13c[0x94];
-    Object2* spTextureSet_m_pObject; // +0x1d0
+    BSShaderTextureSet* spTextureSet_m_pObject; // +0x1d0
 };
 
-struct Object2
+struct BSShaderTextureSet
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -994,8 +994,8 @@ void BSShaderData_dtor(BSShaderData* apThis)
 {
     if (apThis->spTextureSet_m_pObject != 0)
     {
-        Object2* value = apThis->spTextureSet_m_pObject;
-        long count0 = _InterlockedDecrement((long*)&apThis->spTextureSet_m_pObject->m8);
+        BSShaderTextureSet* value = apThis->spTextureSet_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apThis->spTextureSet_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
@@ -1430,24 +1430,24 @@ public:
 
 void BSFixedString_ctor(BSFixedString_dtor_* self) throw();
 
-struct FixedStringDefault : BSFixedString_dtor_
+struct BSFixedString : BSFixedString_dtor_
 {
-    FixedStringDefault() throw() { BSFixedString_ctor(this); }
+    BSFixedString() throw() { BSFixedString_ctor(this); }
 };
 
-class Member_TESTexture_ctor
+class TESTexture
 {
 public:
-    Member_TESTexture_ctor() throw();
+    TESTexture() throw();
     char pad[0x10];
 };
 
 // Stand-in for TESForm (src: RTTI); its constructor is TESForm_ctor.
-class TESForm_ctor_
+class TESForm
 {
 public:
-    TESForm_ctor_() throw();
-    virtual ~TESForm_ctor_();
+    TESForm() throw();
+    virtual ~TESForm();
 
     static void* operator new(size_t size)
     {
@@ -1458,37 +1458,37 @@ public:
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];
-    uint8_t formType;           // 0x1A
+    uint8_t cFormType;           // 0x1A
     char pad1B[0x20 - 0x1B];
 };
 
 void BGSShaderParticleGeometryData_InitializeData(void* self) throw();
 
 // src: RTTI (class name)
-class BGSShaderParticleGeometryData : public TESForm_ctor_
+class BGSShaderParticleGeometryData : public TESForm
 {
 public:
     BGSShaderParticleGeometryData() throw()
     {
-        formType = 0x3b;
+        cFormType = 0x3b;
         BGSShaderParticleGeometryData_InitializeData(this);
     }
     virtual ~BGSShaderParticleGeometryData();
 
     LocalBSTArray<float> array;        // 0x20
-    Member_TESTexture_ctor member;            // 0x38
-    FixedStringDefault name;      // 0x48
+    TESTexture member;            // 0x38
+    BSFixedString name;      // 0x48
 };
 
 template <class T, int TypeID>
 class ConcreteFormFactory
 {
 public:
-    virtual TESForm_ctor_* Create();
+    virtual TESForm* Create();
 };
 
 template <>
-TESForm_ctor_* ConcreteFormFactory<BGSShaderParticleGeometryData, 0x3b>::Create()
+TESForm* ConcreteFormFactory<BGSShaderParticleGeometryData, 0x3b>::Create()
 {
     return new BGSShaderParticleGeometryData;
 }
@@ -1622,39 +1622,39 @@ float BSParticleShaderCubeEmitter_QDensity(const void* self)
 
 // @f4 0x1403909a0
 namespace ns_BSEffectShaderProperty_QEnvCubeEmitter {
-struct UnkObject {
+struct BSEffectShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
-    void* unk70;
+    void* pEnvCubeEmitter;
 };
 
-void* BSEffectShaderProperty_QEnvCubeEmitter(UnkObject* self) {
-    return self->unk70;
+void* BSEffectShaderProperty_QEnvCubeEmitter(BSEffectShaderProperty* self) {
+    return self->pEnvCubeEmitter;
 }
 }   // namespace ns_BSEffectShaderProperty_QEnvCubeEmitter
 
 // @f4 0x1403909b0
 namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity {
-struct Obj { char m_pad[1]; };
-Obj* BSParticleShaderCubeEmitter_QGravityVelocity(Obj* self) { return (Obj*)((char*)self + 0xf4c); }
+struct BSParticleShaderCubeEmitter { char m_pad[1]; };
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_QGravityVelocity(BSParticleShaderCubeEmitter* self) { return (BSParticleShaderCubeEmitter*)((char*)self + 0xf4c); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity
 
 // @f4 0x1403909c0
 namespace ns_BSParticleShaderCubeEmitter_QOffsetVector {
-struct Obj { char m_pad[1]; };
-Obj* BSParticleShaderCubeEmitter_QOffsetVector(Obj* self) { return (Obj*)((char*)self + 0xf1c); }
+struct BSParticleShaderCubeEmitter { char m_pad[1]; };
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_QOffsetVector(BSParticleShaderCubeEmitter* self) { return (BSParticleShaderCubeEmitter*)((char*)self + 0xf1c); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QOffsetVector
 
 // @f4 0x1403909d0
@@ -1673,8 +1673,8 @@ float BSParticleShaderCubeEmitter_QRotationVelocity(const void* self)
 
 // @f4 0x1403909f0
 namespace ns_BSParticleShaderCubeEmitter_QWindVelocity {
-struct Obj { char m_pad[1]; };
-Obj* BSParticleShaderCubeEmitter_QWindVelocity(Obj* self) { return (Obj*)((char*)self + 0xf40); }
+struct BSParticleShaderCubeEmitter { char m_pad[1]; };
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter_QWindVelocity(BSParticleShaderCubeEmitter* self) { return (BSParticleShaderCubeEmitter*)((char*)self + 0xf40); }
 }   // namespace ns_BSParticleShaderCubeEmitter_QWindVelocity
 
 // @f4 0x140390a00
@@ -1730,26 +1730,26 @@ void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometr
 
 // @f4 0x140390a80
 namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter {
-struct UnkObject {
+struct BSEffectShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
-    void* unk70;
+    void* pEnvCubeEmitter;
 };
 
-void BSEffectShaderProperty_SetEnvCubeEmitter(UnkObject* self, void* value) {
-    self->unk70 = value;
+void BSEffectShaderProperty_SetEnvCubeEmitter(BSEffectShaderProperty* self, void* value) {
+    self->pEnvCubeEmitter = value;
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter
 
@@ -1780,21 +1780,21 @@ void CopyDword0ToF4CAnd4ToF50And8ToF54(uint32_t* dest, const uint32_t* src) {
 // @f4 0x140390ae0
 namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset {
 // src: reasoned name
-struct Triple {
+struct NiPoint3 {
     uint32_t x;
     uint32_t y;
     uint32_t z;
 };
 
-struct Object {
+struct BSParticleShaderCubeEmitter {
     char unknown000[0xf68];
-    Triple slots[1];
+    NiPoint3 slots[1];
 
-    void BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const Triple* value);
+    void BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const NiPoint3* value);
 };
 
 // Stores the value in the slot.
-void Object::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const Triple* value)
+void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const NiPoint3* value)
 {
     slots[index] = *value;
 }

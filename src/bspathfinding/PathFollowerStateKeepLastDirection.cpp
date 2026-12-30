@@ -14,19 +14,19 @@
 
 // @f4 0x142568fe0
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
-struct Object;
+struct PathFollowerStateKeepLastDirection;
 
-struct Object
+struct PathFollowerStateKeepLastDirection
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    float m10; // +0x10
-    float m14; // +0x14
-    float m18; // +0x18
+    float LastDirectionEuler_x; // +0x10
+    float LastDirectionEuler_y; // +0x14
+    float LastDirectionEuler_z; // +0x18
     uint8_t pad1c[0x4];
-    int m20; // +0x20
+    int fLastSpeed; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
+    void* pCheckEndReachedFunctor; // +0x28
 };
 
 extern float NiPoint3_ZERO;
@@ -35,15 +35,15 @@ extern float NiPoint3_ZERO_z;
 extern unsigned char PathFollowerStateKeepLastDirection_vftable[];
 void IPathFollowerState_ctor(void*);
 
-void* PathFollowerStateKeepLastDirection_ctor(Object* apArg1)
+void* PathFollowerStateKeepLastDirection_ctor(PathFollowerStateKeepLastDirection* apArg1)
 {
     IPathFollowerState_ctor(apArg1);
     apArg1->m0 = PathFollowerStateKeepLastDirection_vftable;
-    apArg1->m10 = NiPoint3_ZERO;
-    apArg1->m14 = NiPoint3_ZERO_y;
-    (&apArg1->m18)[0] = NiPoint3_ZERO_z;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
+    apArg1->LastDirectionEuler_x = NiPoint3_ZERO;
+    apArg1->LastDirectionEuler_y = NiPoint3_ZERO_y;
+    (&apArg1->LastDirectionEuler_z)[0] = NiPoint3_ZERO_z;
+    apArg1->fLastSpeed = 0;
+    apArg1->pCheckEndReachedFunctor = 0;
     return apArg1;
 }
 }   // namespace ns_PathFollowerStateKeepLastDirection_ctor

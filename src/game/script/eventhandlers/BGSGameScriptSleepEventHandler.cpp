@@ -114,16 +114,16 @@ extern "C" void GameScript_SleepEventHandler_dtor(uint8_t* self)
 
 // @f4 0x141353c90
 namespace ns_GameScript_SleepEventHandler_RegisterForAllGameEvents {
-struct Object
+struct SleepEventHandler
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
 };
 
-void TESObjectREFR_Events_RegisterForSleepStartEvent(Object* object);
+void TESObjectREFR_Events_RegisterForSleepStartEvent(SleepEventHandler* object);
 void TESObjectREFR_Events_RegisterForSleepStopEvent(uint8_t* field);
 
-void GameScript_SleepEventHandler_RegisterForAllGameEvents(Object* object)
+void GameScript_SleepEventHandler_RegisterForAllGameEvents(SleepEventHandler* object)
 {
     TESObjectREFR_Events_RegisterForSleepStartEvent(object);
     TESObjectREFR_Events_RegisterForSleepStopEvent(object ? &object->unknown008 : nullptr);
@@ -132,16 +132,16 @@ void GameScript_SleepEventHandler_RegisterForAllGameEvents(Object* object)
 
 // @f4 0x141353cd0
 namespace ns_GameScript_SleepEventHandler_UnregisterForAllGameEvents {
-struct Object
+struct SleepEventHandler
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
 };
 
-void TESObjectREFR_Events_UnregisterForSleepStartEvent(Object* object);
+void TESObjectREFR_Events_UnregisterForSleepStartEvent(SleepEventHandler* object);
 void TESObjectREFR_Events_UnregisterForSleepStopEvent(uint8_t* field);
 
-void GameScript_SleepEventHandler_UnregisterForAllGameEvents(Object* object)
+void GameScript_SleepEventHandler_UnregisterForAllGameEvents(SleepEventHandler* object)
 {
     TESObjectREFR_Events_UnregisterForSleepStartEvent(object);
     TESObjectREFR_Events_UnregisterForSleepStopEvent(object ? &object->unknown008 : nullptr);
@@ -150,9 +150,9 @@ void GameScript_SleepEventHandler_UnregisterForAllGameEvents(Object* object)
 
 // @f4 0x141353d10
 namespace ns_GameScript_SleepEventHandler_DropAllRunningData {
-struct Object;
+struct SleepEventHandler;
 
-struct Object
+struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -160,7 +160,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_DropAllRunningData(void*);
 
-void GameScript_SleepEventHandler_DropAllRunningData(Object* apArg1)
+void GameScript_SleepEventHandler_DropAllRunningData(SleepEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_DropAllRunningData(&apArg1->m20);
 }
@@ -168,9 +168,9 @@ void GameScript_SleepEventHandler_DropAllRunningData(Object* apArg1)
 
 // @f4 0x141353d20
 namespace ns_GameScript_SleepEventHandler_SaveGame {
-struct Object;
+struct SleepEventHandler;
 
-struct Object
+struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -178,7 +178,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_SaveGame(void*);
 
-void GameScript_SleepEventHandler_SaveGame(Object* apArg1)
+void GameScript_SleepEventHandler_SaveGame(SleepEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_SaveGame(&apArg1->m20);
 }
@@ -186,29 +186,29 @@ void GameScript_SleepEventHandler_SaveGame(Object* apArg1)
 
 // @f4 0x141353d30
 namespace ns_GameScript_SleepEventHandler_LoadGame {
-struct Object;
+struct SleepEventHandler;
 
-struct Object
+struct SleepEventHandler
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 spVM;
 	Member20_Object k20;
 };
 
 extern char str_sleep[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-void GameScript_SleepEventHandler_LoadGame(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void GameScript_SleepEventHandler_LoadGame(SleepEventHandler* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k20, auiArg1, auiArg2, auiArg3, str_sleep, apThis->u18);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k20, auiArg1, auiArg2, auiArg3, str_sleep, apThis->spVM);
 }
 }   // namespace ns_GameScript_SleepEventHandler_LoadGame
 
 // @f4 0x141353d60
 namespace ns_GameScript_SleepEventHandler_RegisterObjForEvents {
-struct Object;
+struct SleepEventHandler;
 
-struct Object
+struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -216,7 +216,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_Register(void*);
 
-void GameScript_SleepEventHandler_RegisterObjForEvents(Object* apArg1)
+void GameScript_SleepEventHandler_RegisterObjForEvents(SleepEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_Register(&apArg1->m20);
 }
@@ -224,9 +224,9 @@ void GameScript_SleepEventHandler_RegisterObjForEvents(Object* apArg1)
 
 // @f4 0x141353d70
 namespace ns_GameScript_SleepEventHandler_UnregisterObjForEvents {
-struct Object;
+struct SleepEventHandler;
 
-struct Object
+struct SleepEventHandler
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -234,7 +234,7 @@ struct Object
 
 void GameScript_Internal_BroadcastEventManager_Unregister(void*);
 
-void GameScript_SleepEventHandler_UnregisterObjForEvents(Object* apArg1)
+void GameScript_SleepEventHandler_UnregisterObjForEvents(SleepEventHandler* apArg1)
 {
     GameScript_Internal_BroadcastEventManager_Unregister(&apArg1->m20);
 }
@@ -280,18 +280,18 @@ struct Local
     uint32_t unk48;
 };
 
-struct TargetPart
+struct BroadcastEventManager
 {
-    uint64_t unk00;
+    uint64_t EventLock;
 };
 
-struct Target
+struct SleepEventHandler
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    TargetPart part;
+    uint64_t spVM;
+    BroadcastEventManager EventManager;
 };
 
 extern "C" void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(Local* local, const char* source, void* context, uint64_t arg4);
@@ -299,9 +299,9 @@ extern "C" void BSScript_ICachedErrorMessage_ctor(CachedError* cached);
 extern "C" void BSFixedString_ctor(BSFixedString* str);
 extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* arg5, CachedError* cached, uint32_t flags);
 extern "C" void BSScript_ICachedErrorMessage_dtor(CachedError* cached);
-extern "C" void GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(TargetPart* part, const char* message, const char* name, uint64_t arg3, uint64_t arg4, void* arg5);
+extern "C" void GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(BroadcastEventManager* part, const char* message, const char* name, uint64_t arg3, uint64_t arg4, void* arg5);
 
-void GameScript_SleepEventHandler_DumpEventInformationToLog(Target* object, void* context, uint64_t aObject, uint64_t aScriptName, void* arLogger)
+void GameScript_SleepEventHandler_DumpEventInformationToLog(SleepEventHandler* object, void* context, uint64_t aObject, uint64_t aScriptName, void* arLogger)
 {
     Local local;
     local.message = 0;
@@ -322,7 +322,7 @@ void GameScript_SleepEventHandler_DumpEventInformationToLog(Target* object, void
     BSScript_ICachedErrorMessage_dtor(&cached);
 
     const char* message = local.message != 0 ? local.message : str_empty;
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&object->part, message, str_sleep, aObject, aScriptName, arLogger);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&object->EventManager, message, str_sleep, aObject, aScriptName, arLogger);
 }
 }   // namespace ns_GameScript_SleepEventHandler_DumpEventInformationToLog
 
@@ -792,26 +792,26 @@ bool BGSGameScriptSleepEventHandler_lambda_6214797a_helper_func_cdecl(void* a_it
 
 // @f4 0x1413547e0
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler {
-struct Shared
+struct ObjectTypeInfo
 {
     virtual void* destroy(uint32_t flags);
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint32_t field_0c;
     uint8_t field_10;
 };
 
-struct Node
+struct Object
 {
     void* field_00;
-    Shared* shared;
+    ObjectTypeInfo* pType;
 };
 
 struct Wrapper
 {
-    Node* node;
+    Object* node;
 };
 
-struct Allocator
+struct IObjectHandlePolicy
 {
     virtual void slot_00();
     virtual bool slot_08(uint32_t value, void* item);
@@ -826,7 +826,7 @@ struct Allocator
 struct Registry;
 extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner, void* item);
 
-struct Query
+struct IVirtualMachine
 {
     virtual void slot_00();
     virtual void slot_08();
@@ -885,13 +885,13 @@ struct Query
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(Wrapper* wrapper, void* owner, Allocator* allocator, Query* query)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(Wrapper* wrapper, void* owner, IObjectHandlePolicy* allocator, IVirtualMachine* query)
 {
-    Shared* shared = 0;
+    ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->shared) {
-        shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+    if (wrapper->node->pType) {
+        shared = wrapper->node->pType;
+        _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -900,7 +900,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptSleepEventHandler(
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->uiRefCount)) == 0) {
             shared->destroy(1);
         }
     }
@@ -962,18 +962,18 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_ctor(CachedErrorM
 // @f4 0x141355350
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_dtor {
 // An object with a member at +0x10.  src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
 struct Holder {
     char unknown000[0x10];
-    Member member;
+    BSFixedString member;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_4edbfa5e_dtor();
 };
 
-void BSFixedString_dtor(Member* member);
+void BSFixedString_dtor(BSFixedString* member);
 void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 
 // Tears down the member, then the object itself.
@@ -994,14 +994,14 @@ void BSTArray_Clear_BSScript_Object(LocalBSTArray* array, uint8_t flag);
 void BSTArrayBase_dtor(void* functor);
 void BSTArrayHeapAllocator_dtor(LocalBSTArray* array);
 
-struct BSTArrayHolder {
-    uint64_t unk00;
-    LocalBSTArray array;
+struct BroadcastEventManager {
+    uint64_t EventLock;
+    LocalBSTArray WantsEvents;
 };
 
-void GameScript_Internal_BroadcastEventManager_dtor(BSTArrayHolder* holder)
+void GameScript_Internal_BroadcastEventManager_dtor(BroadcastEventManager* holder)
 {
-    LocalBSTArray* array = &holder->array;
+    LocalBSTArray* array = &holder->WantsEvents;
     BSTArray_Clear_BSScript_Object(array, 1);
     BSTArrayBase_dtor((uint8_t*)array + 0x10);
     BSTArrayHeapAllocator_dtor(array);

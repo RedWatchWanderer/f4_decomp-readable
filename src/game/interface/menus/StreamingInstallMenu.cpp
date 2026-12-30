@@ -307,46 +307,46 @@ struct Value {
     };
 };
 
-struct Menu {
+struct StreamingInstallMenu {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    ObjectInterface* objectInterface;
-    uint32_t flags;
+    ObjectInterface* MenuObj_pObjectInterface;
+    uint32_t MenuObj_Type;
     uint32_t unk2c;
-    void* context;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    void* MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t pProgressTextTextbox;
+    uint64_t pProgressNumberTextbox;
+    uint64_t pProgressPercentCharTextbox;
+    uint64_t pFilterHolder;
+    uint64_t pLoadingIcon;
+    uint64_t pBackgroundScreen;
     uint64_t unk118;
-    uint8_t flag120;
-    uint8_t flag121;
+    uint8_t PostIntallationInitialized;
+    uint8_t ReadyToStartGame;
 };
 
 struct StreamUtility {
@@ -384,11 +384,11 @@ struct MoviePlayer {
 };
 
 
-struct MessageResult {
+struct PlaybackSettings {
     void* unk00;
-    void* unk08;
-    void* unk10;
-    uint8_t flags;
+    void* pFilename;
+    void* pSuffix;
+    uint8_t Options;
 };
 
 extern uint8_t StreamingInstallMenu_MovieIsPreLoading;
@@ -407,11 +407,11 @@ struct GameMenuBase {
     void AdvanceMovie(float elapsed, uint32_t counter);
 };
 
-void LocalAdvanceMovie(Menu* menu, float elapsed, uint32_t counter)
+void LocalAdvanceMovie(StreamingInstallMenu* menu, float elapsed, uint32_t counter)
 {
     ((GameMenuBase*)menu)->AdvanceMovie(elapsed, counter);
 }
-void StreamingInstallMenu_UpdateVideoPlaylist(Menu* menu, float elapsed);
+void StreamingInstallMenu_UpdateVideoPlaylist(StreamingInstallMenu* menu, float elapsed);
 StreamUtility* BSGameStreamUtility_QInstance();
 void Main_StartLoadGameData();
 void MoviePlayer_Stop(MoviePlayer* player);
@@ -422,40 +422,40 @@ void BSSystemUtility_QInstance();
 void BSSysInfoSystemUtility_QInstance();
 int BSSysInfoSystemUtility_GetLanguage(const char* languageName);
 void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BString* string, const char* suffix);
-MessageResult* Movie_PlaybackSettings_Create(MessageData* data, const char* title, uint8_t flags, const char* message, uint32_t count);
+PlaybackSettings* Movie_PlaybackSettings_Create(MessageData* data, const char* title, uint8_t flags, const char* message, uint32_t count);
 void MoviePlayer_ClearPreloaded(MoviePlayer* player);
-void MoviePlayer_PlayBackground(MoviePlayer* player, const MessageResult* result);
+void MoviePlayer_PlayBackground(MoviePlayer* player, const PlaybackSettings* result);
 void* InterfaceStrings_QStreamingInstallMenu();
 void UIMessageQueue_AddMessage(void* target, void* value, uint32_t mode);
 void MainMenu_OpenMainMenuAfterInstallScreen();
 
-void StreamingInstallMenu_AdvanceMovie(Menu* menu, float elapsed, uint32_t counter)
+void StreamingInstallMenu_AdvanceMovie(StreamingInstallMenu* menu, float elapsed, uint32_t counter)
 {
     LocalAdvanceMovie(menu, elapsed, counter);
     StreamUtility* utility = BSGameStreamUtility_QInstance();
     if (!utility->unk28() || StreamingInstallMenu_MovieIsPreLoading != 0)
         return StreamingInstallMenu_UpdateVideoPlaylist(menu, elapsed);
 
-    if (menu->flag120 == 0)
+    if (menu->PostIntallationInitialized == 0)
     {
         Main_StartLoadGameData();
         if (pMoviePlayer)
             MoviePlayer_Stop(pMoviePlayer);
 
-        Scaleform_GFx_Value_ObjectInterface_Invoke(menu->objectInterface, menu->context, 0, "ShowBackground", 0, 0, (menu->flags & 0x8f) == 0xa);
+        Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "ShowBackground", 0, 0, (menu->MenuObj_Type & 0x8f) == 0xa);
 
         Value arg;
         arg.object = 0;
         arg.type = 2;
         arg.releaseFlag = 0;
 
-        Scaleform_GFx_Value_ObjectInterface_Invoke(menu->objectInterface, menu->context, 0, "SetProgressVisible", &arg, 1, (menu->flags & 0x8f) == 0xa);
+        Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "SetProgressVisible", &arg, 1, (menu->MenuObj_Type & 0x8f) == 0xa);
 
         const bool release = ((arg.type >> 6) & 1) != 0;
-        menu->flag120 = 1;
+        menu->PostIntallationInitialized = 1;
         if (release)
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.object, &arg, arg.releasePointer);
-        if (menu->flag120 == 0)
+        if (menu->PostIntallationInitialized == 0)
             return;
     }
 
@@ -467,7 +467,7 @@ void StreamingInstallMenu_AdvanceMovie(Menu* menu, float elapsed, uint32_t count
         finished = false;
     if (!finished)
     {
-    if (menu->flag121 == 0)
+    if (menu->ReadyToStartGame == 0)
     {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&StreamingInstallMenu_VideoToPlay, BGSMoviePlayer_sIntroSequence_uValue_str, 0);
 
@@ -493,25 +493,25 @@ void StreamingInstallMenu_AdvanceMovie(Menu* menu, float elapsed, uint32_t count
             BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&StreamingInstallMenu_VideoToPlaySuffixToTry, BSSysInfoSystemUtility_LanguageStringsA[language]);
 
             MessageData options;
-            MessageResult* result = Movie_PlaybackSettings_Create(&options,
+            PlaybackSettings* result = Movie_PlaybackSettings_Create(&options,
                 StreamingInstallMenu_VideoToPlay.data ? StreamingInstallMenu_VideoToPlay.data : &str_empty,
                 0x30,
                 StreamingInstallMenu_VideoToPlaySuffixToTry.data ? StreamingInstallMenu_VideoToPlaySuffixToTry.data : &str_empty,
                 1);
 
-            MessageResult messageResult = *result;
-            messageResult.flags |= 4;
+            PlaybackSettings messageResult = *result;
+            messageResult.Options |= 4;
 
-            Scaleform_GFx_Value_ObjectInterface_Invoke(menu->objectInterface, menu->context, 0, "HideBackground", 0, 0, (menu->flags & 0x8f) == 0xa);
+            Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "HideBackground", 0, 0, (menu->MenuObj_Type & 0x8f) == 0xa);
             MoviePlayer_ClearPreloaded(pMoviePlayer);
             MoviePlayer_PlayBackground(pMoviePlayer, &messageResult);
         }
 
-        menu->flag121 = 1;
+        menu->ReadyToStartGame = 1;
     }
     else
     {
-        menu->flag120 = 0;
+        menu->PostIntallationInitialized = 0;
         pMoviePlayer->flag51 = 1;
         void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* value = InterfaceStrings_QStreamingInstallMenu();
@@ -606,9 +606,9 @@ struct SlotArray {
     uint32_t size;
 };
 
-struct Holder {
+struct StreamingInstallMenu {
     char pad[0x128];
-    SlotArray slots;
+    SlotArray RandomMoviePlaylistA;
 
     void StreamingInstallMenu_InitializeMovieSources();
 };
@@ -617,9 +617,9 @@ extern void* sStreamInstallVideoPlayList_uValue_str;
 extern const char str_empty_32[];
 void BSStringUtilities_SplitString_StreamingInstallMenu(void*, const char*, SlotArray*, void*);
 
-void Holder::StreamingInstallMenu_InitializeMovieSources()
+void StreamingInstallMenu::StreamingInstallMenu_InitializeMovieSources()
 {
-    SlotArray* arr = &slots;
+    SlotArray* arr = &RandomMoviePlaylistA;
     if (arr->data) {
         uint32_t count = arr->size;
         if (count != 0) {
@@ -740,14 +740,14 @@ bool StreamingInstallMenu_lambda_71253a6e_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x140bc6990
 namespace ns_BSGFxObject_make_unique_ptr_Movie_30 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -768,7 +768,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_30(Holder* target, void* first, void* second)
@@ -810,13 +810,13 @@ extern "C" void StreamingInstallMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct StreamingInstallMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *StreamingInstallMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::StreamingInstallMenu_scalar_deleting_dtor(unsigned int flag)
+void *StreamingInstallMenu::StreamingInstallMenu_scalar_deleting_dtor(unsigned int flag)
 {
     StreamingInstallMenu_dtor(this);
 

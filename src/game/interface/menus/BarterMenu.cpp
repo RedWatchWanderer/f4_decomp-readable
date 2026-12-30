@@ -95,9 +95,9 @@ bool BarterMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x140af9790
 namespace ns_OpenBarterMenuMessage_ctor {
-struct Object;
+struct OpenBarterMenuMessage;
 
-struct Object
+struct OpenBarterMenuMessage
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -108,7 +108,7 @@ extern void* OpenBarterMenuMessage_vftable[];
 void UIMessage_ctor();
 void Actor_GetActorHandle(unsigned __int64, void*);
 
-Object* OpenBarterMenuMessage_ctor(Object* apThis, unsigned __int64 auiArg1)
+OpenBarterMenuMessage* OpenBarterMenuMessage_ctor(OpenBarterMenuMessage* apThis, unsigned __int64 auiArg1)
 {
 	UIMessage_ctor();
 	apThis->pVtable = OpenBarterMenuMessage_vftable;
@@ -320,13 +320,13 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_UIMessageQueue[]; // __int64
 extern unsigned char hPlayer_2[]; // int first message type
 extern unsigned char InventoryUpdateData_bSuppressInventoryUpdateMessages[]; // bool flag cleared on reset
 
-struct Item {
+struct ItemBarterData {
     __int64 f00;
     char body[0x08];    // +0x08
 };
 struct Slot {
     __int64 f00;        // +0x00
-    Item* item;         // +0x08
+    ItemBarterData* item;         // +0x08
     __int64 used;       // +0x10
 };
 struct MessageVtbl {
@@ -339,17 +339,17 @@ struct Message {
     int pad1C;
     __int64 data;       // +0x20
 };
-struct Manager {
+struct BarterMenu {
     char pad000[0x1A0];
     char listA[0x80];       // +0x1A0
     char listB[0x208];      // +0x220
-    int secondType;         // +0x428
+    int hContainerRef;         // +0x428
     char pad42C[0x10];
-    unsigned int slotCount; // +0x43C
-    unsigned int countA;    // +0x440
-    unsigned int countB;    // +0x444
+    unsigned int BarteredItems_uiSize; // +0x43C
+    unsigned int BarteredItems_uiFree;    // +0x440
+    unsigned int BarteredItems_uiLastFree;    // +0x444
     char pad448[0x10];
-    Slot* slots;            // +0x458
+    Slot* BarteredItems_pTable;            // +0x458
     char pad460[0x18];
     char mapA[0x80];        // +0x478
     char mapB[0x08];        // +0x4F8
@@ -389,17 +389,17 @@ __forceinline Message* NewMessage() // Q14: cl will not inline it twice on its o
     return m;
 }
 
-void BarterMenu_ClearTradingData(Manager* selfArg)
+void BarterMenu_ClearTradingData(BarterMenu* selfArg)
 {
-    Manager* self = selfArg; // Q14: copying the parameter frees its home slot for the message locals
+    BarterMenu* self = selfArg; // Q14: copying the parameter frees its home slot for the message locals
 
-    Slot* slot = self->slots;
+    Slot* slot = self->BarteredItems_pTable;
     if (slot) {
-        unsigned int n = self->slotCount;
+        unsigned int n = self->BarteredItems_uiSize;
         while (n != 0) {
             --n;
             if (slot->used) {
-                Item* item = slot->item;
+                ItemBarterData* item = slot->item;
                 if (item) {
                     BSTScatterTableBase_dtor_uint_int(item->body);
                     EnsureHeap();
@@ -411,12 +411,12 @@ void BarterMenu_ClearTradingData(Manager* selfArg)
             ++slot;
         }
     } else {
-        self->slotCount = 0;
+        self->BarteredItems_uiSize = 0;
     }
 
-    unsigned int count = self->slotCount;
-    self->countA = count;
-    self->countB = count;
+    unsigned int count = self->BarteredItems_uiSize;
+    self->BarteredItems_uiFree = count;
+    self->BarteredItems_uiLastFree = count;
     InventoryUserUIInterface_ClearEntries(self->mapB);
     InventoryUserUIInterface_ClearEntries(self->mapA);
     InventoryUserUIInterface_QueueListUpdate(self->listA);
@@ -435,7 +435,7 @@ void BarterMenu_ClearTradingData(Manager* selfArg)
         UIMessageQueue_AddMessage_InventoryUpdateData(queue, InterfaceStrings_QBarterMenu(), 7, &firstRef);
 
         Message* second = NewMessage();
-        int secondType = self->secondType;
+        int secondType = self->hContainerRef;
         secondRef = second;
         second->type = secondType;
         queue = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -615,13 +615,13 @@ extern bool InventoryUpdateData_bSuppressInventoryUpdateMessages;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-struct GFxValue;
-extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, GFxValue *, const char *,
-                          const GFxValue *, size_t, bool) throw();
-extern bool Scaleform_GFx_Value_ObjectInterface_SetMember(void *, void *, const char *, const GFxValue &,
+struct Value;
+extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, Value *, const char *,
+                          const Value *, size_t, bool) throw();
+extern bool Scaleform_GFx_Value_ObjectInterface_SetMember(void *, void *, const char *, const Value &,
                           bool) throw();
-extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *, GFxValue *, void *) throw();
-struct GFxValue {
+extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *, Value *, void *) throw();
+struct Value {
   void *objectInterface;
   unsigned type;
   union {
@@ -629,10 +629,10 @@ struct GFxValue {
     bool boolean;
   } value;
   void *auxiliary;
-  GFxValue(bool b) : objectInterface(0), type(2) { value.boolean = b; }
+  Value(bool b) : objectInterface(0), type(2) { value.boolean = b; }
   bool IsDisplayObject() const { return (type & 0x8f) == 10; }
   bool IsManaged(unsigned bit) const { return ((type >> bit) & 1) != 0; }
-  ~GFxValue() {
+  ~Value() {
     if (IsManaged(6)) {
       Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, value.ptr);
       objectInterface = 0;
@@ -647,7 +647,7 @@ protected:
     void (*UpdateTentativeList)(ContainerMenuBase *, bool) throw();
   } *methods;
   char menuBase[0x18];
-  GFxValue menuObj;
+  Value menuObj;
   char inventory[0x428 - 0x40];
   ObjectHandle hContainerRef;
   void SetContainerRef(ObjectHandle) throw();
@@ -777,7 +777,7 @@ void BarterMenu::CompleteTrade() throw() {
   Scaleform_GFx_Value_ObjectInterface_Invoke(menuObj.objectInterface, menuObj.value.ptr, 0,
                 "InvalidateLists", 0, 0, menuObj.IsDisplayObject());
   {
-    GFxValue canInvest(BarterMenu_GetInvestableCaps(this) != 0);
+    Value canInvest(BarterMenu_GetInvestableCaps(this) != 0);
     Scaleform_GFx_Value_ObjectInterface_SetMember(menuObj.objectInterface, menuObj.value.ptr, "canInvest",
                   canInvest, menuObj.IsDisplayObject());
   }
@@ -939,13 +939,13 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 extern char const *sInvestedInStore_uValue_str;
 extern PlayerCharacter *pPlayer_2;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-struct GFxValue;
-extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, GFxValue *, const char *,
-                          const GFxValue *, size_t, bool) throw();
-extern bool Scaleform_GFx_Value_ObjectInterface_SetMember(void *, void *, const char *, const GFxValue &,
+struct Value;
+extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, Value *, const char *,
+                          const Value *, size_t, bool) throw();
+extern bool Scaleform_GFx_Value_ObjectInterface_SetMember(void *, void *, const char *, const Value &,
                           bool) throw();
-extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *, GFxValue *, void *) throw();
-struct GFxValue {
+extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *, Value *, void *) throw();
+struct Value {
   void *objectInterface;
   unsigned type;
   union {
@@ -953,10 +953,10 @@ struct GFxValue {
     bool boolean;
   } value;
   void *auxiliary;
-  GFxValue(bool b) : objectInterface(0), type(2) { value.boolean = b; }
+  Value(bool b) : objectInterface(0), type(2) { value.boolean = b; }
   bool IsDisplayObject() const { return (type & 0x8f) == 10; }
   bool IsManaged(unsigned bit) const { return ((type >> bit) & 1) != 0; }
-  ~GFxValue() {
+  ~Value() {
     if (IsManaged(6)) {
       Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, value.ptr);
     }
@@ -971,7 +971,7 @@ protected:
     void (*UpdateTentativeList)(ContainerMenuBase *, bool) throw();
   } *methods;
   char menuBase[0x18];
-  GFxValue menuObj;
+  Value menuObj;
   char inventory[0x428 - 0x40];
   ObjectHandle hContainerRef;
   void SetContainerRef(ObjectHandle) throw();
@@ -1030,7 +1030,7 @@ void BarterMenu::CompleteInvestment(unsigned aNumCaps) throw() {
                   "InvalidateLists", 0, 0, menuObj.IsDisplayObject());
     methods->UpdateEncumbranceAndCaps(this, false, false);
     methods->UpdateEncumbranceAndCaps(this, true, false);
-    GFxValue canInvest(GetInvestableCaps() != 0);
+    Value canInvest(GetInvestableCaps() != 0);
     Scaleform_GFx_Value_ObjectInterface_SetMember(menuObj.objectInterface, menuObj.value.ptr, "canInvest",
                   canInvest, menuObj.IsDisplayObject());
   }
@@ -1181,7 +1181,7 @@ struct InventoryHandle
     }
 };
 
-struct InventoryQuery
+struct BarterMenu
 {
     InventoryQueryInterface* dispatch;
 
@@ -1196,7 +1196,7 @@ void GamePlayFormulas_SetBarterSelling(bool owns);
 unsigned int BGSInventoryItem_GetInventoryValue_uint(void* item, unsigned int index, bool includeCount);
 }
 
-unsigned int InventoryQuery::BarterMenu_GetItemValue(unsigned int itemId, bool fromContainer)
+unsigned int BarterMenu::BarterMenu_GetItemValue(unsigned int itemId, bool fromContainer)
 {
     // BarterMenu::GetItemValue  // src: PDB 1.10.155
     const InventoryHandle* handle = dispatch->getItemByListIndex(this, fromContainer, itemId);
@@ -1647,7 +1647,7 @@ void BarterMenu::UpdateList(bool abInContainer) throw() {
 
 // @f4 0x140afc3c0
 namespace ns_BarterMenu_GetCapsOwedByPlayer {
-struct InventoryHandle
+struct Handle
 {
     unsigned __int64 value;
 };
@@ -1660,7 +1660,7 @@ struct ItemBarterData
 
 struct BarterEntry
 {
-    InventoryHandle key;
+    Handle key;
     ItemBarterData* value;
     BarterEntry* pNext;
 };
@@ -3292,13 +3292,13 @@ namespace ns_BSCRC32_CRC_InventoryInterface_Handle_BarterMenu {
 // Writes a CRC-derived hash of value and seed through out.
 void BSCRC32_GenerateCRC_2(unsigned int* out, unsigned int value, unsigned int seed);
 
-struct Key
+struct Handle
 {
     unsigned int field00;
 };
 
 // Hashes the key's base value with the caller's seed and returns the hash.
-unsigned int BSCRC32_CRC_InventoryInterface_Handle_BarterMenu(Key* key, unsigned int seed)
+unsigned int BSCRC32_CRC_InventoryInterface_Handle_BarterMenu(Handle* key, unsigned int seed)
 {
     unsigned int out;
     unsigned int* pOut = &out;
@@ -3794,7 +3794,7 @@ struct BSAutoReadLock
 };
 
 // Owner class unknown: an array of 16-byte entries guarded by a read-write lock.
-class EntryOwner
+class BGSInventoryList
 {
 public:
     void BGSInventoryList_ForEach_lambda_36ca881a(void* request);
@@ -3806,7 +3806,7 @@ public:
     BSReadWriteLock entriesLock;    // 78
 };
 
-void EntryOwner::BGSInventoryList_ForEach_lambda_36ca881a(void* request)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_36ca881a(void* request)
 {
     BSAutoReadLock guard(&entriesLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_36ca881a(&entries, request);
@@ -3857,7 +3857,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3868,7 +3868,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_6c362d60(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_6c362d60(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6c362d60(items, argument);
@@ -3908,57 +3908,57 @@ uint32_t IdSmallArray::BSTArray_ForEach_lambda_f3ce9742(Context* context) {
 
 // @f4 0x140b004b0
 namespace ns_TESContainer_ForEachContainerObject_lambda_3f65c370 {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t BarterMenu_lambda_6c362d60_operator_call(void* owner, Target* target);
+uint32_t BarterMenu_lambda_6c362d60_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = BarterMenu_lambda_6c362d60_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_3f65c370(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_3f65c370(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -3984,7 +3984,7 @@ struct __declspec(align(8)) TESContainer : BaseFormComponent
     unsigned int uiNumContainerObjects;   // offset 16
 };
 
-struct BGSInventoryItem_Stack // src: reasoned
+struct Stack // src: reasoned
 {
     char pad0[0x20];
     int uiCount; // offset 0x20
@@ -3992,7 +3992,7 @@ struct BGSInventoryItem_Stack // src: reasoned
 
 struct BGSInventoryItem_spStackData // src: reasoned
 {
-    BGSInventoryItem_Stack* pPtr; // offset 0
+    Stack* pPtr; // offset 0
 };
 
 struct BGSInventoryItem // src: reasoned
@@ -4032,7 +4032,7 @@ int TESContainer_ForEachContainerObject_lambda_a97532ab(TESContainer* thisPtr, c
             unsigned int i_count = (unsigned int)containerObj->i_count;
             BGSInventoryItem* ritem = arFunc->ritem;
             ritem->pObject = containerObj->pObj;
-            BGSInventoryItem_Stack* pPtr = ritem->spStackData.pPtr;
+            Stack* pPtr = ritem->spStackData.pPtr;
             if (pPtr != nullptr)
             {
                 if (i_count < 1u)
@@ -4060,27 +4060,27 @@ struct Entry32 {
     uint8_t data[0x20];
 };
 
-struct Container {
+struct InventoryUserUIInterface {
     uint8_t field_0[0x60];
-    Entry32* entries;
+    Entry32* StackedEntriesA_pBuffer;
     uint8_t field_68[0x8];
-    uint32_t count;
+    uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
-    bool flag;
+    bool bEntriesInvalid;
 };
 
 int BarterMenu_lambda_86793691_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_86793691(Container* container, void* context)
+void InventoryUserUIInterface_ForEachEntry_lambda_86793691(InventoryUserUIInterface* container, void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->count != 0) {
-        begin = container->entries;
-        end = begin + container->count;
+    if (container->StackedEntriesA_iSize != 0) {
+        begin = container->StackedEntriesA_pBuffer;
+        end = begin + container->StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->flag)
+        if (container->bEntriesInvalid)
             break;
         if (BarterMenu_lambda_86793691_operator_call(context, it) == 0)
             break;
@@ -4094,27 +4094,27 @@ struct Entry32 {
     uint8_t data[0x20];
 };
 
-struct Container {
+struct InventoryUserUIInterface {
     uint8_t field_0[0x60];
-    Entry32* entries;
+    Entry32* StackedEntriesA_pBuffer;
     uint8_t field_68[0x8];
-    uint32_t count;
+    uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
-    bool flag;
+    bool bEntriesInvalid;
 };
 
 int BarterMenu_lambda_b0379038_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_b0379038(Container* container, void* context)
+void InventoryUserUIInterface_ForEachEntry_lambda_b0379038(InventoryUserUIInterface* container, void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->count != 0) {
-        begin = container->entries;
-        end = begin + container->count;
+    if (container->StackedEntriesA_iSize != 0) {
+        begin = container->StackedEntriesA_pBuffer;
+        end = begin + container->StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->flag)
+        if (container->bEntriesInvalid)
             break;
         if (BarterMenu_lambda_b0379038_operator_call(context, it) == 0)
             break;
@@ -4128,27 +4128,27 @@ struct Entry32 {
     uint8_t data[0x20];
 };
 
-struct Container {
+struct InventoryUserUIInterface {
     uint8_t field_0[0x60];
-    Entry32* entries;
+    Entry32* StackedEntriesA_pBuffer;
     uint8_t field_68[0x8];
-    uint32_t count;
+    uint32_t StackedEntriesA_iSize;
     uint8_t pad_74[0x4];
-    bool flag;
+    bool bEntriesInvalid;
 };
 
 int BarterMenu_lambda_e3a3b7fb_operator_call(void* context, Entry32* entry);
 
-void InventoryUserUIInterface_ForEachEntry_lambda_e3a3b7fb(Container* container, void* context)
+void InventoryUserUIInterface_ForEachEntry_lambda_e3a3b7fb(InventoryUserUIInterface* container, void* context)
 {
     Entry32* end = 0;
     Entry32* begin = 0;
-    if (container->count != 0) {
-        begin = container->entries;
-        end = begin + container->count;
+    if (container->StackedEntriesA_iSize != 0) {
+        begin = container->StackedEntriesA_pBuffer;
+        end = begin + container->StackedEntriesA_iSize;
     }
     for (Entry32* it = begin; it != end; ++it) {
-        if (container->flag)
+        if (container->bEntriesInvalid)
             break;
         if (BarterMenu_lambda_e3a3b7fb_operator_call(context, it) == 0)
             break;
@@ -4220,10 +4220,10 @@ struct SmallU16Arr {
     }
 };
 
-struct ItemEntry {
-    uint32_t handleID;
+struct InventoryUserUIInterfaceEntry {
+    uint32_t hInvHandle;
     uint32_t pad04;
-    SmallU16Arr indices;
+    SmallU16Arr usStackIndexA;
 };
 
 struct SearchFunctor {
@@ -4231,8 +4231,8 @@ struct SearchFunctor {
     bool* found;
 };
 
-extern "C" void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524(const ItemEntry* entry, SearchFunctor* fn) {
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->handleID);
+extern "C" void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524(const InventoryUserUIInterfaceEntry* entry, SearchFunctor* fn) {
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->hInvHandle);
     if (!item) {
         return;
     }
@@ -4245,13 +4245,13 @@ extern "C" void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524(
             break;
         }
         cont = 1;
-        if (entry->indices.data()[arrIdx] == stackIdx) {
+        if (entry->usStackIndexA.data()[arrIdx] == stackIdx) {
             if (stackIdx == *fn->targetIdx) {
                 *fn->found = true;
             }
             cont = (*fn->found == false) ? 1 : 0;
             ++arrIdx;
-            if (cont == 1 && arrIdx == entry->indices.size) {
+            if (cont == 1 && arrIdx == entry->usStackIndexA.size) {
                 cont = 0;
             }
         }
@@ -4711,7 +4711,7 @@ struct Unknown_Functor {
 };
 
 // A BSTSmallArray<unsigned int, 4>.
-struct Unknown_Array {
+struct RemoveItemData {
     uint32_t* Data()
     {
         if (allocator.capacity & 0x80000000) {
@@ -4738,7 +4738,7 @@ struct Unknown_Array {
 
 // The lambda's capture: the array, by reference.
 struct Unknown_Lambda {
-    Unknown_Array* keys;
+    RemoveItemData* keys;
 };
 
 // One entry of a BSTHashMap<unsigned int, int>; a free entry has no next pointer.  src: PC_PDB_2019 (BSTScatterTableEntry)
@@ -5125,7 +5125,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -5139,19 +5139,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_347f0a91(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_347f0a91(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -5196,7 +5196,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -5210,19 +5210,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_398977dd(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_398977dd(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -5333,7 +5333,7 @@ public:
 };
 
 // A small array of stack numbers (inline storage when the local bit is set).
-struct StackIndexList
+struct InventoryUserUIInterfaceEntry
 {
     const uint16_t* GetData() const { return bLocal ? aLocal : pHeap; }
 
@@ -5345,7 +5345,7 @@ struct StackIndexList
         uint16_t* pHeap;       // 10
         uint16_t aLocal[4];
     };
-    uint32_t uiSize;           // 18
+    uint32_t usStackIndexA_iSize;           // 18
 };
 
 // The inner lambda: appends a value to the captured array at the captured running index.
@@ -5373,14 +5373,14 @@ struct SelectedStackFunctor
             rAppend(apStack, rStackIndex);
             ++rNext;
             result = BSContainer::kContinue;
-            if (rNext == rIndices.uiSize)
+            if (rNext == rIndices.usStackIndexA_iSize)
                 result = BSContainer::kStop;
         }
         ++rStackIndex;
         return result;
     }
 
-    const StackIndexList& rIndices;   // 00
+    const InventoryUserUIInterfaceEntry& rIndices;   // 00
     uint32_t& rNext;                  // 08
     uint32_t& rStackIndex;            // 10
     const AppendStackIndex& rAppend;  // 18
@@ -5417,7 +5417,7 @@ struct SmallArrayUInt16 {
 	uint32_t size;
 };
 
-struct Entry {
+struct InventoryUserUIInterfaceEntry {
 	char pad00[8];
 	SmallArrayUInt16 usStackIndexA;
 };
@@ -5431,19 +5431,19 @@ struct ItemFunctor {
 
 // captures of the barter menu stack lambda, all by reference
 struct Lambda {
-	const Entry& entry;
+	const InventoryUserUIInterfaceEntry& entry;
 	uint32_t& uiourStackID;
 	uint32_t& uiitemStackID;
 	const ItemFunctor& functor;
 };
 
-struct LocalBGSInventoryItem {
+struct BGSInventoryItem {
 	void* pObject;
 	Stack* spStackData;
 };
 
 // BGSInventoryItem::ForEachStack with the barter menu stack lambda
-ForEachResult BGSInventoryItem_ForEachStack_lambda_6847ba7c(const LocalBGSInventoryItem* apItem, const Lambda& arFunctor)
+ForEachResult BGSInventoryItem_ForEachStack_lambda_6847ba7c(const BGSInventoryItem* apItem, const Lambda& arFunctor)
 {
 	ForEachResult result = kContinue;
 	Stack* s = apItem->spStackData;
@@ -5601,48 +5601,48 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_dc0d178153be91d
 
 // @f4 0x140b015c0
 namespace ns_BGSInventoryItem_ForEachStack_lambda_e2ab53a6 {
-struct Object
+struct Stack
 {
     uint64_t unk00;
     uint64_t unk08;
-    Object* next;
+    Stack* next;
     void* data;
     uint32_t unk20;
     uint16_t flags;
     uint16_t unk26;
 };
 
-struct CounterHolder
+struct RemoveItemData
 {
     uint32_t flags;
     uint32_t unk04;
     union
     {
         uint32_t inlineCount;
-        uint32_t* indirectCount;
+        uint32_t* StackDataA_ExtendedBuffer_Core_Buffer;
     };
 };
 
 struct State
 {
-    Object** entry;
+    Stack** entry;
     uint8_t* matchFlag;
-    CounterHolder* counter;
+    RemoveItemData* counter;
 };
 
-struct Context
+struct BGSInventoryItem
 {
-    uint64_t unk00;
-    Object* head;
+    uint64_t pObject;
+    Stack* spStackData;
 };
 
 extern "C" uint8_t ContainerExcludeOriginalRefQualifier;
 
 extern "C" bool ExtraDataList_CompareList(void* first, void* second, const void* options);
 
-int BGSInventoryItem_ForEachStack_lambda_e2ab53a6(Context* context, State* state)
+int BGSInventoryItem_ForEachStack_lambda_e2ab53a6(BGSInventoryItem* context, State* state)
 {
-    Object* node = context->head;
+    Stack* node = context->spStackData;
     int result = 1;
     uint16_t mask = 0xffe8;
 
@@ -5651,7 +5651,7 @@ int BGSInventoryItem_ForEachStack_lambda_e2ab53a6(Context* context, State* state
         if (node == 0)
             break;
 
-        Object* item = *state->entry;
+        Stack* item = *state->entry;
         uint16_t flagsDiff = item->flags;
         flagsDiff ^= node->flags;
 
@@ -5662,12 +5662,12 @@ int BGSInventoryItem_ForEachStack_lambda_e2ab53a6(Context* context, State* state
         }
         else
         {
-            CounterHolder* holder = state->counter;
+            RemoveItemData* holder = state->counter;
             uint32_t* count;
             if ((holder->flags & 0x80000000u) != 0)
                 count = &holder->inlineCount;
             else
-                count = holder->indirectCount;
+                count = holder->StackDataA_ExtendedBuffer_Core_Buffer;
             ++*count;
         }
 
@@ -5927,7 +5927,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Hand
 // @f4 0x140b01970
 namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu_2 {
 struct SlotEntry;
-struct SlotObject;
+struct ItemBarterData;
 
 void BSTScatterTableBase_dtor_uint_int(void*);
 void InventoryInterface_Handle_dtor(SlotEntry*);
@@ -5949,11 +5949,11 @@ struct SlotTable {
 
 struct SlotEntry {
     uint64_t unk00;
-    SlotObject* object;
+    ItemBarterData* object;
     int64_t unk10;
 };
 
-struct SlotObject {
+struct ItemBarterData {
     uint64_t unk00;
     uint64_t unk08;
 };
@@ -5968,7 +5968,7 @@ int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handl
         {
             if (entry->unk10 != 0)
             {
-                SlotObject* object = entry->object;
+                ItemBarterData* object = entry->object;
                 if (object != nullptr)
                 {
                     BSTScatterTableBase_dtor_uint_int(&object->unk08);
@@ -6007,17 +6007,17 @@ int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handl
 
 // @f4 0x140b01a70
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_InventoryInterface_Handle_BarterMenu {
-struct KeyObj { uint32_t pData; };
-extern "C" void InventoryInterface_Handle_ctor_BGSInventoryInterface(KeyObj* dst, const KeyObj* src);
+struct Handle { uint32_t pData; };
+extern "C" void InventoryInterface_Handle_ctor_BGSInventoryInterface(Handle* dst, const Handle* src);
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_InventoryInterface(ScatterEntry* dst, ScatterEntry* next, const KeyObj* key, const uint64_t* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_InventoryInterface(ScatterEntry* dst, ScatterEntry* next, const Handle* key, const uint64_t* value);
 
 struct ScatterEntry {
-    KeyObj key;
+    Handle key;
     uint64_t value;
     ScatterEntry* next;
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const KeyObj& newKey, const uint64_t& newValue) {
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const Handle& newKey, const uint64_t& newValue) {
         InventoryInterface_Handle_ctor_BGSInventoryInterface(&key, &newKey);
         value = newValue;
         next = nextEntry;
@@ -6034,11 +6034,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const KeyObj* key, const uint64_t* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const Handle* key, const uint64_t* value);
 };
 
 // src: PC_PDB_2019 0x140b01a70
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const KeyObj* key, const uint64_t* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const Handle* key, const uint64_t* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -6641,16 +6641,16 @@ void BSTArrayHeapAllocator_dtor(void* p);
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(BSTArrayHeapAllocator* heap, bool release);
 void BSTEventSource_InvInterfaceStateChangeEvent_dtor(void* self);
 
-struct Owner {
+struct BarterMenuTentativeInventoryUIInterface {
     char unknown[0x60];
     BSTArrayHeapAllocator heap; // data and capacity of the array block
-    uint32_t count;             // number of elements in the array
+    uint32_t StackedEntriesA_iSize;             // number of elements in the array
 };
 
-void BarterMenuTentativeInventoryUIInterface_dtor(Owner* self)
+void BarterMenuTentativeInventoryUIInterface_dtor(BarterMenuTentativeInventoryUIInterface* self)
 {
     BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(&self->heap, true);
-    BSTArrayBase_dtor(&self->count);
+    BSTArrayBase_dtor(&self->StackedEntriesA_iSize);
     BSTArrayHeapAllocator_dtor(&self->heap);
     BSTEventSource_InvInterfaceStateChangeEvent_dtor(self);
 }
@@ -7171,13 +7171,13 @@ struct SubObject {
     void* unk00;
 };
 
-struct Target {
+struct ItemBarterData {
     void* unk00;
     SubObject subObject;
 };
 
 // Releases references on self and, when requested, frees it from the scrap heap.
-Target* BarterMenu_ItemBarterData_scalar_deleting_dtor(Target* self, uint32_t flags)
+ItemBarterData* BarterMenu_ItemBarterData_scalar_deleting_dtor(ItemBarterData* self, uint32_t flags)
 {
     BSTScatterTableBase_dtor_uint_int(&self->subObject, flags);
     if (flags & 1) {
@@ -7876,20 +7876,20 @@ namespace ns_Scaleform_GFx_Value_Invoke_uint64 {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* a0, void* a1, void* a3, void* a2, void* a4, void* a5, bool aFlag);
 
 // The owner.  src: reasoned name
-struct Self
+struct Value
 {
-    void* m_p0;           // 0x00
-    unsigned int m_u8;    // 0x08
+    void* pObjectInterface;           // 0x00
+    unsigned int Type;    // 0x08
     char pad00c[0x04];
-    void* m_p10;          // 0x10
+    void* mValue;          // 0x10
 };
 
 // Runs the operation with the state flag.
 // src: reasoned name
-void Scaleform_GFx_Value_Invoke_uint64(Self* self, void* name, void* presult, void* pargs, void* nargs)
+void Scaleform_GFx_Value_Invoke_uint64(Value* self, void* name, void* presult, void* pargs, void* nargs)
 {
-    bool flag = (self->m_u8 & 0x8f) == 0xa;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->m_p0, self->m_p10, presult, name, pargs, nargs, flag);
+    bool flag = (self->Type & 0x8f) == 0xa;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(self->pObjectInterface, self->mValue, presult, name, pargs, nargs, flag);
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 

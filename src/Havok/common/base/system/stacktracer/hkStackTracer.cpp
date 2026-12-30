@@ -12,7 +12,7 @@
 
 // @f4 0x1418e4400
 namespace ns_hkStackTracer_CallTree_ctor {
-struct Output
+struct CallTree
 {
     uint64_t unk00;
     uint32_t unk08;
@@ -32,9 +32,9 @@ struct Source
     uint32_t unk1c;
 };
 
-void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(Output* output, uint64_t value, uint32_t zero, uint64_t first, uint32_t count);
+void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(CallTree* output, uint64_t value, uint32_t zero, uint64_t first, uint32_t count);
 
-Output* hkStackTracer_CallTree_ctor(Output* output, Source* source)
+CallTree* hkStackTracer_CallTree_ctor(CallTree* output, Source* source)
 {
     output->flags = 0x80000000;
     memset(output, 0, 8);
@@ -117,7 +117,7 @@ void hkStackTracer_CallTree_dtor(void)
 
 // @f4 0x1418e4500
 namespace ns_hkStackTracer_CallTree_quit {
-class Object {
+class hkMemoryAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -126,17 +126,17 @@ public:
     virtual void unk20(void* block, uint32_t bytes);
 };
 
-struct Object2 {
+struct CallTree {
     void* data;
     uint32_t field08;
     int32_t count;
-    Object* allocator;
+    hkMemoryAllocator* allocator;
     uint64_t field18;
 };
 
-void hkStackTracer_CallTree_quit(Object2* buffer)
+void hkStackTracer_CallTree_quit(CallTree* buffer)
 {
-    Object* allocator = buffer->allocator;
+    hkMemoryAllocator* allocator = buffer->allocator;
     if (allocator != 0)
     {
         int32_t count = buffer->count;
@@ -550,16 +550,16 @@ void hkStackTracer::CallTree::removeNodeIfUnused(int id)
 
 // @f4 0x1418e4b20
 namespace ns_hkStackTracer_ctor {
-struct Object;
+struct hkStackTracer;
 
-struct Object
+struct hkStackTracer
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkStackTracer_vftable[];
 
-Object* hkStackTracer_ctor(Object* apArg1)
+hkStackTracer* hkStackTracer_ctor(hkStackTracer* apArg1)
 {
     apArg1->m0 = hkStackTracer_vftable;
     return apArg1;
@@ -568,16 +568,16 @@ Object* hkStackTracer_ctor(Object* apArg1)
 
 // @f4 0x1418e4b40
 namespace ns_hkStackTracer_dtor {
-struct Object;
+struct hkStackTracer;
 
-struct Object
+struct hkStackTracer
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkStackTracer_vftable[];
 
-void* hkStackTracer_dtor(Object* apArg1)
+void* hkStackTracer_dtor(hkStackTracer* apArg1)
 {
     apArg1->m0 = hkStackTracer_vftable;
     return hkStackTracer_vftable;
@@ -872,12 +872,12 @@ namespace ns_hkStackTracerImpl_ctor {
 // src: PC_PDB_2019 0x1418e4f70
 // hkStackTracerImpl::hkStackTracerImpl
 
-struct RTL_CRITICAL_SECTION
+struct _RTL_CRITICAL_SECTION
 {
     unsigned char m_data[0x28];
 };
 
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(RTL_CRITICAL_SECTION* criticalSection);
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* criticalSection);
 
 class hkStackTracerImpl
 {
@@ -885,7 +885,7 @@ public:
     hkStackTracerImpl();
 
 private:
-    RTL_CRITICAL_SECTION m_lock;    // 0x00
+    _RTL_CRITICAL_SECTION m_lock;    // 0x00
     bool m_lockInitialized;         // 0x28
     bool m_needsSymInitialize;      // 0x29
     bool m_initialized;             // 0x2A

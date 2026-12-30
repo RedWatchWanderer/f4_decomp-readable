@@ -222,13 +222,13 @@ void hknpModifierManager::removeModifier(hknpModifier* modifier)
 // @f4 0x1416a4ea0
 namespace ns_hknpModifierManager_setSolver {
 // src: reasoned layout: eight pointer slots at +0x568
-struct Owner {
+struct hknpModifierManager {
     char unk000[0x568];
     void* slots[8];  // 568
 };
 
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
-void hknpModifierManager_setSolver(Owner* owner, int i, void* value)
+void hknpModifierManager_setSolver(hknpModifierManager* owner, int i, void* value)
 {
     if (i >= 8) {
         __debugbreak();
@@ -240,13 +240,13 @@ void hknpModifierManager_setSolver(Owner* owner, int i, void* value)
 // @f4 0x1416a4ec0
 namespace ns_hknpModifierManager_setCollisionDetector {
 // src: reasoned layout: eight pointer slots at +0x5a8
-struct Owner {
+struct hknpModifierManager {
     char unk000[0x5a8];
     void* slots[8];  // 5a8
 };
 
 // src: reasoned; stores slot i, breaking into the debugger when i is out of range. Name unknown.
-void hknpModifierManager_setCollisionDetector(Owner* owner, int i, void* value)
+void hknpModifierManager_setCollisionDetector(hknpModifierManager* owner, int i, void* value)
 {
     if (i >= 8) {
         __debugbreak();

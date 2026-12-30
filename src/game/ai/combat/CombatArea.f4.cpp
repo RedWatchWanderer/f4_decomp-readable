@@ -2783,7 +2783,7 @@ extern uint32_t CombatEventT_CombatHoldPositionAreaInvalidatedEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(Argument* argument);
 
@@ -2792,7 +2792,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatHoldPositionAreaInvalidatedEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;

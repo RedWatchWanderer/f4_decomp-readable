@@ -412,56 +412,56 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
 // @f4 0x141c157b0
 namespace ns_NiControllerSequence_Deactivate {
 // src: RTTI (.?AVNiControllerSequence@@); fields from this function, state values and the frequency, offset and partner names from the modding community (Gamebryo), the rest reasoned
-struct ControllerSequenceView {
+struct NiControllerSequence {
     void* vtable;
     void* unk08;
-    void* unk10;
+    void* m_kName;
     void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_pkInterpArray;
+    void* m_pkIDTagArray;
     void* unk30;
-    void* unk38;
-    uint32_t unk40;
-    float frequency;                     // 44
+    void* m_spTextKeys;
+    uint32_t m_eCycleType;
+    float m_fFrequency;                     // 44
     void* unk48;
-    float lastTime;                      // 50
-    float weightedLastTime;              // 54
+    float m_fLastTime;                      // 50
+    float m_fWeightedLastTime;              // 54
     void* unk58;
-    ControllerSequenceView* partnerSequence;  // 60
-    int state;                           // 68 0 inactive, 3 ease out, 4 transition destination, 5 morph source
-    float offset;                        // 6C
-    float easeStartTime;                 // 70 (reset to -FLT_MAX)
-    float easeOutTime;                   // 74
-    float activationTime;                // 78 (reset to -FLT_MAX)
+    NiControllerSequence* m_pkOwner;  // 60
+    int m_eState;                           // 68 0 inactive, 3 ease out, 4 transition destination, 5 morph source
+    float m_fOffset;                        // 6C
+    float m_fStartTime;                 // 70 (reset to -FLT_MAX)
+    float m_fEndTime;                   // 74
+    float m_fDestFrame;                // 78 (reset to -FLT_MAX)
     uint32_t unk7C;
-    void* unk80;                         // 80
+    void* m_pkPartnerSequence;                         // 80
 };
 
-void NiControllerManager_StopTransSourceSequence(ControllerSequenceView* sequence, float time);  // the partner sequence's matching step
-void NiControllerSequence_DetachInterpolators(ControllerSequenceView* sequence);              // detaches the sequence's interpolators
+void NiControllerManager_StopTransSourceSequence(NiControllerSequence* sequence, float time);  // the partner sequence's matching step
+void NiControllerSequence_DetachInterpolators(NiControllerSequence* sequence);              // detaches the sequence's interpolators
 
 // src: modding community (NiControllerSequence::Deactivate(easeOutTime, transition), slot 40) and RTTI. With an ease
 // time it starts easing out (or a transition); otherwise it stops at once, keeping its time offset.
-bool Deactivate(ControllerSequenceView* sequence, float easeOutTime, bool transition)
+bool Deactivate(NiControllerSequence* sequence, float easeOutTime, bool transition)
 {
-    if (sequence->state == 0) {
+    if (sequence->m_eState == 0) {
         return false;
     }
     if (easeOutTime > 0.0f) {
-        sequence->easeOutTime = easeOutTime;
-        sequence->easeStartTime = -FLT_MAX;
-        sequence->state = transition ? 4 : 3;
+        sequence->m_fEndTime = easeOutTime;
+        sequence->m_fStartTime = -FLT_MAX;
+        sequence->m_eState = transition ? 4 : 3;
         return true;
     }
-    if (sequence->lastTime != -FLT_MAX) {
-        sequence->offset += sequence->weightedLastTime / sequence->frequency - sequence->lastTime;
+    if (sequence->m_fLastTime != -FLT_MAX) {
+        sequence->m_fOffset += sequence->m_fWeightedLastTime / sequence->m_fFrequency - sequence->m_fLastTime;
     }
-    if (sequence->state == 5 && sequence->partnerSequence) {
-        NiControllerManager_StopTransSourceSequence(sequence->partnerSequence, 0.0f);
+    if (sequence->m_eState == 5 && sequence->m_pkOwner) {
+        NiControllerManager_StopTransSourceSequence(sequence->m_pkOwner, 0.0f);
     }
-    sequence->activationTime = -FLT_MAX;
-    sequence->state = 0;
-    sequence->unk80 = 0;
+    sequence->m_fDestFrame = -FLT_MAX;
+    sequence->m_eState = 0;
+    sequence->m_pkPartnerSequence = 0;
     NiControllerSequence_DetachInterpolators(sequence);
     return true;
 }

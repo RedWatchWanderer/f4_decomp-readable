@@ -11,26 +11,26 @@
 
 // @f4 0x141b2cfe0
 namespace ns_ButtonEvent_ctor_BSInputEvent {
-struct Object;
+struct ButtonEvent;
 struct Arg1;
 
-struct Object
+struct ButtonEvent
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int eDevice;
 	char pad0c[0x4];
-	unsigned int u10;
+	unsigned int eEventType;
 	char pad14[0x10];
-	unsigned int u24;
+	unsigned int eHandled;
 	Member28_Object k28;
-	unsigned int u30;
-	unsigned char u34;
+	unsigned int iIDCode;
+	unsigned char bDisabled;
 	char pad35[0x3];
-	unsigned int u38;
-	unsigned int u3c;
+	unsigned int fValue;
+	unsigned int fHeldDownSecs;
 };
 
-struct Member28_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
@@ -41,7 +41,7 @@ struct Arg1
 	unsigned int u8;
 	char pad0c[0x18];
 	unsigned int u24;
-	Member28_Arg1 k28;
+	BSFixedString k28;
 	unsigned int u30;
 	unsigned char u34;
 	char pad35[0x3];
@@ -53,40 +53,40 @@ extern void* ButtonEvent_vftable[];
 void IDEvent_ctor();
 void BSFixedString_operator_assign(void*, void*);
 
-Object* ButtonEvent_ctor_BSInputEvent(Object* apThis, Arg1* apArg1)
+ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* apArg1)
 {
 	IDEvent_ctor();
-	apThis->u10 = 0;
+	apThis->eEventType = 0;
 	apThis->pVtable = ButtonEvent_vftable;
-	apThis->u8 = apArg1->u8;
-	apThis->u24 = apArg1->u24;
-	apThis->u30 = apArg1->u30;
-	apThis->u38 = apArg1->u38;
-	apThis->u3c = apArg1->u3c;
+	apThis->eDevice = apArg1->u8;
+	apThis->eHandled = apArg1->u24;
+	apThis->iIDCode = apArg1->u30;
+	apThis->fValue = apArg1->u38;
+	apThis->fHeldDownSecs = apArg1->u3c;
 	BSFixedString_operator_assign(&apThis->k28, &apArg1->k28);
-	apThis->u34 = (unsigned char)apArg1->u34;
+	apThis->bDisabled = (unsigned char)apArg1->u34;
 	return apThis;
 }
 }   // namespace ns_ButtonEvent_ctor_BSInputEvent
 
 // @f4 0x141b2d050
 namespace ns_ButtonEvent_Init {
-struct Object;
+struct ButtonEvent;
 
-struct Object
+struct ButtonEvent
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
+    int eDevice; // +0x8
+    int _DeviceID; // +0xc
     uint8_t pad10[0x14];
-    int m24; // +0x24
+    int eHandled; // +0x24
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
-    int m30; // +0x30
-    unsigned char m34; // +0x34
+    int iIDCode; // +0x30
+    unsigned char bDisabled; // +0x34
     uint8_t pad35[0x3];
-    float m38; // +0x38
-    float m3c; // +0x3c
+    float fValue; // +0x38
+    float fHeldDownSecs; // +0x3c
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -97,14 +97,14 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void ButtonEvent_Init(Object* apArg1, int apArg2, int apArg3, int apArg4, float apArg5, float apArg6)
+void ButtonEvent_Init(ButtonEvent* apArg1, int apArg2, int apArg3, int apArg4, float apArg5, float apArg6)
 {
-    apArg1->m8 = apArg2;
-    apArg1->m24 = 0;
-    apArg1->mc = apArg3;
-    apArg1->m30 = apArg4;
-    apArg1->m38 = apArg5;
-    apArg1->m3c = apArg6;
+    apArg1->eDevice = apArg2;
+    apArg1->eHandled = 0;
+    apArg1->_DeviceID = apArg3;
+    apArg1->iIDCode = apArg4;
+    apArg1->fValue = apArg5;
+    apArg1->fHeldDownSecs = apArg6;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
@@ -112,7 +112,7 @@ void ButtonEvent_Init(Object* apArg1, int apArg2, int apArg3, int apArg4, float 
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(&apArg1->m28, BSFixedString_QEmptyString_empty);
-    apArg1->m34 = 0;
+    apArg1->bDisabled = 0;
 }
 }   // namespace ns_ButtonEvent_Init
 
@@ -138,31 +138,31 @@ inline const FixedString* EmptyString()
     return &BSFixedString_QEmptyString_empty;
 }
 
-struct NamedRequest
+struct MouseMoveEvent
 {
     void* owner;
-    uint32_t state;
-    uint32_t requestId;
+    uint32_t eDevice;
+    uint32_t _DeviceID;
     std::aligned_storage<0x14, 4>::type requestState;
-    uint32_t progress;
+    uint32_t eHandled;
     FixedString name;
-    uint32_t nameFlags;
-    bool complete;
-    uint32_t firstValue;
-    uint32_t secondValue;
+    uint32_t iIDCode;
+    bool bDisabled;
+    uint32_t iMouseInputX;
+    uint32_t iMouseInputY;
 
     void MouseMoveEvent_Init(uint32_t id, uint32_t first, uint32_t second);
 };
 
-void NamedRequest::MouseMoveEvent_Init(uint32_t id, uint32_t first, uint32_t second)
+void MouseMoveEvent::MouseMoveEvent_Init(uint32_t id, uint32_t first, uint32_t second)
 {
-    state = 1;
-    requestId = id;
-    progress = 0;
-    firstValue = first;
-    secondValue = second;
+    eDevice = 1;
+    _DeviceID = id;
+    eHandled = 0;
+    iMouseInputX = first;
+    iMouseInputY = second;
     BSFixedString_operator_assign(&name, EmptyString());
-    complete = false;
+    bDisabled = false;
 }
 }   // namespace ns_MouseMoveEvent_Init
 
@@ -235,39 +235,39 @@ inline const FixedString* EmptyName()
     return &BSFixedString_QEmptyString_empty;
 }
 
-struct TimedEvent
+struct ThumbstickEvent
 {
     uint64_t unknown00;
-    uint32_t type;      // 0x08
-    uint32_t id;        // 0x0c
+    uint32_t eDevice;      // 0x08
+    uint32_t _DeviceID;        // 0x0c
     uint8_t unknown10[0x14];
-    uint32_t counter;   // 0x24
+    uint32_t eHandled;   // 0x24
     FixedString name;   // 0x28
-    uint32_t target;    // 0x30
-    bool handled;       // 0x34
-    float start;        // 0x38
-    float duration;     // 0x3c
-    uint32_t flags;     // 0x40
-    uint32_t priority;  // 0x44
+    uint32_t iIDCode;    // 0x30
+    bool bDisabled;       // 0x34
+    float fXValue;        // 0x38
+    float fYValue;     // 0x3c
+    uint32_t ePrevDir;     // 0x40
+    uint32_t eCurrDir;  // 0x44
 
     void ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, float eventStart, float eventDuration,
                        uint32_t eventFlags, uint32_t eventPriority);
 };
 
 // Sets the event up as a type 2 event with the given timing and an empty name.
-void TimedEvent::ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, float eventStart, float eventDuration,
+void ThumbstickEvent::ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, float eventStart, float eventDuration,
                                uint32_t eventFlags, uint32_t eventPriority)
 {
-    type = 2;
-    id = eventID;
-    counter = 0;
-    target = eventTarget;
-    start = eventStart;
-    duration = eventDuration;
-    flags = eventFlags;
-    priority = eventPriority;
+    eDevice = 2;
+    _DeviceID = eventID;
+    eHandled = 0;
+    iIDCode = eventTarget;
+    fXValue = eventStart;
+    fYValue = eventDuration;
+    ePrevDir = eventFlags;
+    eCurrDir = eventPriority;
     BSFixedString_operator_assign(&name, EmptyName());
-    handled = false;
+    bDisabled = false;
 }
 }   // namespace ns_ThumbstickEvent_Init
 
@@ -275,22 +275,22 @@ void TimedEvent::ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, fl
 namespace ns_KinectEvent_Init {
 void BSFixedString_operator_assign(void* target, void* source);
 
-struct Event {
+struct KinectEvent {
     char unk00[0x24];
-    unsigned int value;  // 24
+    unsigned int eHandled;  // 24
     char first[0xc];     // 28
-    bool handled;        // 34
+    bool bDisabled;        // 34
     char unk35[3];
     char second[8];      // 38
 };
 
 // src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag. Name unknown.
-void KinectEvent_Init(Event* event, void* first, void* second)
+void KinectEvent_Init(KinectEvent* event, void* first, void* second)
 {
-    event->value = 0;
+    event->eHandled = 0;
     BSFixedString_operator_assign(event->first, first);
     BSFixedString_operator_assign(event->second, second);
-    event->handled = false;
+    event->bDisabled = false;
 }
 }   // namespace ns_KinectEvent_Init
 
@@ -315,38 +315,38 @@ struct ScopedReadLock
     void* held;
 };
 
-struct OwnerState
+struct BSInputEventQueue
 {
     char pad000[0xed8];
-    void* lock;
+    void* InputLock;
     char pad_ee0[0xef0 - 0xed8 - sizeof(void*)];
-    uint32_t value;
+    uint32_t uiEventTimeCounter;
 };
 
-struct OutputState
+struct BSInputEventReceiver
 {
     uint64_t unk00;
-    uint32_t unk08;
+    uint32_t uiCurrInputTimeCount;
 };
 
-void BSInputEventQueue_RestartTimeCount(OwnerState* self, OutputState* output)
+void BSInputEventQueue_RestartTimeCount(BSInputEventQueue* self, BSInputEventReceiver* output)
 {
-    ScopedReadLock lock((void*)&self->lock);
+    ScopedReadLock lock((void*)&self->InputLock);
 
-    output->unk08 = self->value;
+    output->uiCurrInputTimeCount = self->uiEventTimeCounter;
 }
 }   // namespace ns_BSInputEventQueue_RestartTimeCount
 
 // @f4 0x141b2d3f0
 namespace ns_BSInputEventQueue_AddButtonEvent {
 struct Cmd { void ButtonEvent_Init(unsigned int, unsigned int, unsigned int, float, float); };
-struct Queue {
+struct BSInputEventQueue {
     void* vt; char pool[8];
     Cmd* BSInputEventQueue_GetCachedEvent_ButtonEvent(unsigned int, void*, unsigned char);
     void BSInputEventQueue_PushOntoInputQueue(Cmd*);
     void BSInputEventQueue_AddButtonEvent(unsigned int a, unsigned int b, unsigned int c, float d, float e);
 };
-void Queue::BSInputEventQueue_AddButtonEvent(unsigned int a, unsigned int b, unsigned int c, float d, float e) {
+void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int a, unsigned int b, unsigned int c, float d, float e) {
     Cmd* cmd = BSInputEventQueue_GetCachedEvent_ButtonEvent(0, pool, 0x1e);
     if (cmd) {
         cmd->ButtonEvent_Init(a, b, c, d, e);
@@ -360,7 +360,7 @@ namespace ns_BSInputEventQueue_AddCharEvent {
 extern "C" void* BSInputEventQueue_GetCachedEvent_CharacterEvent(void* self, uint32_t a, void* b, uint8_t c);
 extern "C" void BSInputEventQueue_PushOntoInputQueue(void* self, void* node);
 
-struct Cls {
+struct BSInputEventQueue {
     uint8_t unk00[0x788];
     uint8_t unk788;
 };
@@ -373,7 +373,7 @@ struct Node {
     uint32_t f28;
 };
 
-extern "C" void BSInputEventQueue_AddCharEvent(Cls* self, uint32_t value)
+extern "C" void BSInputEventQueue_AddCharEvent(BSInputEventQueue* self, uint32_t value)
 {
     Node* node = static_cast<Node*>(BSInputEventQueue_GetCachedEvent_CharacterEvent(self, 3, &self->unk788, 0xF));
     if (node != nullptr) {
@@ -430,18 +430,18 @@ void BSInputEventQueue_AddCursorMoveEvent_Queue::BSInputEventQueue_AddCursorMove
 
 // @f4 0x141b2d5e0
 namespace ns_BSInputEventQueue_AddThumbstickEvent {
-struct Owner {
+struct BSInputEventQueue {
     uint8_t unk00[0xbd8];
     uint8_t unkBD8[8];
 };
 
 struct Item;
 
-Item* BSInputEventQueue_GetCachedEvent_ThumbstickEvent(Owner* owner, int type, void* container, uint8_t flags);
+Item* BSInputEventQueue_GetCachedEvent_ThumbstickEvent(BSInputEventQueue* owner, int type, void* container, uint8_t flags);
 void ThumbstickEvent_Init(Item* item, int a, int b, float x, float y, int c, int d);
-void BSInputEventQueue_PushOntoInputQueue(Owner* owner, Item* item);
+void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue* owner, Item* item);
 
-void BSInputEventQueue_AddThumbstickEvent(Owner* owner, int a, int b, float x, float y, int c, int d)
+void BSInputEventQueue_AddThumbstickEvent(BSInputEventQueue* owner, int a, int b, float x, float y, int c, int d)
 {
     Item* item = BSInputEventQueue_GetCachedEvent_ThumbstickEvent(owner, 4, owner->unkBD8, 6);
     if (item)
@@ -498,18 +498,18 @@ void BSInputEventQueue::AddConnectEvent(uint32_t device, int32_t deviceID, bool 
 
 // @f4 0x141b2d700
 namespace ns_BSInputEventQueue_AddKinectEvent {
-struct Object;
+struct BSInputEventQueue;
 struct Result0;
 
-struct Membere18_Object
+struct KinectEvent
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSInputEventQueue
 {
 	char pad00[0xe18];
-	Membere18_Object ke18;
+	KinectEvent ke18;
 };
 
 struct Member28_Result0
@@ -532,11 +532,11 @@ struct Result0
 	Member38_Result0 k38;
 };
 
-Result0* BSInputEventQueue_GetCachedEvent_KinectEvent(Object*, unsigned int, void*, unsigned char);
+Result0* BSInputEventQueue_GetCachedEvent_KinectEvent(BSInputEventQueue*, unsigned int, void*, unsigned char);
 void BSFixedString_operator_assign(void*, unsigned __int64);
-void BSInputEventQueue_PushOntoInputQueue(Object*, Result0*);
+void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue*, Result0*);
 
-void BSInputEventQueue_AddKinectEvent(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void BSInputEventQueue_AddKinectEvent(BSInputEventQueue* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(apThis, 6, &apThis->ke18, 3);
 	if (kinectEvent)
@@ -552,7 +552,7 @@ void BSInputEventQueue_AddKinectEvent(Object* apThis, unsigned __int64 auiArg1, 
 
 // @f4 0x141b2d790
 namespace ns_BSInputEventQueue_GetQueueHead {
-struct ListNode {
+struct InputEvent {
     uint8_t pad0[0x18];
     void* pNext;
     uint32_t uiCount;
@@ -568,26 +568,26 @@ struct ReadGuard {
     ~ReadGuard() { if (pLock) BSReadWriteLock_UnlockRead(pLock); }
 };
 
-struct Queue {
+struct BSInputEventQueue {
     char pad0[0xed8];
     char lock;
-    ListNode* pHead;
-    ListNode* pTail;
+    InputEvent* pQueueHead;
+    InputEvent* pQueueTail;
     uint32_t uiCount;
 
     void* BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount);
 };
 
-static inline bool ShouldAdvance(ListNode* cur, uint32_t* time) {
+static inline bool ShouldAdvance(InputEvent* cur, uint32_t* time) {
     return cur != 0 && cur->uiCount < *time;
 }
 
-void* Queue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount) {
+void* BSInputEventQueue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount) {
     ReadGuard guard(&lock);
 
-    ListNode* cur = pHead;
+    InputEvent* cur = pQueueHead;
     while (ShouldAdvance(cur, &arTimeCount))
-        cur = (ListNode*)cur->pNext;
+        cur = (InputEvent*)cur->pNext;
 
     arTimeCount = uiCount;
 
@@ -612,40 +612,40 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-struct Node {
+struct InputEvent {
     uint8_t unk00[0x0c];
-    uint32_t type0c;
+    uint32_t _DeviceID;
     uint8_t unk10[8];
-    Node* next18;
-    uint32_t id20;
+    InputEvent* pNext;
+    uint32_t uiTimeCode;
 };
 
-struct Obj {
+struct BSInputEventQueue {
     uint8_t unk00[0xed8];
     BSReadWriteLock lock;
-    Node* head;
-    Node* tail;
-    uint32_t nextId;
+    InputEvent* pQueueHead;
+    InputEvent* pQueueTail;
+    uint32_t uiEventTimeCounter;
 };
 
 extern "C" {
 extern uint8_t bUseDebugGamepad_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
-void ControlMap_MapToUserEvent(void* p, Node* node);
+void ControlMap_MapToUserEvent(void* p, InputEvent* node);
 }
 
-void BSInputEventQueue_PushOntoInputQueue(Obj* self, Node* node) {
+void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue* self, InputEvent* node) {
     AutoWriteLock guard(&self->lock);
-    if (!self->head) {
-        self->head = node;
+    if (!self->pQueueHead) {
+        self->pQueueHead = node;
     }
-    if (self->tail) {
-        self->tail->next18 = node;
+    if (self->pQueueTail) {
+        self->pQueueTail->pNext = node;
     }
-    self->tail = node;
-    node->id20 = self->nextId++;
-    node->next18 = 0;
-    if (!bUseDebugGamepad_uValue_str || node->type0c != 1) {
+    self->pQueueTail = node;
+    node->uiTimeCode = self->uiEventTimeCounter++;
+    node->pNext = 0;
+    if (!bUseDebugGamepad_uValue_str || node->_DeviceID != 1) {
         ControlMap_MapToUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, node);
     }
 }

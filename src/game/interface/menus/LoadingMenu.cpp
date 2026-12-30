@@ -527,20 +527,20 @@ void CallRequestLoadingText(void* target)
 
 // @f4 0x141297b00
 namespace ns_LoadingMenu_Call {
-struct LoadingMenu_Call_Item
+struct Params
 {
     uint8_t unk00[0x30];
     int32_t count; // 0x30
 };
 
 // Reasoned: handles the item only while its count is 0.
-struct LoadingMenu_Call_Owner
+struct LoadingMenu
 {
-    void LoadingMenu_SendLoadingText(LoadingMenu_Call_Item* item);
-    void LoadingMenu_Call(LoadingMenu_Call_Item* item);
+    void LoadingMenu_SendLoadingText(Params* item);
+    void LoadingMenu_Call(Params* item);
 };
 
-void LoadingMenu_Call_Owner::LoadingMenu_Call(LoadingMenu_Call_Item* item)
+void LoadingMenu::LoadingMenu_Call(Params* item)
 {
     if (item->count == 0)
         LoadingMenu_SendLoadingText(item);
@@ -557,7 +557,7 @@ struct LoadingMenu_IsValidLoadScreen_Settings
 
 extern LoadingMenu_IsValidLoadScreen_Settings* appMain;
 
-struct LoadingMenu_IsValidLoadScreen_Form
+struct TESLoadScreen
 {
     bool IsFlag() const { return flag ? true : false; }
     uint8_t  unk00[0x10];
@@ -566,15 +566,15 @@ struct LoadingMenu_IsValidLoadScreen_Form
     uint32_t unkHigh : 21;
 };
 
-bool TESLoadScreen_CanDisplay(LoadingMenu_IsValidLoadScreen_Form* form);
+bool TESLoadScreen_CanDisplay(TESLoadScreen* form);
 
 // Reasoned: the form's flag (bit 10 at 0x10) when enabled, else the general check.
-struct LoadingMenu_IsValidLoadScreen_Object
+struct LoadingMenu
 {
-    bool LoadingMenu_IsValidLoadScreen(LoadingMenu_IsValidLoadScreen_Form* form) const;
+    bool LoadingMenu_IsValidLoadScreen(TESLoadScreen* form) const;
 };
 
-bool LoadingMenu_IsValidLoadScreen_Object::LoadingMenu_IsValidLoadScreen(LoadingMenu_IsValidLoadScreen_Form* form) const
+bool LoadingMenu::LoadingMenu_IsValidLoadScreen(TESLoadScreen* form) const
 {
     if (appMain->enabled)
         return form->IsFlag();
@@ -960,9 +960,9 @@ void LoadingMenu_UpdateSounds(int64_t self,int64_t aTime,char aAutoRotating)
 
 // @f4 0x141298430
 namespace ns_LoadingMenu_ReleaseSounds {
-struct Object;
+struct LoadingMenu;
 
-struct Member238_Object
+struct BSSoundHandle
 {
 	char data[0x8];
 };
@@ -972,30 +972,30 @@ struct Member240_Object
 	char data[0x8];
 };
 
-struct Object
+struct LoadingMenu
 {
 	char pad00[0x238];
-	Member238_Object k238;
-	Member240_Object k240;
+	BSSoundHandle hRotationSoundLoop;
+	Member240_Object hZoomSoundLoop;
 };
 
 unsigned char BSSoundHandle_IsValid(void*);
 void BSSoundHandle_Stop(void*);
 void BSSoundHandle_Release(void*, unsigned char);
 
-void LoadingMenu_ReleaseSounds(Object* apThis)
+void LoadingMenu_ReleaseSounds(LoadingMenu* apThis)
 {
-	unsigned char k2382 = BSSoundHandle_IsValid(&apThis->k238);
+	unsigned char k2382 = BSSoundHandle_IsValid(&apThis->hRotationSoundLoop);
 	if ((unsigned char)k2382)
 	{
-	BSSoundHandle_Stop(&apThis->k238);
-	BSSoundHandle_Release(&apThis->k238, 1);
+	BSSoundHandle_Stop(&apThis->hRotationSoundLoop);
+	BSSoundHandle_Release(&apThis->hRotationSoundLoop, 1);
 	}
-	unsigned char k2402 = BSSoundHandle_IsValid(&apThis->k240);
+	unsigned char k2402 = BSSoundHandle_IsValid(&apThis->hZoomSoundLoop);
 	if ((unsigned char)k2402)
 	{
-	BSSoundHandle_Stop(&apThis->k240);
-	BSSoundHandle_Release(&apThis->k240, 1);
+	BSSoundHandle_Stop(&apThis->hZoomSoundLoop);
+	BSSoundHandle_Release(&apThis->hZoomSoundLoop, 1);
 	}
 }
 }   // namespace ns_LoadingMenu_ReleaseSounds
@@ -1586,14 +1586,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int CollectGoodLoadingScreensFunctor_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_CollectGoodLoadingScreensFunctor(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_CollectGoodLoadingScreensFunctor(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && CollectGoodLoadingScreensFunctor_operator_call(context, item) == 0) {
@@ -1731,7 +1731,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1746,7 +1746,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1755,7 +1755,7 @@ struct Node {
 int LoadingMenu_lambda_b09249c7_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1766,7 +1766,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(child, visitor);
             }
         }
@@ -2095,13 +2095,13 @@ extern "C" void LoadingMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct LoadingMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LoadingMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::LoadingMenu_scalar_deleting_dtor(unsigned int flag)
+void *LoadingMenu::LoadingMenu_scalar_deleting_dtor(unsigned int flag)
 {
     LoadingMenu_dtor(this);
 

@@ -163,7 +163,7 @@ struct FormArray {
     uint32_t unk14;
 };
 
-struct FormGroups {
+struct TESDataHandler {
     void TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t group);
 
     uint8_t unk00[0x68];
@@ -171,7 +171,7 @@ struct FormGroups {
 };
 
 // Registers the extra data of every live form in the group.
-void FormGroups::TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t group) {
+void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t group) {
     FormArray& forms = groups[group];
     for (FormArray::iterator it = forms.begin(), last = forms.end(); it != last; ++it) {
         TESForm* form = *it;

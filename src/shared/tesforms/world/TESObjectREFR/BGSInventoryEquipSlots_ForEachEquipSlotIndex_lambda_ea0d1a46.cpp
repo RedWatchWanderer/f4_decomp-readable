@@ -162,7 +162,7 @@ static inline Actor *AsActor(TESObjectREFR *apRef) {
   return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
 }
 // The state the worn-item pass carries while it walks the reference's slots.
-struct InitWornData {
+struct InitWornFunctor {
   InitWornRef *rRef;
   const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &rspBipedAnim;
   char pad_0010[0x11];
@@ -171,7 +171,7 @@ struct InitWornData {
 // The torch slot of one held item, called once per slot the reference fills.
 struct InitWornTorchSlot {
   const BGSObjectInstance &arObject;
-  InitWornData &arData;
+  InitWornFunctor &arData;
   bool operator()(unsigned auiSlotIndex) const {
     const BGSEquipSlot *slot = BGSEquipType::GetEquipSlot(arObject, auiSlotIndex);
     BGSEquipIndex equipIndex;

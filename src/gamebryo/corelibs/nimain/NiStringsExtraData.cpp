@@ -18,40 +18,40 @@ namespace ns_NiStringsExtraData_CopyMembers {
 // Reference: FNV nistringsextradata.cpp; target preserves null entries.
 
 void* NiMalloc_uint64(unsigned __int64 bytes);
-struct StringData
+struct NiStringsExtraData
 {
     virtual void slot0();
     void* field08;
-    void* field10;
-    unsigned int count;
-    char** strings;
-    void NiExtraData_CopyMembers(StringData* destination,void* cloning);
-    void NiStringsExtraData_CopyMembers(StringData* destination,void* cloning);
+    void* m_kName;
+    unsigned int m_uiSize;
+    char** m_ppcValue;
+    void NiExtraData_CopyMembers(NiStringsExtraData* destination,void* cloning);
+    void NiStringsExtraData_CopyMembers(NiStringsExtraData* destination,void* cloning);
 };
-void StringData::NiStringsExtraData_CopyMembers(StringData* destination,void* cloning)
+void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* destination,void* cloning)
 {
     unsigned int i;
     size_t length;
     NiExtraData_CopyMembers(destination,cloning);
-    if(strings && count>0)
+    if(m_ppcValue && m_uiSize>0)
     {
-        destination->count=count;
-        destination->strings=static_cast<char**>(NiMalloc_uint64(count*sizeof(char*)));
-        for(i=0;i<count;++i)
+        destination->m_uiSize=m_uiSize;
+        destination->m_ppcValue=static_cast<char**>(NiMalloc_uint64(m_uiSize*sizeof(char*)));
+        for(i=0;i<m_uiSize;++i)
         {
-            if(strings[i])
+            if(m_ppcValue[i])
             {
-                length=strlen(strings[i])+1;
-                destination->strings[i]=static_cast<char*>(NiMalloc_uint64(length));
-                strcpy_s(destination->strings[i],length,strings[i]);
+                length=strlen(m_ppcValue[i])+1;
+                destination->m_ppcValue[i]=static_cast<char*>(NiMalloc_uint64(length));
+                strcpy_s(destination->m_ppcValue[i],length,m_ppcValue[i]);
             }
-            else destination->strings[i]=0;
+            else destination->m_ppcValue[i]=0;
         }
     }
     else
     {
-        destination->strings=0;
-        destination->count=0;
+        destination->m_ppcValue=0;
+        destination->m_uiSize=0;
     }
 }
 }   // namespace ns_NiStringsExtraData_CopyMembers
@@ -59,9 +59,9 @@ void StringData::NiStringsExtraData_CopyMembers(StringData* destination,void* cl
 // @f4 0x141bd4cf0
 namespace ns_NiStringsExtraData_LoadBinary {
 // Reference: saved FNV nistringsextradata.cpp nullable string-array load; stream ABI helper from task-0930; target uses x64 virtual stream Read and position accounting.
-struct BinaryStream {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 position;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);position+=read;return read;}};
-template<class T>inline void Load(BinaryStream* stream,T* value,unsigned int n){stream->BinaryRead(value,n*sizeof(T));}
-struct Stream {
+struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void slot2();virtual void slot3();virtual void slot4();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 position;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);position+=read;return read;}};
+template<class T>inline void Load(NiBinaryStream* stream,T* value,unsigned int n){stream->BinaryRead(value,n*sizeof(T));}
+struct NiStream {
 void* field0;
 void* field8;
 void* field10;
@@ -121,7 +121,7 @@ void* field1b8;
 void* field1c0;
 void* field1c8;
 void* field1d0;
-void* field1d8;
+void* m_kGroups_ExtendedBuffer_Core_Buffer;
 void* field1e0;
 void* field1e8;
 void* field1f0;
@@ -160,27 +160,27 @@ void* field2f0;
 void* field2f8;
 void* field300;
 void* field308;
-void* field310;
+void* m_pkSearchPath;
 void* field318;
-void* field320;
+void* m_kObjects_m_pBase;
 void* field328;
 void* field330;
 void* field338;
-void* field340;
+void* m_kObjectSizes_m_pBase;
 void* field348;
 void* field350;
 void* field358;
-void* field360;
+void* m_kTopObjects_m_pBase;
 void* field368;
 void* field370;
 void* field378;
-void* field380;
+void* m_kFixedStrings_m_pBase;
 void* field388;
 void* field390;
-BinaryStream* underlying;void NiStream_LoadCString(void**);};
+NiBinaryStream* m_pkIstr;void NiStream_LoadCString(void**);};
 extern void* NiMalloc_uint64(unsigned __int64);
-struct Data {void* field0;void* field8;void* field10;unsigned int count;void** objects;void NiExtraData_LoadBinary(Stream&);void NiStringsExtraData_LoadBinary(Stream&);};
-void Data::NiStringsExtraData_LoadBinary(Stream& stream){NiExtraData_LoadBinary(stream);Load(stream.underlying,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;stream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
+struct NiStringsExtraData {void* field0;void* field8;void* field10;unsigned int count;void** objects;void NiExtraData_LoadBinary(NiStream&);void NiStringsExtraData_LoadBinary(NiStream&);};
+void NiStringsExtraData::NiStringsExtraData_LoadBinary(NiStream& stream){NiExtraData_LoadBinary(stream);Load(stream.m_pkIstr,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;stream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
 }   // namespace ns_NiStringsExtraData_LoadBinary
 
 // @f4 0x141bd4db0
@@ -349,27 +349,27 @@ NiStringsExtraData* NiStringsExtraData_CreateObject()
 
 // @f4 0x141bd5000
 namespace ns_NiStringsExtraData_ctor_uint {
-struct Object;
+struct NiStringsExtraData;
 
-struct Object
+struct NiStringsExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
+	unsigned int m_uiSize;
 	char pad1c[0x4];
-	unsigned __int64 u20;
+	unsigned __int64 m_ppcValue;
 };
 
 extern void* NiStringsExtraData_vftable[];
 void NiExtraData_ctor();
-void NiStringsExtraData_SetArray(Object*, unsigned int, unsigned __int64);
+void NiStringsExtraData_SetArray(NiStringsExtraData*, unsigned int, unsigned __int64);
 
-Object* NiStringsExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+NiStringsExtraData* NiStringsExtraData_ctor_uint(NiStringsExtraData* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = NiStringsExtraData_vftable;
-	apThis->u20 = 0;
-	apThis->u18 = 0;
+	apThis->m_ppcValue = 0;
+	apThis->m_uiSize = 0;
 	NiStringsExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
 	return apThis;
 }
@@ -412,26 +412,26 @@ namespace ns_NiStringsExtraData_SetValue {
 void NiFree(void* memory);
 void* NiMalloc_uint64(size_t size);
 
-struct NameTable {
+struct NiStringsExtraData {
     bool NiStringsExtraData_SetValue(uint32_t index, const char* name);
 
     uint8_t unk00[0x18];
-    uint32_t count;
+    uint32_t m_uiSize;
     uint32_t unk1c;
-    char** names;
+    char** m_ppcValue;
 };
 
 // Replaces the name at index with a copy of name.
-bool NameTable::NiStringsExtraData_SetValue(uint32_t index, const char* name) {
-    if (index < count) {
-        if (names[index]) {
-            NiFree(names[index]);
-            names[index] = 0;
+bool NiStringsExtraData::NiStringsExtraData_SetValue(uint32_t index, const char* name) {
+    if (index < m_uiSize) {
+        if (m_ppcValue[index]) {
+            NiFree(m_ppcValue[index]);
+            m_ppcValue[index] = 0;
         }
         if (name && strlen(name)) {
             size_t size = strlen(name) + 1;
-            names[index] = static_cast<char*>(NiMalloc_uint64(size));
-            strcpy_s(names[index], size, name);
+            m_ppcValue[index] = static_cast<char*>(NiMalloc_uint64(size));
+            strcpy_s(m_ppcValue[index], size, name);
         }
         return true;
     }
@@ -441,7 +441,7 @@ bool NameTable::NiStringsExtraData_SetValue(uint32_t index, const char* name) {
 
 // @f4 0x141bd5250
 namespace ns_NiStringsExtraData_ctor {
-extern void* NiStringsExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiStringsExtraData_ctor();};Object* Object::NiStringsExtraData_ctor(){NiExtraData_ctor();vtable=NiStringsExtraData_vftable;data=0;count=0;return this;}
+extern void* NiStringsExtraData_vftable[];struct NiStringsExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiStringsExtraData* NiStringsExtraData_ctor();};NiStringsExtraData* NiStringsExtraData::NiStringsExtraData_ctor(){NiExtraData_ctor();vtable=NiStringsExtraData_vftable;data=0;count=0;return this;}
 }   // namespace ns_NiStringsExtraData_ctor
 
 // @f4 0x141bd5280

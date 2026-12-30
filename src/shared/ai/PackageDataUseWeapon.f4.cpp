@@ -20,9 +20,9 @@ class UseWeaponData;
 void PackageTarget_dtor(UseWeaponData* data);
 
 // Anything a package data owns through a pointer it deletes.
-class PackageDataTarget {
+class PackageLocation {
 public:
-    virtual ~PackageDataTarget();
+    virtual ~PackageLocation();
 };
 
 // Package data base.  src: RTTI
@@ -37,7 +37,7 @@ public:
     virtual ~TESUseWeaponPackageData();
 
     UseWeaponData* weaponData;
-    PackageDataTarget* target;
+    PackageLocation* target;
 };
 
 TESUseWeaponPackageData::~TESUseWeaponPackageData() {

@@ -43,17 +43,17 @@ struct NiPoint3 {
   }
 };
 
-struct CapsuleVolume {
-  virtual ~CapsuleVolume();
+struct NiCapsuleBV {
+  virtual ~NiCapsuleBV();
   NiPoint3 center, axis;
-  float extent;
+  float m_fExtent;
   Segment segment;
-  float radius;
+  float m_kCapsule_m_fRadius;
 };
-struct SphereVolume {
-  virtual ~SphereVolume();
-  NiPoint3 center;
-  float radius;
+struct NiSphereBV {
+  virtual ~NiSphereBV();
+  NiPoint3 m_kSphere;
+  float m_kSphere_m_fRadius;
 };
 struct NiCapsuleSphereIntersector {
   virtual ~NiCapsuleSphereIntersector();
@@ -61,8 +61,8 @@ struct NiCapsuleSphereIntersector {
   unsigned maxIterations, type;
   float time;
   NiPoint3 point, normal;
-  CapsuleVolume *first;
-  SphereVolume *second;
+  NiCapsuleBV *first;
+  NiSphereBV *second;
   float distanceSquared, firstParameter;
   void ComputeContactInformation(const NiPoint3 &, const NiPoint3 &);
 };
@@ -75,7 +75,7 @@ void NiCapsuleSphereIntersector::ComputeContactInformation(
     const NiPoint3 &velocity0, const NiPoint3 &velocity1) {
   NiPoint3 first;
   NiSegment_GetPoint(this->first->segment, first, firstParameter);
-  NiPoint3 second = this->second->center;
+  NiPoint3 second = this->second->m_kSphere;
   if (type == 2) {
     first += velocity0 * time;
     second += velocity1 * time;
@@ -84,7 +84,7 @@ void NiCapsuleSphereIntersector::ComputeContactInformation(
     normal -= first;
     NiPoint3_Unitize(normal);
     point = normal;
-    point *= this->first->radius;
+    point *= this->first->m_kCapsule_m_fRadius;
     point += contactCenter;
   } else {
     point = first;

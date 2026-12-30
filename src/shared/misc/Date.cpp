@@ -65,7 +65,7 @@ Date::Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear)
 // @f4 0x1401ce380
 namespace ns_Date_ctor_2 {
 struct Arg1;
-struct Object;
+struct Date;
 
 struct Arg1
 {
@@ -73,16 +73,16 @@ struct Arg1
 	unsigned short u2;
 };
 
-struct Object
+struct Date
 {
-	unsigned short u0;
-	unsigned short u2;
+	unsigned short sDate;
+	unsigned short sYear;
 };
 
-Object* Date_ctor_2(Object* apThis, Arg1* apArg1)
+Date* Date_ctor_2(Date* apThis, Arg1* apArg1)
 {
-	apThis->u0 = (unsigned short)apArg1->u0;
-	apThis->u2 = (unsigned short)apArg1->u2;
+	apThis->sDate = (unsigned short)apArg1->u0;
+	apThis->sYear = (unsigned short)apArg1->u2;
 	return apThis;
 }
 }   // namespace ns_Date_ctor_2
@@ -159,18 +159,18 @@ extern "C" Out* Date_GetFullDateYear(uint16_t* self, Out* out)
 
 // @f4 0x1401ce440
 namespace ns_Date_GetDay {
-struct Object;
+struct Date;
 
-struct Object
+struct Date
 {
-	unsigned short u0;
+	unsigned short sDate;
 };
 
 unsigned __int64 Date_CalculateFullDate(unsigned int);
 
-unsigned __int64 Date_GetDay(Object* apThis)
+unsigned __int64 Date_GetDay(Date* apThis)
 {
-	unsigned __int64 r0 = Date_CalculateFullDate(apThis->u0);
+	unsigned __int64 r0 = Date_CalculateFullDate(apThis->sDate);
 	return r0 >> 0x20;
 }
 }   // namespace ns_Date_GetDay

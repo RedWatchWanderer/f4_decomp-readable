@@ -1444,12 +1444,12 @@ struct HashTable {
     HashEntry* entries;  // +0x20
 };
 
-struct HashValue {
-    void* first;
-    void* second;
+struct SndCallbackEntry {
+    void* pfnCallback;
+    void* pContext;
 };
 
-bool BSTScatterTableBase_GetAtImpl_SndCallbackEntry(HashTable* table, const uint32_t& key, HashValue* out)
+bool BSTScatterTableBase_GetAtImpl_SndCallbackEntry(HashTable* table, const uint32_t& key, SndCallbackEntry* out)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
@@ -1470,8 +1470,8 @@ bool BSTScatterTableBase_GetAtImpl_SndCallbackEntry(HashTable* table, const uint
 
     bool ok = found != 0;
     if (ok) {
-        out->first = found->first;
-        out->second = found->second;
+        out->pfnCallback = found->first;
+        out->pContext = found->second;
     }
     return ok;
 }
@@ -1946,7 +1946,7 @@ bool BSTScatterTableBase_GetAtImpl_BSISoundCategoryUtils(HashTable* table, const
 
 // @f4 0x141ae4260
 namespace ns_BSGameSound_GetBeamEnd {
-struct UnkObject {
+struct BSGameSound {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1956,7 +1956,7 @@ struct UnkObject {
     uint8_t unk30;
 };
 
-void* BSGameSound_GetBeamEnd(UnkObject* self) {
+void* BSGameSound_GetBeamEnd(BSGameSound* self) {
     return &self->unk30;
 }
 }   // namespace ns_BSGameSound_GetBeamEnd
@@ -1987,21 +1987,21 @@ int64_t Interp::CategoryChangeCrossfade_GetCurrentAttenuation() {
 
 // @f4 0x141ae4310
 namespace ns_AudioLoadTask_GetDescription {
-struct Object
+struct AudioLoadTask
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent;
+    uint64_t pChildren;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pSound;
 };
 
 struct Object2
@@ -2021,10 +2021,10 @@ void atexit_atonexit(void* arg);
 const char* BSFixedString_QString(void* str);
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
-bool AudioLoadTask_GetDescription(Object* task, char* buffer, uint32_t size)
+bool AudioLoadTask_GetDescription(AudioLoadTask* task, char* buffer, uint32_t size)
 {
     const char* name;
-    if (task->unk60 != 0)
+    if (task->pSound != 0)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -2560,24 +2560,24 @@ void** BSAudio_GetReceiver(void* unused, void** result)
 
 // @f4 0x141ae4b20
 namespace ns_BSGameSound_GetSize {
-class Voice {
+class BSAudioDataSrcBase {
 public:
     virtual void Slot00();
     virtual void* Slot01();
-    unsigned int unk08;  // 08
-    unsigned int flags;  // 0c
+    unsigned int uiRefCount;  // 08
+    unsigned int uiFlags;  // 0c
 };
 
-struct Owner {
+struct BSGameSound {
     char unk00[0x68];
-    Voice* voice;  // 68
+    BSAudioDataSrcBase* voice;  // 68
 };
 
 // src: reasoned; slot 1 of the voice when it has one of the 0x3000000 flags, else null. Name unknown.
-void* BSGameSound_GetSize(const Owner* owner)
+void* BSGameSound_GetSize(const BSGameSound* owner)
 {
-    Voice* voice = owner->voice;
-    if (voice && (voice->flags & 0x3000000)) {
+    BSAudioDataSrcBase* voice = owner->voice;
+    if (voice && (voice->uiFlags & 0x3000000)) {
         return voice->Slot01();
     }
     return 0;
@@ -2586,23 +2586,23 @@ void* BSGameSound_GetSize(const Owner* owner)
 
 // @f4 0x141ae4b40
 namespace ns_BSAudioManagerThread_GetSleepTime {
-struct Object
+struct BSAudioManagerThread
 {
     uint8_t unk00[0x64];
-    uint32_t value; // 0x64
+    uint32_t iSleepTime; // 0x64
 };
 
 // Returns the 32-bit field at offset 0x64.
-uint32_t BSAudioManagerThread_GetSleepTime(const Object* object)
+uint32_t BSAudioManagerThread_GetSleepTime(const BSAudioManagerThread* object)
 {
-    return object->value;
+    return object->iSleepTime;
 }
 }   // namespace ns_BSAudioManagerThread_GetSleepTime
 
 // @f4 0x141ae4b50
 namespace ns_BSGameSound_GetSoundHash {
 // src: reasoned layout: a 64-bit id stored as two 32-bit halves
-struct Object {
+struct BSGameSound {
     char unk00[0x48];
     unsigned int low;   // 48
     unsigned int unk4c; // 4c
@@ -2610,7 +2610,7 @@ struct Object {
 };
 
 // src: reasoned; the 64-bit id (high half at +0x50, low half at +0x48). Name unknown.
-unsigned long long BSGameSound_GetSoundHash(const Object* object)
+unsigned long long BSGameSound_GetSoundHash(const BSGameSound* object)
 {
     return ((unsigned long long)object->high << 32) | object->low;
 }
@@ -2618,19 +2618,19 @@ unsigned long long BSGameSound_GetSoundHash(const Object* object)
 
 // @f4 0x141ae4b60
 namespace ns_BSGameSound_GetSoundType {
-struct Obj {
+struct BSGameSound {
     char m_pad[0x94];
     int m_value;
 };
 
-int BSGameSound_GetSoundType(Obj* self) { return self->m_value; }
+int BSGameSound_GetSoundType(BSGameSound* self) { return self->m_value; }
 }   // namespace ns_BSGameSound_GetSoundType
 
 // @f4 0x141ae4b70
 namespace ns_BSGameSound_GetStaticAttenuation {
 // BSGameSound_GetStaticAttenuation: returns the 16-bit value at +0xB4.
 // src: reasoned (name unknown)
-struct Object {
+struct BSGameSound {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -2654,20 +2654,20 @@ struct Object {
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint32_t unkB0;  // B0
-    uint16_t value;  // B4
+    uint16_t usSystemAttenuation;  // B4
 
     uint16_t BSGameSound_GetStaticAttenuation();
 };
 
-uint16_t Object::BSGameSound_GetStaticAttenuation()
+uint16_t BSGameSound::BSGameSound_GetStaticAttenuation()
 {
-    return value;
+    return usSystemAttenuation;
 }
 }   // namespace ns_BSGameSound_GetStaticAttenuation
 
 // @f4 0x141ae4b80
 namespace ns_BSGameSound_GetSystemAttenuation {
-struct Object
+struct BSGameSound
 {
     uint16_t BSGameSound_GetSystemAttenuation() const;
 
@@ -2676,7 +2676,7 @@ struct Object
 };
 
 // Returns the field at 0xB6.
-uint16_t Object::BSGameSound_GetSystemAttenuation() const
+uint16_t BSGameSound::BSGameSound_GetSystemAttenuation() const
 {
     return value;
 }
@@ -2684,7 +2684,7 @@ uint16_t Object::BSGameSound_GetSystemAttenuation() const
 
 // @f4 0x141ae4b90
 namespace ns_BSAudioListener_GetTopOrientation {
-struct UnkObject {
+struct BSAudioListener {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2692,7 +2692,7 @@ struct UnkObject {
     uint8_t unk20;
 };
 
-void* BSAudioListener_GetTopOrientation(UnkObject* self) {
+void* BSAudioListener_GetTopOrientation(BSAudioListener* self) {
     return &self->unk20;
 }
 }   // namespace ns_BSAudioListener_GetTopOrientation
@@ -2767,24 +2767,24 @@ float BSSoundInfo_GetVolume(FloatAt14* self)
 // @f4 0x141ae4c00
 namespace ns_BSGameSound_HasBeenOpened {
 // An object with packed flags at +0x98.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x98];
-    uint32_t bits;
+    uint32_t uiStateFlags;
 
     uint32_t BSGameSound_HasBeenOpened() const;
 };
 
 // The 1-bit field at bit 2.
-uint32_t Flags::BSGameSound_HasBeenOpened() const
+uint32_t BSGameSound::BSGameSound_HasBeenOpened() const
 {
-    return (bits >> 2) & 1;
+    return (uiStateFlags >> 2) & 1;
 }
 }   // namespace ns_BSGameSound_HasBeenOpened
 
 // @f4 0x141ae4c10
 namespace ns_BSGameSound_HasPlayed {
 // An object with packed flags at +0x98.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x98];
     uint32_t bits;
 
@@ -2792,7 +2792,7 @@ struct Flags {
 };
 
 // The 1-bit field at bit 8.
-uint32_t Flags::BSGameSound_HasPlayed() const
+uint32_t BSGameSound::BSGameSound_HasPlayed() const
 {
     return (bits >> 8) & 1;
 }
@@ -3016,34 +3016,34 @@ template bool BSTArray<uint32_t, BSScrapArrayAllocator>::Insert(uint32_t aiIndex
 // @f4 0x141ae5480
 namespace ns_SoundMessageList_IsEmpty {
 // src: reasoned; two pointers
-struct Pair {
-    void* first;   // 00
-    void* second;  // 08
+struct SoundMessageList {
+    void* pHead;   // 00
+    void* pTail;  // 08
 };
 
 // src: reasoned; true when both pointers are null. Name unknown.
-bool SoundMessageList_IsEmpty(const Pair* pair)
+bool SoundMessageList_IsEmpty(const SoundMessageList* pair)
 {
-    return pair->first == 0 && pair->second == 0;
+    return pair->pHead == 0 && pair->pTail == 0;
 }
 }   // namespace ns_SoundMessageList_IsEmpty
 
 // @f4 0x141ae54a0
 namespace ns_BSGameSound_IsFinishedOneShot {
-struct Object;
+struct BSGameSound;
 
-struct Object
+struct BSGameSound
 {
 	char pad00[0x94];
-	unsigned int u94;
-	unsigned int u98;
+	unsigned int uiSoundTypeFlags;
+	unsigned int uiStateFlags;
 };
 
-unsigned char BSGameSound_IsFinishedOneShot(Object* apThis)
+unsigned char BSGameSound_IsFinishedOneShot(BSGameSound* apThis)
 {
-	if (((unsigned char)(apThis->u94 >> 4) & 1))
+	if (((unsigned char)(apThis->uiSoundTypeFlags >> 4) & 1))
 	{
-	unsigned int u982 = apThis->u98;
+	unsigned int u982 = apThis->uiStateFlags;
 	if (((unsigned char)(u982 >> 8) & 1))
 	{
 	if (!((unsigned char)(u982 >> 7) & 1))
@@ -3064,12 +3064,12 @@ unsigned char BSGameSound_IsFinishedOneShot(Object* apThis)
 
 // @f4 0x141ae54e0
 namespace ns_BSGameSound_IsInaudible {
-struct Obj {
+struct BSGameSound {
     char m_pad_0x0[0x98];
-    unsigned m_value;
+    unsigned uiStateFlags;
 };
 
-unsigned BSGameSound_IsInaudible(Obj* self) { return (self->m_value >> 13) & 1; }
+unsigned BSGameSound_IsInaudible(BSGameSound* self) { return (self->uiStateFlags >> 13) & 1; }
 }   // namespace ns_BSGameSound_IsInaudible
 
 // @f4 0x141ae54f0
@@ -3082,17 +3082,17 @@ bool IsOneOrTwo(const void*, unsigned int value)
 // @f4 0x141ae5500
 namespace ns_BSGameSound_IsOneShot {
 // An object with packed flags at +0x94.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x94];
-    uint32_t bits;
+    uint32_t uiSoundTypeFlags;
 
     uint32_t BSGameSound_IsOneShot() const;
 };
 
 // The 1-bit field at bit 4.
-uint32_t Flags::BSGameSound_IsOneShot() const
+uint32_t BSGameSound::BSGameSound_IsOneShot() const
 {
-    return (bits >> 4) & 1;
+    return (uiSoundTypeFlags >> 4) & 1;
 }
 }   // namespace ns_BSGameSound_IsOneShot
 
@@ -3105,152 +3105,152 @@ uint32_t MaskDwordAt98By1(const uint32_t* fields) {
 // @f4 0x141ae5520
 namespace ns_BSGameSound_IsPaused {
 // An object with packed flags at +0x98.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x98];
-    uint32_t bits;
+    uint32_t uiStateFlags;
 
     uint32_t BSGameSound_IsPaused() const;
 };
 
 // The 1-bit field at bit 9.
-uint32_t Flags::BSGameSound_IsPaused() const
+uint32_t BSGameSound::BSGameSound_IsPaused() const
 {
-    return (bits >> 9) & 1;
+    return (uiStateFlags >> 9) & 1;
 }
 }   // namespace ns_BSGameSound_IsPaused
 
 // @f4 0x141ae5530
 namespace ns_BSSoundInfo_IsPaused {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
+struct BSSoundInfo {
+    uint64_t pNext;
+    uint64_t uiDuration;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
-    uint8_t unk25;
+    uint32_t uiPlaybackPositionMS;
+    uint8_t bIsPlaying;
+    uint8_t bIsPaused;
 };
 
-unsigned int BSSoundInfo_IsPaused(UnkObject* self) {
-    return self->unk25;
+unsigned int BSSoundInfo_IsPaused(BSSoundInfo* self) {
+    return self->bIsPaused;
 }
 }   // namespace ns_BSSoundInfo_IsPaused
 
 // @f4 0x141ae5540
 namespace ns_BSGameSound_IsPlayable {
 // An object with packed flags at +0x98.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x98];
-    uint32_t bits;
+    uint32_t uiStateFlags;
 
     uint32_t BSGameSound_IsPlayable() const;
 };
 
 // The 1-bit field at bit 4.
-uint32_t Flags::BSGameSound_IsPlayable() const
+uint32_t BSGameSound::BSGameSound_IsPlayable() const
 {
-    return (bits >> 4) & 1;
+    return (uiStateFlags >> 4) & 1;
 }
 }   // namespace ns_BSGameSound_IsPlayable
 
 // @f4 0x141ae5550
 namespace ns_BSGameSound_IsPlaying {
 // An object with packed flags at +0x98.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x98];
-    uint32_t bits;
+    uint32_t uiStateFlags;
 
     uint32_t BSGameSound_IsPlaying() const;
 };
 
 // The 1-bit field at bit 7.
-uint32_t Flags::BSGameSound_IsPlaying() const
+uint32_t BSGameSound::BSGameSound_IsPlaying() const
 {
-    return (bits >> 7) & 1;
+    return (uiStateFlags >> 7) & 1;
 }
 }   // namespace ns_BSGameSound_IsPlaying
 
 // @f4 0x141ae5560
 namespace ns_BSSoundInfo_IsPlaying {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
+struct BSSoundInfo {
+    uint64_t pNext;
+    uint64_t uiDuration;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint32_t uiPlaybackPositionMS;
+    uint8_t bIsPlaying;
 };
 
-unsigned int BSSoundInfo_IsPlaying(UnkObject* self) {
-    return self->unk24;
+unsigned int BSSoundInfo_IsPlaying(BSSoundInfo* self) {
+    return self->bIsPlaying;
 }
 }   // namespace ns_BSSoundInfo_IsPlaying
 
 // @f4 0x141ae5570
 namespace ns_BSGameSound_IsSoundFinished {
-struct Obj {
+struct BSGameSound {
     char m_pad_0x0[0x98];
-    unsigned m_value;
+    unsigned uiStateFlags;
 };
 
-unsigned BSGameSound_IsSoundFinished(Obj* self) { return (self->m_value >> 10) & 1; }
+unsigned BSGameSound_IsSoundFinished(BSGameSound* self) { return (self->uiStateFlags >> 10) & 1; }
 }   // namespace ns_BSGameSound_IsSoundFinished
 
 // @f4 0x141ae5580
 namespace ns_BSAudioManagerThread_IsSuspended {
-struct UnkObject {
+struct BSAudioManagerThread {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t CriticalSection_CriticalSection_DebugInfo;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t CriticalSection_CriticalSection_OwningThread;
+    uint64_t CriticalSection_CriticalSection_LockSemaphore;
+    uint64_t CriticalSection_CriticalSection_SpinCount;
+    uint64_t m_ThreadHandle;
+    uint64_t m_ParentHandle;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
-    uint8_t unk61;
+    uint64_t SuspendSema;
+    uint64_t SuspendedSema;
+    uint8_t bExit;
+    uint8_t bSuspended;
 };
 
-unsigned int BSAudioManagerThread_IsSuspended(UnkObject* self) {
-    return self->unk61;
+unsigned int BSAudioManagerThread_IsSuspended(BSAudioManagerThread* self) {
+    return self->bSuspended;
 }
 }   // namespace ns_BSAudioManagerThread_IsSuspended
 
 // @f4 0x141ae5590
 namespace ns_BSGameSound_IsValid {
 // An object with packed flags at +0x98.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x98];
-    uint32_t bits;
+    uint32_t uiStateFlags;
 
     uint32_t BSGameSound_IsValid() const;
 };
 
 // The 1-bit field at bit 3.
-uint32_t Flags::BSGameSound_IsValid() const
+uint32_t BSGameSound::BSGameSound_IsValid() const
 {
-    return (bits >> 3) & 1;
+    return (uiStateFlags >> 3) & 1;
 }
 }   // namespace ns_BSGameSound_IsValid
 
 // @f4 0x141ae55a0
 namespace ns_BSGameSound_IsValidBeam {
 // An object with packed flags at +0x98.  src: reasoned name
-struct Flags {
+struct BSGameSound {
     char unknown000[0x98];
-    uint32_t bits;
+    uint32_t uiStateFlags;
 
     uint32_t BSGameSound_IsValidBeam() const;
 };
 
 // The 1-bit field at bit 6.
-uint32_t Flags::BSGameSound_IsValidBeam() const
+uint32_t BSGameSound::BSGameSound_IsValidBeam() const
 {
-    return (bits >> 6) & 1;
+    return (uiStateFlags >> 6) & 1;
 }
 }   // namespace ns_BSGameSound_IsValidBeam
 
@@ -3263,20 +3263,20 @@ void BSGameSound_MakeOneShot(void *object) {
 // @f4 0x141ae55c0
 namespace ns_BSGameSound_MatchesSoundHash {
 // src: reasoned
-struct Object
+struct BSGameSound
 {
     bool BSGameSound_MatchesSoundHash(uint64_t id) const;
 
     uint8_t  unk00[0x48];
-    uint32_t idLow;  // 0x48
-    uint32_t unk4C;
-    uint32_t idHigh; // 0x50
+    uint32_t File_uiFile;  // 0x48
+    uint32_t File_uiExt;
+    uint32_t File_uiDir; // 0x50
 };
 
 // Whether the 64-bit id (high word at 0x50, low word at 0x48) equals the given id.
-bool Object::BSGameSound_MatchesSoundHash(uint64_t id) const
+bool BSGameSound::BSGameSound_MatchesSoundHash(uint64_t id) const
 {
-    return id == (((uint64_t)idHigh << 32) | idLow);
+    return id == (((uint64_t)File_uiDir << 32) | File_uiFile);
 }
 }   // namespace ns_BSGameSound_MatchesSoundHash
 
@@ -4809,11 +4809,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct CategoryChangeCrossfade {
     volatile long refCount;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryChangeCrossfade_Release(RefCounted* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryChangeCrossfade_Release(CategoryChangeCrossfade* self)
 {
     if (self == nullptr) {
         return;
@@ -4834,11 +4834,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct CategoryFadeDesc {
     volatile long refCount;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryFadeDesc_Release(RefCounted* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_CategoryFadeDesc_Release(CategoryFadeDesc* self)
 {
     if (self == nullptr) {
         return;
@@ -4866,16 +4866,16 @@ void BSTScatterTableBase_KillTable_BSISoundCategoryUtils(void* contents, void (*
 void BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils(void* item);
 
 // A BSIntrusiveRefCounted container.
-struct Shared {
-    long refCount;      // 00
+struct CategoryFadeEntry {
+    long uiRefCount;      // 00
     char pad04[0xc];
     char contents[8];   // 10
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_CategoryFadeEntry_Release(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_CategoryFadeEntry_Release(CategoryFadeEntry* shared)
 {
-    if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
+    if (shared != NULL && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
         BSTScatterTableBase_KillTable_BSISoundCategoryUtils(shared->contents, BSTScatterTableKernel_NoOpFunctor_BSISoundCategoryUtils, true);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4894,11 +4894,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
+struct VolumeFadeDesc {
     volatile long refCount;
 };
 
-extern "C" void BSTSmartPointerIntrusiveRefCount_VolumeFadeDesc_Release(RefCounted* self)
+extern "C" void BSTSmartPointerIntrusiveRefCount_VolumeFadeDesc_Release(VolumeFadeDesc* self)
 {
     if (self == nullptr) {
         return;
@@ -5684,17 +5684,17 @@ extern "C" {
     void BSTScatterTableEntry_operator_assign_NiAVObject(void* dst, const void* src);
 }
 
-struct ValObj {
+struct NiAVObject {
     void (**vtbl)(...);
     volatile long uiRefCount;
     void Destroy() {
-        reinterpret_cast<void (*)(ValObj*)>(vtbl[1])(this);
+        reinterpret_cast<void (*)(NiAVObject*)>(vtbl[1])(this);
     }
 };
 struct Entry {
     uint32_t key;
     uint32_t pad04;
-    ValObj* val;
+    NiAVObject* val;
     Entry* next;
 };
 
@@ -5745,7 +5745,7 @@ Iter Table::RemoveAtImpl(Iter pos)
                 }
                 toFree = next;
             }
-            ValObj* v = toFree->val;
+            NiAVObject* v = toFree->val;
             toFree->next = 0;
             if (v && _InterlockedDecrement(&v->uiRefCount) == 0) {
                 v->Destroy();
@@ -6255,18 +6255,18 @@ namespace ns_BSAudioManagerThread_Resume {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 
 // src: reasoned layout: a semaphore handle at +0x50 and a flag at +0x61
-struct Object {
+struct BSAudioManagerThread {
     char unk00[0x50];
-    void* semaphore;   // 50
+    void* SuspendSema;   // 50
     char unk58[9];
-    bool waiting;      // 61
+    bool bSuspended;      // 61
 };
 
 // src: Windows import (ReleaseSemaphore); releases the semaphore once when the flag is set. Name unknown.
-void BSAudioManagerThread_Resume(const Object* object)
+void BSAudioManagerThread_Resume(const BSAudioManagerThread* object)
 {
-    if (object->waiting) {
-        ReleaseSemaphore(object->semaphore, 1, 0);
+    if (object->bSuspended) {
+        ReleaseSemaphore(object->SuspendSema, 1, 0);
     }
 }
 }   // namespace ns_BSAudioManagerThread_Resume
@@ -6279,19 +6279,19 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-struct Shared
+struct CategoryChangeCrossfade
 {
     volatile long refCount;
 };
 
 struct SharedPtr
 {
-    Shared* ptr;
+    CategoryChangeCrossfade* ptr;
 
     SharedPtr& operator=(const SharedPtr& other)
     {
-        Shared* incoming = other.ptr;
-        Shared* old = ptr;
+        CategoryChangeCrossfade* incoming = other.ptr;
+        CategoryChangeCrossfade* old = ptr;
         if (incoming != old) {
             if (incoming)
                 _InterlockedIncrement(&incoming->refCount);
@@ -6371,9 +6371,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
 
-struct SharedData
+struct VolumeFadeDesc
 {
-    long refCount;  // 00
+    long uiRefCount;  // 00
 };
 
 class SharedDataPtr
@@ -6381,14 +6381,14 @@ class SharedDataPtr
 public:
     SharedDataPtr& operator=(const SharedDataPtr& a_rhs)
     {
-        SharedData* newData = a_rhs.data;
-        SharedData* oldData = data;
+        VolumeFadeDesc* newData = a_rhs.data;
+        VolumeFadeDesc* oldData = data;
         if (newData != oldData) {
             if (newData) {
-                _InterlockedIncrement(&newData->refCount);
+                _InterlockedIncrement(&newData->uiRefCount);
             }
             data = newData;
-            if (oldData && _InterlockedDecrement(&oldData->refCount) == 0) {
+            if (oldData && _InterlockedDecrement(&oldData->uiRefCount) == 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
@@ -6399,7 +6399,7 @@ public:
     }
 
 private:
-    SharedData* data;  // 00
+    VolumeFadeDesc* data;  // 00
 };
 
 struct KeyedHandle
@@ -6423,16 +6423,16 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* pState);
 
-struct Ref {
+struct VolumeFadeDesc {
     volatile long refCount;
 };
 
 struct SmartPtr {
-    Ref* ptr;
+    VolumeFadeDesc* ptr;
 
     SmartPtr& operator=(const SmartPtr& rhs) {
-        Ref* r = rhs.ptr;
-        Ref* old = ptr;
+        VolumeFadeDesc* r = rhs.ptr;
+        VolumeFadeDesc* old = ptr;
         if (r != old) {
             if (r) {
                 _InterlockedIncrement(&r->refCount);
@@ -6469,16 +6469,16 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* pState);
 
-struct Ref {
+struct CategoryFadeDesc {
     volatile long refCount;
 };
 
 struct SmartPtr {
-    Ref* ptr;
+    CategoryFadeDesc* ptr;
 
     SmartPtr& operator=(const SmartPtr& rhs) {
-        Ref* r = rhs.ptr;
-        Ref* old = ptr;
+        CategoryFadeDesc* r = rhs.ptr;
+        CategoryFadeDesc* old = ptr;
         if (r != old) {
             if (r) {
                 _InterlockedIncrement(&r->refCount);
@@ -6515,9 +6515,9 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
 
-struct SharedData
+struct CategoryFadeDesc
 {
-    long refCount;  // 00
+    long uiRefCount;  // 00
 };
 
 class SharedDataPtr
@@ -6525,14 +6525,14 @@ class SharedDataPtr
 public:
     SharedDataPtr& operator=(const SharedDataPtr& a_rhs)
     {
-        SharedData* newData = a_rhs.data;
-        SharedData* oldData = data;
+        CategoryFadeDesc* newData = a_rhs.data;
+        CategoryFadeDesc* oldData = data;
         if (newData != oldData) {
             if (newData) {
-                _InterlockedIncrement(&newData->refCount);
+                _InterlockedIncrement(&newData->uiRefCount);
             }
             data = newData;
-            if (oldData && _InterlockedDecrement(&oldData->refCount) == 0) {
+            if (oldData && _InterlockedDecrement(&oldData->uiRefCount) == 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
@@ -6543,7 +6543,7 @@ public:
     }
 
 private:
-    SharedData* data;  // 00
+    CategoryFadeDesc* data;  // 00
 };
 
 struct KeyedHandle
@@ -7691,15 +7691,15 @@ uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
 
 // @f4 0x141aeae10
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade {
-struct RefCounted
+struct CategoryChangeCrossfade
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    CategoryChangeCrossfade* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7711,18 +7711,18 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade(Reference* reference, RefCounted** source)
+void BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade(Reference* reference, CategoryChangeCrossfade** source)
 {
-    RefCounted* newObject = *source;
-    RefCounted* oldObject = reference->object;
+    CategoryChangeCrossfade* newObject = *source;
+    CategoryChangeCrossfade* oldObject = reference->object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         reference->object = newObject;
         if (oldObject != NULL)
         {
-            if (_InterlockedDecrement(&oldObject->refCount) == 0)
+            if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7735,15 +7735,15 @@ void BSTScatterTableDefaultKVStorage_SetValue_CategoryChangeCrossfade(Reference*
 
 // @f4 0x141aeaec0
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_VolumeFadeDesc {
-struct RefCounted
+struct VolumeFadeDesc
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    VolumeFadeDesc* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7755,18 +7755,18 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableDefaultKVStorage_SetValue_VolumeFadeDesc(Reference* reference, RefCounted** source)
+void BSTScatterTableDefaultKVStorage_SetValue_VolumeFadeDesc(Reference* reference, VolumeFadeDesc** source)
 {
-    RefCounted* newObject = *source;
-    RefCounted* oldObject = reference->object;
+    VolumeFadeDesc* newObject = *source;
+    VolumeFadeDesc* oldObject = reference->object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         reference->object = newObject;
         if (oldObject != NULL)
         {
-            if (_InterlockedDecrement(&oldObject->refCount) == 0)
+            if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7779,15 +7779,15 @@ void BSTScatterTableDefaultKVStorage_SetValue_VolumeFadeDesc(Reference* referenc
 
 // @f4 0x141aeafb0
 namespace ns_BSTScatterTableDefaultKVStorage_SetValue_BSISoundCategoryUtils {
-struct RefCounted
+struct CategoryFadeDesc
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    CategoryFadeDesc* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7799,18 +7799,18 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableDefaultKVStorage_SetValue_BSISoundCategoryUtils(Reference* reference, RefCounted** source)
+void BSTScatterTableDefaultKVStorage_SetValue_BSISoundCategoryUtils(Reference* reference, CategoryFadeDesc** source)
 {
-    RefCounted* newObject = *source;
-    RefCounted* oldObject = reference->object;
+    CategoryFadeDesc* newObject = *source;
+    CategoryFadeDesc* oldObject = reference->object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         reference->object = newObject;
         if (oldObject != NULL)
         {
-            if (_InterlockedDecrement(&oldObject->refCount) == 0)
+            if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7823,15 +7823,15 @@ void BSTScatterTableDefaultKVStorage_SetValue_BSISoundCategoryUtils(Reference* r
 
 // @f4 0x141aeb060
 namespace ns_BSTScatterTableEntry_SetValue_CategoryChangeCrossfade {
-struct RefCounted
+struct CategoryChangeCrossfade
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    CategoryChangeCrossfade* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7843,18 +7843,18 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableEntry_SetValue_CategoryChangeCrossfade(Reference* reference, RefCounted** source)
+void BSTScatterTableEntry_SetValue_CategoryChangeCrossfade(Reference* reference, CategoryChangeCrossfade** source)
 {
-    RefCounted* newObject = *source;
-    RefCounted* oldObject = reference->object;
+    CategoryChangeCrossfade* newObject = *source;
+    CategoryChangeCrossfade* oldObject = reference->object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         reference->object = newObject;
         if (oldObject != NULL)
         {
-            if (_InterlockedDecrement(&oldObject->refCount) == 0)
+            if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7867,15 +7867,15 @@ void BSTScatterTableEntry_SetValue_CategoryChangeCrossfade(Reference* reference,
 
 // @f4 0x141aeb110
 namespace ns_BSTScatterTableEntry_SetValue_VolumeFadeDesc {
-struct RefCounted
+struct VolumeFadeDesc
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct Reference
 {
     uint8_t unknown000[8];
-    RefCounted* object;
+    VolumeFadeDesc* object;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7887,18 +7887,18 @@ extern "C" long _InterlockedDecrement(long* addend);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableEntry_SetValue_VolumeFadeDesc(Reference* reference, RefCounted** source)
+void BSTScatterTableEntry_SetValue_VolumeFadeDesc(Reference* reference, VolumeFadeDesc** source)
 {
-    RefCounted* newObject = *source;
-    RefCounted* oldObject = reference->object;
+    VolumeFadeDesc* newObject = *source;
+    VolumeFadeDesc* oldObject = reference->object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         reference->object = newObject;
         if (oldObject != NULL)
         {
-            if (_InterlockedDecrement(&oldObject->refCount) == 0)
+            if (_InterlockedDecrement(&oldObject->uiRefCount) == 0)
             {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7917,14 +7917,14 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-struct SharedBuffer
+struct CategoryFadeDesc
 {
-    long referenceCount;
+    long uiRefCount;
 };
 
 struct BufferReference
 {
-    SharedBuffer* buffer;
+    CategoryFadeDesc* buffer;
 };
 
 struct BufferBinding
@@ -7937,15 +7937,15 @@ struct BufferBinding
 
 void BufferBinding::BSTScatterTableEntry_SetValue_BSISoundCategoryUtils(const BufferReference& newBuffer)
 {
-    SharedBuffer* replacement = newBuffer.buffer;
-    SharedBuffer* previous = activeBuffer.buffer;
+    CategoryFadeDesc* replacement = newBuffer.buffer;
+    CategoryFadeDesc* previous = activeBuffer.buffer;
     if (replacement != previous)
     {
         if (replacement)
-            _InterlockedIncrement(&replacement->referenceCount);
+            _InterlockedIncrement(&replacement->uiRefCount);
 
         activeBuffer.buffer = replacement;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8010,21 +8010,21 @@ namespace ns_BSAudioManagerThread_Suspend {
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
 
-struct Worker {
+struct BSAudioManagerThread {
     char unk00[0x50];
-    void* done;        // 50
-    void* wake;        // 58
-    char unk60;        // 60
-    bool waiting;      // 61
+    void* SuspendSema;        // 50
+    void* SuspendedSema;        // 58
+    char bExit;        // 60
+    bool bSuspended;      // 61
 };
 
 // src: Windows import (ReleaseSemaphore, WaitForSingleObject); wakes the worker and waits until it signals done. Name unknown.
-void BSAudioManagerThread_Suspend(Worker* worker)
+void BSAudioManagerThread_Suspend(BSAudioManagerThread* worker)
 {
-    worker->waiting = true;
-    ReleaseSemaphore(worker->wake, 1, 0);
-    WaitForSingleObject(worker->done, 0xffffffff);
-    worker->waiting = false;
+    worker->bSuspended = true;
+    ReleaseSemaphore(worker->SuspendedSema, 1, 0);
+    WaitForSingleObject(worker->SuspendSema, 0xffffffff);
+    worker->bSuspended = false;
 }
 }   // namespace ns_BSAudioManagerThread_Suspend
 

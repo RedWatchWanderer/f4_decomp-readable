@@ -79,7 +79,7 @@ namespace ns_NiBlendFloatInterpolator_StoreSingleValue {
 extern float NiBlendInterpolator_INVALID_TIME;
 extern float NiInterpolator_INVALID_FLOAT;
 
-class ValueEvaluator {
+class NiInterpolator {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -128,13 +128,13 @@ public:
     virtual bool Evaluate(float value, void* context, float* result);
 };
 
-struct EvaluatedValue {
+struct NiBlendFloatInterpolator {
     uint8_t unk00[0x18];
-    uint8_t flags;
+    uint8_t m_uFlags;
     uint8_t unk19[0xf];
-    ValueEvaluator* evaluator;
-    uint32_t unk30;
-    float overrideValue;
+    NiInterpolator* evaluator;
+    uint32_t m_fWeightThreshold;
+    float m_fSingleTime;
     uint8_t unk38[0x10];
     float result;
 
@@ -142,9 +142,9 @@ struct EvaluatedValue {
 };
 
 // Evaluates value (or the override when flag 1 is set); on failure stores the fallback result.
-bool EvaluatedValue::NiBlendFloatInterpolator_StoreSingleValue(float value, void* context, float* out) {
-    if (flags & 1) {
-        value = overrideValue;
+bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float value, void* context, float* out) {
+    if (m_uFlags & 1) {
+        value = m_fSingleTime;
     }
     if (value == NiBlendInterpolator_INVALID_TIME) {
         return false;

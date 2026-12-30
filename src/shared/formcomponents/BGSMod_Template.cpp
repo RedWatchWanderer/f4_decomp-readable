@@ -192,10 +192,10 @@ bool BGSMod::Template::Item::PassesFilter(const INSTANCE_FILTER& arFilter) const
 
 // @f4 0x140050950
 namespace ns_BGSMod_Template_Item_SetName {
-struct Object;
-struct Arg1;
+struct Item;
+struct Data;
 
-struct Object
+struct Item
 {
 	char pad00[0x28];
 	unsigned __int64 u28;
@@ -203,7 +203,7 @@ struct Object
 	unsigned char u34;
 };
 
-struct Arg1
+struct Data
 {
 	char pad00[0x18];
 	unsigned __int64 u18;
@@ -215,7 +215,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSMod_Template_Item_SetName(Object* apThis, Arg1* apArg1)
+void BGSMod_Template_Item_SetName(Item* apThis, Data* apArg1)
 {
 	unsigned __int64 u282 = apThis->u28;
 	apThis->u34 = 0;
@@ -541,7 +541,7 @@ struct Sub
     char pad[0x10];
 };
 
-struct Src
+struct Data
 {
     char pad0[0x20];
     uint8_t b20;
@@ -556,7 +556,7 @@ struct Src
     uint8_t b2a;
 };
 
-struct Dst
+struct Item
 {
     char pad0[0x10];
     Sub sub;
@@ -570,13 +570,13 @@ struct Dst
     uint8_t flag0 : 1;
     uint8_t flag1 : 1;
 
-    void BGSMod_Template_Item_Set(Src* src);
+    void BGSMod_Template_Item_Set(Data* src);
 };
 
 void BGSMod_Container_Set(Sub* sub);
-void BGSMod_Template_Item_SetName(Dst* dst, Src* src);
+void BGSMod_Template_Item_SetName(Item* dst, Data* src);
 
-void Dst::BGSMod_Template_Item_Set(Src* src)
+void Item::BGSMod_Template_Item_Set(Data* src)
 {
     BGSMod_Container_Set(&sub);
     BGSMod_Template_Item_SetName(this, src);
@@ -981,12 +981,12 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
     ItemIter end() { ItemIter i; i.cur = size == 0 ? 0 : (OwnedItem**)data + size; return i; }
 };
 
-struct ItemOwner {
+struct Items {
     void* field00;
     ItemArray items;
 };
 
-void BGSMod_Template_Items_ClearDataComponent(ItemOwner* self)
+void BGSMod_Template_Items_ClearDataComponent(Items* self)
 {
     ItemArray* array = &self->items;
     ItemIter it = array->begin();
@@ -1144,7 +1144,7 @@ struct ItemArray
     }
 };
 
-struct Parent
+struct Items
 {
     void* unknown00;
     ItemArray items;          // 0x08
@@ -1152,7 +1152,7 @@ struct Parent
     BGSMod::Template::Item* BGSMod_Template_Items_Add(void* arg);
 };
 
-BGSMod::Template::Item* Parent::BGSMod_Template_Items_Add(void* arg)
+BGSMod::Template::Item* Items::BGSMod_Template_Items_Add(void* arg)
 {
     BGSMod::Template::Item* item = new BGSMod::Template::Item(arg);
     item->field20 = this;
@@ -1213,13 +1213,13 @@ int DeleteOwnedObjectVisitor(void* context, VisitedOwnedObject* object)
 
 // @f4 0x140051ce0
 namespace ns_BGSMod_Template_lambda_d914c5b5_helper_func_cdecl {
-class VisitedOwnedObject {
+class Item {
 public:
-    virtual ~VisitedOwnedObject();
+    virtual ~Item();
 };
 
 // src: reasoned name; deletes the supplied object and returns the continue result.
-int DeleteOwnedObjectAndContinue(VisitedOwnedObject* object)
+int DeleteOwnedObjectAndContinue(Item* object)
 {
     delete object;
     return 1;
@@ -1449,12 +1449,12 @@ struct KeywordEntry
     uint32_t unknown008;
 };
 
-struct KeywordList
+struct INSTANCE_FILTER
 {
     uint8_t unknown000[0x10];
-    KeywordEntry* entries;
+    KeywordEntry* KeywordChanceA_pBuffer;
     uint8_t unknown018[0x8];
-    uint32_t count;
+    uint32_t KeywordChanceA_iSize;
 };
 
 struct MatchResult
@@ -1463,16 +1463,16 @@ struct MatchResult
     BGSMod::Template::Item* item;
 };
 
-void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(KeywordList* list, MatchResult* result)
+void INSTANCE_FILTER_ForEachKeywordChance_lambda_28742b73(INSTANCE_FILTER* list, MatchResult* result)
 {
     uint32_t index = 0;
-    while (index < list->count)
+    while (index < list->KeywordChanceA_iSize)
     {
-        BGSKeyword const* keyword = list->entries[index].keyword;
-        if (keyword && list->entries[index].unknown008 >= 100)
+        BGSKeyword const* keyword = list->KeywordChanceA_pBuffer[index].keyword;
+        if (keyword && list->KeywordChanceA_pBuffer[index].unknown008 >= 100)
             *result->found = result->item->HasNameKeyword(keyword);
         if (!*result->found)
-            index = list->count;
+            index = list->KeywordChanceA_iSize;
         ++index;
     }
 }
@@ -1814,20 +1814,20 @@ ManagedByteBuffer* InitializeSizedManagedBuffer(ManagedByteBuffer* buffer, uint3
 
 // @f4 0x140052470
 namespace ns_BSStreamer_ScrapStreamer_ctor {
-struct ManagedBufferCursor {
+struct ScrapStreamer {
     BSTArrayHeapAllocator storage;
-    void* cursor;
-    uint16_t state;
+    void* pLoc;
+    uint16_t usVersion;
 };
 extern void BSStreamer_ScrapAllocator_Allocate(BSTArrayHeapAllocator* storage);
 
 // Allocates this buffer specialization and resets its cursor and state.
-ManagedBufferCursor* BSStreamer_ScrapStreamer_ctor(ManagedBufferCursor* buffer, uint32_t bytes)
+ScrapStreamer* BSStreamer_ScrapStreamer_ctor(ScrapStreamer* buffer, uint32_t bytes)
 {
     buffer->storage.capacity = bytes;
     BSStreamer_ScrapAllocator_Allocate(&buffer->storage);
-    buffer->state = 0;
-    buffer->cursor = buffer->storage.data;
+    buffer->usVersion = 0;
+    buffer->pLoc = buffer->storage.data;
     return buffer;
 }
 }   // namespace ns_BSStreamer_ScrapStreamer_ctor
@@ -1891,7 +1891,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(ItemArray* array);   /
 void BSFixedStringCS_dtor(void* text);         // string member destructor
 
 // Object template item.  src: RTTI (BGSMod::Template::Item)
-struct TemplateItem {
+struct Item {
     const void* const* vtable;   // 0x00
     void* name;                  // 0x08
     ItemArray entries;           // 0x10
@@ -1904,7 +1904,7 @@ struct TemplateItem {
 };
 
 // Destructor body: frees the buffer, destroys the members, restores the base vtable.
-void TemplateItem::BGSMod_Template_Item_dtor()
+void Item::BGSMod_Template_Item_dtor()
 {
     vtable = BGSMod_Template_Item_vftable;
     void* memory = buffer;
@@ -2000,12 +2000,12 @@ struct ItemAData {
 };
 
 // BGSMod::Template::Items  // src: PDB 1.10.155
-struct TemplateItems {
+struct Items {
     const unsigned char* vftable; // 0x00
     ItemAData ItemA;              // 0x08
 };
 
-TemplateItems* BGSMod_Template_Items_scalar_deleting_dtor(TemplateItems* self, int flags)
+Items* BGSMod_Template_Items_scalar_deleting_dtor(Items* self, int flags)
 {
     self->vftable = BGSMod_Template_Items_vftable;
     BGSMod_Template_Items_ClearDataComponent(self);
@@ -2163,25 +2163,25 @@ int BGSMod_Template_Items_GetFormComponentType(void* self) { return 0x544a424f; 
 // @f4 0x140052970
 namespace ns_TESFile_GetFormVersion {
 // An object holding a 16-bit field at offset 0x2B0.
-struct Object {
+struct TESFile {
     uint8_t unk000[0x2B0];
-    uint16_t unk2B0;
+    uint16_t m_currentform_sFormVersion;
 
     uint16_t TESFile_GetFormVersion();
 };
 
 // Returns the 16-bit field at 0x2B0.
-uint16_t Object::TESFile_GetFormVersion()
+uint16_t TESFile::TESFile_GetFormVersion()
 {
-    return unk2B0;
+    return m_currentform_sFormVersion;
 }
 }   // namespace ns_TESFile_GetFormVersion
 
 // @f4 0x140052980
 namespace ns_TESFullName_GetFullName_BGSMod_Template {
-struct Object;
+struct TESFullName;
 
-struct Object
+struct TESFullName
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -2189,7 +2189,7 @@ struct Object
 
 void BGSLocalizedString_QString(void*);
 
-void TESFullName_GetFullName_BGSMod_Template(Object* apArg1)
+void TESFullName_GetFullName_BGSMod_Template(TESFullName* apArg1)
 {
     BGSLocalizedString_QString(&apArg1->m8);
 }
@@ -2197,9 +2197,9 @@ void TESFullName_GetFullName_BGSMod_Template(Object* apArg1)
 
 // @f4 0x140052990
 namespace ns_TESFullName_GetFullNameLength_BGSMod_Template {
-struct Object;
+struct TESFullName;
 
-struct Object
+struct TESFullName
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -2207,7 +2207,7 @@ struct Object
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
-void TESFullName_GetFullNameLength_BGSMod_Template(Object* apArg1)
+void TESFullName_GetFullNameLength_BGSMod_Template(TESFullName* apArg1)
 {
     BGSLocalizedString_QLength(&apArg1->m8);
 }

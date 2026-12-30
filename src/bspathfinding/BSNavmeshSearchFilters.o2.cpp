@@ -299,7 +299,7 @@ bool NavmeshSearchAvoidNodeFilter_CanCrossEdge(void** holder, const char* record
 
 // @f4 0x14251a2b0
 namespace ns_NavmeshSearchBadNodeFilter_CanCrossEdge {
-struct NiPoint3Value {
+struct NiPoint3 {
     float x, y, z;
 };
 
@@ -316,8 +316,8 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 };
 
 struct NavmeshSearchTraversalData {
-    NiPoint3Value from;
-    NiPoint3Value to;
+    NiPoint3 from;
+    NiPoint3 to;
     BSFastNavmeshEdgeHandle edge;
 };
 

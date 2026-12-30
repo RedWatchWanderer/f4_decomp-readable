@@ -331,7 +331,7 @@ struct Buffer {
     uint32_t count;
 };
 
-struct Manager {
+struct FavoritesManager {
     void* typeInfo;
     void* unk08;
     void* inputVtable;
@@ -339,14 +339,14 @@ struct Manager {
     void* inventoryVtable;
     void* favoriteVtable;
     void* unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -366,16 +366,16 @@ struct Manager {
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t FavoriteModsA_pTerminator;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t FavoriteModsA_pTable;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t FavoritedComponents_pTerminator;
     uint64_t unk1a0;
-    uint64_t unk1a8;
-    Buffer buffer;
+    uint64_t FavoritedComponents_pTable;
+    Buffer WeaponLoadedAmmo;
     uint64_t unk1f0;
 };
 
@@ -389,7 +389,7 @@ void BSTScatterTableBase_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy(void* 
 void BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_dtor(void* object);
 
 // FavoritesManager_dtor: FavoritesManager::~FavoritesManager  // src: PC_PDB_2019 0x14126f510
-void FavoritesManager_dtor(Manager* manager)
+void FavoritesManager_dtor(FavoritesManager* manager)
 {
     manager->typeInfo = &FavoritesManager_vftable_BSInputEventReceiver;
     manager->inputVtable = &FavoritesManager_vftable_BSInputEventUser;
@@ -406,7 +406,7 @@ void FavoritesManager_dtor(Manager* manager)
 
     BSTValueEventSink_QuickContainerStateEvent_dtor(&manager->unk1f0);
 
-    Buffer* buffer = &manager->buffer;
+    Buffer* buffer = &manager->WeaponLoadedAmmo;
     void* data = (buffer->flags & 0x80000000u) ? &buffer->storage : buffer->storage;
     if (data) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(buffer);
@@ -427,7 +427,7 @@ void FavoritesManager_dtor(Manager* manager)
         }
     }
 
-    BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_dtor(&manager->unk38);
+    BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_dtor(&manager->mLock);
 
     manager->favoriteVtable = &BSTEventSink_InventoryInterface_FavoriteChangedEvent_vftable;
     manager->inventoryVtable = &BSTEventSink_BGSInventoryListEvent_Event_vftable;
@@ -446,14 +446,14 @@ struct FavoritesManager_RegisterPlayer_Part
 extern FavoritesManager_RegisterPlayer_Manager* pPlayer_2;
 void TESObjectREFR_RegisterInventoryEventSink(FavoritesManager_RegisterPlayer_Manager* manager, FavoritesManager_RegisterPlayer_Part* part);
 
-struct FavoritesManager_RegisterPlayer_Object
+struct FavoritesManager
 {
     uint8_t            unk00[0x20];
     FavoritesManager_RegisterPlayer_Part part; // 0x20
 };
 
 // Reasoned: hands the object's part (0x20), or none, to the manager.
-void FavoritesManager_RegisterPlayer(FavoritesManager_RegisterPlayer_Object* object)
+void FavoritesManager_RegisterPlayer(FavoritesManager* object)
 {
     TESObjectREFR_RegisterInventoryEventSink(pPlayer_2, object ? &object->part : NULL);
 }
@@ -748,17 +748,17 @@ struct BSTSmallArrayHeapAllocator {
     };
 };
 
-struct SlotOwner {
+struct FavoritesManager {
     void FavoritesManager_ClearCurrentAmmoCount();
 
     uint8_t unk00[0x1b0];
     BSTSmallArrayHeapAllocator<48> slots;
 };
 
-uint32_t GetCurrentWeaponQuickkey(SlotOwner* owner);
+uint32_t GetCurrentWeaponQuickkey(FavoritesManager* owner);
 
 // Clears the owner's current slot (one of twelve).
-void SlotOwner::FavoritesManager_ClearCurrentAmmoCount() {
+void FavoritesManager::FavoritesManager_ClearCurrentAmmoCount() {
     uint32_t index = GetCurrentWeaponQuickkey(this);
     if (index <= 11) {
         static_cast<uint32_t*>(slots.GetData())[index] = 0xffffffff;
@@ -780,13 +780,13 @@ struct IDArray {
 
 struct EventTarget;
 
-struct EventSender {
+struct FavoritesManager {
     void FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, uint32_t flags);
     void FavoritesManager_SetQuickkeyItem_BSTArray(EventTarget* target, IDArray* ids, uint32_t flags);
 };
 
 // Sends the event for a single ID.
-void EventSender::FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, uint32_t flags) {
+void FavoritesManager::FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, uint32_t flags) {
     IDArray ids;
     BSTArrayHeapAllocator_ctor(&ids.allocator);
     BSTArrayBase_ctor(&ids.base);
@@ -1324,14 +1324,14 @@ struct PointerSet {
     SetEntry* GetEntry(uint32_t hash) const { return entries ? &entries[hash & (capacity - 1)] : 0; }
 };
 
-struct Owner {
+struct FavoritesManager {
     uint8_t unk000[0x158];
     PointerSet set;  // +0x158
 
     bool FavoritesManager_IsModFavorite(const void* key);
 };
 
-bool Owner::FavoritesManager_IsModFavorite(const void* key) {
+bool FavoritesManager::FavoritesManager_IsModFavorite(const void* key) {
     uint32_t crc;
     BSCRC32_GenerateCRC_uint64(crc, key, 0);
     SetEntry* found = 0;
@@ -1898,8 +1898,8 @@ struct StringHandle {
     const char* data;
 };
 
-struct NameKey {
-    const char* pooled;
+struct BSFixedString {
+    const char* pData;
 };
 
 extern unsigned int UserEvents_QQuickkey1_local_static_guard;
@@ -1911,18 +1911,18 @@ void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_UserEvents_QQuickkey1_Quickkey1Str();
 void atexit_UserEvents_QQuickkey2_Quickkey2Str();
 int atexit_atonexit(void (*function)());
-NameKey* UserEvents_QQuickkey3();
-NameKey* UserEvents_QQuickkey4();
-NameKey* UserEvents_QQuickkey5();
-NameKey* UserEvents_QQuickkey6();
-NameKey* UserEvents_QQuickkey7();
-NameKey* UserEvents_QQuickkey8();
-NameKey* UserEvents_QQuickkey9();
-NameKey* UserEvents_QQuickkey10();
-NameKey* UserEvents_QQuickkey11();
-NameKey* UserEvents_QQuickkey12();
+BSFixedString* UserEvents_QQuickkey3();
+BSFixedString* UserEvents_QQuickkey4();
+BSFixedString* UserEvents_QQuickkey5();
+BSFixedString* UserEvents_QQuickkey6();
+BSFixedString* UserEvents_QQuickkey7();
+BSFixedString* UserEvents_QQuickkey8();
+BSFixedString* UserEvents_QQuickkey9();
+BSFixedString* UserEvents_QQuickkey10();
+BSFixedString* UserEvents_QQuickkey11();
+BSFixedString* UserEvents_QQuickkey12();
 
-int FavoritesManager_GetQuickkeyIndexFromString(void* unused, NameKey* key)
+int FavoritesManager_GetQuickkeyIndexFromString(void* unused, BSFixedString* key)
 {
     int result = 12;
     if ((UserEvents_QQuickkey1_local_static_guard & 1) == 0) {
@@ -1930,7 +1930,7 @@ int FavoritesManager_GetQuickkeyIndexFromString(void* unused, NameKey* key)
         BSFixedString_ctor_char(&UserEvents_QQuickkey1_Quickkey1Str, "Quickkey1");
         atexit_atonexit(atexit_UserEvents_QQuickkey1_Quickkey1Str);
     }
-    if (key->pooled == UserEvents_QQuickkey1_Quickkey1Str.data) {
+    if (key->pData == UserEvents_QQuickkey1_Quickkey1Str.data) {
         result = 0;
     } else {
         if ((UserEvents_QQuickkey2_local_static_guard & 1) == 0) {
@@ -1938,27 +1938,27 @@ int FavoritesManager_GetQuickkeyIndexFromString(void* unused, NameKey* key)
             BSFixedString_ctor_char(&UserEvents_QQuickkey2_Quickkey2Str, "Quickkey2");
             atexit_atonexit(atexit_UserEvents_QQuickkey2_Quickkey2Str);
         }
-        if (key->pooled == UserEvents_QQuickkey2_Quickkey2Str.data) {
+        if (key->pData == UserEvents_QQuickkey2_Quickkey2Str.data) {
             result = 1;
-        } else if (key->pooled == UserEvents_QQuickkey3()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey3()->pData) {
             result = 2;
-        } else if (key->pooled == UserEvents_QQuickkey4()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey4()->pData) {
             result = 3;
-        } else if (key->pooled == UserEvents_QQuickkey5()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey5()->pData) {
             result = 4;
-        } else if (key->pooled == UserEvents_QQuickkey6()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey6()->pData) {
             result = 5;
-        } else if (key->pooled == UserEvents_QQuickkey7()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey7()->pData) {
             result = 6;
-        } else if (key->pooled == UserEvents_QQuickkey8()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey8()->pData) {
             result = 7;
-        } else if (key->pooled == UserEvents_QQuickkey9()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey9()->pData) {
             result = 8;
-        } else if (key->pooled == UserEvents_QQuickkey10()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey10()->pData) {
             result = 9;
-        } else if (key->pooled == UserEvents_QQuickkey11()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey11()->pData) {
             result = 10;
-        } else if (key->pooled == UserEvents_QQuickkey12()->pooled) {
+        } else if (key->pData == UserEvents_QQuickkey12()->pData) {
             result = 11;
         }
     }
@@ -2581,23 +2581,23 @@ namespace ns_FavoritesMenu_lambda_91747953_operator_call {
 struct TableId;
 void TableId_Lookup(TableId* id);   // src: symbol map (name as bound by the checker)
 
-struct Holder
+struct Handle
 {
-    int value;
+    int uiID;
 };
 
-struct Source
+struct BGSInventoryItem
 {
-    uint64_t handle;    // 0x00
+    uint64_t pObject;    // 0x00
 };
 
 extern uint32_t hPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-uint32_t BGSInventoryItem_GetStackCount(Source* source);
-int8_t BGSInventoryItem_GetQuickkeyIndex(Source* source, uint32_t index);
-Holder* InventoryInterface_Handle_ctor_TESBoundObject(Holder* out, uint32_t* key, uint64_t handle);
-void BGSInventoryInterface_SetQuickkeyIndex(void* manager, Holder* holder, uint32_t index, uint8_t flag);
+uint32_t BGSInventoryItem_GetStackCount(BGSInventoryItem* source);
+int8_t BGSInventoryItem_GetQuickkeyIndex(BGSInventoryItem* source, uint32_t index);
+Handle* InventoryInterface_Handle_ctor_TESBoundObject(Handle* out, uint32_t* key, uint64_t handle);
+void BGSInventoryInterface_SetQuickkeyIndex(void* manager, Handle* holder, uint32_t index, uint8_t flag);
 
 struct Slots
 {
@@ -2610,10 +2610,10 @@ struct Equipper
     uint32_t* usedMask;         // 0x00
     Slots* slots;     // 0x08
 
-    int FavoritesMenu_lambda_91747953_operator_call(Source* source);
+    int FavoritesMenu_lambda_91747953_operator_call(BGSInventoryItem* source);
 };
 
-int Equipper::FavoritesMenu_lambda_91747953_operator_call(Source* source)
+int Equipper::FavoritesMenu_lambda_91747953_operator_call(BGSInventoryItem* source)
 {
     uint32_t count = BGSInventoryItem_GetStackCount(source);
     for (uint32_t i = 0; i < count; ++i)
@@ -2625,14 +2625,14 @@ int Equipper::FavoritesMenu_lambda_91747953_operator_call(Source* source)
         if (*usedMask & bit)
         {
             uint32_t key = hPlayer_2;
-            Holder tmp;
-            BGSInventoryInterface_SetQuickkeyIndex(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, InventoryInterface_Handle_ctor_TESBoundObject(&tmp, &key, source->handle), i, 0xfe);
+            Handle tmp;
+            BGSInventoryInterface_SetQuickkeyIndex(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, InventoryInterface_Handle_ctor_TESBoundObject(&tmp, &key, source->pObject), i, 0xfe);
             TableId_Lookup((TableId*)&tmp);
         }
         else
         {
             *usedMask |= bit;
-            uint64_t handle = source->handle;
+            uint64_t handle = source->pObject;
             Slots* table = slots;
             for (int k = 0; k < 12; ++k)
                 if (table->slot[k] == handle)
@@ -3287,13 +3287,13 @@ struct IntArray
     }
 };
 
-struct FlagArray
+struct FavoritesManager
 {
     uint8_t unk00[0x1b0];
     uint32_t capacityAndStorage;
     union
     {
-        int32_t* heapSlots;
+        int32_t* WeaponLoadedAmmo_ExtendedBuffer_Core_Buffer;
         int32_t inlineSlots[2];
     };
 
@@ -3301,14 +3301,14 @@ struct FlagArray
     {
         if (capacityAndStorage & 0x80000000)
             return inlineSlots;
-        return heapSlots;
+        return WeaponLoadedAmmo_ExtendedBuffer_Core_Buffer;
     }
 };
 
 struct Context
 {
     void* unk00;
-    FlagArray* flags;
+    FavoritesManager* flags;
     uint8_t* mode;
 };
 
@@ -3420,7 +3420,7 @@ struct List
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(Item* item);
 };
 
-struct Owner
+struct BGSInventoryList
 {
     void BGSInventoryList_ForEach_lambda_91747953(Item* item);
 
@@ -3431,7 +3431,7 @@ struct Owner
 };
 
 // Adds the item to the list under the lock.
-void Owner::BGSInventoryList_ForEach_lambda_91747953(Item* item)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_91747953(Item* item)
 {
     Locker locker(&lock);
     items.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_91747953(item);
@@ -3441,57 +3441,57 @@ void Owner::BGSInventoryList_ForEach_lambda_91747953(Item* item)
 
 // @f4 0x141273460
 namespace ns_TESContainer_ForEachContainerObject_lambda_11cf885d {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t FavoritesMenu_lambda_91747953_operator_call(void* owner, Target* target);
+uint32_t FavoritesMenu_lambda_91747953_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = FavoritesMenu_lambda_91747953_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_11cf885d(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_11cf885d(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -3762,21 +3762,21 @@ public:
     uint32_t FavoritesMenu_lambda_d420987b_operator_call(Item* item);
 };
 
-class ItemArray
+class PipboyInventoryData
 {
 public:
     void PipboyInventoryData_ForEachItem_lambda_d420987b(ItemVisitor* visitor);
 
     uint8_t unknown000[0x150];
-    Item** items;
+    Item** SortedItems_pBuffer;
     uint8_t unknown158[0x8];
-    uint32_t count;
+    uint32_t SortedItems_iSize;
 };
 
-void ItemArray::PipboyInventoryData_ForEachItem_lambda_d420987b(ItemVisitor* visitor)
+void PipboyInventoryData::PipboyInventoryData_ForEachItem_lambda_d420987b(ItemVisitor* visitor)
 {
-    Item** begin = count == 0 ? 0 : items;
-    Item** end = count == 0 ? 0 : items + count;
+    Item** begin = SortedItems_iSize == 0 ? 0 : SortedItems_pBuffer;
+    Item** end = SortedItems_iSize == 0 ? 0 : SortedItems_pBuffer + SortedItems_iSize;
     for (Item** element = begin; element != end; ++element)
     {
         uint32_t result = visitor->FavoritesMenu_lambda_d420987b_operator_call(*element);
@@ -3796,21 +3796,21 @@ public:
     uint32_t FavoritesMenu_lambda_eaef85d2_operator_call(Item* item);
 };
 
-class ItemArray
+class PipboyInventoryData
 {
 public:
     void PipboyInventoryData_ForEachItem_lambda_eaef85d2(ItemVisitor* visitor);
 
     uint8_t unknown000[0x150];
-    Item** items;
+    Item** SortedItems_pBuffer;
     uint8_t unknown158[0x8];
-    uint32_t count;
+    uint32_t SortedItems_iSize;
 };
 
-void ItemArray::PipboyInventoryData_ForEachItem_lambda_eaef85d2(ItemVisitor* visitor)
+void PipboyInventoryData::PipboyInventoryData_ForEachItem_lambda_eaef85d2(ItemVisitor* visitor)
 {
-    Item** begin = count == 0 ? 0 : items;
-    Item** end = count == 0 ? 0 : items + count;
+    Item** begin = SortedItems_iSize == 0 ? 0 : SortedItems_pBuffer;
+    Item** end = SortedItems_iSize == 0 ? 0 : SortedItems_pBuffer + SortedItems_iSize;
     for (Item** element = begin; element != end; ++element)
     {
         uint32_t result = visitor->FavoritesMenu_lambda_eaef85d2_operator_call(*element);
@@ -4054,7 +4054,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSComponent(Reader* reader, BGSComponent** ou
 // @f4 0x141273b90
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject {
 
-struct Reader
+struct BGSLoadGameBuffer
 {
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* formID); // reads a form ID
 };
@@ -4062,7 +4062,7 @@ struct Reader
 TESForm* TESForm_GetFormByNumericID(uint32_t formID); // looks a form up by ID
 
 // Reads a form ID and resolves it to a constructible object; returns whether the read succeeded.
-bool BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject(Reader* reader, BGSConstructibleObject** object)
+bool BGSLoadGameBuffer_LoadFormID_BGSConstructibleObject(BGSLoadGameBuffer* reader, BGSConstructibleObject** object)
 {
     uint32_t formID = 0;
     bool result = reader->BGSLoadGameBuffer_LoadFormID(&formID);
@@ -5357,23 +5357,23 @@ void* UserEvents_QQuickkey11()
 namespace ns_UserEvents_QQuickkey12 {
 // The quick-key manager is held in static storage; the companion word records whether it
 // has been set up (bit 0). The name hint comes from the "Quickkey12" literal passed at init.
-struct QuickKeyStorage {
+struct BSFixedString {
     void BSFixedString_ctor_char(const char* name);
-    void* vftable;
+    void* pData;
 };
-extern QuickKeyStorage UserEvents_QQuickkey12_Quickkey12Str;
+extern BSFixedString UserEvents_QQuickkey12_Quickkey12Str;
 extern uint32_t UserEvents_QQuickkey12_local_static_guard;
 extern void* atexit_UserEvents_QQuickkey12_Quickkey12Str;
 void atexit_atonexit(void* target);
 
 // Returns the shared manager, creating and registering it on first use.
-QuickKeyStorage* UserEvents_QQuickkey12()
+BSFixedString* UserEvents_QQuickkey12()
 {
     uint32_t state = UserEvents_QQuickkey12_local_static_guard;
     if (!(state & 1))
     {
         UserEvents_QQuickkey12_local_static_guard = state | 1;
-        QuickKeyStorage* storage = &UserEvents_QQuickkey12_Quickkey12Str;
+        BSFixedString* storage = &UserEvents_QQuickkey12_Quickkey12Str;
         storage->BSFixedString_ctor_char("Quickkey12");
         atexit_atonexit(&atexit_UserEvents_QQuickkey12_Quickkey12Str);
     }

@@ -43,32 +43,32 @@ struct AddonNodeData
     uint32_t lock;
 };
 
-struct LocalBGSAddonNode
+struct BGSAddonNode
 {
     void* vtableTESBoundObject;         // 00
     uint8_t unk08[0x1a - 0x08];         // 08
-    uint8_t formType;                   // 1a
+    uint8_t cFormType;                   // 1a
     uint8_t unk1b[0x68 - 0x1b];         // 1b
     void* vtableModelMaterialSwap;      // 68
     uint8_t unk70[0xa8 - 0x70];         // 70
-    int32_t index;                      // a8
+    int32_t iIndex;                      // a8
     uint32_t padAC;                     // ac
-    void* sound;                        // b0
-    void* lightData;                    // b8
-    AddonNodeData nodeData;   // c0
+    void* pSound;                        // b0
+    void* pLight;                    // b8
+    AddonNodeData Data;   // c0
 };
 
-LocalBGSAddonNode* BGSAddonNode_ctor(LocalBGSAddonNode* self)
+BGSAddonNode* BGSAddonNode_ctor(BGSAddonNode* self)
 {
     TESBoundObject_ctor(self);
     BGSModelMaterialSwap_ctor(&self->vtableModelMaterialSwap);
     self->vtableTESBoundObject = BGSAddonNode_vftable_TESBoundObject;
-    self->index = -1;
+    self->iIndex = -1;
     self->vtableModelMaterialSwap = BGSAddonNode_vftable_BGSModelMaterialSwap;
-    memset(&self->nodeData, 0, sizeof(self->nodeData));
-    self->sound = 0;
-    self->lightData = 0;
-    self->formType = 0x61;
+    memset(&self->Data, 0, sizeof(self->Data));
+    self->pSound = 0;
+    self->pLight = 0;
+    self->cFormType = 0x61;
     return self;
 }
 }   // namespace ns_BGSAddonNode_ctor
@@ -242,18 +242,18 @@ void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 aui
 // @f4 0x1402e1990
 namespace ns_BGSAddonNodeSoundHandleExtra_ctor {
 // The object constructed here.  src: reasoned name
-struct Object {
+struct BGSAddonNodeSoundHandleExtra {
     void*    vtable;    // +0x00
     uint8_t  pad008[0x10];
-    uint32_t field18;   // +0x18
-    uint8_t  field1c;   // +0x1c
-    uint8_t  field1d;   // +0x1d
+    uint32_t SoundHandle_iSoundID;   // +0x18
+    uint8_t  SoundHandle_bAssumeSuccess;   // +0x1c
+    uint8_t  SoundHandle_eState;   // +0x1d
     uint16_t pad1e;
 };
 
 // The base-class constructor and the derived initialiser.  src: reasoned name
-extern "C" void NiExtraData_ctor_BSFixedString(Object* self, void* arg);
-extern "C" void InitAddonLoopingSound(Object* self, void* a2, void* a3);
+extern "C" void NiExtraData_ctor_BSFixedString(BGSAddonNodeSoundHandleExtra* self, void* arg);
+extern "C" void InitAddonLoopingSound(BGSAddonNodeSoundHandleExtra* self, void* a2, void* a3);
 
 // The derived vtable and the base-class argument.  src: reasoned name
 extern "C" char BGSAddonNodeSoundHandleExtra_vftable[];
@@ -261,15 +261,15 @@ extern "C" void* BGSAddonNodeSoundHandleExtra_pTag;
 
 // Constructs the object and initialises it from the two arguments.
 // src: reasoned name
-Object* BGSAddonNodeSoundHandleExtra_ctor(Object* self, void* arRoot, void* arSound)
+BGSAddonNodeSoundHandleExtra* BGSAddonNodeSoundHandleExtra_ctor(BGSAddonNodeSoundHandleExtra* self, void* arRoot, void* arSound)
 {
     NiExtraData_ctor_BSFixedString(self, BGSAddonNodeSoundHandleExtra_pTag);
 
     void*& vt = self->vtable;
     vt = BGSAddonNodeSoundHandleExtra_vftable;
-    self->field18 = 0xffffffff;
-    self->field1c = 0;
-    self->field1d = 0;
+    self->SoundHandle_iSoundID = 0xffffffff;
+    self->SoundHandle_bAssumeSuccess = 0;
+    self->SoundHandle_eState = 0;
 
     InitAddonLoopingSound(self, arRoot, arSound);
     return self;
@@ -444,29 +444,29 @@ struct RuntimeType
     const RuntimeType* base;
 };
 
-struct SceneObject
+struct BSValueNode
 {
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
     virtual const RuntimeType* GetRuntimeType() const = 0;
 
     uint8_t sceneState[0x13c];
-    uint32_t groupIndex;
+    uint32_t iValue;
 };
 
-struct ObjectGroup
+struct BGSAddonNode
 {
     uint8_t groupState[0xc2];
-    uint8_t flags;
+    uint8_t Data_cFlags;
 };
 
 struct GroupRegistry;
 extern const RuntimeType BSValueNode_ms_RTTI;
 extern GroupRegistry* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-ObjectGroup* TESDataHandler_GetAddonNode(GroupRegistry* registry, uint32_t index);
-void BGSAddonNode_AddMasterParticleSystemToManager(ObjectGroup* group, SceneObject* object);
+BGSAddonNode* TESDataHandler_GetAddonNode(GroupRegistry* registry, uint32_t index);
+void BGSAddonNode_AddMasterParticleSystemToManager(BGSAddonNode* group, BSValueNode* object);
 
-const RuntimeType* AddOnNodeAddingVisitor(SceneObject* object)
+const RuntimeType* AddOnNodeAddingVisitor(BSValueNode* object)
 {
     if (object)
     {
@@ -477,8 +477,8 @@ const RuntimeType* AddOnNodeAddingVisitor(SceneObject* object)
             {
                 if (type == &BSValueNode_ms_RTTI)
                 {
-                    ObjectGroup* group = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, object->groupIndex);
-                    if (group && (group->flags & 1))
+                    BGSAddonNode* group = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, object->iValue);
+                    if (group && (group->Data_cFlags & 1))
                     {
                         BGSAddonNode_AddMasterParticleSystemToManager(group, object);
                     }
@@ -501,22 +501,22 @@ struct Object
     char member[1];             // 0x20
 };
 
-struct Manager
+struct BSAudioManager
 {
     char unknown[1];
 };
 
-struct Context
+struct BSSoundHandle
 {
     char unknown[1];
 };
 
-Manager* BSAudioManager_QInstance();
-void BSAudioManager_GetSoundHandle(Manager* manager, Context* context, void* member, float value, int flags, void* extra);
-void BSSoundHandle_SetObjectToFollow(Context* context, void* other);
-bool BSSoundHandle_Play(Context* context);
+BSAudioManager* BSAudioManager_QInstance();
+void BSAudioManager_GetSoundHandle(BSAudioManager* manager, BSSoundHandle* context, void* member, float value, int flags, void* extra);
+void BSSoundHandle_SetObjectToFollow(BSSoundHandle* context, void* other);
+bool BSSoundHandle_Play(BSSoundHandle* context);
 
-bool PlayAddonLoopingSound(Context* context, Object* object, float value, void* other)
+bool PlayAddonLoopingSound(BSSoundHandle* context, Object* object, float value, void* other)
 {
     BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), context, object ? object->member : 0, value, 0x10, 0);
     BSSoundHandle_SetObjectToFollow(context, other);
@@ -1469,16 +1469,16 @@ void QuickSort_BGSAddonNodeSoundHandleExtra(SortList* list, void* context)
 
 // @f4 0x1402e2dd0
 namespace ns_BSTScatterTableKernel_SetAt_BGSAddonNode {
-struct InnerNi {
-    virtual ~InnerNi();
+struct NiAVObject {
+    virtual ~NiAVObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
-struct RefObj {
+struct AddonLoopingSoundEntry {
     volatile long refCount;
     uint32_t unk04;
-    InnerNi* inner;
+    NiAVObject* spRoot;
 };
 
 extern "C" {
@@ -1488,18 +1488,18 @@ void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
 }
 
 struct SmartPtr {
-    RefObj* ptr;
+    AddonLoopingSoundEntry* ptr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        RefObj* old = ptr;
-        RefObj* p = other.ptr;
+        AddonLoopingSoundEntry* old = ptr;
+        AddonLoopingSoundEntry* p = other.ptr;
         if (p != old) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
             ptr = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                InnerNi* in = old->inner;
+                NiAVObject* in = old->spRoot;
                 if (in && _InterlockedDecrement(&in->refCount) == 0) {
                     in->DeleteThis();
                 }
@@ -2126,26 +2126,26 @@ ConcreteFormFactory<BGSAddonNode, 97>::~ConcreteFormFactory()
 
 // @f4 0x1402e3890
 namespace ns_BSTSmartPointer_operator_assign_AddonLoopingSoundEntry {
-struct RefObject
+struct AddonLoopingSoundEntry
 {
-    long refCount;
+    long uiRefCount;
 };
 
 struct RefPtr
 {
-    RefObject* object;
+    AddonLoopingSoundEntry* object;
 };
 
-void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(RefObject* object);
+void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopingSoundEntry* object);
 
 RefPtr* BSTSmartPointer_operator_assign_AddonLoopingSoundEntry(RefPtr* self, RefPtr* source)
 {
-    RefObject* newObject = source->object;
-    RefObject* oldObject = self->object;
+    AddonLoopingSoundEntry* newObject = source->object;
+    AddonLoopingSoundEntry* oldObject = self->object;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         self->object = newObject;
         BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(oldObject);
     }
@@ -2289,9 +2289,9 @@ uint8_t* AddonLoopingSoundEntry_scalar_deleting_dtor(uint8_t* object, unsigned i
 
 // @f4 0x1402e3b50
 namespace ns_BGSAddonNode_scalar_deleting_dtor {
-struct Object;
+struct BGSAddonNode;
 
-struct Object
+struct BGSAddonNode
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
@@ -2309,7 +2309,7 @@ void* TESBoundObject_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSAddonNode_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSAddonNode_scalar_deleting_dtor(BGSAddonNode* apArg1, int apArg2)
 {
     apArg1->m0 = BGSAddonNode_vftable_TESBoundObject;
     apArg1->m68 = BGSAddonNode_vftable_BGSModelMaterialSwap;
@@ -2384,25 +2384,25 @@ uint32_t AddonLoopingSoundEntryPtrArrayScrap::Add(AddonLoopingSoundEntry*&& item
 // @f4 0x1402e3cd0
 namespace ns_BSTArray_Add_BGSAddonNodeSoundHandleExtra {
 // `BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds(void)'::`2'::ScoredEntry
-struct BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntry {
-    uint64_t value0;
+struct ScoredEntry {
+    uint64_t pEntry;
     uint64_t value1;
 };
 class ScrapHeap;
 
 // BSTArray<`BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds(void)'::`2'::ScoredEntry, BSScrapArrayAllocator>
 struct BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntry& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const ScoredEntry& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArrayScrap::Add(const BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntry& item)
+uint32_t BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArrayScrap::Add(const ScoredEntry& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntry));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ScoredEntry));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntry*>(data)[index]) BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntry(item);
+        new (&static_cast<ScoredEntry*>(data)[index]) ScoredEntry(item);
     }
     return index;
 }
@@ -3047,17 +3047,17 @@ void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
 
 // @f4 0x1402e4500
 namespace ns_BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release {
-struct Object;
-class Type1_8;
+struct AddonLoopingSoundEntry;
+class NiAVObject;
 
-struct Object
+struct AddonLoopingSoundEntry
 {
 	volatile long u0;
 	char pad04[0x4];
-	Type1_8* p8;
+	NiAVObject* spRoot;
 };
 
-class Type1_8
+class NiAVObject
 {
 
 public:
@@ -3070,13 +3070,13 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(Object* apThis)
+void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopingSoundEntry* apThis)
 {
 	if (apThis)
 	{
 	if (!_InterlockedDecrement(&apThis->u0))
 	{
-	Type1_8* v0 = apThis->p8;
+	NiAVObject* v0 = apThis->spRoot;
 	if (v0)
 	{
 	if (!_InterlockedDecrement(&v0->u8))

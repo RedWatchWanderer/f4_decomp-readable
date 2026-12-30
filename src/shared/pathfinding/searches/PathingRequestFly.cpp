@@ -51,35 +51,35 @@ bool HolderStub::PathingRequestFly_lambda_3763db3e_operator_call(void **item)
 
 // @f4 0x140792510
 namespace ns_PathingRequestFly_ctor {
-struct Object;
+struct PathingRequestFly;
 
-struct Object
+struct PathingRequestFly
 {
 	void** pVtable;
 	char pad08[0xb2];
-	unsigned short uba;
+	unsigned short SearchParameters_uiFlags;
 	char padbc[0x84];
-	unsigned int u140;
+	unsigned int hRef;
 	char pad144[0x4];
-	unsigned __int64 u148;
+	unsigned __int64 pIdle;
 	unsigned __int64 u150;
-	unsigned int u158;
-	unsigned char u15c;
+	unsigned int fHeightOffsetMax;
+	unsigned char bUseHeightOffset;
 };
 
 extern void* PathingRequestFly_vftable[];
 void PathingRequest_ctor();
 
-Object* PathingRequestFly_ctor(Object* apThis)
+PathingRequestFly* PathingRequestFly_ctor(PathingRequestFly* apThis)
 {
 	PathingRequest_ctor();
 	apThis->pVtable = PathingRequestFly_vftable;
-	apThis->u140 = 0;
-	apThis->u148 = 0;
+	apThis->hRef = 0;
+	apThis->pIdle = 0;
 	apThis->u150 = 0;
-	apThis->u158 = 0;
-	apThis->u15c = 0;
-	apThis->uba = apThis->uba | 0x240;
+	apThis->fHeightOffsetMax = 0;
+	apThis->bUseHeightOffset = 0;
+	apThis->SearchParameters_uiFlags = apThis->SearchParameters_uiFlags | 0x240;
 	return apThis;
 }
 }   // namespace ns_PathingRequestFly_ctor
@@ -137,10 +137,10 @@ void* PathingRequestFly_operator_assign(void* apOut, Virtual3* apObject)
 
 // @f4 0x140792620
 namespace ns_PathingRequestFly_CopyTo {
-struct Object;
+struct PathingRequestFly;
 struct Arg1;
 
-struct Object
+struct PathingRequestFly
 {
 	char pad00[0x140];
 	unsigned int u140;
@@ -166,7 +166,7 @@ struct Arg1
 
 void BSPathingRequest_CopyTo();
 
-void PathingRequestFly_CopyTo(Object* apThis, Arg1* apArg1)
+void PathingRequestFly_CopyTo(PathingRequestFly* apThis, Arg1* apArg1)
 {
 	apArg1->u140 = apThis->u140;
 	apArg1->u148 = apThis->u148;
@@ -215,7 +215,7 @@ class TESObjectREFR;
 class PathingRequestFly;
 
 // A save-game stream as read here: slot 1 reads four bytes, slot 10 a bool, slot 12 a form id.
-class PathingFlyStream {
+class BSPathingStreamRead {
 public:
     virtual void Unk00();
     virtual void Read4(void* value);          // 1
@@ -234,7 +234,7 @@ public:
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
 
-void PathingRequest_Read(PathingRequestFly* request, PathingFlyStream* stream);  // loads the base request
+void PathingRequest_Read(PathingRequestFly* request, BSPathingStreamRead* stream);  // loads the base request
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                  // looks a form up by id
 uint32_t* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* ref);  // makes a handle for a reference
 
@@ -247,7 +247,7 @@ inline TESObjectREFR* PathingFlyAsActor(TESForm* form)
 // src: RTTI .?AVPathingRequestFly@@, virtual function slot 4; the real name is not known yet.
 // Loads the fly request: the base request, the actor to fly (kept as a handle), the furniture form (type 0x51) and
 // four more values.
-void PathingRequestFly_Read(PathingRequestFly* request, PathingFlyStream* stream)
+void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead* stream)
 {
     PathingRequest_Read(request, stream);
     char* self = reinterpret_cast<char*>(request);
@@ -733,18 +733,18 @@ void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathi
 
 // @f4 0x140792f90
 namespace ns_PathingRequestFly_QIdle {
-struct Obj {
+struct PathingRequestFly {
     char m_pad_0x0[0x148];
-    void* m_value;
+    void* pIdle;
 };
 
-void* PathingRequestFly_QIdle(Obj* self) { return self->m_value; }
+void* PathingRequestFly_QIdle(PathingRequestFly* self) { return self->pIdle; }
 }   // namespace ns_PathingRequestFly_QIdle
 
 // @f4 0x140792fa0
 namespace ns_PathingRequestFly_QRef {
-struct Obj { char m_pad[1]; };
-Obj* PathingRequestFly_QRef(Obj* self) { return (Obj*)(self + 0x140); }
+struct PathingRequestFly { char m_pad[1]; };
+PathingRequestFly* PathingRequestFly_QRef(PathingRequestFly* self) { return (PathingRequestFly*)(self + 0x140); }
 }   // namespace ns_PathingRequestFly_QRef
 
 // @f4 0x140792fb0
@@ -769,42 +769,42 @@ void Flags::BSPathingRequest_SetMustQueue(bool on)
 namespace ns_BSPathingRequest_SetProcessSynchronously {
 // BSPathingRequest_SetProcessSynchronously: sets or clears flag 0x200 of the 16-bit flags at +0xBA.
 // src: reasoned (name unknown)
-struct Object {
+struct BSPathingRequest {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t Start_Location_pNavMesh;  // 20
+    uint64_t Start_Location_pNavMeshes;  // 28
+    uint64_t Start_Location_spCell;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t Goal_Location_pNavMesh;  // 68
+    uint64_t Goal_Location_pNavMeshes;  // 70
+    uint64_t Goal_Location_spCell;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t Restrictions_spAvoidNodeArray;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint16_t unkB8;  // B8
-    uint16_t flags;  // BA
+    uint16_t SearchParameters_uiRetryCount;  // B8
+    uint16_t SearchParameters_uiFlags;  // BA
 
     void BSPathingRequest_SetProcessSynchronously(bool a_set);
 };
 
-void Object::BSPathingRequest_SetProcessSynchronously(bool a_set)
+void BSPathingRequest::BSPathingRequest_SetProcessSynchronously(bool a_set)
 {
     if (a_set) {
-        flags |= 0x200;
+        SearchParameters_uiFlags |= 0x200;
     } else {
-        flags &= ~0x200;
+        SearchParameters_uiFlags &= ~0x200;
     }
 }
 }   // namespace ns_BSPathingRequest_SetProcessSynchronously

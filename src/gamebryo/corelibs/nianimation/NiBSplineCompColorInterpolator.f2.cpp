@@ -68,9 +68,9 @@ bool NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_IsEqual(NiOb
 }
 
 // @f4 0x141c36e50
-struct Color {float r,g,b,a;};
-struct Spline {
-    void NiBSplineData_GetCompactedValueDegree3(float time,Color* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
+struct NiColorA {float r,g,b,a;};
+struct NiBSplineData {
+    void NiBSplineData_GetCompactedValueDegree3(float time,NiColorA* output,int dimension,void* data,unsigned int start,float bias,float multiplier);
 };
 struct Interpolator {
     virtual void slot0();
@@ -78,20 +78,20 @@ struct Interpolator {
     float lastTime;
     int field14;
     float startTime,endTime;
-    Spline* spline;
+    NiBSplineData* spline;
     void* controlData;
-    Color cached;
+    NiColorA cached;
     unsigned int startIndex;
     int field44;
     float bias,multiplier;
-    bool NiBSplineCompColorInterpolator_Update_NiColorA(float time,void* object,Color* output);
+    bool NiBSplineCompColorInterpolator_Update_NiColorA(float time,void* object,NiColorA* output);
 };
-bool Interpolator::NiBSplineCompColorInterpolator_Update_NiColorA(float time,void*,Color* output)
+bool Interpolator::NiBSplineCompColorInterpolator_Update_NiColorA(float time,void*,NiColorA* output)
 {
     if(lastTime==time){*output=cached;return true;}
     if(startIndex!=0xffff) {
-        Color values;
-        Color sampled;
+        NiColorA values;
+        NiColorA sampled;
         spline->NiBSplineData_GetCompactedValueDegree3((time-startTime)/(endTime-startTime),&values,4,controlData,startIndex,bias,multiplier);
         sampled.r=values.r;
         sampled.g=values.g;

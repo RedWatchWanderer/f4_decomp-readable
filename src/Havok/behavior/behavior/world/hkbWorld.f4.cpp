@@ -1461,10 +1461,10 @@ struct hkbCharacterData {
   char m_pad[0x58];
 };
 
-struct hkbCharacterList {
-  hkbCharacterData *m_data;
+struct StepWorkingData {
+  hkbCharacterData *m_contexts;
   char m_pad[0x10];
-  int m_size;
+  int m_numCharacters;
 };
 
 class hkbWorld {
@@ -1473,7 +1473,7 @@ public:
 
 protected:
   char m_pad0[0x100];
-  hkbCharacterList *m_characters;
+  StepWorkingData *m_characters;
   char m_pad1[8];
   hkbSharedEventQueue *m_sharedEventQueue;
 };
@@ -1481,10 +1481,10 @@ protected:
 // src: PC_PDB_2019 0x1418c3cb0
 void hkbWorld::transferSharedEvents() {
   if (m_sharedEventQueue->m_numEvents > 0) {
-    hkLocalPointerMap<const hkbCharacter *, hkbEventQueue *> characterToEventQueue(m_characters->m_size);
-    hkLocalPointerMap<const hkbCharacter *, int> characterToId(m_characters->m_size);
-    for (int i = 0; i < m_characters->m_size; i++) {
-      const hkbCharacter *character = m_characters->m_data[i].m_character;
+    hkLocalPointerMap<const hkbCharacter *, hkbEventQueue *> characterToEventQueue(m_characters->m_numCharacters);
+    hkLocalPointerMap<const hkbCharacter *, int> characterToId(m_characters->m_numCharacters);
+    for (int i = 0; i < m_characters->m_numCharacters; i++) {
+      const hkbCharacter *character = m_characters->m_contexts[i].m_character;
       characterToEventQueue.insert(character, character->m_eventQueue);
       characterToId.insert(character, i);
     }

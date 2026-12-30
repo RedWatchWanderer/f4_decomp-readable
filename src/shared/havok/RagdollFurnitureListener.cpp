@@ -108,7 +108,7 @@ namespace ns_RagdollFurnitureListener_lambda_cf1d6310_operator_call {
 struct Local10;
 struct Result0;
 struct Object;
-struct Result1;
+struct hknpBody;
 
 struct Local10
 {
@@ -125,14 +125,14 @@ struct Object
 	unsigned char u0;
 };
 
-struct Result1
+struct hknpBody
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int m_flags;
 };
 
 Result0* bhkNPCollisionObject_GetBodyId(unsigned __int64, void*);
-Result1* bhkNPCollisionObject_AccessBody(unsigned __int64);
+hknpBody* bhkNPCollisionObject_AccessBody(unsigned __int64);
 
 unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
@@ -142,15 +142,15 @@ unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apTh
 	Result0* bodyId = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal10);
 	if (bodyId->u0 != 0x7fffffff)
 	{
-	Result1* accessBody = bhkNPCollisionObject_AccessBody(auiArg1);
+	hknpBody* accessBody = bhkNPCollisionObject_AccessBody(auiArg1);
 	if (accessBody)
 	{
 	if (apThis->u0)
 	{
-	accessBody->u40 = accessBody->u40 | 0x20000;
+	accessBody->m_flags = accessBody->m_flags | 0x20000;
 	return 0;
 	}
-	accessBody->u40 = accessBody->u40 & 0xfffdffff;
+	accessBody->m_flags = accessBody->m_flags & 0xfffdffff;
 	}
 	}
 	}

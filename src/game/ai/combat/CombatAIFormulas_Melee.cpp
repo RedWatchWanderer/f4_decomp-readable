@@ -289,14 +289,14 @@ extern float fCombatBlockThreatChanceMin_uValue_str;
 
 float LerpByFactor(float a, float b, float c);
 
-struct Obj
+struct Actor
 {
     float CombatAIFormulas_CalcBlockThreatChance();
 };
 
-float CombatAIFormulas_CalcDefensiveMult(Obj* self);
+float CombatAIFormulas_CalcDefensiveMult(Actor* self);
 
-float Obj::CombatAIFormulas_CalcBlockThreatChance()
+float Actor::CombatAIFormulas_CalcBlockThreatChance()
 {
     return LerpByFactor(CombatAIFormulas_CalcDefensiveMult(this), fCombatBlockThreatChanceMin_uValue_str, fCombatBlockThreatChanceMax_uValue_str);
 }
@@ -396,14 +396,14 @@ extern float fCombatOffensiveBashChanceMax_uValue_str;
 
 float CombatAIFormulas_Interpolate(float a_value, float a_min, float a_max);
 
-struct FactorSource
+struct Actor
 {
     float CombatAIFormulas_CalcOffensiveBashChance(void* a_target);
     float CombatAIFormulas_CalcModifiedOffensiveMult(void* a_target);
     float CombatAIFormulas_CalcBashChanceMult(void* a_target);
 };
 
-float FactorSource::CombatAIFormulas_CalcOffensiveBashChance(void* a_target)
+float Actor::CombatAIFormulas_CalcOffensiveBashChance(void* a_target)
 {
     float modifier = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcModifiedOffensiveMult(a_target), fCombatOffensiveBashChanceMin_uValue_str, fCombatOffensiveBashChanceMax_uValue_str);
     return CombatAIFormulas_CalcBashChanceMult(a_target) * modifier;
@@ -421,7 +421,7 @@ struct Result
     float unk68;
 };
 
-struct Subject
+struct Actor
 {
     uint8_t unk00[0x134];
     uint8_t unk134;
@@ -431,13 +431,13 @@ extern int BGSEquipIndex_INVALID;
 extern float real_3f800000;
 extern float fCombatBashTargetBlockingMult_uValue_str;
 
-Result* Actor_GetCombatStyle(void* first, Subject* second);
-bool Actor_IsPowerAttacking(Subject* subject);
-bool Actor_IsAttacking(Subject* subject, int value);
-bool Actor_GetBlocking(Subject* subject);
-bool CombatUtilities_IsTargetWithinStrikeAngle(Subject* subject, void* first, int mode, float scale, void* unused, bool flag);
+Result* Actor_GetCombatStyle(void* first, Actor* second);
+bool Actor_IsPowerAttacking(Actor* subject);
+bool Actor_IsAttacking(Actor* subject, int value);
+bool Actor_GetBlocking(Actor* subject);
+bool CombatUtilities_IsTargetWithinStrikeAngle(Actor* subject, void* first, int mode, float scale, void* unused, bool flag);
 
-float CombatAIFormulas_CalcBashChanceMult(void* first, Subject* second)
+float CombatAIFormulas_CalcBashChanceMult(void* first, Actor* second)
 {
     Result* result = Actor_GetCombatStyle(first, second);
     float value = result->unk5c;

@@ -331,37 +331,37 @@ EquippedWeaponData::EquippedWeaponData() :
 
 // @f4 0x140e6ec90
 namespace ns_EquippedWeaponData_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct EquippedWeaponData;
+struct BSCloneReserver;
+struct QueuedFile;
 struct Object4;
 
-struct Object
+struct EquippedWeaponData
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* pAimModel; // +0x20
+    void* pMuzzleFlash; // +0x28
     uint8_t pad30[0x10];
     unsigned char m40; // +0x40
     uint8_t pad41[0x17];
-    Object4* m58; // +0x58
-    Object3* m60; // +0x60
-    Object2* m68; // +0x68
+    Object4* spWeaponPreload; // +0x58
+    QueuedFile* spProjectilePreload; // +0x60
+    BSCloneReserver* spReserveProjectileClones; // +0x68
 };
 
-struct Object2
+struct BSCloneReserver
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
-struct Object3
+struct QueuedFile
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 struct Object4
@@ -380,15 +380,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* AimModel_dtor(void*);
 void* DeferredDeleter_Add_QueuedFile(void*);
 void* DeferredDeleter_Add_BSCloneReserver(void*);
-void* EquippedWeaponData_StopLoopingFireSounds(Object*);
+void* EquippedWeaponData_StopLoopingFireSounds(EquippedWeaponData*);
 void* BSTArray_dtor_AnimationStanceFireLocationData_NiPoint3(void*);
 void* MuzzleFlash_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* EquippedWeaponData_dtor(Object* apArg1)
+void* EquippedWeaponData_dtor(EquippedWeaponData* apArg1)
 {
-    void* value = apArg1->m20;
+    void* value = apArg1->pAimModel;
     apArg1->m0 = EquippedWeaponData_vftable;
     if (value != 0)
     {
@@ -399,11 +399,11 @@ void* EquippedWeaponData_dtor(Object* apArg1)
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
     }
-    void* value9 = apArg1->m28;
-    if (apArg1->m28 != 0)
+    void* value9 = apArg1->pMuzzleFlash;
+    if (apArg1->pMuzzleFlash != 0)
     {
-        void* value5 = apArg1->m28;
-        MuzzleFlash_dtor(apArg1->m28);
+        void* value5 = apArg1->pMuzzleFlash;
+        MuzzleFlash_dtor(apArg1->pMuzzleFlash);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -411,40 +411,40 @@ void* EquippedWeaponData_dtor(Object* apArg1)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
         value9 = value5;
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->spWeaponPreload != 0)
     {
-        DeferredDeleter_Add_QueuedFile(&apArg1->m58);
+        DeferredDeleter_Add_QueuedFile(&apArg1->spWeaponPreload);
     }
-    if (apArg1->m60 != 0)
+    if (apArg1->spProjectilePreload != 0)
     {
-        DeferredDeleter_Add_QueuedFile(&apArg1->m60);
+        DeferredDeleter_Add_QueuedFile(&apArg1->spProjectilePreload);
     }
-    if (apArg1->m68 != 0)
+    if (apArg1->spReserveProjectileClones != 0)
     {
-        DeferredDeleter_Add_BSCloneReserver(&apArg1->m68);
+        DeferredDeleter_Add_BSCloneReserver(&apArg1->spReserveProjectileClones);
     }
     EquippedWeaponData_StopLoopingFireSounds(apArg1);
-    if (apArg1->m68 != 0)
+    if (apArg1->spReserveProjectileClones != 0)
     {
-        Object2* value14 = apArg1->m68;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m68->m8);
+        BSCloneReserver* value14 = apArg1->spReserveProjectileClones;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spReserveProjectileClones->m_uiRefCount);
         if (count0 == 0)
         {
             value14->vf1();
         }
     }
-    if (apArg1->m60 != 0)
+    if (apArg1->spProjectilePreload != 0)
     {
-        Object3* value16 = apArg1->m60;
-        if (_InterlockedDecrement((long*)&apArg1->m60->m30) == 0)
+        QueuedFile* value16 = apArg1->spProjectilePreload;
+        if (_InterlockedDecrement((long*)&apArg1->spProjectilePreload->iRefCount) == 0)
         {
             value16->vf0(1);
         }
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->spWeaponPreload != 0)
     {
-        Object4* value18 = apArg1->m58;
-        if (_InterlockedDecrement((long*)&apArg1->m58->m30) == 0)
+        Object4* value18 = apArg1->spWeaponPreload;
+        if (_InterlockedDecrement((long*)&apArg1->spWeaponPreload->m30) == 0)
         {
             value18->vf0(1);
         }
@@ -529,14 +529,14 @@ const AnimationStanceFireLocationData<NiPoint3>* EquippedWeaponData::GetFireLoca
 
 // @f4 0x140e6f100
 namespace ns_EquippedWeaponData_ClearFireLocationData {
-struct Object;
+struct EquippedWeaponData;
 struct Object2;
 struct Object3;
 
-struct Object
+struct EquippedWeaponData
 {
     uint8_t pad0[0x40];
-    Object3* m40; // +0x40
+    Object3* FireLocationArray_pBuffer; // +0x40
 };
 
 struct Object2
@@ -554,17 +554,17 @@ struct Object3
 void AnimationStanceFireLocationData_NiPoint3_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void EquippedWeaponData_ClearFireLocationData(Object* apArg1)
+void EquippedWeaponData_ClearFireLocationData(EquippedWeaponData* apArg1)
 {
-    void* value7 = apArg1->m40;
-    Object2* value8 = (Object2*)&apArg1->m40;
-    if (apArg1->m40 != 0)
+    void* value7 = apArg1->FireLocationArray_pBuffer;
+    Object2* value8 = (Object2*)&apArg1->FireLocationArray_pBuffer;
+    if (apArg1->FireLocationArray_pBuffer != 0)
     {
-        Object2* sub = (Object2*)&apArg1->m40;
-        void* value6 = apArg1->m40;
+        Object2* sub = (Object2*)&apArg1->FireLocationArray_pBuffer;
+        void* value6 = apArg1->FireLocationArray_pBuffer;
         if (sub->m10 != 0)
         {
-            void* value2 = &apArg1->m40->m8;
+            void* value2 = &apArg1->FireLocationArray_pBuffer->m8;
             int value3 = sub->m10;
             void* cur = value2;
             unsigned __int64 cur2 = (unsigned int)value3;
@@ -973,27 +973,27 @@ void EquippedWeaponData::PlayFireSounds(const Actor& arFiringActor, const BGSObj
 
 // @f4 0x140e6f5d0
 namespace ns_EquippedWeaponData_StopLoopingFireSounds {
-struct HandleSlot {
-    uint32_t value;
-    uint8_t unk04;
-    uint8_t unk04_hi;
+struct BSSoundHandle {
+    uint32_t iSoundID;
+    uint8_t bAssumeSuccess;
+    uint8_t eState;
 };
 
-struct Object {
+struct EquippedWeaponData {
     uint8_t unk00[0x78];
-    HandleSlot slots[5];
-    uint8_t flagA0;
+    BSSoundHandle slots[5];
+    uint8_t bReverbSoundIsTail;
 };
 
 extern uint64_t BSSoundHandle_NullHandle;
 
-extern "C" bool BSSoundHandle_IsPlaying(HandleSlot* slot);
-extern "C" uint32_t BSSoundHandle_GetLoopType(HandleSlot* slot);
-extern "C" void BSSoundHandle_Stop(HandleSlot* slot);
-extern "C" void BSSoundHandle_Play(HandleSlot* slot);
-extern "C" void BSSoundHandle_FadeOutAndRelease(HandleSlot* slot, uint32_t count);
+extern "C" bool BSSoundHandle_IsPlaying(BSSoundHandle* slot);
+extern "C" uint32_t BSSoundHandle_GetLoopType(BSSoundHandle* slot);
+extern "C" void BSSoundHandle_Stop(BSSoundHandle* slot);
+extern "C" void BSSoundHandle_Play(BSSoundHandle* slot);
+extern "C" void BSSoundHandle_FadeOutAndRelease(BSSoundHandle* slot, uint32_t count);
 
-void EquippedWeaponData_StopLoopingFireSounds(Object* object)
+void EquippedWeaponData_StopLoopingFireSounds(EquippedWeaponData* object)
 {
     if (!BSSoundHandle_IsPlaying(&object->slots[0]))
         return;
@@ -1001,18 +1001,18 @@ void EquippedWeaponData_StopLoopingFireSounds(Object* object)
         return;
     BSSoundHandle_Stop(&object->slots[0]);
 
-    object->slots[0].value = 0xffffffff;
-    object->slots[0].unk04 = 0x0; object->slots[0].unk04_hi = 0x0;
+    object->slots[0].iSoundID = 0xffffffff;
+    object->slots[0].bAssumeSuccess = 0x0; object->slots[0].eState = 0x0;
 
     uint64_t global = BSSoundHandle_NullHandle;
-    HandleSlot* slot = &object->slots[1];
+    BSSoundHandle* slot = &object->slots[1];
 
-    if ((uint32_t)global == slot->value)
+    if ((uint32_t)global == slot->iSoundID)
         return;
 
-    if (object->flagA0)
+    if (object->bReverbSoundIsTail)
     {
-        if ((uint32_t)global != object->slots[3].value)
+        if ((uint32_t)global != object->slots[3].iSoundID)
             BSSoundHandle_FadeOutAndRelease(&object->slots[3], 500);
         BSSoundHandle_Play(slot);
         object->slots[3] = *slot;
@@ -1022,8 +1022,8 @@ void EquippedWeaponData_StopLoopingFireSounds(Object* object)
         BSSoundHandle_Stop(slot);
     }
 
-    slot->unk04 = 0x0; slot->unk04_hi = 0x0;
-    slot->value = 0xffffffff;
+    slot->bAssumeSuccess = 0x0; slot->eState = 0x0;
+    slot->iSoundID = 0xffffffff;
 }
 }   // namespace ns_EquippedWeaponData_StopLoopingFireSounds
 
@@ -1034,14 +1034,14 @@ extern "C" bool BSSoundHandle_IsPlaying(void* self);
 extern "C" void BSSoundHandle_FadeOutAndRelease(void* self, int value);
 extern "C" void BSSoundHandle_Release(void* self, bool flag);
 
-struct Cls {
+struct EquippedWeaponData {
     uint8_t unk00[0x70];
-    int field70;
+    int hIdleSound_iSoundID;
 };
 
-extern "C" void EquippedWeaponData_ReleaseSounds(Cls* self, uint8_t flag)
+extern "C" void EquippedWeaponData_ReleaseSounds(EquippedWeaponData* self, uint8_t flag)
 {
-    int* field = &self->field70;
+    int* field = &self->hIdleSound_iSoundID;
     if (BSSoundHandle_NullHandle != *field) {
         if (BSSoundHandle_IsPlaying(field) && flag == 0) {
             BSSoundHandle_FadeOutAndRelease(field, 0x1f4);
@@ -1055,47 +1055,47 @@ extern "C" void EquippedWeaponData_ReleaseSounds(Cls* self, uint8_t flag)
 // @f4 0x140e6f6e0
 namespace ns_EquippedWeaponData_SaveGame {
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
-struct EquippedWeaponSaveBuffer {
+struct BGSSaveFormBuffer {
     void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(EquippedWeaponSaveBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t size);  // grows the buffer to at least the size
 
 // src: reasoned name: appends one value to the buffer, growing it first when needed
 template <class T>
-inline void EquippedWeaponWrite(EquippedWeaponSaveBuffer* buffer, T value)
+inline void EquippedWeaponWrite(BGSSaveFormBuffer* buffer, T value)
 {
-    uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
-void BGSSaveGameBuffer_SaveFormID_TESForm(EquippedWeaponSaveBuffer* buffer, void* form, int unk);  // writes a form reference
-void BGSSaveGameBuffer_SaveDataEndian(EquippedWeaponSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize, int unk);  // writes raw bytes
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, void* form, int unk);  // writes a form reference
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize, int unk);  // writes raw bytes
 
 // src: RTTI (.?AVEquippedWeaponData@@); fields from this function
-struct EquippedWeaponDataSaveView {
+struct EquippedWeaponData {
     void* vtable;
     void* unk08;
-    void* form;        // 10
-    uint32_t unk18;    // 18
+    void* pAmmo;        // 10
+    uint32_t uiAmmoCount;    // 18
     uint8_t unk1C[0x38 - 0x1c];
-    uint32_t unk38;    // 38
+    uint32_t eAttackState;    // 38
 };
 
 // src: RTTI (slot 2 of EquippedWeaponData's vtable); the function's name is not known. Saves the weapon form, the
 // value at +0x18 and the value at +0x38.
-void EquippedWeaponData_SaveGame(EquippedWeaponDataSaveView* data, EquippedWeaponSaveBuffer* buffer)
+void EquippedWeaponData_SaveGame(EquippedWeaponData* data, BGSSaveFormBuffer* buffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, data->form, 0);
-    EquippedWeaponWrite(buffer, data->unk18);
-    BGSSaveGameBuffer_SaveDataEndian(buffer, &data->unk38, 4, 4, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, data->pAmmo, 0);
+    EquippedWeaponWrite(buffer, data->uiAmmoCount);
+    BGSSaveGameBuffer_SaveDataEndian(buffer, &data->eAttackState, 4, 4, 0);
 }
 }   // namespace ns_EquippedWeaponData_SaveGame
 
@@ -1124,64 +1124,64 @@ unsigned int LocalEquippedWeaponData::GetTypeCRC() const
 
 // @f4 0x140e6f900
 namespace ns_EquippedWeaponData_RefreshAttackHandle {
-struct Object;
+struct EquippedWeaponData;
 
-struct Member78_Object
+struct BSSoundHandle
 {
 	char data[0x4];
 };
 
-struct Object
+struct EquippedWeaponData
 {
 	char pad00[0x78];
-	Member78_Object k78;
-	unsigned char u7c;
+	BSSoundHandle hAttackSound;
+	unsigned char hAttackSound_bAssumeSuccess;
 };
 
 void BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 void BSSoundHandle_SetObjectToFollow(void*, unsigned __int64);
 
-void EquippedWeaponData_RefreshAttackHandle(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void EquippedWeaponData_RefreshAttackHandle(EquippedWeaponData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(&apThis->k78, auiArg1, auiArg2, 0x10, auiArg4);
-	apThis->u7c = 1;
-	BSSoundHandle_SetObjectToFollow(&apThis->k78, auiArg3);
+	BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(&apThis->hAttackSound, auiArg1, auiArg2, 0x10, auiArg4);
+	apThis->hAttackSound_bAssumeSuccess = 1;
+	BSSoundHandle_SetObjectToFollow(&apThis->hAttackSound, auiArg3);
 }
 }   // namespace ns_EquippedWeaponData_RefreshAttackHandle
 
 // @f4 0x140e6f960
 namespace ns_EquippedWeaponData_RefreshReverbHandle {
-struct Owner {
+struct EquippedWeaponData {
     void* field00;
     void* field08;
-    void* field10;
+    void* pAmmo;
     void* field18;
-    void* field20;
-    void* field28;
-    void* field30;
+    void* pAimModel;
+    void* pMuzzleFlash;
+    void* pFireNode;
     void* field38;
-    void* field40;
+    void* FireLocationArray_pBuffer;
     void* field48;
     void* field50;
-    void* field58;
-    void* field60;
-    void* field68;
-    void* field70;
-    void* field78;
-    uint32_t field80; bool enabled; uint8_t f85; uint16_t f86;
-    void* field88; void* field90; void* source; bool pending;
+    void* spWeaponPreload;
+    void* spProjectilePreload;
+    void* spReserveProjectileClones;
+    void* hIdleSound;
+    void* hAttackSound;
+    uint32_t hReverbSound_iSoundID; bool enabled; uint8_t f85; uint16_t f86;
+    void* hPrevAttack; void* field90; void* source; bool pending;
 };
 bool TESAudio_GetReverbDescriptor(void*, void**, bool*);
 void BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(void*, void*, float, int, void*);
 void BSSoundHandle_SetObjectToFollow(void*, void*);
-void EquippedWeaponData_RefreshReverbHandle(Owner* owner, float value, void* arg, void* extra)
+void EquippedWeaponData_RefreshReverbHandle(EquippedWeaponData* owner, float value, void* arg, void* extra)
 {
     owner->pending = false;
     void* result = 0;
     if (owner->source && TESAudio_GetReverbDescriptor(owner->source, &result, &owner->pending)) {
-        BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(&owner->field80, result, value, 16, extra);
+        BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(&owner->hReverbSound_iSoundID, result, value, 16, extra);
         owner->enabled = true;
-        BSSoundHandle_SetObjectToFollow(&owner->field80, arg);
+        BSSoundHandle_SetObjectToFollow(&owner->hReverbSound_iSoundID, arg);
     }
 }
 }   // namespace ns_EquippedWeaponData_RefreshReverbHandle
@@ -1192,21 +1192,21 @@ extern "C" uint64_t BSSoundHandle_NullHandle;
 extern "C" void BSSoundHandle_FadeOutAndRelease(void* self, int value);
 extern "C" void BSSoundHandle_Play(void* self);
 
-struct Cls {
+struct EquippedWeaponData {
     uint8_t unk00[0x78];
-    uint64_t field78;
+    uint64_t hAttackSound;
     uint8_t unk80[0x8];
-    uint64_t field88;
+    uint64_t hPrevAttack;
 };
 
-extern "C" void EquippedWeaponData_PlayAttackHandle(Cls* self)
+extern "C" void EquippedWeaponData_PlayAttackHandle(EquippedWeaponData* self)
 {
     uint64_t value = BSSoundHandle_NullHandle;
-    uint64_t* p78 = &self->field78;
+    uint64_t* p78 = &self->hAttackSound;
     if (static_cast<uint32_t>(value) == *reinterpret_cast<uint32_t*>(p78)) {
         return;
     }
-    uint64_t* p88 = &self->field88;
+    uint64_t* p88 = &self->hPrevAttack;
     if (static_cast<uint32_t>(value) != *reinterpret_cast<uint32_t*>(p88)) {
         BSSoundHandle_FadeOutAndRelease(p88, 0x1f4);
     }
@@ -1221,24 +1221,24 @@ extern "C" uint64_t BSSoundHandle_NullHandle;
 extern "C" void BSSoundHandle_FadeOutAndRelease(void* self, int value);
 extern "C" void BSSoundHandle_Play(void* self);
 
-struct Cls {
+struct EquippedWeaponData {
     uint8_t unk00[0x80];
-    uint64_t field80;
+    uint64_t hReverbSound;
     uint8_t unk88[0x8];
-    uint64_t field90;
+    uint64_t hPrevReverb;
 };
 
-extern "C" void EquippedWeaponData_PlayReverbHandle(Cls* self)
+extern "C" void EquippedWeaponData_PlayReverbHandle(EquippedWeaponData* self)
 {
     uint64_t id = BSSoundHandle_NullHandle;
-    if (static_cast<uint32_t>(id) == *reinterpret_cast<uint32_t*>(&self->field80)) {
+    if (static_cast<uint32_t>(id) == *reinterpret_cast<uint32_t*>(&self->hReverbSound)) {
         return;
     }
-    if (static_cast<uint32_t>(id) != *reinterpret_cast<uint32_t*>(&self->field90)) {
-        BSSoundHandle_FadeOutAndRelease(&self->field90, 0x1f4);
+    if (static_cast<uint32_t>(id) != *reinterpret_cast<uint32_t*>(&self->hPrevReverb)) {
+        BSSoundHandle_FadeOutAndRelease(&self->hPrevReverb, 0x1f4);
     }
-    BSSoundHandle_Play(&self->field80);
-    self->field90 = self->field80;
+    BSSoundHandle_Play(&self->hReverbSound);
+    self->hPrevReverb = self->hReverbSound;
 }
 }   // namespace ns_EquippedWeaponData_PlayReverbHandle
 
@@ -1255,21 +1255,21 @@ bool HasOptionalQwordAt8Offset3B0(const uint64_t* const* fields) {
 // @f4 0x140e6fb20
 namespace ns_AIProcess_GetCurrentPackageSpell {
 // The part's value at +0x3d0.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3d0];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetCurrentPackageSpell() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetCurrentPackageSpell() const
+void* AIProcess::AIProcess_GetCurrentPackageSpell() const
 {
     return part ? part->value : 0;
 }
@@ -1278,24 +1278,24 @@ void* Owner::AIProcess_GetCurrentPackageSpell() const
 // @f4 0x140e6fb40
 namespace ns_AIProcess_SetCurrentPackageSpell {
 // The part's setting at +0x3d0.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3d0];
     void* setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetCurrentPackageSpell(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetCurrentPackageSpell(void* value)
+void AIProcess::AIProcess_SetCurrentPackageSpell(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetCurrentPackageSpell
 
@@ -1325,21 +1325,21 @@ struct Member {
 };
 
 // The part's value at +0x49e.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x49e];
     bool flag;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     bool AIProcess_GetIdleDoneOnce() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetIdleDoneOnce() const
+bool AIProcess::AIProcess_GetIdleDoneOnce() const
 {
     return part ? part->flag : false;
 }
@@ -1348,24 +1348,24 @@ bool Owner::AIProcess_GetIdleDoneOnce() const
 // @f4 0x140e6fba0
 namespace ns_AIProcess_SetIdleDoneOnce {
 // The part's byte setting at +0x49e.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x49e];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetIdleDoneOnce(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetIdleDoneOnce(bool value)
+void AIProcess::AIProcess_SetIdleDoneOnce(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetIdleDoneOnce
 
@@ -2042,19 +2042,19 @@ uint64_t AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint
 
 // @f4 0x140e70a60
 namespace ns_AIProcess_ForceEquipmentWornQueue {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    Object2* m8;
+    MiddleHighProcessData* m8;
 };
 
-struct Object2
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x220];
     void* m220;
@@ -2104,12 +2104,12 @@ void* ActorEquipManager_EquipObject(void*, void*, void*, int, int, void*, unsign
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void AIProcess_ForceEquipmentWornQueue(Object* apArg1, void* apArg2)
+void AIProcess_ForceEquipmentWornQueue(AIProcess* apArg1, void* apArg2)
 {
     StackObj60 tmp;
     if (apArg1->m8 != 0 && apArg1->m8->m220 != 0)
     {
-        Object2* value = apArg1->m8;
+        MiddleHighProcessData* value = apArg1->m8;
         Object3* cur = (Object3*)value->m220;
         while (cur != 0)
         {
@@ -2169,7 +2169,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 class TESForm;
 
-struct HandleKey {
+struct ObjectEquipParams {
     uint32_t id;
     uint32_t count;
     uint64_t handle;
@@ -2180,13 +2180,13 @@ struct HandleKey {
     uint8_t unk1c;
     uint8_t unk1d;
 
-    HandleKey() : id(0xFFFFFFFF), count(1), handle(0), unk10(0), unk18(0), unk1a(1), unk1b(0), unk1c(0), unk1d(0) {}
+    ObjectEquipParams() : id(0xFFFFFFFF), count(1), handle(0), unk10(0), unk18(0), unk1a(1), unk1b(0), unk1c(0), unk1d(0) {}
 };
 
 struct QueuedNode {
     QueuedNode* next;
     TESForm* form;
-    HandleKey key;
+    ObjectEquipParams key;
     void* unk30;
     uint8_t loaded;
 
@@ -2196,21 +2196,21 @@ struct QueuedNode {
 
 class QueueOwner;
 
-struct Stand {
-    void* unk00;
-    QueueOwner* owner;
+struct AIProcess {
+    void* pMiddleLow;
+    QueueOwner* pMiddleHigh;
 
-    void AIProcess_AddQueuedItem(void* target, uint8_t loaded, TESForm* form, const HandleKey& key);
+    void AIProcess_AddQueuedItem(void* target, uint8_t loaded, TESForm* form, const ObjectEquipParams& key);
 };
 
 // Queues a load request for the form unless an equal request (same loaded flag, form, id and handle) is already in
 // the owner's list; the new node is appended at the tail.
-void Stand::AIProcess_AddQueuedItem(void* target, uint8_t loaded, TESForm* form, const HandleKey& key)
+void AIProcess::AIProcess_AddQueuedItem(void* target, uint8_t loaded, TESForm* form, const ObjectEquipParams& key)
 {
-    if (owner) {
+    if (pMiddleHigh) {
         SavedContext saved = { etMemContextS };
         etMemContextS = 0x6e;
-        QueuedNode** link = reinterpret_cast<QueuedNode**>(reinterpret_cast<uint8_t*>(owner) + 0x220);
+        QueuedNode** link = reinterpret_cast<QueuedNode**>(reinterpret_cast<uint8_t*>(pMiddleHigh) + 0x220);
         bool found = false;
         QueuedNode* node = *link;
         while (node && !found) {
@@ -2236,19 +2236,19 @@ void Stand::AIProcess_AddQueuedItem(void* target, uint8_t loaded, TESForm* form,
 
 // @f4 0x140e70d50
 namespace ns_AIProcess_RemoveQueuedItem {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    Object2* m8;
+    MiddleHighProcessData* m8;
 };
 
-struct Object2
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x220];
     unsigned char m220;
@@ -2282,7 +2282,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void* IOManager_TryCancelTask(void*, void*, int);
 
-void AIProcess_RemoveQueuedItem(Object* apArg1, void* apArg2, int apArg3)
+void AIProcess_RemoveQueuedItem(AIProcess* apArg1, void* apArg2, int apArg3)
 {
     if (apArg1->m8 != 0)
     {
@@ -2353,54 +2353,54 @@ public:
 	volatile long refCount;         // 0x30 (object at 0x00)
 };
 
-struct Node
+struct QueuedItem
 {
-	Node* next;           // 0x00
+	QueuedItem* pNext;           // 0x00
 	char pad08[0x28];
-	void* tracked;                  // 0x30
+	void* spQueuedFiles;                  // 0x30
 };
 
-struct Owner
+struct MiddleHighProcessData
 {
 	char pad00[0x220];
-	Node* head;           // 0x220
+	QueuedItem* pListItemstoEquipUnequip;           // 0x220
 };
 
-class Holder
+class AIProcess
 {
 public:
 	char pad00[8];
-	Owner* owner;         // 0x08
+	MiddleHighProcessData* pMiddleHigh;         // 0x08
 
 	void AIProcess_RemoveAllQueuedItems();
 };
 
-void Holder::AIProcess_RemoveAllQueuedItems()
+void AIProcess::AIProcess_RemoveAllQueuedItems()
 {
-	Owner* o = owner;
+	MiddleHighProcessData* o = pMiddleHigh;
 	if (!o)
 		return;
-	Node* node = o->head;
+	QueuedItem* node = o->pListItemstoEquipUnequip;
 	while (node) {
-		if (node->tracked)
-			IOManager_TryCancelTask(pIOManager_2, node->tracked, 0);
-		o->head = node->next;
-		RefCounted* ref = (RefCounted*)node->tracked;
+		if (node->spQueuedFiles)
+			IOManager_TryCancelTask(pIOManager_2, node->spQueuedFiles, 0);
+		o->pListItemstoEquipUnequip = node->pNext;
+		RefCounted* ref = (RefCounted*)node->spQueuedFiles;
 		if (ref && AtomicDecrement(&ref->refCount) == 0)
 			ref->DeleteThis(1);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(node, false);
-		node = o->head;
+		node = o->pListItemstoEquipUnequip;
 	}
 }
 }   // namespace ns_AIProcess_RemoveAllQueuedItems
 
 // @f4 0x140e70ef0
 namespace ns_AIProcess_GetWeaponBone {
-struct Value
+struct BGSEquipIndex
 {
-    uint32_t value;
+    uint32_t uiIndex;
 };
 
 struct Target
@@ -2409,7 +2409,7 @@ struct Target
     void* handle;           // 0x08
 };
 
-struct Source
+struct Actor
 {
     virtual void v000();
     virtual void v001();
@@ -2567,23 +2567,23 @@ void* BSUtilities_GetObjectByName(void* a, void* b, bool c, bool d)
 int BSUtilities_GetObjectByName(void* a, void* b, bool c, bool d);
 #endif
 
-struct Owner
+struct AIProcess
 {
 #ifdef __clang__
-    void* AIProcess_GetWeaponBone(Source* source, Target** target, Value value)
+    void* AIProcess_GetWeaponBone(Actor* source, Target** target, BGSEquipIndex value)
     __asm__("?AIProcess_GetWeaponBone@Owner@ns_AIProcess_GetWeaponBone@@QEAAHPEAUSource@2@PEAPEAUTarget@2@UValue@2@@Z");
 #else
-    int AIProcess_GetWeaponBone(Source* source, Target** target, Value value);
+    int AIProcess_GetWeaponBone(Actor* source, Target** target, BGSEquipIndex value);
 #endif
 };
 
 #ifdef __clang__
-void* Owner::AIProcess_GetWeaponBone(Source* source, Target** target, Value value)
+void* AIProcess::AIProcess_GetWeaponBone(Actor* source, Target** target, BGSEquipIndex value)
 #else
-int Owner::AIProcess_GetWeaponBone(Source* source, Target** target, Value value)
+int AIProcess::AIProcess_GetWeaponBone(Actor* source, Target** target, BGSEquipIndex value)
 #endif
 {
-    void* thing = ActorUtils_GetWeaponBoneName(source->GetThing(), value.value);
+    void* thing = ActorUtils_GetWeaponBoneName(source->GetThing(), value.uiIndex);
     if (*target)
         return BSUtilities_GetObjectByName((*target)->handle, thing, true, true);
     return 0;
@@ -2599,9 +2599,9 @@ struct SmallTargetHolder {
 };
 
 // src: reasoned layout from this function: the object tested (a pointer at +8)
-struct SmallTargetOwner {
-    void* unk00;
-    void* unk08;    // 08
+struct AIProcess {
+    void* pMiddleLow;
+    void* pMiddleHigh;    // 08
 };
 
 extern uint8_t FixedStrings_strShieldBone;                                              // the key passed on
@@ -2609,9 +2609,9 @@ void* BSUtilities_GetObjectByName(void* target, const void* name, bool a, bool b
 
 // src: the function's name is not known. When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
 // object's target with FixedStrings_strShieldBone; null otherwise.
-void* AIProcess_GetTorchBone(SmallTargetOwner* owner, SmallTargetHolder** holder)
+void* AIProcess_GetTorchBone(AIProcess* owner, SmallTargetHolder** holder)
 {
-    if (owner->unk08 && *holder) {
+    if (owner->pMiddleHigh && *holder) {
         return BSUtilities_GetObjectByName((*holder)->target, &FixedStrings_strShieldBone, true, true);
     }
     return 0;
@@ -2627,9 +2627,9 @@ struct SmallTargetHolder {
 };
 
 // src: reasoned layout from this function: the object tested (a pointer at +8)
-struct SmallTargetOwner {
-    void* unk00;
-    void* unk08;    // 08
+struct AIProcess {
+    void* pMiddleLow;
+    void* pMiddleHigh;    // 08
 };
 
 extern uint8_t FixedStrings_strShieldBone;                                              // the key passed on
@@ -2637,9 +2637,9 @@ void* BSUtilities_GetObjectByName(void* target, const void* name, bool a, bool b
 
 // src: the function's name is not known. When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
 // object's target with FixedStrings_strShieldBone; null otherwise.
-void* AIProcess_GetShieldBone(SmallTargetOwner* owner, SmallTargetHolder** holder)
+void* AIProcess_GetShieldBone(AIProcess* owner, SmallTargetHolder** holder)
 {
-    if (owner->unk08 && *holder) {
+    if (owner->pMiddleHigh && *holder) {
         return BSUtilities_GetObjectByName((*holder)->target, &FixedStrings_strShieldBone, true, true);
     }
     return 0;
@@ -2655,9 +2655,9 @@ struct SmallTargetHolder {
 };
 
 // src: reasoned layout from this function: the object tested (a pointer at +8)
-struct SmallTargetOwner {
-    void* unk00;
-    void* unk08;    // 08
+struct AIProcess {
+    void* pMiddleLow;
+    void* pMiddleHigh;    // 08
 };
 
 extern uint8_t FixedStrings_strQuiverBone;                                              // the key passed on
@@ -2665,9 +2665,9 @@ void* BSUtilities_GetObjectByName(void* target, const void* name, bool a, bool b
 
 // src: the function's name is not known. When +8 is set and the argument holds an object, returns BSUtilities_GetObjectByName for that
 // object's target with FixedStrings_strQuiverBone; null otherwise.
-void* AIProcess_GetQuiverBone(SmallTargetOwner* owner, SmallTargetHolder** holder)
+void* AIProcess_GetQuiverBone(AIProcess* owner, SmallTargetHolder** holder)
 {
-    if (owner->unk08 && *holder) {
+    if (owner->pMiddleHigh && *holder) {
         return BSUtilities_GetObjectByName((*holder)->target, &FixedStrings_strQuiverBone, true, true);
     }
     return 0;
@@ -2774,34 +2774,34 @@ struct Object
 };
 
 // src: reasoned
-struct Target
+struct MiddleHighProcessData
 {
     uint8_t           unk000[0x100];
-    Object* current; // 0x100
+    Object* spAnimResponse; // 0x100
 };
 
 // src: reasoned
-struct Owner
+struct AIProcess
 {
     bool AIProcess_SetAnimationEventResponse(Object* const* object);
 
-    uint64_t          unk00;
-    Target* target; // 0x08
+    uint64_t          pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh; // 0x08
 };
 
 // Makes the object the target's current object; false when there is no target.
-bool Owner::AIProcess_SetAnimationEventResponse(Object* const* object)
+bool AIProcess::AIProcess_SetAnimationEventResponse(Object* const* object)
 {
-    Target* t = target;
+    MiddleHighProcessData* t = pMiddleHigh;
     if (t)
     {
         Object* created = *object;
-        Object* old = t->current;
+        Object* old = t->spAnimResponse;
         if (created != old)
         {
             if (created)
                 _InterlockedIncrement(&created->refCount);
-            t->current = created;
+            t->spAnimResponse = created;
             if (old && _InterlockedExchangeAdd(&old->refCount, -1) - 1 == 0)
                 old->DeleteThis(1);
         }
@@ -2813,14 +2813,14 @@ bool Owner::AIProcess_SetAnimationEventResponse(Object* const* object)
 
 // @f4 0x140e710a0
 namespace ns_AIProcess_GetAnimationGraphManager {
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
-extern "C" bool AIProcess_GetAnimationGraphManager(Cls* self, void** slot)
+extern "C" bool AIProcess_GetAnimationGraphManager(AIProcess* self, void** slot)
 {
-    void* rax = self->unk08;
+    void* rax = self->pMiddleHigh;
     void* rcx = *slot;
     if (rax != nullptr) {
         rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x258);
@@ -2851,29 +2851,29 @@ extern "C" bool AIProcess_GetAnimationGraphManager(Cls* self, void** slot)
 
 // @f4 0x140e71130
 namespace ns_AIProcess_SetAnimationGraphManager {
-struct Object;
-struct Object2;
-struct Object3;
+struct AIProcess;
+struct MiddleHighProcessData;
+struct BSAnimationGraphManager;
 struct Object4;
 struct Object5;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    MiddleHighProcessData* pMiddleHigh; // +0x8
 };
 
-struct Object2
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x258];
-    Object3* m258; // +0x258
+    BSAnimationGraphManager* m258; // +0x258
     void* m260; // +0x260
 };
 
-struct Object3
+struct BSAnimationGraphManager
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct Object4
@@ -2892,36 +2892,36 @@ struct Object5
 
 void* MiddleHighUtil_ClearAnimationInfo(void*);
 
-bool AIProcess_SetAnimationGraphManager(Object* apArg1, Object4* apArg2)
+bool AIProcess_SetAnimationGraphManager(AIProcess* apArg1, Object4* apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->pMiddleHigh != 0)
     {
-        Object3* value2 = apArg1->m8->m258;
-        if (apArg1->m8->m258 != 0)
+        BSAnimationGraphManager* value2 = apArg1->pMiddleHigh->m258;
+        if (apArg1->pMiddleHigh->m258 != 0)
         {
-            void* value = apArg1->m8->m258;
-            _InterlockedIncrement((long*)&apArg1->m8->m258->m8);
-            value2 = (Object3*)value;
+            void* value = apArg1->pMiddleHigh->m258;
+            _InterlockedIncrement((long*)&apArg1->pMiddleHigh->m258->uiRefCount);
+            value2 = (BSAnimationGraphManager*)value;
         }
-        if ((void*)apArg2->m0 != (void*)apArg1->m8->m258)
+        if ((void*)apArg2->m0 != (void*)apArg1->pMiddleHigh->m258)
         {
             void* value6 = apArg2->m0;
-            Object2* value7 = apArg1->m8;
-            Object3* value8 = apArg1->m8->m258;
+            MiddleHighProcessData* value7 = apArg1->pMiddleHigh;
+            BSAnimationGraphManager* value8 = apArg1->pMiddleHigh->m258;
             if (apArg2->m0 != 0)
             {
-                void* value3 = apArg1->m8;
+                void* value3 = apArg1->pMiddleHigh;
                 void* value4 = apArg2->m0;
-                void* value5 = apArg1->m8->m258;
+                void* value5 = apArg1->pMiddleHigh->m258;
                 _InterlockedIncrement((long*)&apArg2->m0->m8);
                 value6 = value4;
-                value7 = (Object2*)value3;
-                value8 = (Object3*)value5;
+                value7 = (MiddleHighProcessData*)value3;
+                value8 = (BSAnimationGraphManager*)value5;
             }
-            value7->m258 = (Object3*)value6;
+            value7->m258 = (BSAnimationGraphManager*)value6;
             if (value8 != 0)
             {
-                long result = _InterlockedExchangeAdd((long*)&value8->m8, -1);
+                long result = _InterlockedExchangeAdd((long*)&value8->uiRefCount, -1);
                 if ((result - 1) == 0)
                 {
                     value8->vf0(1);
@@ -2930,7 +2930,7 @@ bool AIProcess_SetAnimationGraphManager(Object* apArg1, Object4* apArg2)
         }
         if (apArg2->m0 != 0)
         {
-            apArg1->m8->m260 = &apArg2->m0->m88;
+            apArg1->pMiddleHigh->m260 = &apArg2->m0->m88;
         }
         else
         {
@@ -2938,12 +2938,12 @@ bool AIProcess_SetAnimationGraphManager(Object* apArg1, Object4* apArg2)
             {
                 return true;
             }
-            apArg1->m8->m260 = 0;
-            MiddleHighUtil_ClearAnimationInfo(apArg1->m8);
+            apArg1->pMiddleHigh->m260 = 0;
+            MiddleHighUtil_ClearAnimationInfo(apArg1->pMiddleHigh);
         }
         if (value2 != 0)
         {
-            if (_InterlockedDecrement((long*)&value2->m8) == 0)
+            if (_InterlockedDecrement((long*)&value2->uiRefCount) == 0)
             {
                 value2->vf0(1);
             }
@@ -2957,21 +2957,21 @@ bool AIProcess_SetAnimationGraphManager(Object* apArg1, Object4* apArg2)
 // @f4 0x140e71230
 namespace ns_AIProcess_GetVariableCache {
 // The part's value at +0x260.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x260];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetVariableCache() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetVariableCache() const
+void* AIProcess::AIProcess_GetVariableCache() const
 {
     return part ? part->value : 0;
 }
@@ -2979,45 +2979,45 @@ void* Owner::AIProcess_GetVariableCache() const
 
 // @f4 0x140e71250
 namespace ns_AIProcess_ClearDefaultAndWeaponAnimationSubGraphs {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Object3;
 struct Object4;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    Object2* pMiddleHigh;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
-struct Object2
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x2b8];
-    Object3* subgraphs;
+    Object3* SubGraphHandleA_pBuffer;
     uint8_t pad2c0[0x10];
     int flags0;
     uint8_t pad2d4[0x4];
-    void* ptr0;
+    void* CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;
     uint8_t pad2e0[0x8];
-    int count0;
+    int CurrentDefaultSubGraphID_iSize;
     uint8_t pad2ec[0x4];
     int flags1;
     uint8_t pad2f4[0x4];
-    void* ptr1;
+    void* RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;
     uint8_t pad300[0x8];
-    int count1;
+    int RequestedDefaultSubGraphID_iSize;
     uint8_t pad30c[0x4];
     int flags2;
     uint8_t pad314[0x4];
-    void* ptr2;
+    void* CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;
     uint8_t pad320[0x8];
-    int count2;
+    int CurrentWeaponSubGraphID_iSize;
     uint8_t pad32c[0x4];
     int flags3;
     uint8_t pad334[0x4];
-    void* ptr3;
+    void* RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;
     uint8_t pad340[0x8];
-    int count3;
+    int RequestedWeaponSubGraphID_iSize;
 };
 
 struct Object3
@@ -3056,16 +3056,16 @@ static inline void ReleaseArray(Object4* arr)
     }
 }
 
-void AIProcess_ClearDefaultAndWeaponAnimationSubGraphs(Object* apArg1, void* arActor)
+void AIProcess_ClearDefaultAndWeaponAnimationSubGraphs(AIProcess* apArg1, void* arActor)
 {
-    Object* self = apArg1;
+    AIProcess* self = apArg1;
     void* actor = arActor;
-    Object2* data = self->pMiddleHigh;
+    MiddleHighProcessData* data = self->pMiddleHigh;
     if (data != 0)
     {
-        BGSAnimationSystemUtils_ReleaseSubGraph(actor, data->subgraphs, 0);
+        BGSAnimationSystemUtils_ReleaseSubGraph(actor, data->SubGraphHandleA_pBuffer, 0);
         data = self->pMiddleHigh;
-        BGSAnimationSystemUtils_ReleaseSubGraph(actor, (uint8_t*)data->subgraphs + 0x40, 0);
+        BGSAnimationSystemUtils_ReleaseSubGraph(actor, (uint8_t*)data->SubGraphHandleA_pBuffer + 0x40, 0);
         data = self->pMiddleHigh;
         ReleaseArray((Object4*)((uint8_t*)data + 0x2d0));
         data = self->pMiddleHigh;
@@ -3129,7 +3129,7 @@ struct MiddleHighProcessData
     SubGraphIdleRootArray SubGraphIdleRoots;  // 268
 };
 
-struct LocalAIProcess
+struct AIProcess
 {
     bool AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& arBehaviorRoot, bool abForFirst, const SubgraphIdentifier& arIdentifier);
 
@@ -3138,7 +3138,7 @@ struct LocalAIProcess
 };
 
 // AIProcess::AddSubGraphIdleManagerRoot
-bool LocalAIProcess::AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& arBehaviorRoot, bool abForFirst, const SubgraphIdentifier& arIdentifier)
+bool AIProcess::AIProcess_AddSubGraphIdleManagerRoot(const BSFixedString& arBehaviorRoot, bool abForFirst, const SubgraphIdentifier& arIdentifier)
 {
     MiddleHighProcessData* pMH = pMiddleHigh;
     if (pMH) {
@@ -3514,21 +3514,21 @@ void BSTArray_ConditionalRemove_SubGraphIdleRootData(SubGraphIdleRootArray* arr,
   }
 }
 
-struct MiddleLowProcess {
+struct MiddleHighProcessData {
   uint8_t pad[0x268];
-  SubGraphIdleRootArray idleRoots;
+  SubGraphIdleRootArray SubGraphIdleManagerRootA;
 };
 
-struct AIProcessHolder {
+struct AIProcess {
   uint8_t pad[8];
-  MiddleLowProcess* middleLow;
+  MiddleHighProcessData* pMiddleHigh;
 };
 
-void AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot(AIProcessHolder* self)
+void AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot(AIProcess* self)
 {
-  MiddleLowProcess* middleLow = self->middleLow;
+  MiddleHighProcessData* middleLow = self->pMiddleHigh;
   if (middleLow) {
-    BSTArray_ConditionalRemove_SubGraphIdleRootData(&middleLow->idleRoots, IdleRootPredicate(), true);
+    BSTArray_ConditionalRemove_SubGraphIdleRootData(&middleLow->SubGraphIdleManagerRootA, IdleRootPredicate(), true);
   }
 }
 }   // namespace ns_AIProcess_ClearActiveButUnusedSubGraphIdleManagerRoot
@@ -3794,69 +3794,69 @@ bool AIProcess::ApplyLoadedButToBeReplacedRootData(const Actor &arActor, const B
 
 // @f4 0x140e724a0
 namespace ns_AIProcess_SetupSubgraphData {
-struct RefCounted {
+struct IAnimationStanceData {
     virtual void unk00(uint32_t freeMemory);
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
-struct Holder {
+struct MiddleHighProcessData {
     uint8_t unk000[0x350];
-    RefCounted* attached;
+    IAnimationStanceData* spStanceData;
 };
 
-struct Owner {
+struct AIProcess {
     uint8_t unk00[8];
-    Holder* holder;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
-bool AnimationStanceDataSingleton_GetStanceDataForSubgraph(RefCounted** source, RefCounted** out);
-void AIProcess_GenerateStanceData(Owner* owner, void* arg);
+bool AnimationStanceDataSingleton_GetStanceDataForSubgraph(IAnimationStanceData** source, IAnimationStanceData** out);
+void AIProcess_GenerateStanceData(AIProcess* owner, void* arg);
 
-void AIProcess_SetupSubgraphData(Owner* owner, void* arg, RefCounted** source)
+void AIProcess_SetupSubgraphData(AIProcess* owner, void* arg, IAnimationStanceData** source)
 {
-    Holder* holder = owner->holder;
+    MiddleHighProcessData* holder = owner->pMiddleHigh;
     if (holder == 0)
         return;
 
-    RefCounted* saved = 0;
-    RefCounted* original = holder->attached;
+    IAnimationStanceData* saved = 0;
+    IAnimationStanceData* original = holder->spStanceData;
     if (original != 0)
-        _InterlockedIncrement(reinterpret_cast<long*>(&original->refCount));
+        _InterlockedIncrement(reinterpret_cast<long*>(&original->uiRefCount));
 
     if (*source != 0 && AnimationStanceDataSingleton_GetStanceDataForSubgraph(source, &saved))
     {
-        Holder* current = owner->holder;
-        RefCounted* previous = current->attached;
-        RefCounted* incoming = saved;
+        MiddleHighProcessData* current = owner->pMiddleHigh;
+        IAnimationStanceData* previous = current->spStanceData;
+        IAnimationStanceData* incoming = saved;
         if (incoming != previous)
         {
             if (incoming != 0)
-                _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
-            current->attached = incoming;
-            if (previous != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0)
+                _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
+            current->spStanceData = incoming;
+            if (previous != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0)
                 previous->unk00(1);
         }
     }
     else
     {
-        Holder* current = owner->holder;
-        RefCounted* previous = current->attached;
+        MiddleHighProcessData* current = owner->pMiddleHigh;
+        IAnimationStanceData* previous = current->spStanceData;
         if (previous != 0)
         {
-            current->attached = 0;
-            if (_InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0)
+            current->spStanceData = 0;
+            if (_InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0)
                 previous->unk00(1);
         }
     }
 
-    if (original != owner->holder->attached)
+    if (original != owner->pMiddleHigh->spStanceData)
         AIProcess_GenerateStanceData(owner, arg);
 
-    if (original != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&original->refCount)) == 0)
+    if (original != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&original->uiRefCount)) == 0)
         original->unk00(1);
 
-    RefCounted* local = saved;
-    if (local != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&local->refCount)) == 0)
+    IAnimationStanceData* local = saved;
+    if (local != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&local->uiRefCount)) == 0)
         local->unk00(1);
 }
 }   // namespace ns_AIProcess_SetupSubgraphData
@@ -4082,18 +4082,18 @@ struct Inner
     uint32_t count;
 };
 
-struct Container
+struct AIProcess
 {
-    uint64_t pad0;
-    Inner* inner;
-    uint64_t unk00;
+    uint64_t pMiddleLow;
+    Inner* pMiddleHigh;
+    uint64_t pHigh;
     uint32_t* AIProcess_GetNodeLocationData(uint32_t key);
 };
 
-uint32_t* Container::AIProcess_GetNodeLocationData(uint32_t key)
+uint32_t* AIProcess::AIProcess_GetNodeLocationData(uint32_t key)
 {
     uint32_t* result = 0;
-    Inner* inner = this->inner;
+    Inner* inner = this->pMiddleHigh;
     if (inner != 0)
     {
         uint32_t count = inner->count;
@@ -4118,21 +4118,21 @@ struct Member {
 };
 
 // The part's member at +0x358.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x358];
     Member member;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     Member* AIProcess_GetNodeLocationDataArray() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetNodeLocationDataArray() const
+Member* AIProcess::AIProcess_GetNodeLocationDataArray() const
 {
     return part ? &part->member : 0;
 }
@@ -4193,33 +4193,33 @@ bool HasOptionalByteAt8Offset4B9(const uint8_t* const* fields) {
 // @f4 0x140e729f0
 namespace ns_AIProcess_ClearQueuedModifyInitialAnimationPose {
 // The part's setting at +0x4b9.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4b9];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_ClearQueuedModifyInitialAnimationPose();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::AIProcess_ClearQueuedModifyInitialAnimationPose()
+void AIProcess::AIProcess_ClearQueuedModifyInitialAnimationPose()
 {
-    if (part)
-        part->setting = 0;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 0;
 }
 }   // namespace ns_AIProcess_ClearQueuedModifyInitialAnimationPose
 
 // @f4 0x140e72a10
 namespace ns_AIProcess_GetAvoidPlayer {
-struct TargetStruct
+struct AIProcess
 {
     uint8_t unk00[0x8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct DataStruct
@@ -4228,9 +4228,9 @@ struct DataStruct
     uint8_t flag;
 };
 
-extern "C" bool AIProcess_GetAvoidPlayer(TargetStruct* self)
+extern "C" bool AIProcess_GetAvoidPlayer(AIProcess* self)
 {
-    DataStruct* data = (DataStruct*)self->unk08;
+    DataStruct* data = (DataStruct*)self->pMiddleHigh;
     if (data != nullptr)
     {
         if (data->flag == 0)
@@ -4246,42 +4246,42 @@ extern "C" bool AIProcess_GetAvoidPlayer(TargetStruct* self)
 // @f4 0x140e72a30
 namespace ns_AIProcess_SetAvoidPlayer {
 // The part's byte setting at +0x4ba.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4ba];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetAvoidPlayer(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetAvoidPlayer(bool value)
+void AIProcess::AIProcess_SetAvoidPlayer(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetAvoidPlayer
 
 // @f4 0x140e72a50
 namespace ns_AIProcess_ForceWeaponDrawnSheathed {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct Actor;
 struct Object3;
-struct Object4;
+struct BipedAnim;
 struct Object5;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pMiddleHigh;
 };
 
-struct Object2
+struct Actor
 {
     virtual void vf0();
     virtual void vf1();
@@ -4433,13 +4433,13 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0;
+    BipedAnim* m0;
 };
 
-struct Object4
+struct BipedAnim
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pRoot;
 };
 
 struct Object5
@@ -4496,26 +4496,26 @@ extern unsigned char FixedStrings_strLightOn[];
 extern unsigned char FixedStrings_strNifRound[];
 void* BipedAnim_GetBipedObjectEquipIndex(void*, void*, unsigned int);
 void* ActorUtils_GetWeaponBoneName(void*, int);
-void* AIProcess_GetCurrentAmmo(Object*, int);
-int AIProcess_GetCurrentAmmoCount(Object*, int);
+void* AIProcess_GetCurrentAmmo(AIProcess*, int);
+int AIProcess_GetCurrentAmmoCount(AIProcess*, int);
 Object5* BSUtilities_GetObjectByName(void*, void*, unsigned char, bool);
 
-void AIProcess_ForceWeaponDrawnSheathed(Object* apArg1, Object3* apArg2, Object2* apArg3)
+void AIProcess_ForceWeaponDrawnSheathed(AIProcess* apArg1, Object3* apArg2, Actor* apArg3)
 {
     int weaponEquipIndex;
     void* weaponBoneName;
     Object5* weaponNode;
-    Object4* rootNode;
+    BipedAnim* rootNode;
     Object5* result2;
     bool value;
 
-    if (apArg1->m8 != 0)
+    if (apArg1->pMiddleHigh != 0)
     {
         BipedAnim_GetBipedObjectEquipIndex(&weaponEquipIndex, apArg3, 0);
         weaponBoneName = ActorUtils_GetWeaponBoneName(apArg3->vf145(), weaponEquipIndex);
         if (apArg2->m0 != 0)
         {
-            weaponNode = BSUtilities_GetObjectByName(apArg2->m0->m8, weaponBoneName, 1, true);
+            weaponNode = BSUtilities_GetObjectByName(apArg2->m0->pRoot, weaponBoneName, 1, true);
         }
         else
         {
@@ -4524,14 +4524,14 @@ void AIProcess_ForceWeaponDrawnSheathed(Object* apArg1, Object3* apArg2, Object2
         rootNode = apArg2->m0;
         if (rootNode == 0)
         {
-            rootNode = (Object4*)apArg3->vf140();
+            rootNode = (BipedAnim*)apArg3->vf140();
         }
         else
         {
-            rootNode = (Object4*)rootNode->m8;
+            rootNode = (BipedAnim*)rootNode->pRoot;
             if (rootNode == 0)
             {
-                rootNode = (Object4*)apArg3->vf140();
+                rootNode = (BipedAnim*)apArg3->vf140();
             }
         }
         if (weaponNode != 0 && rootNode != 0)
@@ -4561,10 +4561,10 @@ void AIProcess_ForceWeaponDrawnSheathed(Object* apArg1, Object3* apArg2, Object2
 
 // @f4 0x140e72b90
 namespace ns_AIProcess_GetRunOncePackage_AIProcess_MiddleHigh {
-struct ContainerStruct
+struct AIProcess
 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct DataStruct
@@ -4573,9 +4573,9 @@ struct DataStruct
     void* unk68;
 };
 
-extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(ContainerStruct* self)
+extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(AIProcess* self)
 {
-    void* data_ptr = self->unk08;
+    void* data_ptr = self->pMiddleHigh;
 
     if (data_ptr != nullptr)
     {
@@ -4589,10 +4589,10 @@ extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(ContainerStruc
 
 // @f4 0x140e72bb0
 namespace ns_AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2 {
-struct ContainerStruct
+struct AIProcess
 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct DataStruct
@@ -4601,9 +4601,9 @@ struct DataStruct
     void* unk68;
 };
 
-extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(ContainerStruct* self)
+extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* self)
 {
-    void* data_ptr = self->unk08;
+    void* data_ptr = self->pMiddleHigh;
 
     if (data_ptr != nullptr)
     {
@@ -4644,21 +4644,21 @@ void AIProcess_SetRunOncePackage(uint64_t self, uint64_t apPack, uint64_t apActo
 // @f4 0x140e72c50
 namespace ns_AIProcess_ClearRunOncePackage {
 struct AIProcess;
-struct Entry;
+struct MiddleHighProcessData;
 
 struct AIProcess
 {
     void ClearRunOncePackage(void*);
 
     uint8_t unknown000[0x8];
-    Entry* pMiddleHigh;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
-struct Entry
+struct MiddleHighProcessData
 {
     uint8_t unknown000[0x60];
     uint8_t unknown060[0x8];
-    int64_t unknown068;
+    int64_t RunOncePackage_pPackage;
 };
 
 void ActorPackage_Clear(uint8_t*, void*);  // ActorPackage::Clear (src: PDB 1.10.155)
@@ -4669,13 +4669,13 @@ void AIProcess_SetProcedureEvalTimer(AIProcess*, float);  // AIProcess::SetProce
 // src: PDB 1.10.155 (function name, parameter names, class names)
 void AIProcess::ClearRunOncePackage(void* actor)
 {
-    Entry* entry;
+    MiddleHighProcessData* entry;
     int64_t value;
 
     entry = this->pMiddleHigh;
     if (entry != 0)
     {
-        value = entry->unknown068;
+        value = entry->RunOncePackage_pPackage;
         ActorPackage_Clear(entry->unknown060, actor);
         AIProcess_SetEvalTimer(this, 0.0);
         AIProcess_SetProcedureEvalTimer(this, 0.0);
@@ -4691,35 +4691,35 @@ void AIProcess::ClearRunOncePackage(void* actor)
 // @f4 0x140e72cb0
 namespace ns_AIProcess_SetRunOnceProcedureIndex {
 // The part's setting at +0x7c.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x7c];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetRunOnceProcedureIndex(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetRunOnceProcedureIndex(uint32_t value)
+void AIProcess::AIProcess_SetRunOnceProcedureIndex(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetRunOnceProcedureIndex
 
 // @f4 0x140e72cd0
 namespace ns_AIProcess_GetRunOnceProcedureIndex {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x8];
-    char* m_value;
+    char* pMiddleHigh;
 };
 
-int AIProcess_GetRunOnceProcedureIndex(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x7c) : 0; }
+int AIProcess_GetRunOnceProcedureIndex(AIProcess* self) { return self->pMiddleHigh ? *(int*)(self->pMiddleHigh + 0x7c) : 0; }
 }   // namespace ns_AIProcess_GetRunOnceProcedureIndex
 
 // @f4 0x140e72cf0
@@ -4747,21 +4747,21 @@ void AIProcess_AddToRunOnceProcedureIndex_Owner::AIProcess_AddToRunOnceProcedure
 // @f4 0x140e72d10
 namespace ns_AIProcess_GetRunOncePackageInstanceData {
 // The part's value at +0x70.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x70];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetRunOncePackageInstanceData() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetRunOncePackageInstanceData() const
+void* AIProcess::AIProcess_GetRunOncePackageInstanceData() const
 {
     return part ? part->value : 0;
 }
@@ -4769,12 +4769,12 @@ void* Owner::AIProcess_GetRunOncePackageInstanceData() const
 
 // @f4 0x140e72d30
 namespace ns_AIProcess_GetActorPackageThatIsRunning {
-struct TargetObject
+struct AIProcess
 {
     uint8_t unk00[0x8];
-    void* unk08;
+    void* pMiddleHigh;
     uint8_t unk10[0x8];
-    void* unk18;
+    void* CurrentPackage_PackageLock;
 };
 
 struct SubObject
@@ -4783,9 +4783,9 @@ struct SubObject
     uint64_t unk68;
 };
 
-extern "C" void* AIProcess_GetActorPackageThatIsRunning(TargetObject* self)
+extern "C" void* AIProcess_GetActorPackageThatIsRunning(AIProcess* self)
 {
-    void* ptr = self->unk08;
+    void* ptr = self->pMiddleHigh;
 
     if (ptr != nullptr)
     {
@@ -4803,21 +4803,21 @@ extern "C" void* AIProcess_GetActorPackageThatIsRunning(TargetObject* self)
 // @f4 0x140e72d50
 namespace ns_AIProcess_GetCharController {
 // The part's value at +0x3e0.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3e0];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetCharController() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetCharController() const
+void* AIProcess::AIProcess_GetCharController() const
 {
     return part ? part->value : 0;
 }
@@ -4825,22 +4825,22 @@ void* Owner::AIProcess_GetCharController() const
 
 // @f4 0x140e72d70
 namespace ns_AIProcess_SetCharController {
-struct Object;
-struct Object2;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Object3;
 struct Object4;
-struct Object5;
+struct bhkCharacterController;
 
-struct Object
+struct AIProcess
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    MiddleHighProcessData* m8; // +0x8
 };
 
-struct Object2
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x3e0];
-    Object5* m3e0; // +0x3e0
+    bhkCharacterController* m3e0; // +0x3e0
 };
 
 struct Object3
@@ -4855,20 +4855,20 @@ struct Object4
     int m8; // +0x8
 };
 
-struct Object5
+struct bhkCharacterController
 {
     virtual void vf0();
     virtual void vf1(Object3*, void*);
     int m8; // +0x8
 };
 
-void AIProcess_SetCharController(Object* apArg1, Object3* apArg2)
+void AIProcess_SetCharController(AIProcess* apArg1, Object3* apArg2)
 {
     if (apArg1->m8 != 0 && (void*)apArg1->m8->m3e0 != (void*)apArg2->m0)
     {
         void* value4 = apArg2->m0;
-        Object2* value5 = apArg1->m8;
-        Object5* value6 = apArg1->m8->m3e0;
+        MiddleHighProcessData* value5 = apArg1->m8;
+        bhkCharacterController* value6 = apArg1->m8->m3e0;
         if (apArg2->m0 != 0)
         {
             void* value = apArg1->m8;
@@ -4876,10 +4876,10 @@ void AIProcess_SetCharController(Object* apArg1, Object3* apArg2)
             void* value3 = apArg2->m0;
             _InterlockedIncrement((long*)&apArg2->m0->m8);
             value4 = value3;
-            value5 = (Object2*)value;
-            value6 = (Object5*)value2;
+            value5 = (MiddleHighProcessData*)value;
+            value6 = (bhkCharacterController*)value2;
         }
-        value5->m3e0 = (Object5*)value4;
+        value5->m3e0 = (bhkCharacterController*)value4;
         if (value6 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value6->m8);
@@ -4909,10 +4909,10 @@ struct RefCounted
     long refCount;
 };
 
-struct Owner
+struct AIProcess
 {
     uint64_t unk00;
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct Container
@@ -4921,9 +4921,9 @@ struct Container
     RefCounted* item;
 };
 
-void AIProcess_SetRagdollPenetrationUtil(Owner* owner, RefCounted** source)
+void AIProcess_SetRagdollPenetrationUtil(AIProcess* owner, RefCounted** source)
 {
-    Container* container = (Container*)owner->unk08;
+    Container* container = (Container*)owner->pMiddleHigh;
     if (container == 0)
         return;
 
@@ -4948,17 +4948,17 @@ struct AIProcess_ProcessGetUpOneHour_Target;
 void Actor_StopInteractingQuick(AIProcess_ProcessGetUpOneHour_Target* target, bool a, bool b, bool c);
 
 // Reasoned: refreshes the target fully when there is data (0x08).
-struct AIProcess_ProcessGetUpOneHour_Object
+struct AIProcess
 {
     void AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Target* target);
 
-    uint64_t unk00;
-    void*    data; // 0x08
+    uint64_t pMiddleLow;
+    void*    pMiddleHigh; // 0x08
 };
 
-void AIProcess_ProcessGetUpOneHour_Object::AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Target* target)
+void AIProcess::AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Target* target)
 {
-    if (data)
+    if (pMiddleHigh)
     {
         bool all = true;
         Actor_StopInteractingQuick(target, all, all, all);
@@ -4973,22 +4973,22 @@ extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void Actor_StopInteractingQuick(void* self, uint8_t a, uint8_t b, uint8_t c);
 extern "C" bool AIProcess_SitOrSleep(void* self, void* arg);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    uint8_t* unk08;
+    uint8_t* pMiddleHigh;
 };
 
-extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(Cls* self, void* arg)
+extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(AIProcess* self, void* arg)
 {
     if (!PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
-        uint8_t* p = self->unk08;
+        uint8_t* p = self->pMiddleHigh;
         if (p != nullptr) {
             if (*reinterpret_cast<int*>(p + 0x478) == -1) {
                 Actor_StopInteractingQuick(arg, 1, 1, 1);
                 return;
             }
             if (!AIProcess_SitOrSleep(self, arg)) {
-                uint8_t* q = self->unk08;
+                uint8_t* q = self->pMiddleHigh;
                 if (q != nullptr) {
                     *reinterpret_cast<uint16_t*>(q + 0x494) = 0;
                 }
@@ -5004,25 +5004,25 @@ extern "C" bool TESObjectREFR_IsPerch(void* self);
 extern "C" bool TESObjectREFR_IsFurniture(void* self);
 extern "C" void* TESFurniture_GetMarker(void* self, uint32_t a);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
-struct Cls_arg {
+struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* unk_e0;
+    void* data_pObjectReference;
 };
 
-extern "C" bool AIProcess_ShouldDisableCharController(Cls* self, Cls_arg* arg, uint32_t flags)
+extern "C" bool AIProcess_ShouldDisableCharController(AIProcess* self, TESObjectREFR* arg, uint32_t flags)
 {
-    if (self->unk08 == nullptr || arg == nullptr) {
+    if (self->pMiddleHigh == nullptr || arg == nullptr) {
         return false;
     }
     bool di = TESObjectREFR_IsPerch(arg);
     void* rcx;
     if (TESObjectREFR_IsFurniture(arg)) {
-        rcx = arg->unk_e0;
+        rcx = arg->data_pObjectReference;
     } else {
         rcx = nullptr;
     }
@@ -5041,24 +5041,24 @@ extern "C" bool AIProcess_ShouldDisableCharController(Cls* self, Cls_arg* arg, u
 // @f4 0x140e738c0
 namespace ns_AIProcess_ResetPackageIdleTimer {
 // The part's setting at +0x420.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x420];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_ResetPackageIdleTimer();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::AIProcess_ResetPackageIdleTimer()
+void AIProcess::AIProcess_ResetPackageIdleTimer()
 {
-    if (part)
-        part->setting = 0;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 0;
 }
 }   // namespace ns_AIProcess_ResetPackageIdleTimer
 
@@ -5087,21 +5087,21 @@ bool AIProcess_IsRunningRunOnce_Object::AIProcess_IsRunningRunOnce() const
 // @f4 0x140e73910
 namespace ns_AIProcess_GetLastIdlePlayed {
 // The part's value at +0x3f8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3f8];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetLastIdlePlayed() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetLastIdlePlayed() const
+void* AIProcess::AIProcess_GetLastIdlePlayed() const
 {
     return part ? part->value : 0;
 }
@@ -5110,50 +5110,50 @@ void* Owner::AIProcess_GetLastIdlePlayed() const
 // @f4 0x140e73930
 namespace ns_AIProcess_SetLastIdlePlayed {
 // The part's setting at +0x3f8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3f8];
     void* setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetLastIdlePlayed(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetLastIdlePlayed(void* value)
+void AIProcess::AIProcess_SetLastIdlePlayed(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetLastIdlePlayed
 
 // @f4 0x140e73950
 namespace ns_AIProcess_GetActiveEffectList {
 // src: reasoned name
-struct Member {
+struct ActiveEffectList {
     char unknown000[1];
 };
 
 // The part's member at +0x238.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x238];
-    Member member;
+    ActiveEffectList member;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
-    Member* AIProcess_GetActiveEffectList() const;
+    ActiveEffectList* AIProcess_GetActiveEffectList() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetActiveEffectList() const
+ActiveEffectList* AIProcess::AIProcess_GetActiveEffectList() const
 {
     return part ? &part->member : 0;
 }
@@ -5173,30 +5173,30 @@ float ReadOptionalFloatAt8Offset428(const float* const* pointers) {
 namespace ns_AIProcess_SetDesiredSpeed {
 // AIProcess_SetDesiredSpeed: sets the float at +0x428 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -5206,8 +5206,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -5236,52 +5236,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -5292,17 +5292,17 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
@@ -5310,17 +5310,17 @@ struct Inner {
     float    value;  // 428
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetDesiredSpeed(float a_value);
 };
 
-void Object::AIProcess_SetDesiredSpeed(float a_value)
+void AIProcess::AIProcess_SetDesiredSpeed(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetDesiredSpeed
@@ -5339,30 +5339,30 @@ float ReadOptionalFloatAt8Offset42C(const float* const* pointers) {
 namespace ns_AIProcess_SetAnimationSpeed {
 // AIProcess_SetAnimationSpeed: sets the float at +0x42C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -5372,8 +5372,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -5402,52 +5402,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -5458,36 +5458,36 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
     uint64_t unk420;  // 420
-    uint32_t unk428;  // 428
+    uint32_t fDesiredSpeed;  // 428
     float    value;  // 42C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetAnimationSpeed(float a_value);
 };
 
-void Object::AIProcess_SetAnimationSpeed(float a_value)
+void AIProcess::AIProcess_SetAnimationSpeed(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetAnimationSpeed
@@ -5495,27 +5495,27 @@ void Object::AIProcess_SetAnimationSpeed(float a_value)
 // @f4 0x140e739f0
 namespace ns_AIProcess_GetMovementRotation {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xb8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0xb8];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
-    Member* AIProcess_GetMovementRotation() const;
+    NiPoint3* AIProcess_GetMovementRotation() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetMovementRotation() const
+NiPoint3* AIProcess::AIProcess_GetMovementRotation() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -5535,45 +5535,45 @@ float ReadOptionalFloatAt8OffsetC0(const float* const* pointers) {
 namespace ns_AIProcess_SetDirection {
 // AIProcess_SetDirection: sets the float at +0xC0 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     float    value;  // C0
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetDirection(float a_value);
 };
 
-void Object::AIProcess_SetDirection(float a_value)
+void AIProcess::AIProcess_SetDirection(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetDirection
@@ -5592,44 +5592,44 @@ float ReadOptionalFloatAt8OffsetB8(const float* const* pointers) {
 namespace ns_AIProcess_SetPitch {
 // AIProcess_SetPitch: sets the float at +0xB8 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     float    value;  // B8
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetPitch(float a_value);
 };
 
-void Object::AIProcess_SetPitch(float a_value)
+void AIProcess::AIProcess_SetPitch(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetPitch
@@ -5667,47 +5667,47 @@ float ReadOptionalFloatAt8OffsetCC(const float* const* pointers) {
 namespace ns_AIProcess_SetHeadingRotationSpeed {
 // AIProcess_SetHeadingRotationSpeed: sets the float at +0xCC of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
-    uint32_t unkC8;  // C8
+    uint32_t RotationSpeed_y;  // C8
     float    value;  // CC
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetHeadingRotationSpeed(float a_value);
 };
 
-void Object::AIProcess_SetHeadingRotationSpeed(float a_value)
+void AIProcess::AIProcess_SetHeadingRotationSpeed(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetHeadingRotationSpeed
@@ -5724,22 +5724,22 @@ float ReadOptionalFloatAt8OffsetC4(const float* const* pointers) {
 
 // @f4 0x140e73b30
 namespace ns_AIProcess_SetPitchRotationSpeed {
-struct Target
+struct MiddleHighProcessData
 {
     char pad00[0xC4];
-    float value;            // 0xC4
+    float RotationSpeed_x;            // 0xC4
 };
 
-struct Holder
+struct AIProcess
 {
     char pad00[8];
-    Target* target;   // 0x08
+    MiddleHighProcessData* pMiddleHigh;   // 0x08
 };
 
-void AIProcess_SetPitchRotationSpeed(Holder* self, float value)
+void AIProcess_SetPitchRotationSpeed(AIProcess* self, float value)
 {
-    if (self->target)
-        self->target->value = value;
+    if (self->pMiddleHigh)
+        self->pMiddleHigh->RotationSpeed_x = value;
 }
 }   // namespace ns_AIProcess_SetPitchRotationSpeed
 
@@ -5757,46 +5757,46 @@ float ReadOptionalFloatAt8OffsetC8(const float* const* pointers) {
 namespace ns_AIProcess_SetRollRotationSpeed {
 // AIProcess_SetRollRotationSpeed: sets the float at +0xC8 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     float    value;  // C8
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetRollRotationSpeed(float a_value);
 };
 
-void Object::AIProcess_SetRollRotationSpeed(float a_value)
+void AIProcess::AIProcess_SetRollRotationSpeed(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetRollRotationSpeed
@@ -5804,24 +5804,24 @@ void Object::AIProcess_SetRollRotationSpeed(float a_value)
 // @f4 0x140e73b90
 namespace ns_AIProcess_SetEating {
 // The part's byte setting at +0x4ab.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4ab];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetEating(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetEating(bool value)
+void AIProcess::AIProcess_SetEating(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetEating
 
@@ -5838,24 +5838,24 @@ bool HasOptionalByteAt8Offset4AB(const uint8_t* const* fields) {
 // @f4 0x140e73bd0
 namespace ns_AIProcess_SetFleeing {
 // The part's byte setting at +0x4af.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4af];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetFleeing(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetFleeing(bool value)
+void AIProcess::AIProcess_SetFleeing(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetFleeing
 
@@ -6319,7 +6319,7 @@ void AIProcess::KnockParalyze(Actor& arActor) {
 
 // @f4 0x140e73f40
 namespace ns_AIProcess_KnockExplosion {
-struct Point
+struct NiPoint3
 {
     float x;
     float y;
@@ -6330,17 +6330,17 @@ extern void* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueActorKnockExplosion(void* manager, void* a, float x, float y, float z, float w);
 
-struct Object
+struct AIProcess
 {
-    void AIProcess_KnockExplosion(void* a, const Point* point, float w);
+    void AIProcess_KnockExplosion(void* a, const NiPoint3* point, float w);
 
-    void* unk00;
-    void* unk08; // 0x08
+    void* pMiddleLow;
+    void* pMiddleHigh; // 0x08
 };
 
-void Object::AIProcess_KnockExplosion(void* a, const Point* point, float w)
+void AIProcess::AIProcess_KnockExplosion(void* a, const NiPoint3* point, float w)
 {
-    if (unk08)
+    if (pMiddleHigh)
     {
         TaskQueueInterface_QueueActorKnockExplosion(TaskQueueInterface_pInstance, a, point->x, point->y, point->z, w);
     }
@@ -6459,10 +6459,10 @@ bool AIProcess_Get3DUpdateFlag_Owner::AIProcess_Get3DUpdateFlag(uint32_t mask) c
 
 // @f4 0x140e749a0
 namespace ns_AIProcess_GetAll3DUpdateFlags {
-struct ContainerStruct
+struct AIProcess
 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct DataStruct
@@ -6471,9 +6471,9 @@ struct DataStruct
     uint16_t unk496;
 };
 
-extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(ContainerStruct* self)
+extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(AIProcess* self)
 {
-    void* data_ptr = self->unk08;
+    void* data_ptr = self->pMiddleHigh;
 
     if (data_ptr != nullptr)
     {
@@ -6488,21 +6488,21 @@ extern "C" uint16_t AIProcess_GetAll3DUpdateFlags(ContainerStruct* self)
 // @f4 0x140e752d0
 namespace ns_AIProcess_GetFurnitureIdle {
 // The part's value at +0x3c0.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3c0];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetFurnitureIdle() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetFurnitureIdle() const
+void* AIProcess::AIProcess_GetFurnitureIdle() const
 {
     return part ? part->value : 0;
 }
@@ -6511,45 +6511,45 @@ void* Owner::AIProcess_GetFurnitureIdle() const
 // @f4 0x140e752f0
 namespace ns_AIProcess_SetFurnitureIdle {
 // The part's setting at +0x3c0.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3c0];
     void* setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetFurnitureIdle(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetFurnitureIdle(void* value)
+void AIProcess::AIProcess_SetFurnitureIdle(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetFurnitureIdle
 
 // @f4 0x140e75310
 namespace ns_AIProcess_GetFurnitureMarkerID {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x8];
-    char* m_value;
+    char* pMiddleHigh;
 };
 
-int AIProcess_GetFurnitureMarkerID(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x478) : -1; }
+int AIProcess_GetFurnitureMarkerID(AIProcess* self) { return self->pMiddleHigh ? *(int*)(self->pMiddleHigh + 0x478) : -1; }
 }   // namespace ns_AIProcess_GetFurnitureMarkerID
 
 // @f4 0x140e75330
 namespace ns_AIProcess_GetOccupiedFurnitureMarkerID {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x8];
-    char* m_value;
+    char* pMiddleHigh;
 };
 
-int AIProcess_GetOccupiedFurnitureMarkerID(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x47c) : -1; }
+int AIProcess_GetOccupiedFurnitureMarkerID(AIProcess* self) { return self->pMiddleHigh ? *(int*)(self->pMiddleHigh + 0x47c) : -1; }
 }   // namespace ns_AIProcess_GetOccupiedFurnitureMarkerID
 
 // @f4 0x140e75350
@@ -6753,17 +6753,17 @@ struct Handle {
 
 extern const Handle BSUntypedPointerHandle_21_5_hNull;  // the empty handle
 
-struct Owner {
-    uint64_t unk00;
-    char* linked;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    char* pMiddleHigh;
 
     Handle AIProcess_GetOccupiedFurniture() const;
 };
 
 // AIProcess_GetOccupiedFurniture: the handle at +0x3a8 of the linked object, or the empty handle when nothing is linked.  src: reasoned name (placeholder kept)
-Handle Owner::AIProcess_GetOccupiedFurniture() const
+Handle AIProcess::AIProcess_GetOccupiedFurniture() const
 {
-    const Handle* source = linked ? (const Handle*)(linked + 0x3a8) : &BSUntypedPointerHandle_21_5_hNull;
+    const Handle* source = pMiddleHigh ? (const Handle*)(pMiddleHigh + 0x3a8) : &BSUntypedPointerHandle_21_5_hNull;
     return *source;
 }
 }   // namespace ns_AIProcess_GetOccupiedFurniture
@@ -6771,24 +6771,24 @@ Handle Owner::AIProcess_GetOccupiedFurniture() const
 // @f4 0x140e755e0
 namespace ns_AIProcess_SetStartedFurnitureAnimation {
 // The part's setting at +0x4b7.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4b7];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetStartedFurnitureAnimation();
 };
 
 // Sets the part's setting to 1, if there is a part.
-void Owner::AIProcess_SetStartedFurnitureAnimation()
+void AIProcess::AIProcess_SetStartedFurnitureAnimation()
 {
-    if (part)
-        part->setting = 1;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 1;
 }
 }   // namespace ns_AIProcess_SetStartedFurnitureAnimation
 
@@ -6805,27 +6805,27 @@ bool HasOptionalByteAt8Offset4B7(const uint8_t* const* fields) {
 // @f4 0x140e75620
 namespace ns_AIProcess_GetFurnitureEntryPosition {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xdc.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0xdc];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
-    Member* AIProcess_GetFurnitureEntryPosition() const;
+    NiPoint3* AIProcess_GetFurnitureEntryPosition() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetFurnitureEntryPosition() const
+NiPoint3* AIProcess::AIProcess_GetFurnitureEntryPosition() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -6859,30 +6859,30 @@ float ReadOptionalFloatAt8Offset418(const float* const* pointers) {
 namespace ns_AIProcess_SetFurnitureEntryAngle {
 // AIProcess_SetFurnitureEntryAngle: sets the float at +0x418 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -6892,8 +6892,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -6922,52 +6922,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -6978,33 +6978,33 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     float    value;  // 418
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetFurnitureEntryAngle(float a_value);
 };
 
-void Object::AIProcess_SetFurnitureEntryAngle(float a_value)
+void AIProcess::AIProcess_SetFurnitureEntryAngle(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetFurnitureEntryAngle
@@ -7015,22 +7015,22 @@ extern "C" {
 extern float real_bf800000;
 }
 
-struct FloatOwner {
+struct MiddleHighProcessData {
     char precedingFields[0x41c];
-    float value;
+    float fFurnitureEntryFootstepDeltaTarget;
 };
 
-struct Holder {
-    void* precedingField;
-    FloatOwner* owner;
+struct AIProcess {
+    void* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
 // AIProcess_GetFurnitureEntryFootstepDeltaTarget: returns the owner's value, or a default when there is no owner.
-float AIProcess_GetFurnitureEntryFootstepDeltaTarget(Holder* self)
+float AIProcess_GetFurnitureEntryFootstepDeltaTarget(AIProcess* self)
 {
-    FloatOwner* owner = self->owner;
+    MiddleHighProcessData* owner = self->pMiddleHigh;
     if (owner)
-        return owner->value;
+        return owner->fFurnitureEntryFootstepDeltaTarget;
     return real_bf800000;
 }
 }   // namespace ns_AIProcess_GetFurnitureEntryFootstepDeltaTarget
@@ -7039,30 +7039,30 @@ float AIProcess_GetFurnitureEntryFootstepDeltaTarget(Holder* self)
 namespace ns_AIProcess_SetFurnitureEntryFootstepDeltaTarget {
 // AIProcess_SetFurnitureEntryFootstepDeltaTarget: sets the float at +0x41C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -7072,8 +7072,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -7102,52 +7102,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -7158,51 +7158,51 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
-    uint32_t unk418;  // 418
+    uint32_t fFurnitureAngle;  // 418
     float    value;  // 41C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetFurnitureEntryFootstepDeltaTarget(float a_value);
 };
 
-void Object::AIProcess_SetFurnitureEntryFootstepDeltaTarget(float a_value)
+void AIProcess::AIProcess_SetFurnitureEntryFootstepDeltaTarget(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetFurnitureEntryFootstepDeltaTarget
 
 // @f4 0x140e75700
 namespace ns_AIProcess_GetFurnitureSubgraphID {
-struct Owner {
-    uint64_t unk00;
-    char* linked;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    char* pMiddleHigh;
 };
 
 // AIProcess_GetFurnitureSubgraphID: copies the pointer at +0x470 of the linked object and reports whether it is set.  src: reasoned name (placeholder kept)
-bool AIProcess_GetFurnitureSubgraphID(Owner* self, void** result)
+bool AIProcess_GetFurnitureSubgraphID(AIProcess* self, void** result)
 {
-    if (self->linked)
-        *result = *(void**)(self->linked + 0x470);
-    return self->linked && *result;
+    if (self->pMiddleHigh)
+        *result = *(void**)(self->pMiddleHigh + 0x470);
+    return self->pMiddleHigh && *result;
 }
 }   // namespace ns_AIProcess_GetFurnitureSubgraphID
 
@@ -7227,12 +7227,12 @@ extern "C" void AIProcess_SetFurnitureSubgraphID(AIProcess_SetFurnitureSubgraphI
 
 // @f4 0x140e75750
 namespace ns_AIProcess_GetFurnitureIndex {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x8];
-    char* m_value;
+    char* pMiddleHigh;
 };
 
-int AIProcess_GetFurnitureIndex(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x478) : 0; }
+int AIProcess_GetFurnitureIndex(AIProcess* self) { return self->pMiddleHigh ? *(int*)(self->pMiddleHigh + 0x478) : 0; }
 }   // namespace ns_AIProcess_GetFurnitureIndex
 
 // @f4 0x140e75770
@@ -7412,21 +7412,21 @@ struct Member {
 };
 
 // The part's value at +0x4b6.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4b6];
     bool flag;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     bool AIProcess_GetFurnitureEntryLeftFootFirst() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetFurnitureEntryLeftFootFirst() const
+bool AIProcess::AIProcess_GetFurnitureEntryLeftFootFirst() const
 {
     return part ? part->flag : false;
 }
@@ -7435,24 +7435,24 @@ bool Owner::AIProcess_GetFurnitureEntryLeftFootFirst() const
 // @f4 0x140e757b0
 namespace ns_AIProcess_SetFurnitureEntryLeftFootFirst {
 // The part's byte setting at +0x4b6.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4b6];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetFurnitureEntryLeftFootFirst(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetFurnitureEntryLeftFootFirst(bool value)
+void AIProcess::AIProcess_SetFurnitureEntryLeftFootFirst(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetFurnitureEntryLeftFootFirst
 
@@ -7526,54 +7526,54 @@ bool HasOptionalByteAt8Offset4B1(const uint8_t* const* fields) {
 // @f4 0x140e760d0
 namespace ns_AIProcess_SetHostileGuard {
 // The part's byte setting at +0x4b1.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4b1];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetHostileGuard(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetHostileGuard(bool value)
+void AIProcess::AIProcess_SetHostileGuard(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetHostileGuard
 
 // @f4 0x140e760f0
 namespace ns_AIProcess_GetActorMountEntryPosition {
 // Settings block stored inside the owner data.
-struct OwnerSettings
+struct NiPoint3
 {
     uint64_t values[2];
 };
 
 // Owner data; the settings live at 0xd0.
-struct OwnerData
+struct MiddleHighProcessData
 {
     uint8_t unknown00[0xd0];
-    OwnerSettings settings;  // 0xd0
+    NiPoint3 settings;  // 0xd0
 };
 
-extern OwnerSettings NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
-struct OwnerHandle
+struct AIProcess
 {
-    void* unknown00;
-    OwnerData* data;  // 0x08
+    void* pMiddleLow;
+    MiddleHighProcessData* data;  // 0x08
 
-    OwnerSettings* AIProcess_GetActorMountEntryPosition();
+    NiPoint3* AIProcess_GetActorMountEntryPosition();
 };
 
 // Returns the owner's settings, or the shared defaults when there is no owner data.
-OwnerSettings* OwnerHandle::AIProcess_GetActorMountEntryPosition()
+NiPoint3* AIProcess::AIProcess_GetActorMountEntryPosition()
 {
     return data ? &data->settings : &NiPoint3_ZERO;
 }
@@ -7595,16 +7595,16 @@ void AIProcess_SetHorseMountEntryPosition(uint64_t self, uint64_t arPoint)
 
 // @f4 0x140e76820
 namespace ns_AIProcess_HasBeenAttacked {
-struct Owner {
-    void* vtable;
-    void* object;
+struct AIProcess {
+    void* pMiddleLow;
+    void* pMiddleHigh;
     bool AIProcess_HasBeenAttacked() const;
 };
 
 // True when the attached object exists and its flag byte at +0x4a6 is set.
-bool Owner::AIProcess_HasBeenAttacked() const
+bool AIProcess::AIProcess_HasBeenAttacked() const
 {
-    if (object && *(static_cast<const uint8_t*>(object) + 0x4a6))
+    if (pMiddleHigh && *(static_cast<const uint8_t*>(pMiddleHigh) + 0x4a6))
         return true;
     return false;
 }
@@ -7613,24 +7613,24 @@ bool Owner::AIProcess_HasBeenAttacked() const
 // @f4 0x140e76840
 namespace ns_AIProcess_SetBeenAttacked {
 // The part's byte setting at +0x4a6.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a6];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetBeenAttacked(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetBeenAttacked(bool value)
+void AIProcess::AIProcess_SetBeenAttacked(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetBeenAttacked
 
@@ -7669,30 +7669,30 @@ void AIProcess_ModTorchEvalTimer(uint64_t self)
 namespace ns_AIProcess_SetTorchEvalTimer {
 // AIProcess_SetTorchEvalTimer: sets the float at +0x444 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -7702,8 +7702,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -7732,52 +7732,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -7788,17 +7788,17 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
@@ -7806,21 +7806,21 @@ struct Inner {
     uint64_t unk428;  // 428
     uint64_t unk430;  // 430
     uint64_t unk438;  // 438
-    uint32_t unk440;  // 440
+    uint32_t fAnimGraphEventTimeout;  // 440
     float    value;  // 444
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetTorchEvalTimer(float a_value);
 };
 
-void Object::AIProcess_SetTorchEvalTimer(float a_value)
+void AIProcess::AIProcess_SetTorchEvalTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetTorchEvalTimer
@@ -7829,30 +7829,30 @@ void Object::AIProcess_SetTorchEvalTimer(float a_value)
 namespace ns_AIProcess_SetSleepingTimer {
 // AIProcess_SetSleepingTimer: sets the float at +0x450 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -7862,8 +7862,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -7892,52 +7892,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -7948,17 +7948,17 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
@@ -7971,17 +7971,17 @@ struct Inner {
     float    value;  // 450
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetSleepingTimer(float a_value);
 };
 
-void Object::AIProcess_SetSleepingTimer(float a_value)
+void AIProcess::AIProcess_SetSleepingTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetSleepingTimer
@@ -8182,30 +8182,30 @@ public:
 struct Actor : ActorFirstPart, ActorStatePart {};
 
 // What holds the countdown.
-struct CountdownOwner {
-    uint64_t unk00;
-    uint64_t unk08;
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;
+    uint64_t InventoryEventSource_pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t spPoseBound;
+    uint64_t RunOncePackage_PackageLock;
+    uint64_t RunOncePackage_pPackage;
+    uint64_t RunOncePackage_pData;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t DeadDetectList_pBuffer;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t RefListChairBed_m_item;
+    uint64_t RefListChairBed_m_pkNext;
     uint64_t unkB8;
     uint64_t unkC0;
     uint64_t unkC8;
@@ -8215,8 +8215,8 @@ struct CountdownOwner {
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
+    uint64_t spAnimResponse;
+    uint64_t CommandedActorsA_pBuffer;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
@@ -8245,52 +8245,52 @@ struct CountdownOwner {
     uint64_t unk1D8;
     uint64_t unk1E0;
     uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
+    uint64_t pWeaponBone;
+    uint64_t pHeadNode;
+    uint64_t pTorsoNode;
+    uint64_t pFaceTargetSourceNode;
+    uint64_t pFaceNodeSkinned;
+    uint64_t pLightingProperty;
+    uint64_t pListItemstoEquipUnequip;
+    uint64_t pLastHitData;
+    uint64_t pHeadDeferredHideLimb;
+    uint64_t ActiveEffects_DataA_pBuffer;
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
+    uint64_t spAnimationGraphManager;
+    uint64_t pAnimationVariableCache;
+    uint64_t SubGraphIdleManagerRootA_pBuffer;
     uint64_t unk270;
     uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
+    uint64_t EquippedItemsLock;
+    uint64_t EquippedItems_pBuffer;
     uint64_t unk290;
     uint64_t unk298;
-    uint64_t unk2A0;
+    uint64_t ClothExtraDataCacheA_pBuffer;
     uint64_t unk2A8;
     uint64_t unk2B0;
-    uint64_t unk2B8;
+    uint64_t SubGraphHandleA_pBuffer;
     uint64_t unk2C0;
     uint64_t unk2C8;
     uint64_t unk2D0;
-    uint64_t unk2D8;
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk2E0;
     uint64_t unk2E8;
     uint64_t unk2F0;
-    uint64_t unk2F8;
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk300;
     uint64_t unk308;
     uint64_t unk310;
-    uint64_t unk318;
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk320;
     uint64_t unk328;
     uint64_t unk330;
-    uint64_t unk338;
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
+    uint64_t spStanceData;
+    uint64_t NodeLocationArray_pBuffer;
     uint64_t unk360;
     uint64_t unk368;
     uint64_t unk370;
@@ -8301,17 +8301,17 @@ struct CountdownOwner {
     uint64_t unk398;
     uint64_t unk3A0;
     uint64_t unk3A8;
-    uint64_t unk3B0;
+    uint64_t pCurrentIdle;
     uint64_t unk3B8;
-    uint64_t unk3C0;
-    uint64_t unk3C8;
-    uint64_t unk3D0;
-    uint64_t unk3D8;
-    uint64_t unk3E0;
-    uint64_t unk3E8;
-    uint64_t unk3F0;
-    uint64_t unk3F8;
-    uint64_t unk400;
+    uint64_t pFurnitureIdle;
+    uint64_t pFaceAnimationData;
+    uint64_t pCurrentPackageSpell;
+    uint64_t pLastBoundWeapon;
+    uint64_t spCharController;
+    uint64_t spPenetrationDetectUtil;
+    uint64_t spBodyPartPreload;
+    uint64_t pLastIdlePlayed;
+    uint64_t pPerkData;
     uint64_t unk408;
     uint64_t unk410;
     uint64_t unk418;
@@ -8325,21 +8325,21 @@ struct CountdownOwner {
 };
 
 // Counts a timer down while the actor is in state 7.
-struct CountdownTask {
+struct AIProcess {
     void AIProcess_UpdateSleepTimer(Actor* actor);
 
-    uint64_t unk00;
-    CountdownOwner* owner;
+    uint64_t pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
 // While the actor is in state 7, takes the elapsed time off the owner's timer; when it runs out, clears the
 // actor's waiting flag and sets its finished flag.
-void CountdownTask::AIProcess_UpdateSleepTimer(Actor* actor)
+void AIProcess::AIProcess_UpdateSleepTimer(Actor* actor)
 {
-    if (owner && actor->GetState() == 7) {
-        if (owner->remaining > 0.0f) {
-            owner->remaining -= appTimer_fDelta;
-            if (owner->remaining <= 0.0f) {
+    if (pMiddleHigh && actor->GetState() == 7) {
+        if (pMiddleHigh->remaining > 0.0f) {
+            pMiddleHigh->remaining -= appTimer_fDelta;
+            if (pMiddleHigh->remaining <= 0.0f) {
                 actor->waiting = 0;
                 actor->finished = 1;
             }
@@ -8350,34 +8350,34 @@ void CountdownTask::AIProcess_UpdateSleepTimer(Actor* actor)
 
 // @f4 0x140e76a20
 namespace ns_AIProcess_SetLightingShaderProperty {
-struct RefCounted {
+struct BSLightingShaderProperty {
     void* vtable;
     volatile long refCount;
 };
 
-struct Holder {
-    uint64_t unk00;
-    uint8_t* unk08;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint8_t* pMiddleHigh;
 };
 
-extern "C" void AIProcess_SetLightingShaderProperty(Holder* self, RefCounted* value)
+extern "C" void AIProcess_SetLightingShaderProperty(AIProcess* self, BSLightingShaderProperty* value)
 {
-    uint8_t* obj = self->unk08;
+    uint8_t* obj = self->pMiddleHigh;
     if (obj == nullptr) {
         return;
     }
-    RefCounted* old = *reinterpret_cast<RefCounted**>(obj + 0x218);
+    BSLightingShaderProperty* old = *reinterpret_cast<BSLightingShaderProperty**>(obj + 0x218);
     if (old == value) {
         return;
     }
     if (value != nullptr) {
         _InterlockedIncrement(&value->refCount);
     }
-    *reinterpret_cast<RefCounted**>(obj + 0x218) = value;
+    *reinterpret_cast<BSLightingShaderProperty**>(obj + 0x218) = value;
     if (old != nullptr) {
         if (_InterlockedDecrement(&old->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(old);
-            reinterpret_cast<void(*)(RefCounted*)>(vtbl[1])(old);
+            reinterpret_cast<void(*)(BSLightingShaderProperty*)>(vtbl[1])(old);
         }
     }
 }
@@ -8401,24 +8401,24 @@ float AIProcess_CalculateDynamicLightValue(void* object)
 // @f4 0x140e76f40
 namespace ns_AIProcess_SetShouldCalculateLight {
 // The part's setting at +0x4ac.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4ac];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetShouldCalculateLight();
 };
 
 // Sets the part's setting to 1, if there is a part.
-void Owner::AIProcess_SetShouldCalculateLight()
+void AIProcess::AIProcess_SetShouldCalculateLight()
 {
-    if (part)
-        part->setting = 1;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 1;
 }
 }   // namespace ns_AIProcess_SetShouldCalculateLight
 
@@ -8590,7 +8590,7 @@ struct Actor {
     ActorState state;                       // +0x128
 };
 
-struct MoveController {
+struct AIProcess {
     void AIProcess_ClearCurrentDataforProcess(Actor* actor);
 
     void AIProcess_StopCurrentIdle(Actor* actor, uint64_t a3, bool a4);
@@ -8603,18 +8603,18 @@ struct MoveController {
     void AIProcess_ClearFurniture(Actor* actor, int type);
     void AIProcess_ClearProcedureHeadTrackTarget(Actor* actor, bool a3);
 
-    uint64_t unk000;
+    uint64_t pMiddleLow;
     MoveData* data;                         // +0x08
     uint64_t unk010[11];
     EntryList entries;                      // +0x68
     OwnedList owned;                        // +0x78
     OwnerRef owner;                         // +0x88
-    Owner* pendingOwner;          // +0x90
+    Owner* pSavedAcquireObject;          // +0x90
     uint64_t unk098[5];
-    int32_t unkC0;                          // +0xc0
+    int32_t hGenericLocation;                          // +0xc0
 };
 
-void MoveController::AIProcess_ClearCurrentDataforProcess(Actor* actor)
+void AIProcess::AIProcess_ClearCurrentDataforProcess(Actor* actor)
 {
     if (data) {
         data->unk494 = 2;
@@ -8698,7 +8698,7 @@ void MoveController::AIProcess_ClearCurrentDataforProcess(Actor* actor)
             owned.head = next;
         }
         owned.count = 0;
-        unkC0 = BSUntypedPointerHandle_21_5_hNull;
+        hGenericLocation = BSUntypedPointerHandle_21_5_hNull;
         if (actor && !actor->IsInActiveCombat()) {
             MiddleHighUtil_ClearReservation(data);
             actor->ClearLookAtTarget();
@@ -8716,13 +8716,13 @@ void MoveController::AIProcess_ClearCurrentDataforProcess(Actor* actor)
         AIProcess_SetPackageIdleDone(0);
         AIProcess_SetTargetActivated(0);
         AIProcess_ClearTarget();
-        unkC0 = 0;
+        hGenericLocation = 0;
         owner.Release();
-        if (pendingOwner) {
-            entries.BSSimpleList_ObjectstoAcquire_Remove(&pendingOwner, 0, 0);
-            if (pendingOwner)
-                ReleaseOwner(pendingOwner, 1);
-            pendingOwner = 0;
+        if (pSavedAcquireObject) {
+            entries.BSSimpleList_ObjectstoAcquire_Remove(&pSavedAcquireObject, 0, 0);
+            if (pSavedAcquireObject)
+                ReleaseOwner(pSavedAcquireObject, 1);
+            pSavedAcquireObject = 0;
         }
         EntryNode* list = &entries.head;
         while (list->next || list->item) {
@@ -8996,7 +8996,7 @@ public:
     CommandedActorDataArray CommandedActors;
 };
 
-class LocalAIProcess {
+class AIProcess {
 public:
     unsigned char ucUnused[8];
     MiddleHighProcessData* pMiddleHigh;
@@ -9006,7 +9006,7 @@ public:
 
 extern BSSpinLock CommandedActorDataSpinLock;
 
-void LocalAIProcess::AIProcess_InvalidateCommandedActorEffect(ActiveEffect* apCommandEffect)
+void AIProcess::AIProcess_InvalidateCommandedActorEffect(ActiveEffect* apCommandEffect)
 {
     if (pMiddleHigh)
     {
@@ -9026,21 +9026,21 @@ void LocalAIProcess::AIProcess_InvalidateCommandedActorEffect(ActiveEffect* apCo
 // @f4 0x140e77e70
 namespace ns_AIProcess_GetLastBoundWeapon {
 // The part's value at +0x3d8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3d8];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetLastBoundWeapon() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetLastBoundWeapon() const
+void* AIProcess::AIProcess_GetLastBoundWeapon() const
 {
     return part ? part->value : 0;
 }
@@ -9048,21 +9048,21 @@ void* Owner::AIProcess_GetLastBoundWeapon() const
 
 // @f4 0x140e77e90
 namespace ns_AIProcess_SetFurniture {
-struct Object;
-struct Type1_8;
+struct AIProcess;
+struct MiddleHighProcessData;
 struct Arg2;
-struct Arg1;
+struct Actor;
 
-struct Object
+struct AIProcess
 {
 	char pad00[0x8];
-	Type1_8* p8;
+	MiddleHighProcessData* pMiddleHigh;
 };
 
-struct Type1_8
+struct MiddleHighProcessData
 {
 	char pad00[0x3a4];
-	unsigned int u3a4;
+	unsigned int hCurrentFurniture;
 };
 
 struct Arg2
@@ -9112,18 +9112,18 @@ public:
 	virtual unsigned int V36();
 };
 
-struct Arg1
+struct Actor
 {
 	char pad00[0x128];
 	Member128_Arg1 k128;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-void AIProcess_ClearFurniture(Object*, Arg1*, unsigned int);
+void AIProcess_ClearFurniture(AIProcess*, Actor*, unsigned int);
 
-void AIProcess_SetFurniture(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+void AIProcess_SetFurniture(AIProcess* apThis, Actor* apArg1, Arg2* apArg2)
 {
-	if (apThis->p8)
+	if (apThis->pMiddleHigh)
 	{
 	if (apArg2->u0 != BSUntypedPointerHandle_21_5_hNull)
 	{
@@ -9131,7 +9131,7 @@ void AIProcess_SetFurniture(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 	if ((unsigned int)r0 != 9)
 	{
 	unsigned int v0 = apArg2->u0;
-	apThis->p8->u3a4 = v0;
+	apThis->pMiddleHigh->hCurrentFurniture = v0;
 	return;
 	}
 	}
@@ -9143,24 +9143,24 @@ void AIProcess_SetFurniture(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 // @f4 0x140e77f20
 namespace ns_AIProcess_SetBeginIdlesPlayed {
 // The part's byte setting at +0x4a3.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a3];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetBeginIdlesPlayed(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetBeginIdlesPlayed(bool value)
+void AIProcess::AIProcess_SetBeginIdlesPlayed(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetBeginIdlesPlayed
 
@@ -9177,24 +9177,24 @@ bool HasOptionalByteAt8Offset4A3(const uint8_t* const* fields) {
 // @f4 0x140e77f60
 namespace ns_AIProcess_SetEndIdlesPlayed {
 // The part's byte setting at +0x4a4.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a4];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetEndIdlesPlayed(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetEndIdlesPlayed(bool value)
+void AIProcess::AIProcess_SetEndIdlesPlayed(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetEndIdlesPlayed
 
@@ -9216,21 +9216,21 @@ struct Member {
 };
 
 // The part's value at +0x448.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x448];
     float value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     float AIProcess_GetAlphaMult() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetAlphaMult() const
+float AIProcess::AIProcess_GetAlphaMult() const
 {
     return part ? part->value : 1.0f;
 }
@@ -9240,30 +9240,30 @@ float Owner::AIProcess_GetAlphaMult() const
 namespace ns_AIProcess_SetAlphaMult {
 // AIProcess_SetAlphaMult: sets the float at +0x448 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -9273,8 +9273,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -9303,52 +9303,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -9359,17 +9359,17 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
@@ -9381,17 +9381,17 @@ struct Inner {
     float    value;  // 448
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetAlphaMult(float a_value);
 };
 
-void Object::AIProcess_SetAlphaMult(float a_value)
+void AIProcess::AIProcess_SetAlphaMult(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetAlphaMult
@@ -9410,30 +9410,30 @@ float ReadOptionalFloatAt8Offset44C(const float* const* pointers) {
 namespace ns_AIProcess_SetScriptRefractionPower {
 // AIProcess_SetScriptRefractionPower: sets the float at +0x44C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -9443,8 +9443,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -9473,52 +9473,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -9529,17 +9529,17 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
@@ -9548,21 +9548,21 @@ struct Inner {
     uint64_t unk430;  // 430
     uint64_t unk438;  // 438
     uint64_t unk440;  // 440
-    uint32_t unk448;  // 448
+    uint32_t fAlphaMult;  // 448
     float    value;  // 44C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetScriptRefractionPower(float a_value);
 };
 
-void Object::AIProcess_SetScriptRefractionPower(float a_value)
+void AIProcess::AIProcess_SetScriptRefractionPower(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetScriptRefractionPower
@@ -9650,48 +9650,48 @@ bool AIProcess::ShouldCheckFlare(ActiveEffectList* apList, MagicSystem::FlareTyp
 // @f4 0x140e78100
 namespace ns_AIProcess_SetRefreshFlareFlags {
 // The part's setting at +0x49f.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x49f];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetRefreshFlareFlags();
 };
 
 // Sets the part's setting to 1, if there is a part.
-void Owner::AIProcess_SetRefreshFlareFlags()
+void AIProcess::AIProcess_SetRefreshFlareFlags()
 {
-    if (part)
-        part->setting = 1;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 1;
 }
 }   // namespace ns_AIProcess_SetRefreshFlareFlags
 
 // @f4 0x140e78120
 namespace ns_AIProcess_SetForceNextUpdate {
 // The part's byte setting at +0x4a2.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a2];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetForceNextUpdate(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetForceNextUpdate(bool value)
+void AIProcess::AIProcess_SetForceNextUpdate(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetForceNextUpdate
 
@@ -9708,24 +9708,24 @@ bool HasOptionalByteAt8Offset4A2(const uint8_t* const* fields) {
 // @f4 0x140e78160
 namespace ns_AIProcess_SetIsSummonedCreature {
 // The part's byte setting at +0x4a1.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a1];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetIsSummonedCreature(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetIsSummonedCreature(bool value)
+void AIProcess::AIProcess_SetIsSummonedCreature(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetIsSummonedCreature
 
@@ -9741,15 +9741,15 @@ bool HasOptionalByteAt8Offset4A1(const uint8_t* const* fields) {
 
 // @f4 0x140e781a0
 namespace ns_AIProcess_CreateMuzzleFlash {
-struct Object;
+struct Projectile;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct Projectile
 {
     uint8_t pad0[0x250];
-    int m250; // +0x250
+    int EquipIndex; // +0x250
 };
 
 struct Object2
@@ -9782,10 +9782,10 @@ void* MuzzleFlash_ctor(void*, void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* AIProcess_CreateMuzzleFlash(void* apArg1, Object* apArg2, void* apArg3)
+void* AIProcess_CreateMuzzleFlash(void* apArg1, Projectile* apArg2, void* apArg3)
 {
     Object2* tmp;
-    int value = apArg2->m250;
+    int value = apArg2->EquipIndex;
     tmp = 0;
     AIProcess_GetEquippedWeaponData(apArg1, value, &tmp);
     void* value13 = 0;
@@ -9964,7 +9964,7 @@ void AIProcess::StoreNodes(NiNode* root, BGSBodyPartData* bodyPartData)
 
 // @f4 0x140e784b0
 namespace ns_AIProcess_StoreDismemberedLimbNode {
-struct Data
+struct MiddleHighProcessData
 {
     char pad[0x120];
     uint64_t slots[15];
@@ -9973,15 +9973,15 @@ struct Data
     uint64_t reset0;            // 0x200
 };
 
-struct Owner
+struct AIProcess
 {
-    uint64_t pad00;
-    Data* data;       // 0x08
+    uint64_t pMiddleLow;
+    MiddleHighProcessData* data;       // 0x08
 
     void AIProcess_StoreDismemberedLimbNode(int index, uint64_t value);
 };
 
-void Owner::AIProcess_StoreDismemberedLimbNode(int index, uint64_t value)
+void AIProcess::AIProcess_StoreDismemberedLimbNode(int index, uint64_t value)
 {
     if (data)
     {
@@ -9996,10 +9996,10 @@ void Owner::AIProcess_StoreDismemberedLimbNode(int index, uint64_t value)
 
 // @f4 0x140e78500
 namespace ns_AIProcess_GetDamageNode {
-struct TargetStruct
+struct AIProcess
 {
     uint8_t unk00[0x8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct ArrayData
@@ -10008,9 +10008,9 @@ struct ArrayData
     uint64_t elements[1];
 };
 
-extern "C" uint64_t AIProcess_GetDamageNode(TargetStruct* self, int32_t index)
+extern "C" uint64_t AIProcess_GetDamageNode(AIProcess* self, int32_t index)
 {
-    ArrayData* array = (ArrayData*)self->unk08;
+    ArrayData* array = (ArrayData*)self->pMiddleHigh;
 
     if (array != nullptr)
     {
@@ -10024,21 +10024,21 @@ extern "C" uint64_t AIProcess_GetDamageNode(TargetStruct* self, int32_t index)
 // @f4 0x140e78520
 namespace ns_AIProcess_GetHeadNode {
 // The part's value at +0x1f8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x1f8];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetHeadNode() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetHeadNode() const
+void* AIProcess::AIProcess_GetHeadNode() const
 {
     return part ? part->value : 0;
 }
@@ -10047,21 +10047,21 @@ void* Owner::AIProcess_GetHeadNode() const
 // @f4 0x140e78540
 namespace ns_AIProcess_GetTorsoNode {
 // The part's value at +0x200.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x200];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetTorsoNode() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetTorsoNode() const
+void* AIProcess::AIProcess_GetTorsoNode() const
 {
     return part ? part->value : 0;
 }
@@ -10070,21 +10070,21 @@ void* Owner::AIProcess_GetTorsoNode() const
 // @f4 0x140e78560
 namespace ns_AIProcess_GetFaceTargetSourceNode {
 // The part's value at +0x208.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x208];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetFaceTargetSourceNode() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetFaceTargetSourceNode() const
+void* AIProcess::AIProcess_GetFaceTargetSourceNode() const
 {
     return part ? part->value : 0;
 }
@@ -10111,21 +10111,21 @@ struct Member {
 };
 
 // The part's value at +0x499.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x499];
     bool flag;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     bool AIProcess_GetArchetypeChangeType() const;
 };
 
 // The part's value, or the default when there is no part.
-bool Owner::AIProcess_GetArchetypeChangeType() const
+bool AIProcess::AIProcess_GetArchetypeChangeType() const
 {
     return part ? part->flag : false;
 }
@@ -10233,21 +10233,21 @@ void AIProcess::ClearLastHitData()
 // @f4 0x140e78a10
 namespace ns_AIProcess_GetFaceSkinnedNode {
 // The part's value at +0x210.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x210];
     void* value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     void* AIProcess_GetFaceSkinnedNode() const;
 };
 
 // The part's value, or null when there is no part.
-void* Owner::AIProcess_GetFaceSkinnedNode() const
+void* AIProcess::AIProcess_GetFaceSkinnedNode() const
 {
     return part ? part->value : 0;
 }
@@ -10693,27 +10693,27 @@ class IntArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // src: reasoned name — the owner of the array.
-struct SomeObject
+struct MiddleHighProcessData
 {
     uint8_t m_auGap00[0x90];
-    IntArray m_kArray;  // 0x90
+    IntArray DeadDetectList;  // 0x90
 };
 
 // src: reasoned name
-struct Self
+struct AIProcess
 {
     uint8_t m_auGap00[8];
-    SomeObject* m_pField08;  // 0x08
+    MiddleHighProcessData* pMiddleHigh;  // 0x08
 };
 
 // src: reasoned name — appends one value when the owner exists.
-void AIProcess_AddActorToDeadBodyArray(Self* self, int32_t* value)
+void AIProcess_AddActorToDeadBodyArray(AIProcess* self, int32_t* value)
 {
-    SomeObject* object = self->m_pField08;
+    MiddleHighProcessData* object = self->pMiddleHigh;
     if (!object)
         return;
 
-    IntArray* array = &object->m_kArray;
+    IntArray* array = &object->DeadDetectList;
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     uint32_t index = array->AddUninitialized(functor, capacity, 4);
@@ -11007,24 +11007,24 @@ bool HasOptionalByteAt8Offset4A7(const uint8_t* const* fields) {
 // @f4 0x140e79380
 namespace ns_AIProcess_SetAlwaysHit {
 // The part's byte setting at +0x4a7.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a7];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetAlwaysHit(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetAlwaysHit(bool value)
+void AIProcess::AIProcess_SetAlwaysHit(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetAlwaysHit
 
@@ -11041,24 +11041,24 @@ bool HasOptionalByteAt8Offset4A8(const uint8_t* const* fields) {
 // @f4 0x140e793c0
 namespace ns_AIProcess_SetDoNoDamage {
 // The part's byte setting at +0x4a8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a8];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetDoNoDamage(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetDoNoDamage(bool value)
+void AIProcess::AIProcess_SetDoNoDamage(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetDoNoDamage
 
@@ -11075,48 +11075,48 @@ bool HasOptionalByteAt8Offset4AD(const uint8_t* const* fields) {
 // @f4 0x140e79400
 namespace ns_AIProcess_SetPreventCombat {
 // The part's byte setting at +0x4ad.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4ad];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetPreventCombat(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetPreventCombat(bool value)
+void AIProcess::AIProcess_SetPreventCombat(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetPreventCombat
 
 // @f4 0x140e79420
 namespace ns_AIProcess_SetFaceAnimationData {
 // The part's setting at +0x3c8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x3c8];
     void* setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetFaceAnimationData(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetFaceAnimationData(void* value)
+void AIProcess::AIProcess_SetFaceAnimationData(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetFaceAnimationData
 
@@ -11134,30 +11134,30 @@ float ReadOptionalFloatAt8Offset434(const float* const* pointers) {
 namespace ns_AIProcess_SetBleedoutRate {
 // AIProcess_SetBleedoutRate: sets the float at +0x434 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -11167,8 +11167,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -11197,52 +11197,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -11253,37 +11253,37 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
     uint64_t unk420;  // 420
     uint64_t unk428;  // 428
-    uint32_t unk430;  // 430
+    uint32_t fBleedoutTimer;  // 430
     float    value;  // 434
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetBleedoutRate(float a_value);
 };
 
-void Object::AIProcess_SetBleedoutRate(float a_value)
+void AIProcess::AIProcess_SetBleedoutRate(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetBleedoutRate
@@ -11302,30 +11302,30 @@ float ReadOptionalFloatAt8Offset430(const float* const* pointers) {
 namespace ns_AIProcess_SetBleedoutTimer {
 // AIProcess_SetBleedoutTimer: sets the float at +0x430 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -11335,8 +11335,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -11365,52 +11365,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -11421,17 +11421,17 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
@@ -11440,17 +11440,17 @@ struct Inner {
     float    value;  // 430
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetBleedoutTimer(float a_value);
 };
 
-void Object::AIProcess_SetBleedoutTimer(float a_value)
+void AIProcess::AIProcess_SetBleedoutTimer(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetBleedoutTimer
@@ -11469,30 +11469,30 @@ float ReadOptionalFloatAt8Offset438(const float* const* pointers) {
 namespace ns_AIProcess_SetBleedoutMaxHealth {
 // AIProcess_SetBleedoutMaxHealth: sets the float at +0x438 of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -11502,8 +11502,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -11532,52 +11532,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -11588,17 +11588,17 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
@@ -11608,17 +11608,17 @@ struct Inner {
     float    value;  // 438
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetBleedoutMaxHealth(float a_value);
 };
 
-void Object::AIProcess_SetBleedoutMaxHealth(float a_value)
+void AIProcess::AIProcess_SetBleedoutMaxHealth(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetBleedoutMaxHealth
@@ -11699,24 +11699,24 @@ bool HasOptionalByteAt8Offset4AE(const uint8_t* const* fields) {
 // @f4 0x140e79570
 namespace ns_AIProcess_SetDyingFromBleedout {
 // The part's byte setting at +0x4ae.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4ae];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetDyingFromBleedout(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetDyingFromBleedout(bool value)
+void AIProcess::AIProcess_SetDyingFromBleedout(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetDyingFromBleedout
 
@@ -11733,24 +11733,24 @@ bool HasOptionalByteAt8Offset4B3(const uint8_t* const* fields) {
 // @f4 0x140e795b0
 namespace ns_AIProcess_SetKillQueued {
 // The part's byte setting at +0x4b3.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4b3];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetKillQueued(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetKillQueued(bool value)
+void AIProcess::AIProcess_SetKillQueued(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetKillQueued
 
@@ -11767,59 +11767,59 @@ bool HasOptionalByteAt8Offset4B4(const uint8_t* const* fields) {
 // @f4 0x140e795f0
 namespace ns_AIProcess_SetRagdollInstant {
 // The part's byte setting at +0x4b4.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4b4];
     bool setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetRagdollInstant(bool value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetRagdollInstant(bool value)
+void AIProcess::AIProcess_SetRagdollInstant(bool value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetRagdollInstant
 
 // @f4 0x140e79610
 namespace ns_AIProcess_SetWardState {
 // The part's setting at +0xf8.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0xf8];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetWardState(uint32_t value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetWardState(uint32_t value)
+void AIProcess::AIProcess_SetWardState(uint32_t value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetWardState
 
 // @f4 0x140e79630
 namespace ns_AIProcess_GetWardState {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0x8];
-    char* m_value;
+    char* pMiddleHigh;
 };
 
-int AIProcess_GetWardState(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0xf8) : 0; }
+int AIProcess_GetWardState(AIProcess* self) { return self->pMiddleHigh ? *(int*)(self->pMiddleHigh + 0xf8) : 0; }
 }   // namespace ns_AIProcess_GetWardState
 
 // @f4 0x140e79650
@@ -11830,21 +11830,21 @@ struct Member {
 };
 
 // The part's value at +0x43c.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x43c];
     float value;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     float AIProcess_GetMaxWardPower() const;
 };
 
 // The part's value, or the default when there is no part.
-float Owner::AIProcess_GetMaxWardPower() const
+float AIProcess::AIProcess_GetMaxWardPower() const
 {
     return part ? part->value : -1.0f;
 }
@@ -11854,30 +11854,30 @@ float Owner::AIProcess_GetMaxWardPower() const
 namespace ns_AIProcess_SetMaxWardPower {
 // AIProcess_SetMaxWardPower: sets the float at +0x43C of the object held at +0x08, if there is one.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+struct MiddleHighProcessData {
+    uint64_t InventoryEventSource_mLock;  // 00
+    uint64_t InventoryEventSource_pSinksA_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t InventoryEventSource_pPendingRegistersA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
+    uint64_t InventoryEventSource_pPendingUnregistersA_pBuffer;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spPoseBound;  // 58
+    uint64_t RunOncePackage_PackageLock;  // 60
+    uint64_t RunOncePackage_pPackage;  // 68
+    uint64_t RunOncePackage_pData;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t DeadDetectList_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
+    uint64_t RefListChairBed_m_item;  // A8
+    uint64_t RefListChairBed_m_pkNext;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
@@ -11887,8 +11887,8 @@ struct Inner {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t spAnimResponse;  // 100
+    uint64_t CommandedActorsA_pBuffer;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
@@ -11917,52 +11917,52 @@ struct Inner {
     uint64_t unk1D8;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
+    uint64_t pWeaponBone;  // 1F0
+    uint64_t pHeadNode;  // 1F8
+    uint64_t pTorsoNode;  // 200
+    uint64_t pFaceTargetSourceNode;  // 208
+    uint64_t pFaceNodeSkinned;  // 210
+    uint64_t pLightingProperty;  // 218
+    uint64_t pListItemstoEquipUnequip;  // 220
+    uint64_t pLastHitData;  // 228
+    uint64_t pHeadDeferredHideLimb;  // 230
+    uint64_t ActiveEffects_DataA_pBuffer;  // 238
     uint64_t unk240;  // 240
     uint64_t unk248;  // 248
     uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
+    uint64_t spAnimationGraphManager;  // 258
+    uint64_t pAnimationVariableCache;  // 260
+    uint64_t SubGraphIdleManagerRootA_pBuffer;  // 268
     uint64_t unk270;  // 270
     uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
+    uint64_t EquippedItemsLock;  // 280
+    uint64_t EquippedItems_pBuffer;  // 288
     uint64_t unk290;  // 290
     uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
+    uint64_t ClothExtraDataCacheA_pBuffer;  // 2A0
     uint64_t unk2A8;  // 2A8
     uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
+    uint64_t SubGraphHandleA_pBuffer;  // 2B8
     uint64_t unk2C0;  // 2C0
     uint64_t unk2C8;  // 2C8
     uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
+    uint64_t CurrentDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2D8
     uint64_t unk2E0;  // 2E0
     uint64_t unk2E8;  // 2E8
     uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
+    uint64_t RequestedDefaultSubGraphID_ExtendedBuffer_Core_Buffer;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
     uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
+    uint64_t CurrentWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 318
     uint64_t unk320;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
+    uint64_t RequestedWeaponSubGraphID_ExtendedBuffer_Core_Buffer;  // 338
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
+    uint64_t spStanceData;  // 350
+    uint64_t NodeLocationArray_pBuffer;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
     uint64_t unk370;  // 370
@@ -11973,63 +11973,63 @@ struct Inner {
     uint64_t unk398;  // 398
     uint64_t unk3A0;  // 3A0
     uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
+    uint64_t pCurrentIdle;  // 3B0
     uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
+    uint64_t pFurnitureIdle;  // 3C0
+    uint64_t pFaceAnimationData;  // 3C8
+    uint64_t pCurrentPackageSpell;  // 3D0
+    uint64_t pLastBoundWeapon;  // 3D8
+    uint64_t spCharController;  // 3E0
+    uint64_t spPenetrationDetectUtil;  // 3E8
+    uint64_t spBodyPartPreload;  // 3F0
+    uint64_t pLastIdlePlayed;  // 3F8
+    uint64_t pPerkData;  // 400
     uint64_t unk408;  // 408
     uint64_t unk410;  // 410
     uint64_t unk418;  // 418
     uint64_t unk420;  // 420
     uint64_t unk428;  // 428
     uint64_t unk430;  // 430
-    uint32_t unk438;  // 438
+    uint32_t fBleedoutMaxHealth;  // 438
     float    value;  // 43C
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Inner* inner;  // 08
+struct AIProcess {
+    uint64_t pMiddleLow;  // 00
+    MiddleHighProcessData* pMiddleHigh;  // 08
 
     void AIProcess_SetMaxWardPower(float a_value);
 };
 
-void Object::AIProcess_SetMaxWardPower(float a_value)
+void AIProcess::AIProcess_SetMaxWardPower(float a_value)
 {
-    if (inner) {
-        inner->value = a_value;
+    if (pMiddleHigh) {
+        pMiddleHigh->value = a_value;
     }
 }
 }   // namespace ns_AIProcess_SetMaxWardPower
 
 // @f4 0x140e796a0
 namespace ns_AIProcess_GetNextExtraArrow3DUpdate {
-struct TargetStruct
+struct MiddleHighProcessData
 {
     uint8_t unk00[0x480];
-    void* unk480;
+    void* uiNextExtraArrow3DUpdate;
 };
 
-struct BaseStruct
+struct AIProcess
 {
     uint8_t unk00[0x8];
-    TargetStruct* unk08;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
-extern "C" void* AIProcess_GetNextExtraArrow3DUpdate(BaseStruct* self)
+extern "C" void* AIProcess_GetNextExtraArrow3DUpdate(AIProcess* self)
 {
-    TargetStruct* target = self->unk08;
+    MiddleHighProcessData* target = self->pMiddleHigh;
 
     if (target != nullptr)
     {
-        return target->unk480;
+        return target->uiNextExtraArrow3DUpdate;
     }
     else
     {
@@ -12041,24 +12041,24 @@ extern "C" void* AIProcess_GetNextExtraArrow3DUpdate(BaseStruct* self)
 // @f4 0x140e796c0
 namespace ns_AIProcess_SetNextExtraArrow3DUpdate {
 // The part's setting at +0x480.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x480];
     void* setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_SetNextExtraArrow3DUpdate(void* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Owner::AIProcess_SetNextExtraArrow3DUpdate(void* value)
+void AIProcess::AIProcess_SetNextExtraArrow3DUpdate(void* value)
 {
-    if (part)
-        part->setting = value;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = value;
 }
 }   // namespace ns_AIProcess_SetNextExtraArrow3DUpdate
 
@@ -12067,9 +12067,9 @@ namespace ns_AIProcess_HandleExtraArrow3DUpdate {
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 extern "C" void Actor_UpdateExtraArrows3D(void* self, int a);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct Cls_ctx {
@@ -12077,13 +12077,13 @@ struct Cls_ctx {
     unsigned long long unk480;
 };
 
-extern "C" void AIProcess_HandleExtraArrow3DUpdate(Cls* self, void* arg)
+extern "C" void AIProcess_HandleExtraArrow3DUpdate(AIProcess* self, void* arg)
 {
     if (arg == nullptr) {
         return;
     }
     unsigned long long now = GetTickCount64();
-    void* r8 = self->unk08;
+    void* r8 = self->pMiddleHigh;
     unsigned long long limit;
     if (r8 != nullptr) {
         limit = reinterpret_cast<Cls_ctx*>(r8)->unk480;
@@ -12092,7 +12092,7 @@ extern "C" void AIProcess_HandleExtraArrow3DUpdate(Cls* self, void* arg)
     }
     if (now >= limit) {
         Actor_UpdateExtraArrows3D(arg, 0);
-        void* rcx = self->unk08;
+        void* rcx = self->pMiddleHigh;
         if (rcx != nullptr) {
             reinterpret_cast<Cls_ctx*>(rcx)->unk480 = now + 0x3e8ULL;
         }
@@ -12141,7 +12141,7 @@ public:
 	uint8_t  formType;  // 10
 };
 
-class FormArray
+class AIPerkData
 {
 public:
 	void BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(uint32_t a_index, uint32_t a_count);  // remove range
@@ -12163,25 +12163,25 @@ public:
 	uint32_t pad14;     // 14
 };
 
-struct FormStorage
+struct MiddleHighProcessData
 {
 	uint8_t    unk000[0x400];
-	FormArray* arrays;  // 400
+	AIPerkData* arrays;  // 400
 };
 
-class FormRegistry
+class AIProcess
 {
 public:
 	void AIProcess_RemovePerkEntry(Form* a_form);
 
-	uint64_t     unk00;    // 00
-	FormStorage* storage;  // 08
+	uint64_t     pMiddleLow;    // 00
+	MiddleHighProcessData* storage;  // 08
 };
 
-void FormRegistry::AIProcess_RemovePerkEntry(Form* a_form)
+void AIProcess::AIProcess_RemovePerkEntry(Form* a_form)
 {
 	if (storage && storage->arrays && a_form && a_form->GetKind() == 2 && a_form->formType < 0x9E) {
-		FormArray& array = storage->arrays[a_form->formType];
+		AIPerkData& array = storage->arrays[a_form->formType];
 		uint32_t index = array.IndexOf(a_form);
 		if (index < array.size)
 			array.BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_Remove(index, 1);
@@ -12197,30 +12197,30 @@ struct Entry
     uint8_t unknown004[0x14];
 };
 
-struct Container
+struct AIPerkData
 {
     uint8_t unknown000[0x10];
     Entry entries[0x9e];
 };
 
-struct Middle
+struct MiddleHighProcessData
 {
     uint8_t unknown000[0x400];
-    Container* unknown400;
+    AIPerkData* pPerkData;
 };
 
-struct Outer
+struct AIProcess
 {
     uint8_t unknown000[8];
-    Middle* unknown008;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
-bool AIProcess_HasPerkEntries(Outer* object, uint8_t index)
+bool AIProcess_HasPerkEntries(AIProcess* object, uint8_t index)
 {
-    Middle* middle = object->unknown008;
+    MiddleHighProcessData* middle = object->pMiddleHigh;
     if (middle != nullptr)
     {
-        Container* container = middle->unknown400;
+        AIPerkData* container = middle->pPerkData;
         if (container != nullptr)
         {
             if (index < 0x9e && container->entries[index].count > 0)
@@ -12303,18 +12303,18 @@ struct Part;
 void MiddleHighUtil_ClearPerks(Part* part);
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    Part* pMiddleHigh;
 
     void AIProcess_ClearPerks();
 };
 
 // Hands the part on when there is one.
-void Owner::AIProcess_ClearPerks()
+void AIProcess::AIProcess_ClearPerks()
 {
-    if (part)
-        MiddleHighUtil_ClearPerks(part);
+    if (pMiddleHigh)
+        MiddleHighUtil_ClearPerks(pMiddleHigh);
 }
 }   // namespace ns_AIProcess_ClearPerks
 
@@ -12324,18 +12324,18 @@ struct Part;
 void BSTEventSource_ActorInventoryEvent_Notify(Part* part);
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    Part* pMiddleHigh;
 
     void AIProcess_NotifyInventoryEvent();
 };
 
 // Hands the part on when there is one.
-void Owner::AIProcess_NotifyInventoryEvent()
+void AIProcess::AIProcess_NotifyInventoryEvent()
 {
-    if (part)
-        BSTEventSource_ActorInventoryEvent_Notify(part);
+    if (pMiddleHigh)
+        BSTEventSource_ActorInventoryEvent_Notify(pMiddleHigh);
 }
 }   // namespace ns_AIProcess_NotifyInventoryEvent
 
@@ -12345,18 +12345,18 @@ struct Part;
 void BSTEventSource_ActorInventoryEvent_RegisterSink(Part* part);
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    Part* pMiddleHigh;
 
     void AIProcess_RegisterActorInventoryEventSink();
 };
 
 // Hands the part on when there is one.
-void Owner::AIProcess_RegisterActorInventoryEventSink()
+void AIProcess::AIProcess_RegisterActorInventoryEventSink()
 {
-    if (part)
-        BSTEventSource_ActorInventoryEvent_RegisterSink(part);
+    if (pMiddleHigh)
+        BSTEventSource_ActorInventoryEvent_RegisterSink(pMiddleHigh);
 }
 }   // namespace ns_AIProcess_RegisterActorInventoryEventSink
 
@@ -12366,7 +12366,7 @@ struct Part;
 void BSTEventSource_ActorInventoryEvent_UnregisterSink(Part* part);
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
     Part* part;
 
@@ -12374,7 +12374,7 @@ struct Owner {
 };
 
 // Hands the part on when there is one.
-void Owner::AIProcess_UnregisterActorInventoryEventSink()
+void AIProcess::AIProcess_UnregisterActorInventoryEventSink()
 {
     if (part)
         BSTEventSource_ActorInventoryEvent_UnregisterSink(part);
@@ -12384,24 +12384,24 @@ void Owner::AIProcess_UnregisterActorInventoryEventSink()
 // @f4 0x140e79b00
 namespace ns_AIProcess_TrapSoul {
 // The part's setting at +0x4a9.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x4a9];
     uint8_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_TrapSoul();
 };
 
 // Sets the part's setting to 1, if there is a part.
-void Owner::AIProcess_TrapSoul()
+void AIProcess::AIProcess_TrapSoul()
 {
-    if (part)
-        part->setting = 1;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 1;
 }
 }   // namespace ns_AIProcess_TrapSoul
 
@@ -12419,21 +12419,21 @@ bool HasOptionalByteAt8Offset4A9(const uint8_t* const* fields) {
 namespace ns_AIProcess_StartDeferredKill {
 extern "C" float fBetaDeferredKillTimer_uValue_str;
 
-struct Target {
-    uint64_t unk00;
-    uint8_t* ptr08;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint8_t* pMiddleHigh;
 };
 
-extern "C" void AIProcess_StartDeferredKill(Target* self, uint8_t flag)
+extern "C" void AIProcess_StartDeferredKill(AIProcess* self, uint8_t flag)
 {
-    uint8_t* p = self->ptr08;
+    uint8_t* p = self->pMiddleHigh;
     if (p != nullptr) {
         if (*reinterpret_cast<uint32_t*>(p + 0x488) == 0) {
             *reinterpret_cast<uint32_t*>(p + 0x488) = 1;
         }
-        p = self->ptr08;
+        p = self->pMiddleHigh;
         p[0x4B5] |= flag;
-        p = self->ptr08;
+        p = self->pMiddleHigh;
         if (p != nullptr && *reinterpret_cast<uint32_t*>(p + 0x488) > 0) {
             *reinterpret_cast<float*>(p + 0x454) = fBetaDeferredKillTimer_uValue_str;
         }
@@ -12479,21 +12479,21 @@ struct ActionData {
 
 void TESActionData_DoIt(ActionData* data);
 
-struct Counter {
+struct MiddleHighProcessData {
     char pad00[0x488];
     int32_t count;
 };
 
 // Runs a one-off action the first time the counter of the owner's target is raised past 1.
-struct Owner {
+struct AIProcess {
     void* AnimationSystemUtils_GetDefaultObjectForActionDeferredKill();
     void AIProcess_AddDeferredKill(void* subject);
 
-    void* vtable;
-    Counter* target;
+    void* pMiddleLow;
+    MiddleHighProcessData* target;
 };
 
-void Owner::AIProcess_AddDeferredKill(void* subject)
+void AIProcess::AIProcess_AddDeferredKill(void* subject)
 {
     if (!target || !target->count)
         return;
@@ -12521,7 +12521,7 @@ void Owner::AIProcess_AddDeferredKill(void* subject)
 
 // @f4 0x140e79ca0
 namespace ns_AIProcess_EndDeferredKill {
-struct State
+struct MiddleHighProcessData
 {
     char pad000[0x488];
     uint32_t count;             // 0x488
@@ -12529,10 +12529,10 @@ struct State
     uint8_t mode;               // 0x4b5
 };
 
-struct Owner
+struct AIProcess
 {
-    void* pad00;
-    State* state;     // 0x08
+    void* pMiddleLow;
+    MiddleHighProcessData* state;     // 0x08
 
     void AIProcess_EndDeferredKill(uint8_t mode, void* target);
 };
@@ -12541,7 +12541,7 @@ extern void* pPlayer_2;
 
 void Actor_Kill(void* target, void* global, float value, bool a, bool b);
 
-void Owner::AIProcess_EndDeferredKill(uint8_t mode, void* target)
+void AIProcess::AIProcess_EndDeferredKill(uint8_t mode, void* target)
 {
     if (state && mode == state->mode)
     {
@@ -12583,24 +12583,24 @@ bool AIProcess_IsDeferredKill_Owner::AIProcess_IsDeferredKill() const
 // @f4 0x140e79d20
 namespace ns_AIProcess_ResetDeferredKillStatus {
 // The part's setting at +0x488.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x488];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_ResetDeferredKillStatus();
 };
 
 // Sets the part's setting to 0, if there is a part.
-void Owner::AIProcess_ResetDeferredKillStatus()
+void AIProcess::AIProcess_ResetDeferredKillStatus()
 {
-    if (part)
-        part->setting = 0;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 0;
 }
 }   // namespace ns_AIProcess_ResetDeferredKillStatus
 
@@ -12674,24 +12674,24 @@ extern "C" void AIProcess_StartMountDismountTimer(AIProcess_StartMountDismountTi
 // @f4 0x140e79df0
 namespace ns_AIProcess_ClearMountDismountTimer {
 // The part's setting at +0x460.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x460];
     uint32_t setting;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* pMiddleHigh;
 
     void AIProcess_ClearMountDismountTimer();
 };
 
 // Sets the part's setting to 4286578687, if there is a part.
-void Owner::AIProcess_ClearMountDismountTimer()
+void AIProcess::AIProcess_ClearMountDismountTimer()
 {
-    if (part)
-        part->setting = 4286578687;
+    if (pMiddleHigh)
+        pMiddleHigh->setting = 4286578687;
 }
 }   // namespace ns_AIProcess_ClearMountDismountTimer
 
@@ -12700,25 +12700,25 @@ namespace ns_AIProcess_StartRangeWaypointIdleTimer {
 extern float fAIRangeStartIdlingCooldown_uValue_str;
 extern float AITimer_fTimer;
 
-struct AIProcess_StartRangeWaypointIdleTimer_Target
+struct MiddleHighProcessData
 {
     uint8_t unk00[0x464];
     float   value; // 0x464
 };
 
 // Reasoned: sets the target's value to the base value plus the global offset.
-struct AIProcess_StartRangeWaypointIdleTimer_Object
+struct AIProcess
 {
     void AIProcess_StartRangeWaypointIdleTimer();
 
     uint8_t           unk00[0x08];
-    AIProcess_StartRangeWaypointIdleTimer_Target*    target; // 0x08
+    MiddleHighProcessData*    pMiddleHigh; // 0x08
 };
 
-void AIProcess_StartRangeWaypointIdleTimer_Object::AIProcess_StartRangeWaypointIdleTimer()
+void AIProcess::AIProcess_StartRangeWaypointIdleTimer()
 {
-    if (target)
-        target->value = AITimer_fTimer + fAIRangeStartIdlingCooldown_uValue_str;
+    if (pMiddleHigh)
+        pMiddleHigh->value = AITimer_fTimer + fAIRangeStartIdlingCooldown_uValue_str;
 }
 }   // namespace ns_AIProcess_StartRangeWaypointIdleTimer
 
@@ -12760,21 +12760,21 @@ float AIProcess_GetRangeWaypointIdleTimeRemaining(void* self)
 namespace ns_AIProcess_ClearNodes {
 extern "C" void* memset_2(void* dest, int value, size_t count);
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    uint8_t* ptr08;
+    uint8_t* pMiddleHigh;
 };
 
-extern "C" void AIProcess_ClearNodes(Cls* self)
+extern "C" void AIProcess_ClearNodes(AIProcess* self)
 {
-    uint8_t* p = self->ptr08;
+    uint8_t* p = self->pMiddleHigh;
     if (p != nullptr) {
         memset_2(p + 0x120, 0, 0xD0);
-        uint8_t* q = self->ptr08;
+        uint8_t* q = self->pMiddleHigh;
         *reinterpret_cast<uint64_t*>(q + 0x1F8) = 0;
-        q = self->ptr08;
+        q = self->pMiddleHigh;
         *reinterpret_cast<uint64_t*>(q + 0x200) = 0;
-        q = self->ptr08;
+        q = self->pMiddleHigh;
         *reinterpret_cast<uint64_t*>(q + 0x208) = 0;
     }
 }
@@ -12791,12 +12791,12 @@ public:
     NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
     NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
 };
-class CCVec4 {  // src: reasoned (stand-in for hkVector4f)
+class hkVector4f {  // src: reasoned (stand-in for hkVector4f)
 public:
     __m128 m_quad;
-    CCVec4() {}
-    CCVec4(const NiPoint3& p) { m_quad.m128_f32[0] = p.x; m_quad.m128_f32[1] = p.y; m_quad.m128_f32[2] = p.z; m_quad.m128_f32[3] = 0.0f; }
-    CCVec4(const NiPoint3& p, float scale_) {
+    hkVector4f() {}
+    hkVector4f(const NiPoint3& p) { m_quad.m128_f32[0] = p.x; m_quad.m128_f32[1] = p.y; m_quad.m128_f32[2] = p.z; m_quad.m128_f32[3] = 0.0f; }
+    hkVector4f(const NiPoint3& p, float scale_) {
         const float scale = scale_;
         m_quad.m128_f32[0] = scale * p.x;
         m_quad.m128_f32[1] = scale * p.y;
@@ -12827,7 +12827,7 @@ public:
     virtual void VSlot48(); virtual void VSlot49(); virtual void VSlot50(); virtual void VSlot51();
     virtual void VSlot52(); virtual void VSlot53(); virtual void VSlot54(); virtual void VSlot55();
     virtual void VSlot56(); virtual void VSlot57();
-    virtual void SetLinearVelocityImpl(const CCVec4& v);   // slot 58 (+0x1d0)  // src: reasoned
+    virtual void SetLinearVelocityImpl(const hkVector4f& v);   // slot 58 (+0x1d0)  // src: reasoned
 
     void SetTrueState(hknpCharacterState::hknpCharacterStateType s);
     void SetPosition(const NiPoint3& p);
@@ -12838,7 +12838,7 @@ public:
     char pad170[0x10];
     char unk180[0x10];      // +0x180
     char pad190[0x1e0 - 0x190];
-    CCVec4 unk1e0;      // +0x1e0
+    hkVector4f unk1e0;      // +0x1e0
     char pad1f0[0x250 - 0x1f0];
     char unk250[0xc];       // +0x250
     char pad25c[0x300 - 0x25c];
@@ -12934,7 +12934,7 @@ public:
 };
 
 extern const float fBS2HkScaleSC_AIProcess_MiddleHigh;        // fBS2HkScaleSC
-extern const CCVec4 g_vectorfConstants_2_m128_f32_0;
+extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern const __m128 xmm_000000003f8000000000000000000000;
 
 void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
@@ -12970,7 +12970,7 @@ void AIProcess::LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer)
 
             NiPoint3 linearVelocity;
             apLoadGameBuffer->LoadDataEndian(&linearVelocity, 12, 4);
-            pController->SetLinearVelocityImpl(CCVec4(linearVelocity, fBS2HkScaleSC_AIProcess_MiddleHigh));
+            pController->SetLinearVelocityImpl(hkVector4f(linearVelocity, fBS2HkScaleSC_AIProcess_MiddleHigh));
 
             float ftemp;
             apLoadGameBuffer->LoadDataEndian(&ftemp, 4, 4);
@@ -13056,14 +13056,14 @@ unsigned char AIProcess_SetWeaponBonesCulled(unsigned __int64 auiArg0, unsigned 
 namespace ns_AIProcess_UpdateWeaponCullState {
 extern "C" void SetWeaponBonesCulledHelper(void* self, uint8_t flag);
 
-struct AIProcess_UpdateWeaponCullState_Struct {
-    uint64_t unk00;
-    uint8_t* unk08;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    uint8_t* pMiddleHigh;
 };
 
-extern "C" void AIProcess_UpdateWeaponCullState(AIProcess_UpdateWeaponCullState_Struct* self, void* arActor)
+extern "C" void AIProcess_UpdateWeaponCullState(AIProcess* self, void* arActor)
 {
-    uint8_t* ptr = self->unk08;
+    uint8_t* ptr = self->pMiddleHigh;
     uint32_t flag;
     if (ptr != nullptr && ptr[0x498] <= 0) {
         flag = 0;
@@ -13126,23 +13126,23 @@ bool AIProcess_GetShouldWeaponsBeCulled_Owner::AIProcess_GetShouldWeaponsBeCulle
 
 // @f4 0x140e7a8c0
 namespace ns_AIProcess_QAnimWeaponCulled {
-struct TargetData
+struct MiddleHighProcessData
 {
     uint8_t unk00[0x498];
-    uint8_t flag;
+    uint8_t ucWeaponCullCounter;
 };
 
-struct TargetStruct
+struct AIProcess
 {
     uint8_t unk00[0x8];
-    TargetData* data;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
-extern "C" bool AIProcess_QAnimWeaponCulled(TargetStruct* self)
+extern "C" bool AIProcess_QAnimWeaponCulled(AIProcess* self)
 {
-    if (self->data != nullptr)
+    if (self->pMiddleHigh != nullptr)
     {
-        if (self->data->flag & 1)
+        if (self->pMiddleHigh->ucWeaponCullCounter & 1)
         {
             return true;
         }
@@ -13154,10 +13154,10 @@ extern "C" bool AIProcess_QAnimWeaponCulled(TargetStruct* self)
 
 // @f4 0x140e7a8e0
 namespace ns_AIProcess_QCodeWeaponCulled {
-struct ContainerStruct
+struct AIProcess
 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
 struct DataStruct
@@ -13166,9 +13166,9 @@ struct DataStruct
     uint8_t unk498;
 };
 
-extern "C" uint8_t AIProcess_QCodeWeaponCulled(ContainerStruct* self)
+extern "C" uint8_t AIProcess_QCodeWeaponCulled(AIProcess* self)
 {
-    void* data_ptr = self->unk08;
+    void* data_ptr = self->pMiddleHigh;
 
     if (data_ptr != nullptr)
     {
@@ -13449,15 +13449,15 @@ void AIProcess::SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREF
 
 // @f4 0x140e7ace0
 namespace ns_AIProcess_GetEquippedItemArrayLock {
-struct ContainerStruct
+struct AIProcess
 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMiddleHigh;
 };
 
-extern "C" void* AIProcess_GetEquippedItemArrayLock(ContainerStruct* self)
+extern "C" void* AIProcess_GetEquippedItemArrayLock(AIProcess* self)
 {
-    void* data_ptr = self->unk08;
+    void* data_ptr = self->pMiddleHigh;
 
     if (data_ptr != nullptr)
     {
@@ -13476,21 +13476,21 @@ struct Member {
 };
 
 // The part's member at +0x288.  src: reasoned name
-struct Part {
+struct MiddleHighProcessData {
     char unknown000[0x288];
     Member member;
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
-struct Owner {
+struct AIProcess {
     char unknown000[0x8];
-    Part* part;
+    MiddleHighProcessData* part;
 
     Member* AIProcess_GetEquippedItemArray() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::AIProcess_GetEquippedItemArray() const
+Member* AIProcess::AIProcess_GetEquippedItemArray() const
 {
     return part ? &part->member : 0;
 }
@@ -14076,18 +14076,18 @@ void AIProcess_StartDeferredKillTimer(uint64_t self)
 
 // @f4 0x140e7cf40
 namespace ns_AIProcess_UpdateDeferredKillTimer {
-struct MiddleHigh {
+struct MiddleHighProcessData {
     uint8_t unk00[0x454];
-    float timer454;
+    float fDeferredKillTimer;
     uint8_t unk458[0x30];
-    uint32_t unk488;
+    uint32_t uiDeferredKill;
     uint8_t unk48c[0x29];
-    uint8_t unk4b5;
+    uint8_t bScriptDeferredKill;
 };
 
 struct AIProcess {
     uint8_t unk00[8];
-    MiddleHigh* middleHigh;
+    MiddleHighProcessData* middleHigh;
 };
 
 struct Actor {
@@ -14099,19 +14099,19 @@ extern "C" void AIProcess_EndDeferredKill(AIProcess* self, uint32_t unk, Actor* 
 
 // src: PC_PDB_2019 0x140e7cf40
 void target(AIProcess* self, Actor* actor, float dt) {
-    MiddleHigh* mh = self->middleHigh;
-    if (!mh || mh->unk488 <= 0) {
+    MiddleHighProcessData* mh = self->middleHigh;
+    if (!mh || mh->uiDeferredKill <= 0) {
         return;
     }
     if ((actor->flags130 & 0x1c000) != 0) {
         return;
     }
-    if (mh->unk4b5 != 0) {
+    if (mh->bScriptDeferredKill != 0) {
         return;
     }
-    mh->timer454 -= dt;
-    if (self->middleHigh->timer454 <= 0.0f) {
-        self->middleHigh->timer454 = 0.0f;
+    mh->fDeferredKillTimer -= dt;
+    if (self->middleHigh->fDeferredKillTimer <= 0.0f) {
+        self->middleHigh->fDeferredKillTimer = 0.0f;
         AIProcess_EndDeferredKill(self, 0, actor);
     }
 }
@@ -15780,9 +15780,9 @@ extern "C" bool TESObjectREFR_GetEditorDead(void* self);
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* type);
 extern "C" void* EditorDeadClothCacheExtraData_ExtraDataStr;
 
-struct Cls {
+struct AIProcess {
     uint8_t unk00[8];
-    uint8_t* unk08;
+    uint8_t* pMiddleHigh;
 };
 
 struct Vtbl {
@@ -15790,9 +15790,9 @@ struct Vtbl {
     void* (*unk458)(void* self, int a);
 };
 
-extern "C" void* AIProcess_AccessClothExtraDataCache(Cls* self, void* arg)
+extern "C" void* AIProcess_AccessClothExtraDataCache(AIProcess* self, void* arg)
 {
-    uint8_t* rbx = self->unk08;
+    uint8_t* rbx = self->pMiddleHigh;
     if (rbx != nullptr) {
         rbx += 0x2a0;
         if (rbx != nullptr) {
@@ -16139,12 +16139,12 @@ struct ArrayField {
     uint32_t unk1c;
 };
 
-struct Container {
+struct MiddleHighProcessData {
     uint8_t unk000[0x2d0];
-    ArrayField field0;
-    ArrayField field1;
-    ArrayField field2;
-    ArrayField field3;
+    ArrayField CurrentDefaultSubGraphID;
+    ArrayField RequestedDefaultSubGraphID;
+    ArrayField CurrentWeaponSubGraphID;
+    ArrayField RequestedWeaponSubGraphID;
 };
 
 static inline void ClearArray(ArrayField* field)
@@ -16161,12 +16161,12 @@ static inline void ClearArray(ArrayField* field)
     }
 }
 
-void MiddleHighUtil_ClearAnimationInfo(Container* container)
+void MiddleHighUtil_ClearAnimationInfo(MiddleHighProcessData* container)
 {
-    ClearArray(&container->field0);
-    ClearArray(&container->field1);
-    ClearArray(&container->field2);
-    ClearArray(&container->field3);
+    ClearArray(&container->CurrentDefaultSubGraphID);
+    ClearArray(&container->RequestedDefaultSubGraphID);
+    ClearArray(&container->CurrentWeaponSubGraphID);
+    ClearArray(&container->RequestedWeaponSubGraphID);
 }
 }   // namespace ns_MiddleHighUtil_ClearAnimationInfo
 
@@ -16280,35 +16280,35 @@ void MiddleHighUtil::AddActorWeaponsToTargetKeywords(Actor const& arActor, BSScr
 
 // @f4 0x140e85150
 namespace ns_MiddleHighUtil_ClearShootingAction {
-struct Object;
+struct MiddleHighProcessData;
 
-struct Object
+struct MiddleHighProcessData
 {
 	char pad00[0x49b];
-	unsigned char u49b;
+	unsigned char bAimingTarget;
 };
 
 unsigned __int64 Actor_ClearLookAtTarget(unsigned __int64);
 
-void MiddleHighUtil_ClearShootingAction(Object* apThis, unsigned __int64 auiArg1)
+void MiddleHighUtil_ClearShootingAction(MiddleHighProcessData* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 clearLookAtTarget = Actor_ClearLookAtTarget(auiArg1);
 	unsigned __int64 v0 = clearLookAtTarget;
-	apThis->u49b = 0;
+	apThis->bAimingTarget = 0;
 }
 }   // namespace ns_MiddleHighUtil_ClearShootingAction
 
 // @f4 0x140e85180
 namespace ns_MiddleHighUtil_ClearDeferredHideLimbs {
-struct Object;
+struct MiddleHighProcessData;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct MiddleHighProcessData
 {
     uint8_t pad0[0x230];
-    void* m230;
+    void* pHeadDeferredHideLimb;
 };
 
 struct Object2
@@ -16338,9 +16338,9 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
-void MiddleHighUtil_ClearDeferredHideLimbs(Object* apArg1)
+void MiddleHighUtil_ClearDeferredHideLimbs(MiddleHighProcessData* apArg1)
 {
-    Object2* value = (Object2*)apArg1->m230;
+    Object2* value = (Object2*)apArg1->pHeadDeferredHideLimb;
     if (value != 0)
     {
         do
@@ -16370,10 +16370,10 @@ void MiddleHighUtil_ClearDeferredHideLimbs(Object* apArg1)
             }
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, cur, 0);
         } while (value != 0);
-        apArg1->m230 = value;
+        apArg1->pHeadDeferredHideLimb = value;
         return;
     }
-    apArg1->m230 = 0;
+    apArg1->pHeadDeferredHideLimb = 0;
 }
 }   // namespace ns_MiddleHighUtil_ClearDeferredHideLimbs
 
@@ -16387,33 +16387,33 @@ void MemoryManager_Deallocate(uint64_t*, void*, int);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-struct Element {
+struct AIPerkData {
     BSTArrayHeapAllocator allocator;
     uint32_t unk10;
     uint32_t unk14;
 };
 
-struct Owner {
+struct MiddleHighProcessData {
     uint8_t unk00[0x400];
-    Element* elements;
+    AIPerkData* pPerkData;
 };
 
-void MiddleHighUtil_ClearPerks(Owner* owner)
+void MiddleHighUtil_ClearPerks(MiddleHighProcessData* owner)
 {
-    if (owner->elements == 0)
+    if (owner->pPerkData == 0)
         return;
 
     for (uint32_t i = 0; i < 0x9e; ++i) {
-        Element* elem = &owner->elements[i];
+        AIPerkData* elem = &owner->pPerkData[i];
         if (elem->allocator.data != 0) {
             elem->allocator.Deallocate();
             elem->unk10 = 0;
         }
     }
 
-    Element* base = owner->elements;
+    AIPerkData* base = owner->pPerkData;
     if (base != 0) {
-        Element* elem = base + 0x9e;
+        AIPerkData* elem = base + 0x9e;
         for (int i = 0x9d; i >= 0; --i) {
             --elem;
             if (elem->allocator.data != 0) {
@@ -16428,7 +16428,7 @@ void MiddleHighUtil_ClearPerks(Owner* owner)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, base, 0);
     }
-    owner->elements = 0;
+    owner->pPerkData = 0;
 }
 }   // namespace ns_MiddleHighUtil_ClearPerks
 
@@ -16461,47 +16461,47 @@ extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* a, uint32
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void ObjectEquipParams_SaveGame(void* self, void* writer);
 
-struct Cls {
-    Cls* next;
-    void* unk08;
-    uint32_t unk10;
+struct QueuedItem {
+    QueuedItem* pNext;
+    void* pObject;
+    uint32_t EquipParams_uiStackID;
     uint8_t unk14[0x24];
-    uint8_t unk38;
+    uint8_t bEquip;
 };
 
-struct Writer {
+struct BGSSaveFormBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t unk14;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(Cls* self, Writer* writer)
+extern "C" uint32_t MiddleHighUtil_SaveQueuedItems(QueuedItem* self, BGSSaveFormBuffer* writer)
 {
     uint32_t count = 0;
     if (self != nullptr) {
         do {
-            BGSSaveGameBuffer_SaveFormID_TESForm(writer, self->unk08, 0);
-            uint32_t edi = writer->unk14 + 4;
-            uint32_t r15d = self->unk10;
-            if (edi > writer->capacity) {
+            BGSSaveGameBuffer_SaveFormID_TESForm(writer, self->pObject, 0);
+            uint32_t edi = writer->iBufferPosition + 4;
+            uint32_t r15d = self->EquipParams_uiStackID;
+            if (edi > writer->iBufferSize) {
                 BGSSaveGameBuffer_ExpandBuffer(writer, edi);
             }
-            uint32_t ecx = writer->unk14;
-            uint8_t* rax = writer->data;
+            uint32_t ecx = writer->iBufferPosition;
+            uint8_t* rax = writer->Buffer;
             *reinterpret_cast<uint32_t*>(rax + ecx) = r15d;
-            writer->unk14 = edi;
-            uint8_t r15b = self->unk38;
+            writer->iBufferPosition = edi;
+            uint8_t r15b = self->bEquip;
             ++edi;
-            if (edi > writer->capacity) {
+            if (edi > writer->iBufferSize) {
                 BGSSaveGameBuffer_ExpandBuffer(writer, edi);
             }
-            uint32_t r8d = writer->unk14;
-            uint8_t* rdx = writer->data;
+            uint32_t r8d = writer->iBufferPosition;
+            uint8_t* rdx = writer->Buffer;
             *reinterpret_cast<uint8_t*>(rdx + r8d) = r15b;
-            writer->unk14 = edi;
-            ObjectEquipParams_SaveGame(&self->unk10, writer);
-            self = self->next;
+            writer->iBufferPosition = edi;
+            ObjectEquipParams_SaveGame(&self->EquipParams_uiStackID, writer);
+            self = self->pNext;
             ++count;
         } while (self != nullptr);
     }
@@ -16618,7 +16618,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 
-class Payload
+class QueuedFile
 {
 public:
     virtual void Destroy(uint32_t flags);
@@ -16627,32 +16627,32 @@ public:
     volatile long refCount;             // 0x30
 };
 
-struct Node
+struct QueuedItem
 {
-    Node* next;               // 0x00
-    uint64_t pending;                   // 0x08
+    QueuedItem* pNext;               // 0x00
+    uint64_t pObject;                   // 0x08
     char pad10[0x20];
-    Payload* payload;         // 0x30
+    QueuedFile* spQueuedFiles;         // 0x30
 };
 
-struct Source
+struct BGSLoadFormBuffer
 {
     char pad00[0x28];
     char target[8];                     // 0x28
 };
 
 void* BGSLoadFormData_GetActor(void* target) throw();
-void QueuedItem_QueueFiles(Node* node, void* value) throw();
+void QueuedItem_QueueFiles(QueuedItem* node, void* value) throw();
 
-void MiddleHighUtil_InitLoadGame_QueuedItems(Node** link, Source* source)
+void MiddleHighUtil_InitLoadGame_QueuedItems(QueuedItem** link, BGSLoadFormBuffer* source)
 {
-    Node* node = *link;
+    QueuedItem* node = *link;
     while (node)
     {
-        if (node->pending == 0)
+        if (node->pObject == 0)
         {
-            *link = node->next;
-            Payload* payload = node->payload;
+            *link = node->pNext;
+            QueuedFile* payload = node->spQueuedFiles;
             if (payload && AtomicDecrement(&payload->refCount) == 0)
                 payload->Destroy(1);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -16662,7 +16662,7 @@ void MiddleHighUtil_InitLoadGame_QueuedItems(Node** link, Source* source)
         else
         {
             QueuedItem_QueueFiles(node, BGSLoadFormData_GetActor(source->target));
-            link = &node->next;
+            link = &node->pNext;
         }
         node = *link;
     }
@@ -16676,9 +16676,9 @@ struct BSTArrayAllocatorFunctor {
     void* m_o8;
 };
 
-struct LocalS1 {
-    void* m_o0;
-    void* m_o8;
+struct BGSObjectInstance {
+    void* pObject;
+    void* spInstanceData;
 };
 
 struct LocalS2 {
@@ -16694,10 +16694,10 @@ extern void* BGSKeywordForm_GetFormAsKeywordForm(void*);
 extern void* BGSKeywordForm_GetInstanceKeywordData(void*, void*);
 extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-void MiddleHighUtil_AddItemToTargetKeywords(LocalS1* arItem, LocalS2* arKeywordBaseA) {
-    void* v1 = BGSKeywordForm_GetFormAsKeywordForm(arItem->m_o0);
+void MiddleHighUtil_AddItemToTargetKeywords(BGSObjectInstance* arItem, LocalS2* arKeywordBaseA) {
+    void* v1 = BGSKeywordForm_GetFormAsKeywordForm(arItem->pObject);
     if (v1) {
-        void* v2 = BGSKeywordForm_GetInstanceKeywordData(v1, arItem->m_o8);
+        void* v2 = BGSKeywordForm_GetInstanceKeywordData(v1, arItem->spInstanceData);
         if (v2) {
             void* v3 = (char*)v2 + 8;
             if (v3) {
@@ -16851,7 +16851,7 @@ public:
 struct RangedData {
   TESBoundObject *pOverrideProjectile;
 };
-class WeaponInstanceData : public TBO_InstanceData {
+class Data : public TBO_InstanceData {
 public:
   char weaponSettings[0x98 - sizeof(TBO_InstanceData)];
   RangedData *pRangedData;
@@ -16859,14 +16859,14 @@ public:
 class TESObjectWEAP : public TESBoundObject {
 public:
   char weaponComponents[0x198 - sizeof(TESBoundObject)];
-  TESBoundObject *GetOverrideProjectile(const WeaponInstanceData *data) const {
+  TESBoundObject *GetOverrideProjectile(const Data *data) const {
     if (data && data->pRangedData)
       return data->pRangedData->pOverrideProjectile;
     if (WeaponData.pRangedData)
       return WeaponData.pRangedData->pOverrideProjectile;
     return 0;
   }
-  WeaponInstanceData WeaponData;
+  Data WeaponData;
 };
 class TESAmmo : public TESBoundObject {
 public:
@@ -16943,7 +16943,7 @@ bool QueuedItem::QueueFiles(Actor *apActor) throw() {
     args.createFadeNode = true;
     queued->AddRequest(info.model, args);
     TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(pObject);
-    WeaponInstanceData *data = static_cast<WeaponInstanceData *>(instance.ptr);
+    Data *data = static_cast<Data *>(instance.ptr);
     if (TESBoundObject *projectile = weapon->GetOverrideProjectile(data)) {
       ModelLoader::BoundObjectInfo projinfo(projectile, apActor, false);
       queued->AddRequest(info.model, args);
@@ -16973,14 +16973,14 @@ bool QueuedItem::QueueFiles(Actor *apActor) throw() {
 
 // @f4 0x140e85fb0
 namespace ns_QueuedItem_InitLoadGame {
-struct Arg1;
+struct BGSLoadFormBuffer;
 
 struct Member28_Arg1
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct BGSLoadFormBuffer
 {
 	char pad00[0x28];
 	Member28_Arg1 k28;
@@ -16989,7 +16989,7 @@ struct Arg1
 unsigned __int64 BGSLoadFormData_GetActor(void*);
 void QueuedItem_QueueFiles(unsigned __int64, unsigned __int64);
 
-void QueuedItem_InitLoadGame(unsigned __int64 auiArg0, Arg1* apArg1)
+void QueuedItem_InitLoadGame(unsigned __int64 auiArg0, BGSLoadFormBuffer* apArg1)
 {
 	unsigned __int64 k282 = BGSLoadFormData_GetActor(&apArg1->k28);
 	QueuedItem_QueueFiles(auiArg0, k282);
@@ -17142,16 +17142,16 @@ extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_operator_call(void* rcx, Ta
 
 // @f4 0x140e86190
 namespace ns_AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl {
-struct TargetStruct
+struct SubGraphIdleRootData
 {
     uint8_t unk00[0x10];
-    uint8_t unk10;
-    uint8_t unk11;
+    uint8_t cCount;
+    uint8_t cActiveCount;
 };
 
-extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl(TargetStruct* self)
+extern "C" bool AIProcess_MiddleHigh_lambda_b16b6260_helper_func_cdecl(SubGraphIdleRootData* self)
 {
-    if (self->unk10 != 0 && self->unk11 != 0)
+    if (self->cCount != 0 && self->cActiveCount != 0)
     {
         return true;
     }
@@ -17292,14 +17292,14 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_operator_call(void* apArg1, Object* apA
 namespace ns_AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-struct Object;
+struct EquippedWeapon;
 struct Object2;
 struct Object3;
 
-struct Object
+struct EquippedWeapon
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    Object2* spData; // +0x20
 };
 
 struct Object2
@@ -17321,19 +17321,19 @@ void BSTArrayHeapAllocator_Deallocate(void*);
 
 // src: PC_PDB_2019 names this the helper_func_cdecl of a lambda in AIProcess_MiddleHigh.cpp (parameter
 // arEquippedWeapon), which has no name a source can spell, so the placeholder stays
-int AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl(Object* apArg1)
+int AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl(EquippedWeapon* apArg1)
 {
-    void* value8 = apArg1->m20;
-    void* value9 = apArg1->m20->m40;
-    if (apArg1->m20->m40 != 0)
+    void* value8 = apArg1->spData;
+    void* value9 = apArg1->spData->m40;
+    if (apArg1->spData->m40 != 0)
     {
-        Object2* value6 = apArg1->m20;
-        void* value7 = apArg1->m20->m40;
-        if (apArg1->m20->m50 != 0)
+        Object2* value6 = apArg1->spData;
+        void* value7 = apArg1->spData->m40;
+        if (apArg1->spData->m50 != 0)
         {
-            void* value = apArg1->m20;
-            void* value2 = &apArg1->m20->m40->m8;
-            int value3 = apArg1->m20->m50;
+            void* value = apArg1->spData;
+            void* value2 = &apArg1->spData->m40->m8;
+            int value3 = apArg1->spData->m50;
             void* cur = value2;
             unsigned __int64 cur2 = (unsigned int)value3;
             do
@@ -17800,33 +17800,33 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned); // src: symbol map (MemoryManager::Allocate)
 
-struct FormData {
+struct TESBoundObject {
 	uint8_t unk00[0x1a];
-	uint8_t type; // 1a
+	uint8_t cFormType; // 1a
 };
 
-struct Form {
+struct TESObjectREFR {
 	uint8_t unk00[0x10];
-	uint32_t flags; // 10
+	uint32_t iFormFlags; // 10
 	uint8_t unk14[0xcc];
-	FormData* data; // e0
+	TESBoundObject* data_pObjectReference; // e0
 };
 
 struct Node {
-	Node(Form* item) : form(item), next(0) {}
-	Form* form; // 00
+	Node(TESObjectREFR* item) : form(item), next(0) {}
+	TESObjectREFR* form; // 00
 	Node* next; // 08
 };
 
-extern Form* MiddleHighProcessData_DoorRefListCrime;
+extern TESObjectREFR* MiddleHighProcessData_DoorRefListCrime;
 extern Node* MiddleHighProcessData_DoorRefListCrime_m_pkNext;
 
-void* TESObjectREFR_GetTeleport(Form* form);
+void* TESObjectREFR_GetTeleport(TESObjectREFR* form);
 
-bool FindDoorsToSendYellAlarm(Form* form)
+bool FindDoorsToSendYellAlarm(TESObjectREFR* form)
 {
-	if (form && !((uint8_t)(form->flags >> 5) & 1) && !((uint8_t)(form->flags >> 14) & 1) &&
-	    form->data->type == 0x20 && TESObjectREFR_GetTeleport(form)) {
+	if (form && !((uint8_t)(form->iFormFlags >> 5) & 1) && !((uint8_t)(form->iFormFlags >> 14) & 1) &&
+	    form->data_pObjectReference->cFormType == 0x20 && TESObjectREFR_GetTeleport(form)) {
 		if (MiddleHighProcessData_DoorRefListCrime) {
 			if (MemoryManager_Instance_uiinitFence != 2)
 				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -20176,7 +20176,7 @@ public:
 extern BSSpinLock ExtraInteraction_Lock;  // the lock these calls share
 
 // src: reasoned name. The object whose part at +0x18 is worked on under the lock.
-struct LockedPartOwner {
+struct ExtraInteraction {
     char unk00[0x18];
     char part[8];  // 18
 };
@@ -20185,7 +20185,7 @@ void BSTArray_ForEach_lambda_e7e5ec99(void* part, void* argument) throw();  // t
 
 // src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
-void ExtraInteraction_ForEach_lambda_e7e5ec99(LockedPartOwner* owner, void* argument)
+void ExtraInteraction_ForEach_lambda_e7e5ec99(ExtraInteraction* owner, void* argument)
 {
     BSAutoSpinLock locker(&ExtraInteraction_Lock);
     BSTArray_ForEach_lambda_e7e5ec99(owner->part, argument);
@@ -20298,7 +20298,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -20309,7 +20309,7 @@ struct Collection {
 void BSTArray_ForEach_CanUnequipObjectFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_CanUnequipObjectFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_CanUnequipObjectFunctor(items, argument);
@@ -20320,7 +20320,7 @@ void Collection::BGSInventoryList_ForEach_BGSInventoryList_CanUnequipObjectFunct
 namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor {
 class Item;
 
-class Visitor
+class PerkEntryVisitor
 {
 public:
     virtual uint32_t unknown000(Item* item);
@@ -20329,14 +20329,14 @@ public:
 class ItemArray
 {
 public:
-    uint32_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor(Visitor* visitor);
+    uint32_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor(PerkEntryVisitor* visitor);
 
     Item** data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor(Visitor* visitor)
+uint32_t ItemArray::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_PerkEntryVisitor(PerkEntryVisitor* visitor)
 {
     uint32_t result = 1;
     Item** begin = count == 0 ? 0 : data;
@@ -20471,7 +20471,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -20482,7 +20482,7 @@ struct Collection {
 void BSTArray_ForEach_SetAmmoItemInfoFunctor(void* items, void* argument) throw();
 
 // Run BSTArray_ForEach_SetAmmoItemInfoFunctor on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_SetAmmoItemInfoFunctor(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_SetAmmoItemInfoFunctor(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_ForEach_SetAmmoItemInfoFunctor(items, argument);
@@ -20504,7 +20504,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_ResetRagdollFunctor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -20515,7 +20515,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_ResetRagdollFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -20543,7 +20543,7 @@ public:
 
 void BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(Result* a_result, void* a_arg);
 
-class Object {
+class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -20554,7 +20554,7 @@ public:
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(void* a_arg);
 };
 
-void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(void* a_arg)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor(void* a_arg)
 {
     Result* result = 0;
     if (Unk04(&result)) {
@@ -20569,7 +20569,7 @@ void Object::IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalM
 
 // @f4 0x140e8a140
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81 {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -20577,27 +20577,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -20606,7 +20606,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ef5c1925_lambda_44942d81
 
@@ -20617,14 +20617,14 @@ struct F4BlkSlot58 {
     unsigned char unk08[0x50];
 };
 
-struct F4BlkOwner {
+struct BipedAnim {
     unsigned char unk00[0x40];
     F4BlkSlot58 slots[44];
 };
 
 void BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(void* target, const unsigned __int64* value);
 
-void BipedAnim_ForEachBipedObject_lambda_8fe55e6d(F4BlkOwner* self, const unsigned __int64* value) {
+void BipedAnim_ForEachBipedObject_lambda_8fe55e6d(BipedAnim* self, const unsigned __int64* value) {
     for (int i = 0; i < 44; ++i) {
         unsigned __int64 tmp = *value;
         BSVisit_TraverseScenegraphAVObjects_lambda_6edc2712(self->slots[i].target, &tmp);
@@ -20634,57 +20634,57 @@ void BipedAnim_ForEachBipedObject_lambda_8fe55e6d(F4BlkOwner* self, const unsign
 
 // @f4 0x140e8a260
 namespace ns_TESContainer_ForEachContainerObject_lambda_07aa5aec {
-struct Inner {
+struct Stack {
     uint8_t field_00[0x20];
     uint32_t limit;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    Stack* spStackData;
 };
 
-struct Record {
-    uint32_t count;
+struct ContainerObject {
+    uint32_t i_count;
     uint32_t field_04;
-    void* source;
+    void* pObj;
 };
 
-struct RecordList {
+struct TESContainer {
     uint64_t field_00;
-    Record** data;
-    uint32_t size;
+    ContainerObject** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t BGSInventoryList_CanUnequipObjectFunctor_operator_call(void* owner, Target* target);
+uint32_t BGSInventoryList_CanUnequipObjectFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
-inline uint32_t ApplyRecord(Record* record, Holder* holder)
+inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
-        uint32_t count = record->count;
-        target->field_00 = record->source;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        BGSInventoryItem* target = holder->target;
+        uint32_t count = record->i_count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->limit = count < 1 ? 1 : count;
         result = BGSInventoryList_CanUnequipObjectFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
 }
 // Applies each record in the list to the holder's target until one step returns something other than 1.
-uint32_t TESContainer_ForEachContainerObject_lambda_07aa5aec(RecordList* list, Holder* holder)
+uint32_t TESContainer_ForEachContainerObject_lambda_07aa5aec(TESContainer* list, Holder* holder)
 {
     uint32_t result = 1;
-    for (uint32_t index = 0; index < list->size; ++index) {
-        result = ApplyRecord(list->data[index], holder);
+    for (uint32_t index = 0; index < list->uiNumContainerObjects; ++index) {
+        result = ApplyRecord(list->pContainerObjectsA[index], holder);
         if (result != 1)
-            index = list->size;
+            index = list->uiNumContainerObjects;
     }
     return result;
 }
@@ -20831,7 +20831,7 @@ struct EntryArray
     Entry* end() { return size == 0 ? 0 : data + size; }
 };
 
-struct Inner
+struct MiddleHighProcessData
 {
     char pad00[0x280];
     BSSpinLock lock;            // 0x280
@@ -20841,15 +20841,15 @@ struct Inner
 struct Visitor;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Visitor* visitor, Entry* entry);
 
-struct Owner
+struct AIProcess
 {
     char pad00[8];
-    Inner* inner;     // 0x08
+    MiddleHighProcessData* inner;     // 0x08
 
     int AIProcess_ForEachEquippedItem_lambda_18ba0da5(uint8_t type, Visitor** visitor);
 };
 
-int Owner::AIProcess_ForEachEquippedItem_lambda_18ba0da5(uint8_t type, Visitor** visitor)
+int AIProcess::AIProcess_ForEachEquippedItem_lambda_18ba0da5(uint8_t type, Visitor** visitor)
 {
     BSSpinLock* lock;
     if (inner)
@@ -20916,21 +20916,21 @@ struct BSAutoLock
 struct Pad { char pad[0x280]; };
 struct LockBase : BSSpinLock {};
 struct TableBase { char table[8]; };
-struct Data : Pad, LockBase, TableBase {};
+struct MiddleHighProcessData : Pad, LockBase, TableBase {};
 
-struct Holder
+struct AIProcess
 {
-    void* pad;
-    Data* data;       // 0x08
+    void* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;       // 0x08
 
     int AIProcess_ForEachEquippedItem_lambda_9c73b281(void* key);
 };
 
-int Holder::AIProcess_ForEachEquippedItem_lambda_9c73b281(void* key)
+int AIProcess::AIProcess_ForEachEquippedItem_lambda_9c73b281(void* key)
 {
-    BSAutoLock guard(data);
-    if (data) {
-        TableBase* t = data;
+    BSAutoLock guard(pMiddleHigh);
+    if (pMiddleHigh) {
+        TableBase* t = pMiddleHigh;
         if (t)
             return BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9c73b281(t, key);
     }
@@ -20944,32 +20944,32 @@ struct Callable {
     uint64_t unk00;
 };
 
-struct Target {
+struct MiddleHighProcessData {
     uint8_t unk000[0x280];
     BSSpinLock lock;
-    Callable callable;
+    Callable EquippedItems;
 };
 
-struct Self {
-    uint64_t unk00;
-    Target* target;
+struct AIProcess {
+    uint64_t pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
 };
 
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t mode);
 extern "C" int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c(Callable* callable, void** args);
 
-int AIProcess_ForEachEquippedWeapon_lambda_282d8ff6(Self* self, void* arg)
+int AIProcess_ForEachEquippedWeapon_lambda_282d8ff6(AIProcess* self, void* arg)
 {
     void* value = arg;
     uint8_t code = 0x2b;
 
-    BSSpinLock* lock = self->target ? &self->target->lock : 0;
+    BSSpinLock* lock = self->pMiddleHigh ? &self->pMiddleHigh->lock : 0;
     if (lock)
         BSSpinLock_Lock(lock, 0);
 
     int result;
-    if (self->target) {
-        Callable* callable = &self->target->callable;
+    if (self->pMiddleHigh) {
+        Callable* callable = &self->pMiddleHigh->EquippedItems;
         if (callable) {
             void* args[2];
             args[0] = &code;

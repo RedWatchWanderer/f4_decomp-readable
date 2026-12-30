@@ -527,42 +527,42 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
 namespace ns_BGSSceneActionRadio_LoadGame {
 
 
-struct File_1402c7ad0
+struct BGSLoadFormBuffer
 {
     bool BGSLoadGameBuffer_LoadFormID(uint32_t* value) throw();
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formId) throw();
-void BGSLoadGameBuffer_LoadDataEndian(File_1402c7ad0* file, void* data, uint32_t size, uint32_t count) throw();
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* file, void* data, uint32_t size, uint32_t count) throw();
 
-static inline TESForm* ReadForm_1402c7ad0(File_1402c7ad0* file)
+static inline TESForm* ReadForm_1402c7ad0(BGSLoadFormBuffer* file)
 {
     uint32_t formId = 0;
     file->BGSLoadGameBuffer_LoadFormID(&formId);
     return TESForm_GetFormByNumericID(formId);
 }
 
-class SceneActionRadio_1402c7ad0
+class BGSSceneActionRadio
 {
 public:
-    void BGSSceneActionRadio_LoadGame(void* arg, File_1402c7ad0* file);
-    void BGSSceneAction_LoadGame(void* arg, File_1402c7ad0* file);
+    void BGSSceneActionRadio_LoadGame(void* arg, BGSLoadFormBuffer* file);
+    void BGSSceneAction_LoadGame(void* arg, BGSLoadFormBuffer* file);
 
     char pad[0x40];
-    BGSSoundDescriptorForm* sound;  // 0x40
-    uint32_t value48;               // 0x48
-    uint32_t value4c;               // 0x4c
-    uint8_t value50;                // 0x50
-    TESTopic* topic;                // 0x58
+    BGSSoundDescriptorForm* pTopicSound;  // 0x40
+    uint32_t fSoundDuration;               // 0x48
+    uint32_t uiSoundID;               // 0x4c
+    uint8_t bSoundDone;                // 0x50
+    TESTopic* pCurrentTopic;                // 0x58
 };
 
-void SceneActionRadio_1402c7ad0::BGSSceneActionRadio_LoadGame(void* arg, File_1402c7ad0* file)
+void BGSSceneActionRadio::BGSSceneActionRadio_LoadGame(void* arg, BGSLoadFormBuffer* file)
 {
-    sound = dynamic_cast<BGSSoundDescriptorForm*>(ReadForm_1402c7ad0(file));
-    BGSLoadGameBuffer_LoadDataEndian(file, &value48, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(file, &value50, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(file, &value4c, 4, 4);
-    topic = dynamic_cast<TESTopic*>(ReadForm_1402c7ad0(file));
+    pTopicSound = dynamic_cast<BGSSoundDescriptorForm*>(ReadForm_1402c7ad0(file));
+    BGSLoadGameBuffer_LoadDataEndian(file, &fSoundDuration, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(file, &bSoundDone, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(file, &uiSoundID, 4, 4);
+    pCurrentTopic = dynamic_cast<TESTopic*>(ReadForm_1402c7ad0(file));
     BGSSceneAction_LoadGame(arg, file);
 }
 }   // namespace ns_BGSSceneActionRadio_LoadGame

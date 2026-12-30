@@ -14,22 +14,22 @@ namespace hclBufferUsage {
 }
 
 
-struct Entry4 {
+struct FourBlendEntryBlock {
     unsigned short m_vertexIndices[4];
     char m_rest[0x30 - 8];
 };
 
-struct Entry5 {
+struct ThreeBlendEntryBlock {
     unsigned short m_vertexIndices[5];
     char m_rest[0x30 - 10];
 };
 
-struct Entry8 {
+struct TwoBlendEntryBlock {
     unsigned short m_vertexIndices[8];
     char m_rest[0x30 - 16];
 };
 
-struct Entry16 {
+struct OneBlendEntryBlock {
     unsigned short m_vertexIndices[16];
     char m_rest[0x40 - 32];
 };
@@ -38,16 +38,16 @@ class hclBoneSpaceDeformer {
 public:
     void flagVerticesWritten(hclBufferUsageTracker& tracker, unsigned int bufferIndex, hclBufferUsage::Component component) const;
 
-    Entry4* m_entries4Data;
+    FourBlendEntryBlock* m_entries4Data;
     int m_entries4Size;
     int m_entries4Cap;
-    Entry5* m_entries5Data;
+    ThreeBlendEntryBlock* m_entries5Data;
     int m_entries5Size;
     int m_entries5Cap;
-    Entry8* m_entries8Data;
+    TwoBlendEntryBlock* m_entries8Data;
     int m_entries8Size;
     int m_entries8Cap;
-    Entry16* m_entries16Data;
+    OneBlendEntryBlock* m_entries16Data;
     int m_entries16Size;
     int m_entries16Cap;
 };
@@ -86,24 +86,24 @@ namespace hclTransformSetUsage {
 }
 
 
-struct Entry4 {
+struct FourBlendEntryBlock {
     unsigned short m_vertexIndices[4];
     unsigned short m_transformIndices[16];
     char m_rest[0x30 - 40];
 };
 
-struct Entry5 {
+struct ThreeBlendEntryBlock {
     unsigned short m_vertexIndices[5];
     unsigned short m_transformIndices[15];
     char m_rest[0x30 - 40];
 };
 
-struct Entry8 {
+struct TwoBlendEntryBlock {
     unsigned short m_vertexIndices[8];
     unsigned short m_transformIndices[16];
 };
 
-struct Entry16 {
+struct OneBlendEntryBlock {
     unsigned short m_vertexIndices[16];
     unsigned short m_transformIndices[16];
 };
@@ -112,16 +112,16 @@ class hclBoneSpaceDeformer {
 public:
     void flagTransformsRead(hclTransformSetUsageTracker& tracker, unsigned int transformSetIndex) const;
 
-    Entry4* m_entries4Data;
+    FourBlendEntryBlock* m_entries4Data;
     int m_entries4Size;
     int m_entries4Cap;
-    Entry5* m_entries5Data;
+    ThreeBlendEntryBlock* m_entries5Data;
     int m_entries5Size;
     int m_entries5Cap;
-    Entry8* m_entries8Data;
+    TwoBlendEntryBlock* m_entries8Data;
     int m_entries8Size;
     int m_entries8Cap;
-    Entry16* m_entries16Data;
+    OneBlendEntryBlock* m_entries16Data;
     int m_entries16Size;
     int m_entries16Cap;
 };

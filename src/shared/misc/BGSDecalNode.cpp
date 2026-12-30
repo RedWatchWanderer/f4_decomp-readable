@@ -58,20 +58,20 @@ void BGSDecalNode_AttachChildEffect(void* self, Obj* apDecal, bool bFirstAvail)
 namespace ns_BGSDecalNode_RemoveTempDecals {
 void RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor(uint64_t* object, uint64_t* source, uint64_t* output, uint8_t flag);
 
-struct ObjectBlock
+struct BGSDecalNode
 {
     uint8_t unknown000[0x140];
-    uint64_t field140;
+    uint64_t DecalA_pBuffer;
     uint8_t unknown148[0x10];
-    uint64_t field158;
+    uint64_t DecalCreationFrameA_pBuffer;
     uint8_t unknown160[0x10];
-    uint8_t field170;
+    uint8_t bSkinnedNode;
 };
 
-void BGSDecalNode_RemoveTempDecals(ObjectBlock* object, uint64_t value)
+void BGSDecalNode_RemoveTempDecals(BGSDecalNode* object, uint64_t value)
 {
     uint64_t output = value;
-    RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor(&object->field140, &object->field158, &output, object->field170);
+    RemoveFromDecalsListsWithFunctor_RemoveTempDecalFunctor(&object->DecalA_pBuffer, &object->DecalCreationFrameA_pBuffer, &output, object->bSkinnedNode);
 }
 }   // namespace ns_BGSDecalNode_RemoveTempDecals
 
@@ -79,20 +79,20 @@ void BGSDecalNode_RemoveTempDecals(ObjectBlock* object, uint64_t value)
 namespace ns_BGSDecalNode_RemoveFromDecalList {
 void RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(uint64_t* object, uint64_t* source, uint64_t* output, uint8_t flag);
 
-struct ObjectBlock
+struct BGSDecalNode
 {
     uint8_t unknown000[0x140];
-    uint64_t field140;
+    uint64_t DecalA_pBuffer;
     uint8_t unknown148[0x10];
-    uint64_t field158;
+    uint64_t DecalCreationFrameA_pBuffer;
     uint8_t unknown160[0x10];
-    uint8_t field170;
+    uint8_t bSkinnedNode;
 };
 
-void BGSDecalNode_RemoveFromDecalList(ObjectBlock* object, uint64_t value)
+void BGSDecalNode_RemoveFromDecalList(BGSDecalNode* object, uint64_t value)
 {
     uint64_t output = value;
-    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&object->field140, &object->field158, &output, object->field170);
+    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&object->DecalA_pBuffer, &object->DecalCreationFrameA_pBuffer, &output, object->bSkinnedNode);
 }
 }   // namespace ns_BGSDecalNode_RemoveFromDecalList
 
@@ -219,12 +219,12 @@ void BGSDecalNode_DetachChildEffect(BGSDecalNode* apThis, BSTempEffect* apDecal)
 
 // @f4 0x14018aa50
 namespace ns_BGSDecalNode_DetachChildEffect_NiPointer {
-class Arg1;
-struct Object;
+class BSTempEffect;
+struct BGSDecalNode;
 class Result0;
 struct Local8;
 
-class Arg1
+class BSTempEffect
 {
 
 public:
@@ -285,12 +285,12 @@ struct Member158_Object
 	char data[0x18];
 };
 
-struct Object
+struct BGSDecalNode
 {
 	char pad00[0x140];
-	Member140_Object k140;
-	Member158_Object k158;
-	unsigned char u170;
+	Member140_Object DecalA;
+	Member158_Object DecalCreationFrameA;
+	unsigned char bSkinnedNode;
 };
 
 class Result0
@@ -306,14 +306,14 @@ public:
 
 struct Local8
 {
-	Arg1* p0;
+	BSTempEffect* p0;
 };
 
 Result0* BSFadeNode_FindParentFadeNode();
 void RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(void*, void*, void*, unsigned int);
-unsigned __int64 NiNode_DetachChild_NiPointer(Object*, unsigned __int64, unsigned __int64);
+unsigned __int64 NiNode_DetachChild_NiPointer(BGSDecalNode*, unsigned __int64, unsigned __int64);
 
-void BGSDecalNode_DetachChildEffect_NiPointer(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+void BGSDecalNode_DetachChildEffect_NiPointer(BGSDecalNode* apThis, BSTempEffect* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
 	Result0* parentFadeNode = BSFadeNode_FindParentFadeNode();
@@ -322,9 +322,9 @@ void BGSDecalNode_DetachChildEffect_NiPointer(Object* apThis, Arg1* apArg1, unsi
 	_InterlockedIncrement(&parentFadeNode->u8);
 	parentFadeNode->u108 = parentFadeNode->u108 & 0xffffffffbfffffff;
 	}
-	unsigned char u1702 = apThis->u170;
+	unsigned char u1702 = apThis->bSkinnedNode;
 	kLocal8.p0 = apArg1;
-	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&apThis->k140, &apThis->k158, &kLocal8, u1702);
+	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&apThis->DecalA, &apThis->DecalCreationFrameA, &kLocal8, u1702);
 	unsigned __int64 r2 = apArg1->V44();
 	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(apThis, r2, auiArg2);
 	unsigned __int64 v2;
@@ -400,13 +400,13 @@ void BGSDecalNode_ProcessClone()
 // @f4 0x14018abb0
 namespace ns_BGSDecalNode_AddDecal {
 // A reference-counted engine object (refCount at +8); the third virtual returns its type descriptor.
-class RefObject {
+class BSTempEffect {
 public:
-    virtual ~RefObject();
+    virtual ~BSTempEffect();
     virtual void DeleteThis();
     virtual void* GetRTTI();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // A heap array of pointers.
@@ -423,11 +423,11 @@ struct CounterBlock {
 };
 
 // The owner of the two parallel arrays.
-struct ObjectList {
+struct BGSDecalNode {
     char pad0[0x140];
-    PointerArray objects;
-    ValueArray stamps;
-    bool countType;
+    PointerArray DecalA;
+    ValueArray DecalCreationFrameA;
+    bool bSkinnedNode;
 };
 
 extern char BSTempEffectGeometryDecal_ms_RTTI;
@@ -436,30 +436,30 @@ extern uint32_t BGSDecalManager_iMaxSkinDecals_uValue_str;
 extern uint32_t BSShaderManager_St_uiFrameCount;
 void BGSDecalManager_FadeOldestSkinnedDecal();
 
-void BGSDecalNode_AddDecal(ObjectList* list, RefObject* object)
+void BGSDecalNode_AddDecal(BGSDecalNode* list, BSTempEffect* object)
 {
-    if (list->countType && object && object->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI) {
+    if (list->bSkinnedNode && object && object->GetRTTI() == &BSTempEffectGeometryDecal_ms_RTTI) {
         if (BSTSingletonSDMBase_pinstanceS_BGSDecalManager->count >= BGSDecalManager_iMaxSkinDecals_uValue_str) {
             BGSDecalManager_FadeOldestSkinnedDecal();
         }
         ++BSTSingletonSDMBase_pinstanceS_BGSDecalManager->count;
     }
 
-    PointerArray* objects = &list->objects;
+    PointerArray* objects = &list->DecalA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> objectFunctor(objects);
     uint32_t index = objects->AddUninitialized(objectFunctor, objects->capacity, 8);
     if (index != (uint32_t)-1) {
-        RefObject** slot = (RefObject**)objects->data + index;
+        BSTempEffect** slot = (BSTempEffect**)objects->data + index;
         if (slot) {
             *slot = object;
             if (object) {
-                _InterlockedIncrement(&object->refCount);
+                _InterlockedIncrement(&object->m_uiRefCount);
             }
         }
     }
 
     uint32_t stamp = BSShaderManager_St_uiFrameCount;
-    ValueArray* stamps = &list->stamps;
+    ValueArray* stamps = &list->DecalCreationFrameA;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> stampFunctor(stamps);
     uint32_t stampIndex = stamps->AddUninitialized(stampFunctor, stamps->capacity, 4);
     uint32_t* stampSlot = (uint32_t*)stamps->data + stampIndex;
@@ -532,24 +532,24 @@ namespace ns_BGSDecalNode_FadeSkinnedDecalAtIndex {
 extern "C" void* BSTempEffectGeometryDecal_ms_RTTI;
 extern "C" void BSTempEffectGeometryDecal_StartFading(void* self);
 
-struct Cls {
+struct BGSDecalNode {
     uint8_t unk00[0x140];
-    void** array140;
+    void** DecalA_pBuffer;
     uint8_t unk148[8];
-    uint32_t count150;
+    uint32_t DecalA_iSize;
     uint8_t unk154[0x1c];
-    uint8_t flag170;
+    uint8_t bSkinnedNode;
 };
 
-extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(Cls* self, uint32_t index)
+extern "C" void BGSDecalNode_FadeSkinnedDecalAtIndex(BGSDecalNode* self, uint32_t index)
 {
-    if (self->flag170 == 0) {
+    if (self->bSkinnedNode == 0) {
         return;
     }
-    if (self->count150 <= index) {
+    if (self->DecalA_iSize <= index) {
         return;
     }
-    void** slot = &self->array140[index];
+    void** slot = &self->DecalA_pBuffer[index];
     void* obj = *slot;
     if (obj == nullptr) {
         return;

@@ -36,7 +36,7 @@ void NiFilename_GetFullPath(void* a, void* b, uint32_t value)
 
 // @f4 0x141b3ef20
 namespace ns_NiFilename_Splitpath {
-struct PathParts
+struct NiFilename
 {
     char directory[0x100];
     char drive[3];
@@ -44,7 +44,7 @@ struct PathParts
     char filename[0x100];
 };
 
-void NiFilename_Splitpath(PathParts* parts, const char* path)
+void NiFilename_Splitpath(NiFilename* parts, const char* path)
 {
     _splitpath_s(path, parts->drive, 3, parts->directory, 0x100, parts->filename, 0x100, parts->extension, 0x100);
 }

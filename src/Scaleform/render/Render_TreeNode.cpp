@@ -11,17 +11,17 @@
 
 // @f4 0x1421cc1a0
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg {
-struct Object;
-struct Object2;
+struct Context;
+struct MemoryHeap;
 struct Object3;
 struct Object4;
 
-struct Object
+struct Context
 {
-    Object2* m0; // +0x0
+    MemoryHeap* m0; // +0x0
 };
 
-struct Object2
+struct MemoryHeap
 {
     virtual void vf0();
     virtual void vf1();
@@ -53,7 +53,7 @@ extern unsigned char Scaleform_Render_TreeContainer_NodeData_vftable[];
 void Scaleform_Render_ContextImpl_Context_createEntryHelper(void*, Object4*);
 void* Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(Object4*, void*);
 
-void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg(Object* apArg1, Object3* apArg2)
+void Scaleform_Render_ContextImpl_Context_CreateEntry_TreeContainer_NonlocalCloneArg(Context* apArg1, Object3* apArg2)
 {
     Object4* result = (Object4*)(apArg1->m0->vf10(0xa0, 0));
     {
@@ -196,14 +196,14 @@ uint64_t Scaleform_Render_UserDataState_Data_ctor(uint64_t self)
 // @f4 0x1421cc850
 namespace ns_Scaleform_Render_TreeContainer_NodeData_ctor_NonlocalCloneArg {
 struct Object;
-struct Object2;
+struct NodeData;
 
 struct Object
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct NodeData
 {
     void* m0; // +0x0
     uint8_t pad8[0x88];
@@ -214,7 +214,7 @@ struct Object2
 extern unsigned char Scaleform_Render_TreeContainer_NodeData_vftable[];
 void Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(void*, void*);
 
-void* Scaleform_Render_TreeContainer_NodeData_ctor_NonlocalCloneArg(Object2* apArg1, Object* apArg2)
+void* Scaleform_Render_TreeContainer_NodeData_ctor_NonlocalCloneArg(NodeData* apArg1, Object* apArg2)
 {
     void* tmp;
     tmp = apArg2->m0;
@@ -382,7 +382,7 @@ struct Core {
     volatile int refCount;
     void CoreCtor();
 };
-struct S : Core {
+struct Scale9GridRect : Core {
     uint64_t scale9a;
     uint64_t scale9b;
 };
@@ -397,7 +397,7 @@ inline void Core::CoreCtor()
 }
 
 // src: PC_PDB_2019 0x1421cc9d0
-S* Scaleform_Render_Scale9GridRect_ctor(S* self)
+Scale9GridRect* Scaleform_Render_Scale9GridRect_ctor(Scale9GridRect* self)
 {
     (self)->Core::CoreCtor();
     self->vptr = Scaleform_Render_Scale9GridRect_vftable;
@@ -498,13 +498,13 @@ struct RefBlock
     long refCount;
 };
 
-struct Handle
+struct TreeNodeArray
 {
     uintptr_t ptr;
     uint64_t unk08;
 };
 
-Handle* Scaleform_Render_TreeNodeArray_ctor(Handle* dest, const Handle* src)
+TreeNodeArray* Scaleform_Render_TreeNodeArray_ctor(TreeNodeArray* dest, const TreeNodeArray* src)
 {
     dest->ptr = src->ptr;
     dest->unk08 = src->unk08;
@@ -681,10 +681,10 @@ struct RefCountedBlock
     uint64_t unk08;
 };
 
-struct Owner
+struct Data
 {
     uint8_t unk00[0x10];
-    uint64_t block;
+    uint64_t RendererString;
 };
 
 struct Allocator
@@ -706,11 +706,11 @@ struct Allocator
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_RefCountImplCore_dtor(Owner* owner);
+void Scaleform_RefCountImplCore_dtor(Data* owner);
 
-void Scaleform_Render_UserDataState_Data_dtor(Owner* owner)
+void Scaleform_Render_UserDataState_Data_dtor(Data* owner)
 {
-    RefCountedBlock* block = (RefCountedBlock*)(owner->block & 0xfffffffffffffffcu);
+    RefCountedBlock* block = (RefCountedBlock*)(owner->RendererString & 0xfffffffffffffffcu);
     if (_InterlockedDecrement((long*)&block->unk08) == 0)
         Scaleform_Memory_pGlobalHeap->unk60(block);
     Scaleform_RefCountImplCore_dtor(owner);
@@ -1260,19 +1260,19 @@ struct AllocManager
     virtual void Release(void* object);
 };
 
-struct SmartPtr
+struct Data
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t object;
+    uint64_t RendererString;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(Owner*);
 
-SmartPtr* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(SmartPtr* ptr, uint32_t flags)
+Data* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(Data* ptr, uint32_t flags)
 {
-    RefObj* object = (RefObj*)(ptr->object & 0xfffffffffffffffc);
+    RefObj* object = (RefObj*)(ptr->RendererString & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&object->refCount) == 0)
     {
         AllocManager* manager = (*reinterpret_cast<AllocManager**>(reinterpret_cast<Object**>(&Scaleform_Memory_pGlobalHeap)));
@@ -2661,23 +2661,23 @@ bool TreeNode::GetViewMatrix3D(Matrix3x4<float>* mat) const
 
 // @f4 0x1421ce370
 namespace ns_Scaleform_Render_TreeContainer_Insert {
-struct Context {
+struct TreeContainer {
     uint8_t unk00[0x28];
     void* unk28;
 };
 
-struct State {
+struct TreeNode {
     uint8_t unk00[0x08];
     uint64_t counter;
     uint8_t unk10[0x10];
     void* owner;
 };
 
-void* Scaleform_Render_ContextImpl_Entry_getWritableData(Context* context, int type);
-bool Scaleform_Render_TreeNodeArray_Insert(void* target, void* arg, State* state);
-void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Context* context);
+void* Scaleform_Render_ContextImpl_Entry_getWritableData(TreeContainer* context, int type);
+bool Scaleform_Render_TreeNodeArray_Insert(void* target, void* arg, TreeNode* state);
+void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(TreeContainer* context);
 
-bool Scaleform_Render_TreeContainer_Insert(Context* context, void* arg, State* state)
+bool Scaleform_Render_TreeContainer_Insert(TreeContainer* context, void* arg, TreeNode* state)
 {
     void* object = Scaleform_Render_ContextImpl_Entry_getWritableData(context, 0x100);
     bool result = Scaleform_Render_TreeNodeArray_Insert((uint8_t*)object + 0x90, arg, state);
@@ -3007,7 +3007,7 @@ void* Scaleform_Render_ContextImpl_Entry_getWritableData(Context*,int);
 void Scaleform_Render_StateBag_RemoveState(void *object, int value);
 void Scaleform_Render_StateBag_ReleaseNodes(void *object);
 
-struct Node
+struct NodeData
 {
     uint8_t unk00[0x0a];
     uint16_t flags;
@@ -3015,16 +3015,16 @@ struct Node
     uint8_t payload[1];
 };
 
-void Scaleform_Render_TreeNode_NodeData_ReleaseNodes(Node *node)
+void Scaleform_Render_TreeNode_NodeData_ReleaseNodes(NodeData *node)
 {
     uint8_t bits = (uint8_t)(node->flags >> 4);
     if (bits & 1)
     {
-        Node *child = (Node *)Scaleform_Render_StateBag_GetState(node->payload, 4);
+        NodeData *child = (NodeData *)Scaleform_Render_StateBag_GetState(node->payload, 4);
         if (child)
         {
             void *owner = *(void **)((uint8_t *)child + 8);
-            Node *result = (Node *)Scaleform_Render_ContextImpl_Entry_getWritableData((Context*)owner, 0x80);
+            NodeData *result = (NodeData *)Scaleform_Render_ContextImpl_Entry_getWritableData((Context*)owner, 0x80);
             *(uint64_t *)(*(uint8_t **)((uint8_t *)child + 8) + 0x20) = 0;
             result->flags &= 0xffdf;
             Scaleform_Render_StateBag_RemoveState(result->payload, 9);
@@ -3704,13 +3704,13 @@ void Scaleform_Render_TreeNode_SetEdgeAAMode(uint64_t self,uint32_t edgeAA)
 
 // @f4 0x1421cf000
 namespace ns_Scaleform_Render_TreeNode_SetMaskNode {
-struct Object;
+struct TreeNode;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct TreeNode
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
@@ -3750,7 +3750,7 @@ Object3* Scaleform_Render_StateBag_GetState(void*, int);
 void* Scaleform_Render_StateBag_RemoveState(void*, int);
 void* Scaleform_Render_StateBag_SetStateVoid(void*, void*, void*);
 
-void Scaleform_Render_TreeNode_SetMaskNode(Object5* apArg1, Object* apArg2)
+void Scaleform_Render_TreeNode_SetMaskNode(Object5* apArg1, TreeNode* apArg2)
 {
     Object2* result = (Object2*)(Scaleform_Render_ContextImpl_Entry_getWritableData(apArg1, 0x40000));
     if (apArg2 != 0)
@@ -4936,7 +4936,7 @@ void TreeNode::NodeData::expandByFilterBounds(Filter const* filter, Rect<float>*
 
 // @f4 0x1421d0230
 namespace ns_Scaleform_Render_TreeNode_removeThisAsMaskOwner {
-struct AllocContext
+struct NodeData
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -4968,7 +4968,7 @@ uint64_t* Scaleform_Render_StateBag_GetState(uint64_t* context, uint32_t type);
 uint16_t* Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t table, uint32_t size);
 void Scaleform_Render_StateBag_RemoveState(uint64_t* flags, uint32_t mode);
 
-bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(AllocContext* self)
+bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* self)
 {
     TableEntry* entry = (TableEntry*)Scaleform_Render_StateBag_GetState(&self->allocator, 4);
     bool result = false;

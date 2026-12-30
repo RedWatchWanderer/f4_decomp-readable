@@ -84,16 +84,16 @@ void* getVtablehkbHandIkDriverInfo()
 namespace ns_hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand {
 void hkStringPtr_dtor(void* entry);
 
-struct Object {
+struct hkStringPtr {
     char unk00[0x60];
 };
 
-struct Table {
+struct Hand {
     char unk00[0x58];
-    Object entries[1];
+    hkStringPtr entries[1];
 };
 
-void hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand(Table* table, int count)
+void hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand(Hand* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -104,9 +104,9 @@ void hkArrayUtil_destruct_hkbHandIkDriverInfo_Hand(Table* table, int count)
 
 // @f4 0x1419b5910
 namespace ns_hkbHandIkDriverInfo_Hand_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct Hand;
 
-struct Object
+struct Hand
 {
     uint8_t pad0[0x58];
     unsigned char m58; // +0x58
@@ -114,7 +114,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkbHandIkDriverInfo_Hand_ctor(Object* apArg1)
+void* hkbHandIkDriverInfo_Hand_ctor(Hand* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m58);
     return apArg1;
@@ -217,7 +217,7 @@ namespace ns_hkbHandIkDriverInfo_Hand_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkStringPtr_dtor(void* arg);
 
-struct TaskData
+struct Hand
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -256,7 +256,7 @@ struct ThreadContext
     Dispatcher* dispatcher;
 };
 
-TaskData* hkbHandIkDriverInfo_Hand_scalar_deleting_dtor(TaskData* task, uint32_t flags)
+Hand* hkbHandIkDriverInfo_Hand_scalar_deleting_dtor(Hand* task, uint32_t flags)
 {
     hkStringPtr_dtor(&task->threadState);
 

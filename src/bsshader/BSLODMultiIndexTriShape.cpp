@@ -71,7 +71,7 @@ uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(uint8_t *self,uint8_t *
 
 // @f4 0x1428dd3b0
 namespace ns_BSLODMultiIndexTriShape_ctor {
-struct Object
+struct BSLODMultiIndexTriShape
 {
 	void** pVtable;
 	char pad08[0x150];
@@ -81,10 +81,10 @@ struct Object
 	volatile unsigned __int64 u1f8;
 	volatile unsigned __int64 u200;
 };
-void BSMultiIndexTriShape_ctor(Object* apThis);
+void BSMultiIndexTriShape_ctor(BSLODMultiIndexTriShape* apThis);
 extern void* BSLODMultiIndexTriShape_vftable[];
 
-Object* BSLODMultiIndexTriShape_ctor(Object* apThis)
+BSLODMultiIndexTriShape* BSLODMultiIndexTriShape_ctor(BSLODMultiIndexTriShape* apThis)
 {
 	BSMultiIndexTriShape_ctor(apThis);
 	apThis->u158 = 6;

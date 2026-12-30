@@ -149,16 +149,16 @@ hkbFootIkDriverInfo_Leg_ctor::hkbFootIkDriverInfo_Leg_ctor()
 
 // @f4 0x1419b4130
 namespace ns_hkbFootIkDriverInfo_ctor {
-struct Object;
+struct hkbFootIkDriverInfo;
 
-struct Object
+struct hkbFootIkDriverInfo
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbFootIkDriverInfo_vftable[];
 
-Object* hkbFootIkDriverInfo_ctor(Object* apArg1)
+hkbFootIkDriverInfo* hkbFootIkDriverInfo_ctor(hkbFootIkDriverInfo* apArg1)
 {
     apArg1->m0 = hkbFootIkDriverInfo_vftable;
     return apArg1;
@@ -217,30 +217,30 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct Object2 {
+struct Leg {
     uint8_t unk00[80];
 };
 
-struct Object3 {
+struct hkbFootIkDriverInfo {
     const void* const* vtable;
     uint64_t unk08;
-    Object2* entries;
-    uint32_t unk18;
-    int32_t count;
+    Leg* m_legs_m_data;
+    uint32_t m_legs_m_size;
+    int32_t m_legs_m_capacityAndFlags;
 };
 
-void hkbFootIkDriverInfo_dtor(Object3* object)
+void hkbFootIkDriverInfo_dtor(hkbFootIkDriverInfo* object)
 {
-    object->unk18 = 0;
-    if (object->count >= 0)
+    object->m_legs_m_size = 0;
+    if (object->m_legs_m_capacityAndFlags >= 0)
     {
-        uint32_t entryCount = static_cast<uint32_t>(object->count) & 0x3fffffffu;
+        uint32_t entryCount = static_cast<uint32_t>(object->m_legs_m_capacityAndFlags) & 0x3fffffffu;
         uint32_t bytes = entryCount * 80;
         Object* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(object->entries, bytes);
+        allocator->unk20(object->m_legs_m_data, bytes);
     }
-    object->entries = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->m_legs_m_data = 0;
+    object->m_legs_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     object->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkbFootIkDriverInfo_dtor

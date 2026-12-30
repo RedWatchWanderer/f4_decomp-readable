@@ -1083,16 +1083,16 @@ struct ActorValueOwner
     virtual float GetBaseActorValue(const ActorValueInfo& info) const;
 };
 
-struct ReferenceActorValues
+struct TESObjectREFR
 {
     const void* formVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     const void* handleRefVtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     const void* activeGraphEventSink;
     const void* animationEventSink;
     const void* inventoryEventSink;
@@ -1101,26 +1101,26 @@ struct ReferenceActorValues
     ActorValueOwner values;
 };
 
-struct ActorValueFilter
+struct GetWorkshopResourceObjectsLinkedRefChildVisitor
 {
     uintptr_t unk00;
     uintptr_t unk08;
-    uint32_t mode;
+    uint32_t uiOption;
 
-    bool GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const ReferenceActorValues& ref, const ActorValueInfo& info,
+    bool GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const TESObjectREFR& ref, const ActorValueInfo& info,
                        uint32_t* const& count) const;
 };
 
-bool ActorValueFilter::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const ReferenceActorValues& ref, const ActorValueInfo& info,
+bool GetWorkshopResourceObjectsLinkedRefChildVisitor::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const TESObjectREFR& ref, const ActorValueInfo& info,
                                      uint32_t* const& count) const
 {
     const float base = ref.values.GetBaseActorValue(info);
     bool matches = base != 0.0f;
     if (matches) {
         ++*count;
-        if (mode) {
+        if (uiOption) {
             const float change = ref.values.GetActorValue(info) - base;
-            matches = mode == 1 ? change != 0.0f : change == 0.0f;
+            matches = uiOption == 1 ? change != 0.0f : change == 0.0f;
         }
     }
     return matches;

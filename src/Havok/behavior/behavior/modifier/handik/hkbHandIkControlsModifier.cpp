@@ -140,25 +140,25 @@ extern LocalObject hkContainerHeapAllocator_s_alloc;
 
 void hkbNode_dtor(void* object);
 
-struct Object {
+struct hkbHandIkControlsModifier {
     uint8_t unk000[0x58];
-    void* data;
-    uint32_t unk60;
-    int32_t count;
+    void* m_hands_m_data;
+    uint32_t m_hands_m_size;
+    int32_t m_hands_m_capacityAndFlags;
 };
 
-void hkbHandIkControlsModifier_dtor(Object* object)
+void hkbHandIkControlsModifier_dtor(hkbHandIkControlsModifier* object)
 {
-    int32_t count = object->count;
-    object->unk60 = 0;
+    int32_t count = object->m_hands_m_capacityAndFlags;
+    object->m_hands_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->data, bytes);
+        allocator->unk20(object->m_hands_m_data, bytes);
     }
-    object->data = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->m_hands_m_data = 0;
+    object->m_hands_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     hkbNode_dtor(object);
 }
 }   // namespace ns_hkbHandIkControlsModifier_dtor

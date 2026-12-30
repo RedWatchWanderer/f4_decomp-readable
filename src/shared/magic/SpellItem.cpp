@@ -107,38 +107,38 @@ bool SpellItem_lambda_4b841932_operator_call(void* context, ManagedObject* const
 namespace ns_SpellItem_dtor {
 struct FormVTable;
 
-struct SpellForm
+struct SpellItem
 {
     const FormVTable* spellVtable;
-    uint64_t unidentified08;
+    uint64_t SourceFiles;
     uint64_t unidentified10;
     uint64_t unidentified18;
     uint64_t unidentified20;
     uint64_t unidentified28;
     uint64_t unidentified30;
-    uint64_t unidentified38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unidentified40;
     uint64_t unidentified48;
     uint64_t unidentified50;
-    uint64_t unidentified58;
-    uint64_t unidentified60;
+    uint64_t PreviewTransform_pTransform;
+    uint64_t SoundTagComponent;
     const FormVTable* nameVtable;
-    uint64_t unidentified70;
+    uint64_t strFullName;
     const FormVTable* keywordVtable;
     const FormVTable* keywordInterfaceVtable;
-    uint64_t unidentified88;
+    uint64_t pKeywordsA;
     uint64_t unidentified90;
-    uint64_t unidentified98;
+    uint64_t listOfEffects_pBuffer;
     uint64_t unidentifieda0;
     uint64_t unidentifieda8;
     uint64_t unidentifiedb0;
-    uint64_t unidentifiedb8;
+    uint64_t pAVEffectSetting;
     uint64_t unidentifiedc0;
-    uint64_t unidentifiedc8;
+    uint64_t spPreloadedItem;
     const FormVTable* componentVtable;
-    uint64_t unidentifiedd8;
+    uint64_t pEquipSlot;
     const FormVTable* equipSlotVtable;
-    uint64_t unidentifiede8;
+    uint64_t pMenuDispObject;
     const FormVTable* descriptionVtable;
 };
 
@@ -151,11 +151,11 @@ extern const FormVTable SpellItem_vftable_BGSMenuDisplayObject;
 extern const FormVTable SpellItem_vftable_TESDescription;
 extern const FormVTable BaseFormComponent_vftable;
 
-void MagicItem_RemoveAllEffects(SpellForm* spell);
+void MagicItem_RemoveAllEffects(SpellItem* spell);
 void BGSMenuDisplayObject_dtor(const FormVTable** equipSlot);
-void MagicItem_dtor(SpellForm* spell);
+void MagicItem_dtor(SpellItem* spell);
 
-void SpellItem_dtor(SpellForm* spell)
+void SpellItem_dtor(SpellItem* spell)
 {
     spell->spellVtable = &SpellItem_vftable_TESBoundObject;
     spell->nameVtable = &SpellItem_vftable_TESFullName;
@@ -177,13 +177,13 @@ namespace ns_SpellItem_InitializeData {
 extern "C" void MagicItem_InitializeData(void*);
 extern void* SpellEquipSlot_pForm;
 
-struct S {
+struct SpellItem {
     char pad[0xd0];
     void** comp_vtbl;
     char pad2[0x38];
 };
 
-void* SpellItem_InitializeData(S* self)
+void* SpellItem_InitializeData(SpellItem* self)
 {
     *(uint32_t *)&((fields::SpellItem *)self)->data_iCostOverride = 0xffffffff;
     *(uint32_t *)&((fields::SpellItem *)self)->data_eCastingType = 3;
@@ -265,13 +265,13 @@ void SpellItem::InitItemImpl()
 
 // @f4 0x14007d680
 namespace ns_SpellItem_GetMenuDisplayObject {
-struct UnkObject {
+struct SpellItem {
     uint64_t unk00;
-    void* unk08;
+    void* SourceFiles;
 };
 
-void* SpellItem_GetMenuDisplayObject(UnkObject* self) {
-    return self->unk08;
+void* SpellItem_GetMenuDisplayObject(SpellItem* self) {
+    return self->SourceFiles;
 }
 }   // namespace ns_SpellItem_GetMenuDisplayObject
 
@@ -417,7 +417,7 @@ uint32_t SpellItem_IgnoreResistance(I* self)
 
 // @f4 0x14007d6c0
 namespace ns_SpellItem_IgnoreLOS {
-struct I {
+struct SpellItem {
     virtual void* f0();
     virtual void* f1();
     virtual void* f2();
@@ -549,7 +549,7 @@ struct I {
     virtual void* f128();
 };
 
-uint32_t SpellItem_IgnoreLOS(I* self)
+uint32_t SpellItem_IgnoreLOS(SpellItem* self)
 {
     void* p = self->f128();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
@@ -559,7 +559,7 @@ uint32_t SpellItem_IgnoreLOS(I* self)
 
 // @f4 0x14007d6f0
 namespace ns_SpellItem_GetNoAbsorb {
-struct I {
+struct SpellItem {
     virtual void* f0();
     virtual void* f1();
     virtual void* f2();
@@ -691,7 +691,7 @@ struct I {
     virtual void* f128();
 };
 
-uint32_t SpellItem_GetNoAbsorb(I* self)
+uint32_t SpellItem_GetNoAbsorb(SpellItem* self)
 {
     void* p = self->f128();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
@@ -701,7 +701,7 @@ uint32_t SpellItem_GetNoAbsorb(I* self)
 
 // @f4 0x14007d720
 namespace ns_SpellItem_GetNoDualCastModifications {
-struct I {
+struct SpellItem {
     virtual void* f0();
     virtual void* f1();
     virtual void* f2();
@@ -833,7 +833,7 @@ struct I {
     virtual void* f128();
 };
 
-uint32_t SpellItem_GetNoDualCastModifications(I* self)
+uint32_t SpellItem_GetNoDualCastModifications(SpellItem* self)
 {
     void* p = self->f128();
     uint32_t bits = *(uint32_t*)((char*)p + 4);
@@ -897,7 +897,7 @@ void StatefulObject::SpellItem_SetCastingType(int a_state)
 namespace ns_SpellItem_SetDelivery {
 extern void MagicItem_SetDelivery(void*, uint32_t);
 
-struct S {
+struct SpellItem {
     virtual bool f0();
     virtual bool f1();
     virtual bool f2();
@@ -1008,13 +1008,13 @@ struct S {
     virtual bool f107();
     virtual bool f108();
     char pad[0x11c - 8];
-    uint32_t field;
+    uint32_t data_eDelivery;
 };
 
-void SpellItem_SetDelivery(S* self, uint32_t value)
+void SpellItem_SetDelivery(SpellItem* self, uint32_t value)
 {
     if (self->f108()) {
-        self->field = value;
+        self->data_eDelivery = value;
         MagicItem_SetDelivery(self, value);
     }
 }
@@ -1483,9 +1483,9 @@ bool SpellItem_IsTwoHanded(char* self)
 // @f4 0x14007db30
 namespace ns_SpellItem_InitFromChunk {
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
-struct SDB30 { char pad[0x108]; };
+struct TESFile { char pad[0x108]; };
 
-void SpellItem_InitFromChunk(void* a, SDB30* b)
+void SpellItem_InitFromChunk(void* a, TESFile* b)
 {
     TESFile_GetChunkDataStructStream_SpellItem_Data(b, (char*)a + 0x108);
 }
@@ -1611,10 +1611,10 @@ void SpellItem::LoadMagicItemChunk(TESFile* apFile, CHUNK_ID apChunkID)
 
 // @f4 0x14007dc00
 namespace ns_SpellItem_LoadChunkDataPostProcess {
-struct SDC00 { char pad[0x128]; void* field; };
-struct DDC00 { char pad[0x2b0]; uint16_t code; };
+struct SpellItem { char pad[0x128]; void* field; };
+struct TESFile { char pad[0x2b0]; uint16_t code; };
 
-void SpellItem_LoadChunkDataPostProcess(SDC00* a, DDC00* b)
+void SpellItem_LoadChunkDataPostProcess(SpellItem* a, TESFile* b)
 {
     if (b->code < 0x22) a->field = 0;
 }
@@ -1873,7 +1873,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_4a756c42(PointerL
 
 // @f4 0x14007e380
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -1881,27 +1881,27 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -1910,7 +1910,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce(ItemList* 
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*keyRef);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f6816733_lambda_aac571ce
 
@@ -2163,7 +2163,7 @@ SpellItem* ConcreteFormFactory<SpellItem, static_cast<ENUM_FORM_ID>(25)>::Create
 
 // @f4 0x14007e7f0
 namespace ns_SpellItem_GetCastingType {
-struct C {
+struct SpellItem {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -2199,12 +2199,12 @@ struct C {
     long long unk100;
     long long unk108;
     long long unk110;
-    unsigned int unk118;
+    unsigned int data_eCastingType;
 };
 
-unsigned int SpellItem_GetCastingType(C* self)
+unsigned int SpellItem_GetCastingType(SpellItem* self)
 {
-    return self->unk118;
+    return self->data_eCastingType;
 }
 }   // namespace ns_SpellItem_GetCastingType
 
@@ -2295,61 +2295,61 @@ SpellItem::SpellType SpellItem::GetSpellType() const
 // @f4 0x14007e860
 namespace ns_SpellItem_Data_Initialize {
 #pragma pack(push, 1)
-struct Object
+struct Data
 {
-	unsigned int u0;
+	unsigned int iCostOverride;
 	unsigned __int64 u4;
-	unsigned int uc;
-	unsigned int u10;
+	unsigned int fChargeTime;
+	unsigned int eCastingType;
 	unsigned __int64 u14;
-	unsigned int u1c;
-	unsigned __int64 u20;
+	unsigned int fRange;
+	unsigned __int64 pCastingPerk;
 };
 #pragma pack(pop)
 
-void SpellItem_Data_Initialize(Object* apThis)
+void SpellItem_Data_Initialize(Data* apThis)
 {
-	apThis->u0 = 0xffffffff;
-	apThis->u10 = 3;
+	apThis->iCostOverride = 0xffffffff;
+	apThis->eCastingType = 3;
 	apThis->u4 = 0;
-	apThis->uc = 0;
-	apThis->u1c = 0;
-	apThis->u20 = 0;
+	apThis->fChargeTime = 0;
+	apThis->fRange = 0;
+	apThis->pCastingPerk = 0;
 	apThis->u14 = 5;
 }
 }   // namespace ns_SpellItem_Data_Initialize
 
 // @f4 0x14007e890
 namespace ns_SpellItem_Data_QCastingPerk {
-struct UnkObject {
+struct Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pCastingPerk;
 };
 
-void* SpellItem_Data_QCastingPerk(UnkObject* self) {
-    return self->unk20;
+void* SpellItem_Data_QCastingPerk(Data* self) {
+    return self->pCastingPerk;
 }
 }   // namespace ns_SpellItem_Data_QCastingPerk
 
 // @f4 0x14007e8a0
 namespace ns_SpellItem_Data_QCastingType {
 // An object holding an integer value at offset 0x10.
-struct ValueHolderB
+struct Data
 {
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int unk08;                       // 0x08
-    int unk0c;                       // 0x0c
-    int value;                       // 0x10
+    int iCostOverride;                       // 0x00
+    int iFlags;                       // 0x04
+    int eSpellType;                       // 0x08
+    int fChargeTime;                       // 0x0c
+    int eCastingType;                       // 0x10
 };
 
 // Returns the value stored at offset 0x10 of the object.
-int SpellItem_Data_QCastingType(const ValueHolderB* object)
+int SpellItem_Data_QCastingType(const Data* object)
 {
-    return object->value;
+    return object->eCastingType;
 }
 }   // namespace ns_SpellItem_Data_QCastingType
 
@@ -2357,16 +2357,16 @@ int SpellItem_Data_QCastingType(const ValueHolderB* object)
 namespace ns_SpellItem_Data_QChargeTime {
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x0c.
-struct FloatValueAt0c {
+struct Data {
     uint64_t unk00;
-    uint32_t unk08;
-    float value0c;
+    uint32_t eSpellType;
+    float fChargeTime;
 };
 
 // Returns the float at offset 0x0c.
-float SpellItem_Data_QChargeTime(FloatValueAt0c* self)
+float SpellItem_Data_QChargeTime(Data* self)
 {
-    return self->value0c;
+    return self->fChargeTime;
 }
 }   // namespace ns_SpellItem_Data_QChargeTime
 
@@ -2390,67 +2390,67 @@ float SpellItem_Data_QRange(FloatValueAt1c* self)
 // @f4 0x14007e8d0
 namespace ns_SpellItem_Data_QSpellType {
 // Holds a value a visitor reported.
-struct ValueSlot
+struct Data
 {
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int value;                       // 0x08
+    int iCostOverride;                       // 0x00
+    int iFlags;                       // 0x04
+    int eSpellType;                       // 0x08
 };
 
 // Returns the stored value.
-int SpellItem_Data_QSpellType(const ValueSlot* slot)
+int SpellItem_Data_QSpellType(const Data* slot)
 {
-    return slot->value;
+    return slot->eSpellType;
 }
 }   // namespace ns_SpellItem_Data_QSpellType
 
 // @f4 0x14007e8e0
 namespace ns_BGSEquipSlot_QUseAllParents {
 // Stand-in for the object whose flag word at 0x38 is tested.
-struct FlagHolder
+struct BGSEquipSlot
 {
     uint8_t unk00[0x38];
-    uint32_t unk38;                 // 0x38
+    uint32_t uiFlags;                 // 0x38
 };
 
 // Reports whether the low flag bit is set.
-int32_t BGSEquipSlot_QUseAllParents(const FlagHolder* self)
+int32_t BGSEquipSlot_QUseAllParents(const BGSEquipSlot* self)
 {
-    return self->unk38 & 1;
+    return self->uiFlags & 1;
 }
 }   // namespace ns_BGSEquipSlot_QUseAllParents
 
 // @f4 0x14007e8f0
 namespace ns_SpellItem_Data_SetCastingPerk {
-struct UnkObject {
+struct Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pCastingPerk;
 };
 
-void SpellItem_Data_SetCastingPerk(UnkObject* self, void* value) {
-    self->unk20 = value;
+void SpellItem_Data_SetCastingPerk(Data* self, void* value) {
+    self->pCastingPerk = value;
 }
 }   // namespace ns_SpellItem_Data_SetCastingPerk
 
 // @f4 0x14007e900
 namespace ns_SpellItem_Data_SetCastingType {
 // A node a visitor walks over.
-struct DepthNode
+struct Data
 {
-    int unk00;                       // 0x00
-    int unk04;                       // 0x04
-    int unk08;                       // 0x08
-    int unk0c;                       // 0x0c
-    int depth;                       // 0x10
+    int iCostOverride;                       // 0x00
+    int iFlags;                       // 0x04
+    int eSpellType;                       // 0x08
+    int fChargeTime;                       // 0x0c
+    int eCastingType;                       // 0x10
 };
 
 // Records the depth the walk reached.
-void SpellItem_Data_SetCastingType(DepthNode* node, int depth)
+void SpellItem_Data_SetCastingType(Data* node, int depth)
 {
-    node->depth = depth;
+    node->eCastingType = depth;
 }
 }   // namespace ns_SpellItem_Data_SetCastingType
 

@@ -118,39 +118,39 @@ bool Inventory3DManager_lambda_4b841932_operator_call(void* context, Entry** ite
 
 // @f4 0x141289c70
 namespace ns_BaseLoadedInventoryModel_ctor_TESForm {
-struct Object;
-struct Object2;
+struct BaseLoadedInventoryModel;
+struct TESForm;
 struct Object3;
-struct Object4;
+struct NiAVObject;
 
-struct Object
+struct BaseLoadedInventoryModel
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    int m28; // +0x28
-    float m2c; // +0x2c
+    void* spItemBase; // +0x0
+    void* pModelObj; // +0x8
+    void* spModel; // +0x10
+    void* PanMinima; // +0x18
+    void* PanMaxima; // +0x20
+    int fInitialDistance; // +0x28
+    float fBoundRadius; // +0x2c
     void* m30; // +0x30
-    int m38; // +0x38
+    int VerticalBoundOffset; // +0x38
 };
 
-struct Object2
+struct TESForm
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
 };
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiAVObject* m0; // +0x0
 };
 
-struct Object4
+struct NiAVObject
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -158,57 +158,57 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 unsigned char TESForm_IsCreated(void*, void*, void*, void*);
 void BGSCreatedObjectManager_IncrementRef(void*, void*);
 
-void* BaseLoadedInventoryModel_ctor_TESForm(Object* apArg1, Object2* apArg2, void* apArg3, Object3* apArg4, float apArg5)
+void* BaseLoadedInventoryModel_ctor_TESForm(BaseLoadedInventoryModel* apArg1, TESForm* apArg2, void* apArg3, Object3* apArg4, float apArg5)
 {
-    apArg1->m0 = apArg2;
-    if ((apArg2 != 0 && (TESForm_IsCreated(apArg2, apArg2, apArg3, apArg4)) != 0) && apArg2->m1a == 0x30)
+    apArg1->spItemBase = apArg2;
+    if ((apArg2 != 0 && (TESForm_IsCreated(apArg2, apArg2, apArg3, apArg4)) != 0) && apArg2->cFormType == 0x30)
     {
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apArg2);
     }
-    apArg1->m8 = apArg3;
-    apArg1->m10 = apArg4->m0;
+    apArg1->pModelObj = apArg3;
+    apArg1->spModel = apArg4->m0;
     void* value2 = apArg4->m0;
     if (apArg4->m0 != 0)
     {
         void* value = apArg4->m0;
-        _InterlockedIncrement((long*)&apArg4->m0->m8);
+        _InterlockedIncrement((long*)&apArg4->m0->m_uiRefCount);
         value2 = value;
     }
-    apArg1->m10 = value2;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->spModel = value2;
+    apArg1->PanMinima = 0;
+    apArg1->PanMaxima = 0;
     apArg1->m30 = 0;
-    (&apArg1->m2c)[0] = apArg5;
-    apArg1->m38 = 0;
-    apArg1->m28 = 0x7f7fffff;
+    (&apArg1->fBoundRadius)[0] = apArg5;
+    apArg1->VerticalBoundOffset = 0;
+    apArg1->fInitialDistance = 0x7f7fffff;
     return apArg1;
 }
 }   // namespace ns_BaseLoadedInventoryModel_ctor_TESForm
 
 // @f4 0x141289d20
 namespace ns_BaseLoadedInventoryModel_dtor {
-struct Object;
-class Type1_8;
-class Type2_10;
-struct Type3_0;
+struct BaseLoadedInventoryModel;
+class TESBoundObject;
+class NiAVObject;
+struct TESForm;
 
-struct Object
+struct BaseLoadedInventoryModel
 {
-	Type3_0* p0;
-	Type1_8* p8;
-	Type2_10* p10;
+	TESForm* spItemBase;
+	TESBoundObject* pModelObj;
+	NiAVObject* spModel;
 };
 
-class Type1_8
+class TESBoundObject
 {
 
 public:
 	virtual void V0(unsigned int);
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int iFormFlags;
 };
 
-class Type2_10
+class NiAVObject
 {
 
 public:
@@ -217,27 +217,27 @@ public:
 	volatile long u8;
 };
 
-struct Type3_0
+struct TESForm
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-unsigned char TESForm_IsCreated(Type3_0*);
-void BGSCreatedObjectManager_DecrementRef(unsigned __int64, Type3_0*);
+unsigned char TESForm_IsCreated(TESForm*);
+void BGSCreatedObjectManager_DecrementRef(unsigned __int64, TESForm*);
 
-void BaseLoadedInventoryModel_dtor(Object* apThis)
+void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 {
-	Type1_8* v0 = apThis->p8;
+	TESBoundObject* v0 = apThis->pModelObj;
 	if (v0)
 	{
-	if (((unsigned char)(v0->u10 >> 0xe) & 1))
+	if (((unsigned char)(v0->iFormFlags >> 0xe) & 1))
 	{
 	v0->V0(1);
 	}
 	}
-	Type2_10* p102 = apThis->p10;
+	NiAVObject* p102 = apThis->spModel;
 	if (p102)
 	{
 	if (!_InterlockedDecrement(&p102->u8))
@@ -245,13 +245,13 @@ void BaseLoadedInventoryModel_dtor(Object* apThis)
 	p102->V1();
 	}
 	}
-	Type3_0* v2 = apThis->p0;
+	TESForm* v2 = apThis->spItemBase;
 	if (v2)
 	{
 	unsigned char created = TESForm_IsCreated(v2);
 	if ((unsigned char)created)
 	{
-	if (v2->u1a == 0x30)
+	if (v2->cFormType == 0x30)
 	{
 	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, v2);
 	return;
@@ -599,7 +599,7 @@ struct BGSInventoryItem
     void* spStackData;
 };
 
-struct InventoryItemStack
+struct Stack
 {
     char pad[0x20];
     unsigned int uiCount;
@@ -667,7 +667,7 @@ struct Inventory3DManager
 extern "C" void BGSInventoryItem_dtor(BGSInventoryItem* item);
 extern "C" void BGSInventoryItem_operator_assign_2(BGSInventoryItem* item, const BGSInventoryItem* source);
 extern "C" ExtraDataList* BGSInventoryItem_GetExtraDataAt(BGSInventoryItem* item, unsigned int extraIndex);
-extern "C" InventoryItemStack* BGSInventoryItem_GetStackAt(BGSInventoryItem* item, unsigned int extraIndex);
+extern "C" Stack* BGSInventoryItem_GetStackAt(BGSInventoryItem* item, unsigned int extraIndex);
 extern "C" void LoadedInventoryModel_Update(LoadedInventoryModel* model);
 extern "C" void Inventory3DManager_LoadInventoryItem_TESForm(Inventory3DManager* manager, TESForm* item, const ExtraDataList* extraData, unsigned int count);
 extern "C" void Inventory3DManager_ClearModel(Inventory3DManager* manager);
@@ -1364,25 +1364,25 @@ void Inventory3DManager::Zoom(float aDelta)
 
 // @f4 0x14128b450
 namespace ns_Inventory3DManager_GetModelAvailable {
-struct Object;
+struct Inventory3DManager;
 
-struct Object
+struct Inventory3DManager
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int LoadedModelsA_iSize;
 	char pad44[0x64];
-	unsigned __int64 ua8;
+	unsigned __int64 spLoadTask;
 	char padb0[0x88];
-	unsigned char u138;
+	unsigned char bQueueShowItem;
 };
 
-unsigned char Inventory3DManager_GetModelAvailable(Object* apThis)
+unsigned char Inventory3DManager_GetModelAvailable(Inventory3DManager* apThis)
 {
-	if (!apThis->ua8)
+	if (!apThis->spLoadTask)
 	{
-	if (apThis->u40)
+	if (apThis->LoadedModelsA_iSize)
 	{
-	if (!apThis->u138)
+	if (!apThis->bQueueShowItem)
 	{
 	return 1;
 	}
@@ -1417,7 +1417,7 @@ struct StageArray {
     uint32_t size;
 };
 
-struct PathFollower {
+struct Inventory3DManager {
     NiPoint3 Inventory3DManager_GetModelTranslate() const;
 
     uint8_t unk00[0x30];
@@ -1429,7 +1429,7 @@ struct PathFollower {
 };
 
 // The last stage's node position, or the zero point when overridden, empty or finished.
-NiPoint3 PathFollower::Inventory3DManager_GetModelTranslate() const {
+NiPoint3 Inventory3DManager::Inventory3DManager_GetModelTranslate() const {
     const NiPoint3* position;
     if (!override && !stages.empty() && !finished) {
         position = &stages.back().node->worldTranslate;
@@ -1565,7 +1565,7 @@ struct Entry
     uint8_t         unk18[0x88];
 };
 
-struct Object
+struct Inventory3DManager
 {
     float Inventory3DManager_GetModelScale() const;
 
@@ -1583,15 +1583,15 @@ struct Object
         uint32_t         size;     // 0x40
     } entries;
     uint8_t          unk048[0x60];
-    void*            unkA8;   // 0xa8
+    void*            spLoadTask;   // 0xa8
     uint8_t          unk0B0[0x88];
-    bool             unk138;  // 0x138
+    bool             bQueueShowItem;  // 0x138
 };
 
 // The last entry's value, or 1 when there is none or the object is busy.
-float Object::Inventory3DManager_GetModelScale() const
+float Inventory3DManager::Inventory3DManager_GetModelScale() const
 {
-    if (unkA8 || entries.empty() || unk138)
+    if (spLoadTask || entries.empty() || bQueueShowItem)
     {
         return real_3f800000;
     }
@@ -1762,23 +1762,23 @@ struct Target
 	uint8_t flag;               // 0x4d
 };
 
-struct Obj
+struct Inventory3DManager
 {
 	char pad00[0xc0];
 	char sub[0x3c];             // 0xc0
-	uint32_t a;                 // 0xfc
-	uint32_t b;                 // 0x100
+	uint32_t DisableRendererUsers_uiSize;                 // 0xfc
+	uint32_t DisableRendererUsers_uiFree;                 // 0x100
 };
 
 extern uint8_t Inventory3DManager_AllRenderingDisabled;
 
 Target* Interface3D_Renderer_GetByName(void* sub);
 
-void Inventory3DManager_UpdateRenderingEnable(Obj* self)
+void Inventory3DManager_UpdateRenderingEnable(Inventory3DManager* self)
 {
 	Target* t = Interface3D_Renderer_GetByName(self->sub);
 	if (t) {
-		bool v = !Inventory3DManager_AllRenderingDisabled && self->a - self->b == 0;
+		bool v = !Inventory3DManager_AllRenderingDisabled && self->DisableRendererUsers_uiSize - self->DisableRendererUsers_uiFree == 0;
 		t->flag = v;
 	}
 }
@@ -1809,15 +1809,15 @@ void Inventory3DManager_SetAllRenderingDisabled(unsigned char aDisabled)
 
 // @f4 0x14128b820
 namespace ns_Inventory3DManager_StartMouseRotation {
-struct Record
+struct Inventory3DManager
 {
     unsigned char unknown[0x139];
-    unsigned char value;
+    unsigned char bMouseRotation;
 };
 
-void Inventory3DManager_StartMouseRotation(Record* self)
+void Inventory3DManager_StartMouseRotation(Inventory3DManager* self)
 {
-    self->value = 1;
+    self->bMouseRotation = 1;
 }
 }   // namespace ns_Inventory3DManager_StartMouseRotation
 
@@ -1833,23 +1833,23 @@ class BSFixedString;
 class BSInputDeviceManager;
 
 // src: modding community (InputEvent: slot 2 gives the control name; the device at +0x10)
-class Inventory3DInputEvent {
+class InputEvent {
 public:
     virtual void v00();
     virtual void v01();
     virtual const BSFixedString* v02();
 
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t device;   // 10
+    uint32_t eDevice;
+    uint32_t _DeviceID;
+    uint32_t eEventType;   // 10
 };
 
 // src: RTTI (.?AVInventory3DManager@@); fields from this function
-struct Inventory3DManagerView {
+struct Inventory3DManager {
     uint8_t unk00[0xb0];
-    void* unkB0;     // B0 (the shown item)
+    void* pTempRef;     // B0 (the shown item)
     uint8_t unkB8[0x30];
-    bool unkE8;      // E8
+    bool DisableInputUserCount;      // E8
 };
 
 extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;              // the input device manager
@@ -1858,14 +1858,14 @@ bool BSInputDeviceManager_IsGamepadConnected(BSInputDeviceManager* manager);    
 
 // src: RTTI (slot 1 of Inventory3DManager's vtable, its input handler); the function's name is not known. Takes
 // events while an item is shown: its own control, or (without a gamepad) keyboard and mouse events.
-bool Inventory3DManager_ShouldHandleEvent(Inventory3DManagerView* manager, Inventory3DInputEvent* event)
+bool Inventory3DManager_ShouldHandleEvent(Inventory3DManager* manager, InputEvent* event)
 {
-    if (!manager->unkB0 || manager->unkE8) {
+    if (!manager->pTempRef || manager->DisableInputUserCount) {
         return false;
     }
     const BSFixedString* control = UserEvents_QRightStick();
     if (*reinterpret_cast<const void* const*>(event->v02()) == *reinterpret_cast<const void* const*>(control) ||
-        (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && event->device <= 1)) {
+        (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && event->eEventType <= 1)) {
         return true;
     }
     return false;
@@ -2295,22 +2295,22 @@ extern "C" void* Interface3D_Renderer_GetByName(void* self);
 extern "C" void Interface3D_Renderer_Offscreen_Clear3D(void* self);
 extern "C" void Interface3D_Renderer_Offscreen_ClearLights(void* self);
 
-struct Cls {
+struct Inventory3DManager {
     uint8_t unk00[0xb0];
-    void* ptr0b0;
+    void* pTempRef;
     uint8_t unk0b8[0x08];
     uint8_t unk0c0[0x7c];
-    uint8_t flag13c;
+    uint8_t AddedLightsToScene;
 };
 
-extern "C" void Inventory3DManager_ClearModel(Cls* self)
+extern "C" void Inventory3DManager_ClearModel(Inventory3DManager* self)
 {
     void* p = Interface3D_Renderer_GetByName(&self->unk0c0[0]);
     if (p != nullptr) {
         Interface3D_Renderer_Offscreen_Clear3D(p);
         Interface3D_Renderer_Offscreen_ClearLights(p);
-        void* q = self->ptr0b0;
-        self->flag13c = 0;
+        void* q = self->pTempRef;
+        self->AddedLightsToScene = 0;
         if (q != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(q);
             typedef void (*Fn)(void*, int, bool);
@@ -2434,21 +2434,21 @@ TESBoundObject* Inventory3DManager::GetBoundObj(TESForm* apItemBase) const {
 namespace ns_Inventory3DManager_UpdateItemTransition {
 extern "C" void LoadedInventoryModel_Update(void* self);
 
-struct Inventory3DManager_UpdateItemTransition_Struct {
+struct Inventory3DManager {
     uint64_t unk00[6];
-    void* unk30;
+    void* LoadedModelsA_pBuffer;
     uint64_t unk38;
-    uint32_t unk40;
+    uint32_t LoadedModelsA_iSize;
 };
 
-extern "C" void Inventory3DManager_UpdateItemTransition(Inventory3DManager_UpdateItemTransition_Struct* self)
+extern "C" void Inventory3DManager_UpdateItemTransition(Inventory3DManager* self)
 {
     uint32_t i = 0;
-    if (self->unk40 > 0) {
+    if (self->LoadedModelsA_iSize > 0) {
         do {
-            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->unk30) + (static_cast<uint64_t>(i) * 0xA0));
+            LoadedInventoryModel_Update(reinterpret_cast<uint8_t*>(self->LoadedModelsA_pBuffer) + (static_cast<uint64_t>(i) * 0xA0));
             ++i;
-        } while (i < self->unk40);
+        } while (i < self->LoadedModelsA_iSize);
     }
 }
 }   // namespace ns_Inventory3DManager_UpdateItemTransition
@@ -2909,7 +2909,7 @@ int Inventory3DManager_lambda_97904d57_operator_call(void* context, void* const&
 
 // @f4 0x14128ee50
 namespace ns_Inventory3DManager_lambda_97904d57_helper_func_cdecl {
-struct Object
+struct NiNode
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -2972,7 +2972,7 @@ struct Object
     virtual void unknown1d0(uint64_t value, bool flag);
 };
 
-int Inventory3DManager_lambda_97904d57_helper_func_cdecl(const uint64_t& value, Object* object)
+int Inventory3DManager_lambda_97904d57_helper_func_cdecl(const uint64_t& value, NiNode* object)
 {
     object->unknown1d0(value, true);
     return 1;
@@ -3091,7 +3091,7 @@ uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, char* arsp
 
 // @f4 0x14128f1a0
 namespace ns_Inventory3DManager_lambda_e25afece_helper_func_cdecl {
-struct Object
+struct NiNode
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -3157,7 +3157,7 @@ struct Object
     virtual void unknown1e8(void* value);
 };
 
-int Inventory3DManager_lambda_e25afece_helper_func_cdecl(void* const& source, Object* object)
+int Inventory3DManager_lambda_e25afece_helper_func_cdecl(void* const& source, NiNode* object)
 {
     object->unknown1e8(source);
     return 1;
@@ -3238,7 +3238,7 @@ int Inventory3DManager_lambda_91954997_operator_call(void* context, void* const&
 
 // @f4 0x14128f820
 namespace ns_Inventory3DManager_lambda_91954997_helper_func_cdecl {
-struct Object
+struct NiNode
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -3301,7 +3301,7 @@ struct Object
     virtual void unknown1d0(uint64_t value, bool flag);
 };
 
-int Inventory3DManager_lambda_91954997_helper_func_cdecl(const uint64_t& value, Object* object)
+int Inventory3DManager_lambda_91954997_helper_func_cdecl(const uint64_t& value, NiNode* object)
 {
     object->unknown1d0(value, true);
     return 1;
@@ -3341,19 +3341,19 @@ namespace ns_Inventory3DManager_lambda_130e467d_helper_func_cdecl {
 extern "C" void* Interface3D_Renderer_GetByName(void* self);
 extern "C" uint8_t Inventory3DManager_AllRenderingDisabled;
 
-struct Cls {
+struct Inventory3DManager {
     uint8_t unk00[0xc0];
     uint8_t unkC0[0x3c];
-    uint32_t f0fc;
-    uint32_t f100;
+    uint32_t DisableRendererUsers_uiSize;
+    uint32_t DisableRendererUsers_uiFree;
 };
 
-extern "C" int Inventory3DManager_lambda_130e467d_helper_func_cdecl(Cls* self)
+extern "C" int Inventory3DManager_lambda_130e467d_helper_func_cdecl(Inventory3DManager* self)
 {
     uint8_t* result = static_cast<uint8_t*>(Interface3D_Renderer_GetByName(&self->unkC0));
     if (result != nullptr) {
         uint8_t flag;
-        if (Inventory3DManager_AllRenderingDisabled != 0 || self->f0fc - self->f100 != 0) {
+        if (Inventory3DManager_AllRenderingDisabled != 0 || self->DisableRendererUsers_uiSize - self->DisableRendererUsers_uiFree != 0) {
             flag = 0;
         } else {
             flag = 1;
@@ -3454,7 +3454,7 @@ struct ModelHandle {
     void* entry;
 };
 
-struct ModelRequestArgs {
+struct ArgsType {
     uint8_t unknown00[0x8];
     uint8_t flags;  // 08
 };
@@ -3465,7 +3465,7 @@ public:
     uint64_t nameChecksum;  // b8
 };
 
-int TESModelDB_Request(TESModel* model, ModelHandle& handle, QueuedModelFile* file, const ModelRequestArgs& args);  // TESModelDB::Request
+int TESModelDB_Request(TESModel* model, ModelHandle& handle, QueuedModelFile* file, const ArgsType& args);  // TESModelDB::Request
 void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_1_Add(QueuedModelFile* collection, ModelHandle& handle, bool queued, BSFixedString& name);       // BSQueuedResourceCollection::Add
 int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);                                        // FormatTextBuffer
 char* BSstristr_TESDataHandler(char* text, const char* search);                                                         // BSstristr
@@ -3481,7 +3481,7 @@ inline uint64_t HashModelName(const char* text, size_t length) {
 struct QueueFirstPersonModel {
     QueuedModelFile* file;       // 00
     void* unused08;              // 08
-    ModelRequestArgs* args;      // 10
+    ArgsType* args;      // 10
     ModelHandle* handle;         // 18
 
     int Inventory3DManager_lambda_69226b11_operator_call(TESForm* form);
@@ -4056,12 +4056,12 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct Elem
+struct LoadedInventoryModel
 {
     char pad[0xa0];
 };
 
-struct Obj
+struct NiAVObject
 {
     virtual void v0();
     virtual void Destroy();
@@ -4070,26 +4070,26 @@ struct Obj
 
 struct Holder
 {
-    Elem* elems;
+    LoadedInventoryModel* elems;
 };
 
 struct Ref
 {
-    Obj* p;
+    NiAVObject* p;
 };
 
-void LoadedInventoryModel_ctor(Elem* elem, void* a, void* b, Ref* ref, float f, void* c, void* d);
+void LoadedInventoryModel_ctor(LoadedInventoryModel* elem, void* a, void* b, Ref* ref, float f, void* c, void* d);
 
 void BSTArray_ConstructItems_LoadedInventoryModel(Holder* self, uint32_t index, uint32_t count, void* a, void* b, Ref* ref, float f, void* c, void* d)
 {
-    Elem* elem = &self->elems[index];
+    LoadedInventoryModel* elem = &self->elems[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (elem)
             LoadedInventoryModel_ctor(elem, a, b, ref, f, c, d);
         ++elem;
     }
-    Obj* p = ref->p;
+    NiAVObject* p = ref->p;
     if (p)
     {
         if (AtomicDecrement(&p->refCount) == 0)
@@ -4902,15 +4902,15 @@ struct SubBlock {
     uint32_t offset;
 };
 
-struct OwnerBlock {
+struct BGSObjectInstanceExtra {
     uint8_t reserved[0x18];
-    SubBlock* sub;
+    SubBlock* pValues;
 };
 
 // BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(OwnerBlock* owner, void** out)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(BGSObjectInstanceExtra* owner, void** out)
 {
-    SubBlock* sub = owner->sub;
+    SubBlock* sub = owner->pValues;
     if (!sub)
         return;
 
@@ -5015,18 +5015,18 @@ struct Object {
     uint32_t flags;
 };
 
-struct Owner {
+struct BGSObjectInstanceExtra {
     uint8_t pad[0x18];
-    Source* source;
+    Source* pValues;
 };
 
 extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
 extern int Inventory3DManager_lambda_925c7cc0_operator_call(void* target, Object* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(Owner* self, Context** context)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(BGSObjectInstanceExtra* self, Context** context)
 {
-    Source* source = self->source;
+    Source* source = self->pValues;
     if (!source)
         return;
     uint8_t* data = source->data;
@@ -5775,15 +5775,15 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint6
 
 // @f4 0x141292470
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager {
-struct NiObj {
+struct NiAVObject {
     uint64_t unk00;
     volatile long refCount;
 };
 
 struct NiPtr {
-    NiObj* ptr;
+    NiAVObject* ptr;
     NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiObj* p = other.ptr;
+        NiAVObject* p = other.ptr;
         if (p) { _InterlockedIncrement(&p->refCount); }
         ptr = p;
     }
@@ -5799,7 +5799,7 @@ struct ScatterEntry {
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiObj* key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiAVObject* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -5955,7 +5955,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -5970,7 +5970,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -5979,7 +5979,7 @@ struct Node {
 int Inventory3DManager_lambda_cf545824_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -5990,7 +5990,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_cf545824(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_cf545824(child, visitor);
             }
         }
@@ -6756,14 +6756,14 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-struct RefObj {
+struct NiAVObject {
     virtual void Slot0();
     virtual void Destroy();
     volatile long refCount;
 };
 
 struct Entry {
-    RefObj* object;
+    NiAVObject* object;
     uint64_t key;
     Entry* next;
 };
@@ -6792,7 +6792,7 @@ void Table::BSTScatterTableBase_dtor_NiAVObject_NiNode()
             --n;
             if (e->next) {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode(e, &e->key);
-                RefObj* o = e->object;
+                NiAVObject* o = e->object;
                 e->next = 0;
                 if (o) {
                     if (AtomicDecrement(&o->refCount) == 0)
@@ -6869,18 +6869,18 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(void* object);
 void QueuedFile_dtor(void* self);
 
 // Object teardown.  src: reasoned name
-struct TeardownOwner {
+struct NewInventoryMenuItemMaterialSwapMaterialLoadTask {
     char pad000[0x60];
     char member060[0x28];   // +0x60
     char member088[0x20];   // +0x88
     char member0a8[0x10];   // +0xa8
-    FixedStringArray strings;   // +0xb8
+    FixedStringArray MaterialsToLoadA;   // +0xb8
 };
 
 // Destroys the object and its string array.  src: reasoned name
-void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(TeardownOwner* self)
+void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(NewInventoryMenuItemMaterialSwapMaterialLoadTask* self)
 {
-    FixedStringArray* strings = &self->strings;
+    FixedStringArray* strings = &self->MaterialsToLoadA;
     if (strings->allocator.data) {
         uint32_t count = strings->size;
         if (count) {
@@ -6903,11 +6903,11 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_dtor(
 
 // @f4 0x1412938f0
 namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor {
-struct Object;
-struct Object2;
+struct NewInventoryMenuItemMaterialSwapTextureLoadTask;
+struct NewInventoryMenuItemMaterialSwapMaterialLoadTask;
 struct Object3;
 
-struct Object
+struct NewInventoryMenuItemMaterialSwapTextureLoadTask
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -6918,14 +6918,14 @@ struct Object
     uint8_t pada9[0xf];
     unsigned char mb8; // +0xb8
     uint8_t padb9[0x17];
-    Object2* md0; // +0xd0
+    NewInventoryMenuItemMaterialSwapMaterialLoadTask* spMaterialTask; // +0xd0
 };
 
-struct Object2
+struct NewInventoryMenuItemMaterialSwapMaterialLoadTask
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 struct Object3
@@ -6944,12 +6944,12 @@ void BSFixedString_dtor(void*);
 void BSResource_IEntryDB_PostFlushNotify_dtor(void*);
 void QueuedFile_dtor(void*);
 
-void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(Object* apArg1)
+void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(NewInventoryMenuItemMaterialSwapTextureLoadTask* apArg1)
 {
-    if (apArg1->md0 != 0)
+    if (apArg1->spMaterialTask != 0)
     {
-        Object2* value = apArg1->md0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->md0->m30);
+        NewInventoryMenuItemMaterialSwapMaterialLoadTask* value = apArg1->spMaterialTask;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spMaterialTask->iRefCount);
         if (count0 == 0)
         {
             value->vf0(1);
@@ -8577,38 +8577,38 @@ void BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_1_NiTexture()
 
 // @f4 0x1412957c0
 namespace ns_Inventory3DManager_QActive {
-struct Obj {
+struct Inventory3DManager {
     char m_pad_0x0[0xb0];
-    void* m_value;
+    void* pTempRef;
 };
 
-bool Inventory3DManager_QActive(Obj* self) { return self->m_value != 0; }
+bool Inventory3DManager_QActive(Inventory3DManager* self) { return self->pTempRef != 0; }
 }   // namespace ns_Inventory3DManager_QActive
 
 // @f4 0x1412957d0
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound {
-struct Object {
+struct NewInventoryMenuItemLoadTask {
     uint8_t pad0[0xd8];
-    void* field;
+    void* pBound;
 };
 
-void* nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound(Object* obj)
+void* nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound(NewInventoryMenuItemLoadTask* obj)
 {
-    return obj->field;
+    return obj->pBound;
 }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound
 
 // @f4 0x1412957e0
 namespace ns_BGSTransform_QData {
-struct UnkObject {
+struct BGSTransform {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint8_t unk20;
 };
 
-void* BGSTransform_QData(UnkObject* self) {
+void* BGSTransform_QData(BGSTransform* self) {
     return &self->unk20;
 }
 }   // namespace ns_BGSTransform_QData
@@ -8669,8 +8669,8 @@ void* BSTSetKeyValuePolicy_Inventory3DManager_Inventory3DManager_QKey(void* obje
 
 // @f4 0x141295850
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles {
-struct Obj { char m_pad[1]; };
-Obj* nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles(Obj* self) { return (Obj*)((char*)self + 0x88); }
+struct NewInventoryMenuItemLoadTask { char m_pad[1]; };
+NewInventoryMenuItemLoadTask* nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles(NewInventoryMenuItemLoadTask* self) { return (NewInventoryMenuItemLoadTask*)((char*)self + 0x88); }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles
 
 // @f4 0x141295860

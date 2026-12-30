@@ -39,15 +39,15 @@ struct NiRefObject
     volatile long refCount; // 0x08
 };
 
-struct Owned
+struct ImageSpaceEffectParam
 {
-    virtual ~Owned();
+    virtual ~ImageSpaceEffectParam();
 };
 
 // src: Gamebryo (NiTArray)
 struct ObjectArray
 {
-    void SetAt(uint16_t index, Owned* element)
+    void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= highWater)
         {
@@ -72,7 +72,7 @@ struct ObjectArray
     }
 
     void*             vtable;    // 0x00
-    Owned** items;     // 0x08
+    ImageSpaceEffectParam** items;     // 0x08
     uint16_t          capacity;  // 0x10
     uint16_t          highWater; // 0x12
     uint16_t          count;     // 0x14
@@ -137,13 +137,13 @@ struct Vec3f {
 };
 
 struct RenderTarget;
-struct RenderSource {
+struct ImageSpaceTexture {
     char pad[8];
-    void* unused;
+    void* pTexture;
 };
 struct ViewHolder {
     void* mode;
-    RenderSource* source;
+    ImageSpaceTexture* source;
 };
 
 extern ModeEntry BSGraphics_gRenderTargetManager[];
@@ -158,22 +158,22 @@ extern Vec3f ImageSpaceEffectVatsTarget_OverrideColor_Linearized;
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern bool ImageSpaceEffectVatsTarget_UseOverrideColor;
 
-void ImageSpaceTexture_SetFilterMode(RenderSource* source, int flag);
+void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture* source, int flag);
 int ImageSpaceTexture_GetRenderTarget(void* mode);
 void ImageSpaceShaderParam_SetPixelConstant_2(void* stage, int slot, float a, float b, float c, float d);
 
-struct ViewSetup {
+struct ImageSpaceEffectVatsTarget {
     char pad0[0x30];
-    void** stagePtr;
+    void** pEffectParamList_m_pBase;
     char pad1[0x10];
     ViewHolder* holder;
 
     bool ImageSpaceEffectVatsTarget_UpdateParams();
 };
 
-bool ViewSetup::ImageSpaceEffectVatsTarget_UpdateParams() {
+bool ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_UpdateParams() {
     ImageSpaceTexture_SetFilterMode(holder->source, 1);
-    void* stage = *stagePtr;
+    void* stage = *pEffectParamList_m_pBase;
     int index = ImageSpaceTexture_GetRenderTarget(holder->mode);
     float one = real_3f800000;
     uint32_t h = (uint32_t)((float)BSGraphics_gRenderTargetManager[index].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
@@ -182,7 +182,7 @@ bool ViewSetup::ImageSpaceEffectVatsTarget_UpdateParams() {
     float invW = one / (float)w;
     ImageSpaceShaderParam_SetPixelConstant_2(stage, 0, invW, invH, 0.0f, 0.0f);
     const Vec3f* color = ImageSpaceEffectVatsTarget_UseOverrideColor ? &ImageSpaceEffectVatsTarget_OverrideColor_Linearized : &ImageSpaceEffectVatsTarget_VatsEffectColor_Linearized;
-    void* stage2 = *stagePtr;
+    void* stage2 = *pEffectParamList_m_pBase;
     ImageSpaceShaderParam_SetPixelConstant_2(stage2, 1, ImageSpaceEffectVatsTarget_fBurstAmount, ImageSpaceEffectVatsTarget_fVScanState, ImageSpaceEffectVatsTarget_fBrightness, fVatsEffectScanlineFrequency_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(stage2, 2, color->x, color->y, color->z, one);
     return true;

@@ -357,21 +357,21 @@ Object* Scaleform_ArrayLH_POD_long_338_Scaleform_ArrayDefaultPolicy_ctor(Object*
 
 // @f4 0x1421a89c0
 namespace ns_Scaleform_GFx_AS3_Abc_Code_ctor {
-struct Object;
+struct Code;
 
-struct Object
+struct Code
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* code; // +0x8
 };
 
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 extern unsigned char Scaleform_GFx_AS3_Abc_StringView_Empty[];
 
-Object* Scaleform_GFx_AS3_Abc_Code_ctor(Object* apArg1)
+Code* Scaleform_GFx_AS3_Abc_Code_ctor(Code* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_AS3_Abc_Code_vftable;
-    apArg1->m8 = Scaleform_GFx_AS3_Abc_StringView_Empty;
+    apArg1->code = Scaleform_GFx_AS3_Abc_StringView_Empty;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Code_ctor
@@ -412,9 +412,9 @@ Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo::ExceptionInfo(unsigned 
 
 // @f4 0x1421a8a00
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor {
-struct Object;
+struct ExceptionInfo;
 
-struct Object
+struct ExceptionInfo
 {
     void* m0; // +0x0
     void* m8; // +0x8
@@ -422,7 +422,7 @@ struct Object
 };
 
 
-Object* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor(Object* apArg1)
+ExceptionInfo* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor(ExceptionInfo* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
@@ -433,32 +433,32 @@ Object* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ExceptionInfo_ctor(Object* apArg1)
 
 // @f4 0x1421a8a10
 namespace ns_Scaleform_GFx_AS3_Abc_HasTraits_ctor {
-struct Object;
+struct HasTraits;
 
-struct Object
+struct HasTraits
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* obj_traits_Data_Data; // +0x0
+    void* obj_traits_Data_Size; // +0x8
+    void* obj_traits_Data_Policy; // +0x10
 };
 
 
-Object* Scaleform_GFx_AS3_Abc_HasTraits_ctor(Object* apArg1)
+HasTraits* Scaleform_GFx_AS3_Abc_HasTraits_ctor(HasTraits* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->obj_traits_Data_Data = 0;
+    apArg1->obj_traits_Data_Size = 0;
+    apArg1->obj_traits_Data_Policy = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_HasTraits_ctor
 
 // @f4 0x1421a8a30
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor {
-struct Object;
+struct MethodBodyInfo;
 
-struct Object
+struct MethodBodyInfo
 {
-    void* m0;
+    void* obj_traits_Data_Data;
     void* m8;
     void* m10;
     __int64 m18;
@@ -467,7 +467,7 @@ struct Object
     uint8_t pad2c[0x4];
     void* m30;
     void* m38;
-    void* m40;
+    void* exception_info_Data_Data;
     void* m48;
     void* m50;
 };
@@ -475,9 +475,9 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 extern unsigned char Scaleform_GFx_AS3_Abc_StringView_Empty[];
 
-Object* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor(Object* apArg1)
+MethodBodyInfo* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor(MethodBodyInfo* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->obj_traits_Data_Data = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     (&apArg1->m18)[0] = -1;
@@ -485,7 +485,7 @@ Object* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor(Object* apArg1)
     apArg1->m28 = 0xffffffff;
     (&apArg1->m30)[0] = Scaleform_GFx_AS3_Abc_Code_vftable;
     (&apArg1->m38)[0] = Scaleform_GFx_AS3_Abc_StringView_Empty;
-    apArg1->m40 = 0;
+    apArg1->exception_info_Data_Data = 0;
     apArg1->m48 = 0;
     apArg1->m50 = 0;
     return apArg1;
@@ -494,10 +494,10 @@ Object* Scaleform_GFx_AS3_Abc_MethodBodyInfo_ctor(Object* apArg1)
 
 // @f4 0x1421a8a80
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor {
-struct Object;
+struct NamespaceInfo;
 struct Object2;
 
-struct Object
+struct NamespaceInfo
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -514,7 +514,7 @@ struct Object2
 };
 
 
-Object2* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor(Object2* apArg1, Object* apArg2)
+Object2* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor(Object2* apArg1, NamespaceInfo* apArg2)
 {
     apArg1->m0 = apArg2->m0;
     apArg1->m8 = apArg2->m8;
@@ -525,9 +525,9 @@ Object2* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor(Object2* apArg1, Object* apArg
 
 // @f4 0x1421a8aa0
 namespace ns_Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_2 {
-struct Object;
+struct NamespaceInfo;
 
-struct Object
+struct NamespaceInfo
 {
     unsigned int m0; // +0x0
     uint8_t pad4[0x4];
@@ -536,7 +536,7 @@ struct Object
 };
 
 
-Object* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_2(Object* apArg1)
+NamespaceInfo* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_2(NamespaceInfo* apArg1)
 {
     apArg1->m0 = 0xffffffff;
     apArg1->m8 = 0;
@@ -547,16 +547,16 @@ Object* Scaleform_GFx_AS3_Abc_NamespaceInfo_ctor_2(Object* apArg1)
 
 // @f4 0x1421a8ac0
 namespace ns_Scaleform_GFx_AS3_Abc_StringView_ctor {
-struct Object;
+struct StringView;
 
-struct Object
+struct StringView
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_GFx_AS3_Abc_StringView_Empty[];
 
-Object* Scaleform_GFx_AS3_Abc_StringView_ctor(Object* apArg1)
+StringView* Scaleform_GFx_AS3_Abc_StringView_ctor(StringView* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_AS3_Abc_StringView_Empty;
     return apArg1;
@@ -565,16 +565,16 @@ Object* Scaleform_GFx_AS3_Abc_StringView_ctor(Object* apArg1)
 
 // @f4 0x1421a8ad0
 namespace ns_Scaleform_GFx_AS3_Abc_Code_dtor {
-struct Object;
+struct Code;
 
-struct Object
+struct Code
 {
     void* m0; // +0x0
 };
 
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 
-void* Scaleform_GFx_AS3_Abc_Code_dtor(Object* apArg1)
+void* Scaleform_GFx_AS3_Abc_Code_dtor(Code* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_AS3_Abc_Code_vftable;
     return Scaleform_GFx_AS3_Abc_Code_vftable;
@@ -583,15 +583,15 @@ void* Scaleform_GFx_AS3_Abc_Code_dtor(Object* apArg1)
 
 // @f4 0x1421a8ae0
 namespace ns_Scaleform_GFx_AS3_Abc_File_dtor {
-struct Object;
+struct File;
 struct Object2;
 struct Object3;
 
-struct Object
+struct File
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* Source; // +0x18
     uint8_t pad20[0x8];
     unsigned char m28; // +0x28
     uint8_t pad29[0xb7];
@@ -643,7 +643,7 @@ void Scaleform_GFx_AS3_Abc_TraitTable_dtor(void*);
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(void*);
 
-void Scaleform_GFx_AS3_Abc_File_dtor(Object* apArg1)
+void Scaleform_GFx_AS3_Abc_File_dtor(File* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_AS3_Abc_File_vftable;
     Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(&apArg1->m158);
@@ -653,7 +653,7 @@ void Scaleform_GFx_AS3_Abc_File_dtor(Object* apArg1)
     Scaleform_GFx_AS3_Abc_MetadataTable_dtor(&apArg1->mf8);
     Scaleform_GFx_AS3_Abc_MethodTable_dtor(&apArg1->me0);
     Scaleform_GFx_AS3_Abc_ConstPool_dtor(&apArg1->m28);
-    Object2* sub = (Object2*)(((unsigned __int64)apArg1->m18) & 0xfffffffffffffffc);
+    Object2* sub = (Object2*)(((unsigned __int64)apArg1->Source) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
         Scaleform_Memory_pGlobalHeap->vf12(sub);
@@ -710,10 +710,10 @@ void Scaleform_GFx_AS3_Abc_MethodBodyTable_dtor(int64_t *self)
 
 // @f4 0x1421a8c70
 namespace ns_Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor {
-struct Object;
+struct Code;
 struct Object2;
 
-struct Object
+struct Code
 {
     void* m0; // +0x0
 };
@@ -738,7 +738,7 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 
-void* Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
+void* Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor(Code* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_AS3_Abc_Code_vftable;
     if ((apArg2 & 1) != 0)
@@ -752,7 +752,7 @@ void* Scaleform_GFx_AS3_Abc_Code_scalar_deleting_dtor(Object* apArg1, unsigned c
 // @f4 0x1421a8cb0
 namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyInfo_scalar_deleting_dtor {
 struct Object;
-struct Object2;
+struct MethodBodyInfo;
 
 struct Object
 {
@@ -771,7 +771,7 @@ struct Object
     virtual void vf12(void*);
 };
 
-struct Object2
+struct MethodBodyInfo
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
@@ -783,7 +783,7 @@ struct Object2
 extern Object* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_AS3_Abc_Code_vftable[];
 
-void* Scaleform_GFx_AS3_Abc_MethodBodyInfo_scalar_deleting_dtor(Object2* apArg1, int apArg2)
+void* Scaleform_GFx_AS3_Abc_MethodBodyInfo_scalar_deleting_dtor(MethodBodyInfo* apArg1, int apArg2)
 {
     Scaleform_Memory_pGlobalHeap->vf12(apArg1->m40);
     void* value = apArg1->m0;
@@ -1333,29 +1333,29 @@ struct Manager
     virtual void unknown060(void* pointer);
 };
 
-struct Object
+struct ClassTable
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Info_Data_Data;
+    uint64_t Info_Data_Size;
+    uint64_t Info_Data_Policy;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_ClassTable_Clear(Object* object)
+void Scaleform_GFx_AS3_Abc_ClassTable_Clear(ClassTable* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Info_Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
+        object->Info_Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Info_Data_Policy = 0ull;
+    object->Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ClassTable_Clear
 
@@ -1599,29 +1599,29 @@ struct Manager
     virtual void unknown060(void* pointer);
 };
 
-struct Object
+struct MetadataTable
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Info_Data_Data;
+    uint64_t Info_Data_Size;
+    uint64_t Info_Data_Policy;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MetadataTable_Clear(Object* object)
+void Scaleform_GFx_AS3_Abc_MetadataTable_Clear(MetadataTable* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Info_Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
+        object->Info_Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Info_Data_Policy = 0ull;
+    object->Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MetadataTable_Clear
 
@@ -1644,29 +1644,29 @@ struct Manager
     virtual void unknown060(void* pointer);
 };
 
-struct Object
+struct MethodBodyTable
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Info_Data_Data;
+    uint64_t Info_Data_Size;
+    uint64_t Info_Data_Policy;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MethodBodyTable_Clear(Object* object)
+void Scaleform_GFx_AS3_Abc_MethodBodyTable_Clear(MethodBodyTable* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Info_Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
+        object->Info_Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Info_Data_Policy = 0ull;
+    object->Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodBodyTable_Clear
 
@@ -1689,29 +1689,29 @@ struct Manager
     virtual void unknown060(void* pointer);
 };
 
-struct Object
+struct MethodTable
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Info_Data_Data;
+    uint64_t Info_Data_Size;
+    uint64_t Info_Data_Policy;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_MethodTable_Clear(Object* object)
+void Scaleform_GFx_AS3_Abc_MethodTable_Clear(MethodTable* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Info_Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
+        object->Info_Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Info_Data_Policy = 0ull;
+    object->Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_MethodTable_Clear
 
@@ -1734,29 +1734,29 @@ struct Manager
     virtual void unknown060(void* pointer);
 };
 
-struct Object
+struct ScriptTable
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Info_Data_Data;
+    uint64_t Info_Data_Size;
+    uint64_t Info_Data_Policy;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_ScriptTable_Clear(Object* object)
+void Scaleform_GFx_AS3_Abc_ScriptTable_Clear(ScriptTable* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Info_Data_Size <= 0ull || (object->Info_Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Info_Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Info_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(object->Info_Data_Data);
+        object->Info_Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Info_Data_Policy = 0ull;
+    object->Info_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_ScriptTable_Clear
 
@@ -1779,29 +1779,29 @@ struct Manager
     virtual void unknown060(void* pointer);
 };
 
-struct Object
+struct TraitTable
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* TraitInfos_Data_Data;
+    uint64_t TraitInfos_Data_Size;
+    uint64_t TraitInfos_Data_Policy;
 };
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_AS3_Abc_TraitTable_Clear(Object* object)
+void Scaleform_GFx_AS3_Abc_TraitTable_Clear(TraitTable* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->TraitInfos_Data_Size <= 0ull || (object->TraitInfos_Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->TraitInfos_Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->TraitInfos_Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->unknown060(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->unknown060(object->TraitInfos_Data_Data);
+        object->TraitInfos_Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->TraitInfos_Data_Policy = 0ull;
+    object->TraitInfos_Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_TraitTable_Clear
 

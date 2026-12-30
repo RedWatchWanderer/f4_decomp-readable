@@ -5,57 +5,57 @@
 // @f4 0x1428d0320
 namespace ns_ImageSpaceEffectRefraction_ctor {
 #pragma pack(push, 1)
-struct Object
+struct ImageSpaceEffectRefraction
 {
 	void** pVtable;
 	char pad08[0xa8];
-	unsigned char ub0;
+	unsigned char spRefractionNormalBuffer_bForceAniso;
 	char padb1[0x7];
-	unsigned __int64 ub8;
+	unsigned __int64 spRefractionNormalBuffer_pTexture;
 	unsigned __int64 uc0;
-	unsigned int uc8;
+	unsigned int spRefractionNormalBuffer_iStencilBuffer;
 	unsigned __int64 ucc;
-	unsigned char ud4;
+	unsigned char spRefractionNormalBuffer_AcquiredTarget;
 };
 #pragma pack(pop)
-void ImageSpaceEffect_ctor(Object* apThis);
+void ImageSpaceEffect_ctor(ImageSpaceEffectRefraction* apThis);
 extern void* ImageSpaceEffectRefraction_vftable[];
 
-Object* ImageSpaceEffectRefraction_ctor(Object* apThis)
+ImageSpaceEffectRefraction* ImageSpaceEffectRefraction_ctor(ImageSpaceEffectRefraction* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectRefraction_vftable;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
+	apThis->spRefractionNormalBuffer_bForceAniso = 0;
+	apThis->spRefractionNormalBuffer_pTexture = 0;
 	apThis->ucc = 0;
-	apThis->ud4 = 0;
+	apThis->spRefractionNormalBuffer_AcquiredTarget = 0;
 	apThis->uc0 = 0xffffffffffffffff;
-	apThis->uc8 = 0xffffffff;
+	apThis->spRefractionNormalBuffer_iStencilBuffer = 0xffffffff;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectRefraction_ctor
 
 // @f4 0x1428d0380
 namespace ns_ImageSpaceEffectRefraction_dtor {
-struct Object;
+struct ImageSpaceEffectRefraction;
 struct Type1_30;
 class Type2_0;
 
-struct Memberb0_Object
+struct ImageSpaceTexture
 {
 	char data[0x8];
 };
 
-struct Object
+struct ImageSpaceEffectRefraction
 {
 	void** pVtable;
 	char pad08[0x28];
-	Type1_30* p30;
+	Type1_30* pEffectParamList_m_pBase;
 	char pad38[0x2];
-	unsigned short u3a;
-	unsigned short u3c;
+	unsigned short pEffectParamList_m_usSize;
+	unsigned short pEffectParamList_m_usESize;
 	char pad3e[0x72];
-	Memberb0_Object kb0;
+	ImageSpaceTexture spRefractionNormalBuffer;
 };
 
 struct Type1_30
@@ -74,34 +74,34 @@ extern void* ImageSpaceEffectRefraction_vftable[];
 unsigned __int64 ImageSpaceTexture_GetTexture(void*);
 void ImageSpaceTexture_ClearTexture(void*);
 void ImageSpaceTexture_dtor(void*);
-void ImageSpaceEffect_dtor(Object*);
+void ImageSpaceEffect_dtor(ImageSpaceEffectRefraction*);
 
-void ImageSpaceEffectRefraction_dtor(Object* apThis)
+void ImageSpaceEffectRefraction_dtor(ImageSpaceEffectRefraction* apThis)
 {
 	apThis->pVtable = ImageSpaceEffectRefraction_vftable;
-	Type2_0* v0 = apThis->p30->p0;
+	Type2_0* v0 = apThis->pEffectParamList_m_pBase->p0;
 	if (v0)
 	{
 	v0->V0(1);
-	if (0 >= apThis->u3a)
+	if (0 >= apThis->pEffectParamList_m_usSize)
 	{
-	apThis->u3a = 1;
+	apThis->pEffectParamList_m_usSize = 1;
 	}
 	else
 	{
-	if (apThis->p30->p0)
+	if (apThis->pEffectParamList_m_pBase->p0)
 	{
-	apThis->u3c = apThis->u3c + 0xffff;
+	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
 	}
 	}
-	apThis->p30->p0 = 0;
+	apThis->pEffectParamList_m_pBase->p0 = 0;
 	}
-	unsigned __int64 kb02 = ImageSpaceTexture_GetTexture(&apThis->kb0);
+	unsigned __int64 kb02 = ImageSpaceTexture_GetTexture(&apThis->spRefractionNormalBuffer);
 	if (kb02)
 	{
-	ImageSpaceTexture_ClearTexture(&apThis->kb0);
+	ImageSpaceTexture_ClearTexture(&apThis->spRefractionNormalBuffer);
 	}
-	ImageSpaceTexture_dtor(&apThis->kb0);
+	ImageSpaceTexture_dtor(&apThis->spRefractionNormalBuffer);
 	ImageSpaceEffect_dtor(apThis);
 }
 }   // namespace ns_ImageSpaceEffectRefraction_dtor
@@ -153,17 +153,17 @@ struct Settings {
     float d;  // 5C
 };
 extern Settings* ImageSpaceManager_pInstance;
-struct Object {
+struct ImageSpaceEffectRefraction {
     char pad00[0x30];
-    void** target;  // 30
+    void** pEffectParamList_m_pBase;  // 30
 };
 void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, float y, float z, float w);
 
 // Sets constant 0 of the target from the four settings at +0x50 of 0x1467220e8; true.
-bool ImageSpaceEffectRefraction_UpdateParams(Object* object)
+bool ImageSpaceEffectRefraction_UpdateParams(ImageSpaceEffectRefraction* object)
 {
     Settings* settings = ImageSpaceManager_pInstance;
-    ImageSpaceShaderParam_SetPixelConstant_2(*object->target, 0, settings->a, settings->b, settings->c, settings->d);
+    ImageSpaceShaderParam_SetPixelConstant_2(*object->pEffectParamList_m_pBase, 0, settings->a, settings->b, settings->c, settings->d);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectRefraction_UpdateParams

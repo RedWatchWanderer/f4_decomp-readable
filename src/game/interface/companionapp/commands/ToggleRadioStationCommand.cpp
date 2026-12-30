@@ -98,15 +98,15 @@ void ToggleRadioStationCommand_Init(ComputedAt28* record, void* source)
 
 // @f4 0x1409fbab0
 namespace ns_ToggleRadioStationCommand_DoValidate {
-struct Object;
+struct ToggleRadioStationCommand;
 struct Object2;
 
-struct Object
+struct ToggleRadioStationCommand
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiId; // +0x8
     uint8_t padc[0x1c];
-    int m28; // +0x28
+    int uiRadioStationId; // +0x28
 };
 
 struct Object2
@@ -123,9 +123,9 @@ void* PipboyRadioData_GetRadioStation(void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ToggleRadioStationCommand_DoValidate(Object* apArg1)
+void* ToggleRadioStationCommand_DoValidate(ToggleRadioStationCommand* apArg1)
 {
-    void* result = PipboyRadioData_GetRadioStation(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->ma28, apArg1->m28);
+    void* result = PipboyRadioData_GetRadioStation(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->ma28, apArg1->uiRadioStationId);
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -133,7 +133,7 @@ void* ToggleRadioStationCommand_DoValidate(Object* apArg1)
     void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
     if (result3 != 0)
     {
-        return PipboyCommandResult_ctor(result3, apArg1->m8, (result != 0), 0);
+        return PipboyCommandResult_ctor(result3, apArg1->uiId, (result != 0), 0);
     }
     return result3;
 }

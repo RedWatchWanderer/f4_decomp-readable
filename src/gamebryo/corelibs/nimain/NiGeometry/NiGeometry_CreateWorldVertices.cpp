@@ -17,58 +17,58 @@ inline void* operator new[](size_t bytes, SceneHeap)
 }
 
 
-struct SceneTransform
+struct NiTransform
 {
     float rotation[3][4];
     Point3 translation;
-    float scale;
+    float m_fScale;
 };
 
-struct SceneBound
+struct NiBound
 {
     Point3 center;
-    float radius;
+    float m_fRadius;
 };
 
-struct VertexData
+struct NiGeometryData
 {
     const void* dispatch;
-    uint32_t referenceCount;
+    uint32_t m_uiRefCount;
     uint32_t objectFlags;
     uint16_t vertexCount;
-    uint16_t activeVertexCount;
-    SceneBound bounds;
+    uint16_t m_usID;
+    NiBound bounds;
     uint64_t vertexFlags;
     const Point3* vertices;
 };
 
-struct SceneGeometry
+struct NiGeometry
 {
     const void* dispatch;
-    uint32_t referenceCount;
-    const char* name;
-    void* controllers;
-    void* extraData;
-    void* parent;
-    SceneTransform local;
-    SceneTransform world;
-    SceneBound worldBound;
-    SceneTransform previousWorld;
-    void* collisionObject;
-    uint64_t flags;
-    void* rendererState;
+    uint32_t m_uiRefCount;
+    const char* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform world;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    void* m_spCollisionObject;
+    uint64_t m_uFlags;
+    void* uiUserData;
     uint64_t vertexDescription;
     void* shaderProperty;
     void* alphaProperty;
-    const VertexData* data;
+    const NiGeometryData* data;
 
     Point3* NiGeometry_CreateWorldVertices() const;
 };
 
-void NiTransform_TransformPoints(const SceneTransform& transform, uint16_t count,
+void NiTransform_TransformPoints(const NiTransform& transform, uint16_t count,
                    const Point3* vertices, Point3* transformed);
 
-Point3* SceneGeometry::NiGeometry_CreateWorldVertices() const
+Point3* NiGeometry::NiGeometry_CreateWorldVertices() const
 {
     const uint16_t count = data->vertexCount;
     if (!count)

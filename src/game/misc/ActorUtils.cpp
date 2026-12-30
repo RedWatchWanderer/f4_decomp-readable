@@ -95,23 +95,23 @@ struct AnimationGraphInterface
     virtual bool TestGraph(AnimationManager* manager, AnimationGraph* graph);
 };
 
-struct AnimatedReference
+struct TESObjectREFR
 {
     uint8_t referenceState[0x50];
     AnimationGraphInterface graphInterface;
     uint8_t graphState[0xa8];
-    GraphHolder* holder;
+    GraphHolder* spExtraList;
 };
 
 extern AnimationManager* DogmeatKeyword_pForm;
 AnimationGraph* ExtraDataList_GetInstanceData(GraphHolder* holder);
 
-bool ActorUtils_IsDogmeat(AnimatedReference* reference)
+bool ActorUtils_IsDogmeat(TESObjectREFR* reference)
 {
     AnimationManager* manager = DogmeatKeyword_pForm;
     if (manager)
     {
-        GraphHolder* holder = reference->holder;
+        GraphHolder* holder = reference->spExtraList;
         AnimationGraph* graph = ExtraDataList_GetInstanceData(holder);
         if (reference->graphInterface.TestGraph(manager, graph))
             return true;
@@ -141,22 +141,22 @@ public:
     virtual bool unknown008(GlobalSubject* subject, EntryValue* value);
 };
 
-struct CheckedObject
+struct TESObjectREFR
 {
     bool ActorUtils_IsLegendaryNPC();
 
     uint8_t unknown000[0x50];
     ObjectPart part;
     uint8_t unknown058[0xa8];
-    ObjectEntry* entry;
+    ObjectEntry* spExtraList;
 };
 
-bool CheckedObject::ActorUtils_IsLegendaryNPC()
+bool TESObjectREFR::ActorUtils_IsLegendaryNPC()
 {
     GlobalSubject* subject = LegendaryNPCKeyword_pForm;
     if (subject)
     {
-        EntryValue* value = ExtraDataList_GetInstanceData(entry);
+        EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
         if (part.unknown008(subject, value))
             return true;
     }
@@ -283,12 +283,12 @@ struct SelectionForm
     uint32_t id;
 };
 
-struct SelectionCheck
+struct Actor
 {
     uint8_t baseState[0x50];
     SelectionFilter filter;
     uint8_t filterState[0xa8];
-    CheckContext* context;
+    CheckContext* spExtraList;
 
     bool ActorUtils_PlayerHasHealObjectForTargetActor();
 };
@@ -298,17 +298,17 @@ extern SelectionForm* StimpakObject_pForm;
 extern SelectionManager* pPlayer_2;
 
 CheckTarget* ExtraDataList_GetInstanceData(CheckContext* context);
-bool ActorUtils_IsRobot(SelectionCheck* check);
-bool ActorUtils_PlayerCanRepairKit(SelectionCheck* check);
+bool ActorUtils_IsRobot(Actor* check);
+bool ActorUtils_PlayerCanRepairKit(Actor* check);
 bool ActorUtils_HasRepairKits(SelectionManager* manager);
 bool TESObjectREFR_HasObjectId(SelectionManager* manager, uint32_t formId, bool allowInactive);
 
-bool SelectionCheck::ActorUtils_PlayerHasHealObjectForTargetActor()
+bool Actor::ActorUtils_PlayerHasHealObjectForTargetActor()
 {
     SelectionForm* candidate = KeywordPlayerCanStimpak_pForm;
     if (candidate)
     {
-        CheckTarget* target = ExtraDataList_GetInstanceData(context);
+        CheckTarget* target = ExtraDataList_GetInstanceData(spExtraList);
         if (filter.dispatch->accept(&filter, candidate, target) && !ActorUtils_IsRobot(this))
         {
             SelectionForm* form = StimpakObject_pForm;
@@ -393,7 +393,7 @@ struct SubObject {
 };
 
 // The object that owns the sub-object.  src: reasoned name
-struct Self {
+struct Actor {
     uint8_t m_pad00[0x50];
     SubObject m_kSub50;   // +0x50
 };
@@ -408,7 +408,7 @@ struct Target {
 extern "C" Target* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void* self);
 
 // Forwards the payload to the sub-object's slot.  src: reasoned name
-void ActorUtils_IsReconScopeTarget(Self* self)
+void ActorUtils_IsReconScopeTarget(Actor* self)
 {
     Target* pTarget = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);
 
@@ -438,22 +438,22 @@ public:
     virtual bool unknown008(GlobalSubject* subject, EntryValue* value);
 };
 
-struct CheckedObject
+struct Actor
 {
     bool ActorUtils_IsInRoboticsExpertCommandMode();
 
     uint8_t unknown000[0x50];
     ObjectPart part;
     uint8_t unknown058[0xa8];
-    ObjectEntry* entry;
+    ObjectEntry* spExtraList;
 };
 
-bool CheckedObject::ActorUtils_IsInRoboticsExpertCommandMode()
+bool Actor::ActorUtils_IsInRoboticsExpertCommandMode()
 {
     GlobalSubject* subject = KeywordRoboticsExpertCommandMode_pForm;
     if (subject)
     {
-        EntryValue* value = ExtraDataList_GetInstanceData(entry);
+        EntryValue* value = ExtraDataList_GetInstanceData(spExtraList);
         if (part.unknown008(subject, value))
             return true;
     }
@@ -470,7 +470,7 @@ public:
     virtual bool Check(void* target, void* context);
 };
 
-class Owner
+class TESObjectREFR
 {
 public:
     bool ActorUtils_PlayerCanRepairKit();
@@ -478,20 +478,20 @@ public:
     char pad00[0x50];
     Checker checker;      // 0x50
     char pad58[0x100 - 0x58];
-    void* source;                   // 0x100
+    void* spExtraList;                   // 0x100
 };
 
 void* ExtraDataList_GetInstanceData(void* source);
-bool ActorUtils_IsRobot(Owner* owner);
+bool ActorUtils_IsRobot(TESObjectREFR* owner);
 
 extern void* KeywordPlayerCanRepairKit_pForm;
 
-bool Owner::ActorUtils_PlayerCanRepairKit()
+bool TESObjectREFR::ActorUtils_PlayerCanRepairKit()
 {
     void* target = KeywordPlayerCanRepairKit_pForm;
     if (target)
     {
-        void* context = ExtraDataList_GetInstanceData(source);
+        void* context = ExtraDataList_GetInstanceData(spExtraList);
         if (checker.Check(target, context) && ActorUtils_IsRobot(this))
             return true;
     }
@@ -560,14 +560,14 @@ public:
 extern Quest* RepairKitObject_pForm;
 
 // src: reasoned
-struct Reference
+struct TESObjectREFR
 {
     bool ActorUtils_HasRepairKits();
     bool TESObjectREFR_HasObjectId(uint32_t formID, void* unused);
 };
 
 // Whether the reference belongs to the running current quest.
-bool Reference::ActorUtils_HasRepairKits()
+bool TESObjectREFR::ActorUtils_HasRepairKits()
 {
     Quest* quest = RepairKitObject_pForm;
     if (quest && quest->IsRunning() && TESObjectREFR_HasObjectId(quest->formID, NULL))
@@ -675,16 +675,16 @@ struct ConditionTester
     virtual bool Test(void* form, void* target);
 };
 
-struct ConditionOwner
+struct TESObjectREFR
 {
     char header[0x50];
     ConditionTester tester;
     char body[0xa8];
-    void* reference;
+    void* spExtraList;
 };
 
 void* ExtraDataList_GetInstanceData(void* reference);
-bool ActorUtils_IsRobot(ConditionOwner* owner);
+bool ActorUtils_IsRobot(TESObjectREFR* owner);
 bool ActorUtils_HasStimpaks(void* owner);
 bool ActorUtils_HasRepairKits(void* owner);
 
@@ -694,12 +694,12 @@ extern void* pPlayer_2;
 extern void* StimpakObject_pForm;
 extern void* RepairKitObject_pForm;
 
-void* ActorUtils_GetHealObjectForTarget(ConditionOwner* owner, bool useOwner)
+void* ActorUtils_GetHealObjectForTarget(TESObjectREFR* owner, bool useOwner)
 {
     void* firstForm = KeywordPlayerCanStimpak_pForm;
     if (firstForm)
     {
-        void* target = ExtraDataList_GetInstanceData(owner->reference);
+        void* target = ExtraDataList_GetInstanceData(owner->spExtraList);
         if (owner->tester.Test(firstForm, target) && !ActorUtils_IsRobot(owner))
         {
             if ((useOwner && ActorUtils_HasStimpaks(owner)) || (!useOwner && ActorUtils_HasStimpaks(pPlayer_2)))
@@ -711,7 +711,7 @@ void* ActorUtils_GetHealObjectForTarget(ConditionOwner* owner, bool useOwner)
     void* secondForm = KeywordPlayerCanRepairKit_pForm;
     if (secondForm)
     {
-        void* target = ExtraDataList_GetInstanceData(owner->reference);
+        void* target = ExtraDataList_GetInstanceData(owner->spExtraList);
         if (owner->tester.Test(secondForm, target) && ActorUtils_IsRobot(owner))
         {
             if ((useOwner && ActorUtils_HasRepairKits(owner)) || (!useOwner && ActorUtils_HasRepairKits(pPlayer_2)))
@@ -1325,17 +1325,17 @@ bool ActorUtils::ChangeAnimFlavor(Actor &arActor, const BGSKeyword *apKeyword)
 
 // @f4 0x140ca63f0
 namespace ns_ActorUtils_CanAlterActorValue {
-struct Object;
-struct Object2;
+struct ActorValueInfo;
+struct Actor;
 struct Object3;
 
-struct Object
+struct ActorValueInfo
 {
     uint8_t pad0[0x170];
-    int m170; // +0x170
+    int eAVType; // +0x170
 };
 
-struct Object2
+struct Actor
 {
     virtual void vf0();
     virtual void vf1();
@@ -1543,9 +1543,9 @@ struct Object3
 Object3* BSTSingletonImplicit_ActorValue_QInstance();
 unsigned char ActorUtils_IsConditionDismembered(void*, void*);
 
-bool ActorUtils_CanAlterActorValue(Object2* apArg1, Object* apArg2)
+bool ActorUtils_CanAlterActorValue(Actor* apArg1, ActorValueInfo* apArg2)
 {
-    if (apArg2->m170 == 5)
+    if (apArg2->eAVType == 5)
     {
         if (apArg1->vf192(1) == 0)
         {
@@ -1567,11 +1567,11 @@ bool ActorUtils_CanAlterActorValue(Object2* apArg1, Object* apArg2)
 namespace ns_ActorUtils_IsConditionDismembered {
 struct ExtraDataList;
 
-struct Owner
+struct Actor
 {
-    bool (**unk00)(Owner*, bool);
+    bool (**unk00)(Actor*, bool);
     uint8_t unk08[0xf8];
-    ExtraDataList* extraData;
+    ExtraDataList* spExtraList;
 };
 
 struct Limb
@@ -1580,12 +1580,12 @@ struct Limb
     uint8_t limb;
 };
 
-struct LimbData
+struct ExtraDismemberedLimbs
 {
     uint8_t unk00[0x20];
-    Limb** limbs;
+    Limb** DismemberedLimbs_pBuffer;
     uint8_t unk28[8];
-    uint32_t count;
+    uint32_t DismemberedLimbs_iSize;
 };
 
 struct Match
@@ -1594,31 +1594,31 @@ struct Match
     const void* bound;
 };
 
-extern Owner* TESObjectREFR_pPlayerRefr;
+extern Actor* TESObjectREFR_pPlayerRefr;
 
-extern "C" LimbData* ExtraDataList_GetDismembermentExtra(const ExtraDataList* list);
+extern "C" ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra(const ExtraDataList* list);
 extern "C" bool ExtraDataList_RemoveDismembermentExtra(ExtraDataList* list);
-extern "C" void* Actor_GetBodyPartData(Owner* owner);
+extern "C" void* Actor_GetBodyPartData(Actor* owner);
 extern "C" Match* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* source, uint8_t limb);
 
-bool ActorUtils_IsConditionDismembered(Owner* owner, const void* tag)
+bool ActorUtils_IsConditionDismembered(Actor* owner, const void* tag)
 {
     bool found = false;
-    LimbData* limbData = ExtraDataList_GetDismembermentExtra(owner->extraData);
+    ExtraDismemberedLimbs* limbData = ExtraDataList_GetDismembermentExtra(owner->spExtraList);
     if (limbData != 0)
     {
         if (owner == TESObjectREFR_pPlayerRefr && !owner->unk00[192](owner, false))
         {
-            ExtraDataList_RemoveDismembermentExtra(owner->extraData);
+            ExtraDataList_RemoveDismembermentExtra(owner->spExtraList);
         }
-        else if (limbData->count > 0)
+        else if (limbData->DismemberedLimbs_iSize > 0)
         {
             void* source = Actor_GetBodyPartData(owner);
             if (source != 0)
             {
-                for (uint32_t i = 0; i < limbData->count && !found; ++i)
+                for (uint32_t i = 0; i < limbData->DismemberedLimbs_iSize && !found; ++i)
                 {
-                    Limb* limb = limbData->limbs[i];
+                    Limb* limb = limbData->DismemberedLimbs_pBuffer[i];
                     Match* match = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(source, limb->limb);
                     found = match != 0 && match->bound == tag;
                 }
@@ -1631,27 +1631,27 @@ bool ActorUtils_IsConditionDismembered(Owner* owner, const void* tag)
 
 // @f4 0x140ca6740
 namespace ns_ActorUtils_GetDrawnWeaponWeight {
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x134];
     uint32_t unknown134;
     uint8_t unknown138[0x1c8];
-    void* unknown300;
+    void* pCurrentProcess;
 };
 
 void AIProcess_ForEachEquippedItem_lambda_ee49d3d5(void* target, uint8_t index, float*** result);
 
-float ActorUtils_GetDrawnWeaponWeight(Object* object)
+float ActorUtils_GetDrawnWeaponWeight(Actor* object)
 {
     float result = 0.0f;
-    if (object->unknown300 != 0)
+    if (object->pCurrentProcess != 0)
     {
         int32_t state = (object->unknown134 >> 1) & 7;
         if (state >= 3)
         {
             float* value = &result;
             float** values = &value;
-            AIProcess_ForEachEquippedItem_lambda_ee49d3d5(object->unknown300, 0x2b, &values);
+            AIProcess_ForEachEquippedItem_lambda_ee49d3d5(object->pCurrentProcess, 0x2b, &values);
         }
     }
     return result;
@@ -1730,41 +1730,41 @@ float GetActorBoundLocation(const Actor& actor, NiPoint3& position)
 
 // @f4 0x140ca6d90
 namespace ns_ActorUtils_ShouldRedressForObject {
-struct InventoryForm
+struct TESBoundObject
 {
     void* vtable;
-    uint64_t formState;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t formVersion;
-    uint8_t formType;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
-struct InventoryRules
+struct TESRace
 {
     uint8_t ruleState[0x1c0];
-    uint32_t keywordId;
+    uint32_t Data_eShieldObject;
 };
 
-struct InventoryMenu
+struct Actor
 {
     uint8_t menuState[0x418];
-    InventoryRules* rules;
+    TESRace* pRace;
 };
 
-bool Actor_IsInActiveCombat(InventoryMenu* menu);
-bool TESObjectARMO_GetShield(InventoryForm* form, uint32_t keywordId);
+bool Actor_IsInActiveCombat(Actor* menu);
+bool TESObjectARMO_GetShield(TESBoundObject* form, uint32_t keywordId);
 
-bool ActorUtils_ShouldRedressForObject(InventoryMenu* menu, InventoryForm* form)
+bool ActorUtils_ShouldRedressForObject(Actor* menu, TESBoundObject* form)
 {
     if (Actor_IsInActiveCombat(menu))
     {
-        if (form->formType == 0x1d && !TESObjectARMO_GetShield(form, menu->rules->keywordId))
+        if (form->cFormType == 0x1d && !TESObjectARMO_GetShield(form, menu->pRace->Data_eShieldObject))
             return true;
     }
     else
     {
-        const uint32_t formType = form->formType;
+        const uint32_t formType = form->cFormType;
         if (formType == 29 || formType == 34 || formType == 43 || formType == 44)
             return true;
     }
@@ -1794,12 +1794,12 @@ struct MoveController
     int hknpCharacterContext_getState();
 };
 
-class MovableCharacter
+class Actor
 {
 public:
     bool ActorUtils_FixupCollisionForLandedFlyingActor();
     bool Actor_DoesFly();
-    MovableCharacter* Actor_GetCharController();
+    Actor* Actor_GetCharController();
     bool bhkCharacterController_CheckGoodPos(__m128* a_position, MoveFlags* a_flags, int a_unk);
 
     virtual void Unk_00();
@@ -1861,10 +1861,10 @@ public:
     unsigned int flags;
 };
 
-bool MovableCharacter::ActorUtils_FixupCollisionForLandedFlyingActor()
+bool Actor::ActorUtils_FixupCollisionForLandedFlyingActor()
 {
     if (Actor_DoesFly()) {
-        MovableCharacter* actor = Actor_GetCharController();
+        Actor* actor = Actor_GetCharController();
         if (actor && actor->controller.hknpCharacterContext_getState() == 0) {
             MoveFlags moveFlags;
             moveFlags.a = 0;
@@ -2997,7 +2997,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3008,7 +3008,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_ba723688(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_ba723688(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688(items, argument);
@@ -3065,7 +3065,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3076,7 +3076,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_bfa7a2eb(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_bfa7a2eb(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb(items, argument);
@@ -3170,7 +3170,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -3181,7 +3181,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_b7a29f16(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_b7a29f16(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(items, argument);
@@ -3207,7 +3207,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_dfefadc8(PointerL
 
 // @f4 0x140ca8870
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef {
-struct ItemList;
+struct BGSEquipSlot;
 struct Key;
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
@@ -3215,11 +3215,11 @@ struct ItemArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
+    BGSEquipSlot** begin() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data); }
+    BGSEquipSlot** end() const { return base.size == 0 ? 0 : static_cast<BGSEquipSlot**>(allocator.data) + base.size; }
 };
 
-struct ItemList {
+struct BGSEquipSlot {
     void* field_00[4];
     ItemArray entries;
     uint32_t flags;
@@ -3230,12 +3230,12 @@ struct ItemList {
 };
 
 // Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(ItemList* list, void* arg, Key** keyRef)
+uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(BGSEquipSlot* list, void* arg, Key** keyRef)
 {
     if (list->entries.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (ItemList* item : list->entries) {
+            for (BGSEquipSlot* item : list->entries) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(item, arg, keyRef);
                 if (result != 1)
                     break;
@@ -3302,10 +3302,10 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectARMO::InstanceData: the damage types with their values at 0x30; other fields assumed)
-struct TESObjectARMOInstanceData
+struct InstanceData
 {
     char cInstanceData[0x30];
-    BSTArray<BSTTuple<BGSDamageType*, unsigned int> >* pDamageTypes;   // 0x30
+    BSTArray<BSTTuple<BGSDamageType*, unsigned int> >* pDamageTypesA;   // 0x30
 };
 
 namespace
@@ -3348,25 +3348,25 @@ namespace
 // TESObjectARMO::InstanceData::ForEachDamageType<DamageResistanceCollector> (the instance data is its first
 // parameter): passes each damage type that has a value to the functor.
 // src: PC_PDB_2019 0x140ca8940
-void TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector(const TESObjectARMOInstanceData* apInstanceData, DamageResistanceCollector& arFunc)
+void TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector(const InstanceData* apInstanceData, DamageResistanceCollector& arFunc)
 {
-    if (apInstanceData->pDamageTypes)
+    if (apInstanceData->pDamageTypesA)
     {
         DamageTypeVisitor<DamageResistanceCollector> kVisitor(arFunc);
-        apInstanceData->pDamageTypes->ForEach(kVisitor);
+        apInstanceData->pDamageTypesA->ForEach(kVisitor);
     }
 }
 }   // namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector
 
 // @f4 0x140ca89b0
 namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection {
-struct Obj {
+struct InstanceData {
     char m_pad_0[0x30];
-    void* m_v;
+    void* pDamageTypesA;
 };
 
 extern "C" void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(unsigned __int64, void*);
-void TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection(Obj* self, unsigned __int64 a) { BGSTypedFormValuePair_ForEachPair_ResistanceCollection(a, self->m_v); }
+void TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection(InstanceData* self, unsigned __int64 a) { BGSTypedFormValuePair_ForEachPair_ResistanceCollection(a, self->pDamageTypesA); }
 }   // namespace ns_TESObjectARMO_InstanceData_ForEachDamageType_ResistanceCollection
 
 // @f4 0x140ca89c0
@@ -3444,15 +3444,15 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
-struct TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct
+struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* unkf8;
+    void* pInventoryList;
 };
 
-extern "C" void TESObjectREFR_ForEachEquippedItem_ResistanceCollection(TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor_Struct* self, void* param)
+extern "C" void TESObjectREFR_ForEachEquippedItem_ResistanceCollection(TESObjectREFR* self, void* param)
 {
-    void* p = self->unkf8;
+    void* p = self->pInventoryList;
     if (p != nullptr)
     {
         void* rbx = (uint8_t*)p + 0x78;
@@ -3555,14 +3555,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int ActorUtils_lambda_3150f22a_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_lambda_3150f22a(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_lambda_3150f22a(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && ActorUtils_lambda_3150f22a_operator_call(context, item) == 0) {
@@ -3622,7 +3622,7 @@ public:
     virtual void ModActorValue(int aeModifier, TESForm* apActorValue, float afDelta); // slot 6
 };
 
-struct Owner
+struct Actor
 {
     char pad[0x58];
     ActorValueOwner kValues;  // +0x58
@@ -3649,7 +3649,7 @@ public:
 
 struct Lambda
 {
-    Owner* pOwner;
+    Actor* pOwner;
     const bool* pbAdd;
     void operator()(TESForm* apForm, unsigned int auiValue) const
     {
@@ -3831,10 +3831,10 @@ void ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData(void* arAc
 
 // @f4 0x140ca9110
 namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData {
-struct A2
+struct InstanceData
 {
     uint8_t m_auGap00[0xb8];
-    void*   m_pFieldB8;
+    void*   pActorValuesA;
 };
 
 struct Ctx
@@ -3845,14 +3845,14 @@ struct Ctx
 
 extern "C" void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(void* ctx, void* arg);
 
-void ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData(void* arActor, A2* apInstanceData, uint8_t abEquip)
+void ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData(void* arActor, InstanceData* apInstanceData, uint8_t abEquip)
 {
     if (!apInstanceData)
         return;
     Ctx ctx;
     ctx.m_pA1 = arActor;
     ctx.m_pA3 = &abEquip;
-    BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&ctx, apInstanceData->m_pFieldB8);
+    BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&ctx, apInstanceData->pActorValuesA);
 }
 }   // namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData
 
@@ -4884,7 +4884,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, Has
 namespace ns_bhkCharacterController_GetPosition_NiPoint3A {
 extern __m128 vHk2BSScaleSC_ActorUtils;
 
-struct Object
+struct bhkCharacterController
 {
     virtual void unknown000() {}
     virtual void unknown008() {}
@@ -4940,7 +4940,7 @@ struct Object
     virtual void unknown198(__m128* values, uint8_t flag) {}
 };
 
-void bhkCharacterController_GetPosition_NiPoint3A(Object* object, __m128* result)
+void bhkCharacterController_GetPosition_NiPoint3A(bhkCharacterController* object, __m128* result)
 {
     __m128 values;
     object->unknown198(&values, 1);
@@ -5298,21 +5298,21 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_DestructItems(void* self, uint3
 bool BSScrapArrayAllocator_Allocate(void* self, uint32_t auiCount, uint32_t auiItemSize);
 extern "C" bool BSScrapArrayAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-class EquipCountedObject
+class TBO_InstanceData
 {
 public:
-    virtual ~EquipCountedObject();
+    virtual ~TBO_InstanceData();
 
-    long lRefCount;
+    long uiRefCount;
 };
 
-class EquipInstanceObject
+class EquippedItemData
 {
 public:
     virtual void Unused00();
     virtual void DeleteThis();
 
-    long lRefCount;
+    long m_uiRefCount;
 };
 
 class EquipOwningPointer
@@ -5320,16 +5320,16 @@ class EquipOwningPointer
 public:
     void DecRefCount()
     {
-        EquipCountedObject* pObject = m_pObject;
+        TBO_InstanceData* pObject = m_pObject;
         if (pObject != NULL)
         {
-            long lNewCount = _InterlockedDecrement(&pObject->lRefCount);
+            long lNewCount = _InterlockedDecrement(&pObject->uiRefCount);
             if (lNewCount == 0)
                 delete pObject;
         }
     }
 
-    EquipCountedObject* m_pObject;
+    TBO_InstanceData* m_pObject;
 };
 
 class EquipInstancePointer
@@ -5337,16 +5337,16 @@ class EquipInstancePointer
 public:
     void DecRefCount()
     {
-        EquipInstanceObject* pObject = m_pObject;
+        EquippedItemData* pObject = m_pObject;
         if (pObject != NULL)
         {
-            long lNewCount = _InterlockedDecrement(&pObject->lRefCount);
+            long lNewCount = _InterlockedDecrement(&pObject->m_uiRefCount);
             if (!lNewCount)
                 pObject->DeleteThis();
         }
     }
 
-    EquipInstanceObject* m_pObject;
+    EquippedItemData* m_pObject;
 };
 
 class EquippedItem

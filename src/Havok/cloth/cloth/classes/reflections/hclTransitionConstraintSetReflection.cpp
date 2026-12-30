@@ -83,13 +83,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct PerParticle {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    PerParticle* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -102,7 +102,7 @@ void HavokArray::hkArray_dtor_hclTransitionConstraintSet()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(PerParticle)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -191,7 +191,7 @@ namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDealloca
 // owned), leaving it with no storage.
 
 
-struct hkVector4
+struct PerParticle
 {
 	float x, y, z, w;
 };
@@ -200,7 +200,7 @@ struct hkVector4Array
 {
 	void hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* a_allocator);
 
-	hkVector4* data;            // 00
+	PerParticle* data;            // 00
 	int32_t size;               // 08
 	int32_t capacityAndFlags;   // 0C
 };
@@ -209,7 +209,7 @@ void hkVector4Array::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAnd
 {
 	size = 0;
 	if (capacityAndFlags >= 0)
-		a_allocator->bufFree(data, (int32_t)((capacityAndFlags & 0x3FFFFFFF) * sizeof(hkVector4)));
+		a_allocator->bufFree(data, (int32_t)((capacityAndFlags & 0x3FFFFFFF) * sizeof(PerParticle)));
 	data = 0;
 	capacityAndFlags = 0x80000000;
 }

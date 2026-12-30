@@ -7,27 +7,27 @@
 
 // @f4 0x14276d6b0
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetName {
-struct UnkObject {
+struct AutoPropGetFunction {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* BSScript_Internal_AutoPropGetFunction_GetName(UnkObject* self) {
+void* BSScript_Internal_AutoPropGetFunction_GetName(AutoPropGetFunction* self) {
     return &self->unk18;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetName
 
 // @f4 0x14276d6c0
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetObjectTypeName {
-struct UnkObject {
+struct AutoPropGetFunction {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSScript_Internal_AutoPropGetFunction_GetObjectTypeName(UnkObject* self) {
+void* BSScript_Internal_AutoPropGetFunction_GetObjectTypeName(AutoPropGetFunction* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_GetObjectTypeName
@@ -51,23 +51,23 @@ const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropGetFunction_Ge
 // @f4 0x14276d6e0
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetReturnType {
 // An eight-byte value returned through memory.
-struct Value
+struct TypeInfo
 {
-    Value(const Value& other) : value(other.value) {}
+    TypeInfo(const TypeInfo& other) : value(other.value) {}
 
     uint64_t value;
 };
 
-struct Object
+struct AutoPropGetFunction
 {
-    Value BSScript_Internal_AutoPropGetFunction_GetReturnType() const;
+    TypeInfo BSScript_Internal_AutoPropGetFunction_GetReturnType() const;
 
     uint8_t unk00[0x20];
-    Value value; // 0x20
+    TypeInfo value; // 0x20
 };
 
 // Returns a copy of the value.
-Value Object::BSScript_Internal_AutoPropGetFunction_GetReturnType() const
+TypeInfo AutoPropGetFunction::BSScript_Internal_AutoPropGetFunction_GetReturnType() const
 {
     return value;
 }
@@ -95,7 +95,7 @@ extern "C" int atexit_atonexit(void (__cdecl* function)(void));
 
 // An 8-byte script value: a 4-byte type tag and the payload behind it.
 // src: reasoned name (BSScript value)
-struct BSScriptVariable {
+struct TypeInfo {
     union {
         uint64_t typeAndFlags;   // +0x00  the whole tag, padding included
         struct {
@@ -105,7 +105,7 @@ struct BSScriptVariable {
     };
 
     // An unset value.
-    BSScriptVariable() : typeAndFlags(0) { type = 0; }
+    TypeInfo() : typeAndFlags(0) { type = 0; }
 };
 
 // Builds a fixed string from a literal.  src: reasoned name
@@ -126,13 +126,13 @@ namespace Internal {
 class AutoPropGetFunction {
 public:
     // Virtual function slot 6.  src: RTTI
-    void GetParam(uint32_t index, BSFixedString* name, BSScriptVariable* value) const;
+    void GetParam(uint32_t index, BSFixedString* name, TypeInfo* value) const;
 };
 
 // A property getter declares no parameters, so the caller's slots are filled
 // with the shared empty name and an unset value and nothing is reported.
 // src: reasoned name (the setter twin's slot reports its single argument)
-void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString* name, BSScriptVariable* value) const
+void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString* name, TypeInfo* value) const
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -140,7 +140,7 @@ void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString* name, BSScript
         atexit_atonexit(reinterpret_cast<void (__cdecl*)(void)>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
     BSFixedString_operator_assign(name, &BSFixedString_QEmptyString_empty);
-    *value = BSScriptVariable();
+    *value = TypeInfo();
 }
 
 }  // namespace Internal
@@ -350,27 +350,27 @@ void BSScript_Internal_AutoPropGetFunction_SetCallableFromTasklets(BSScript::Int
 
 // @f4 0x14276dad0
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetName {
-struct UnkObject {
+struct AutoPropSetFunction {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* BSScript_Internal_AutoPropSetFunction_GetName(UnkObject* self) {
+void* BSScript_Internal_AutoPropSetFunction_GetName(AutoPropSetFunction* self) {
     return &self->unk18;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetName
 
 // @f4 0x14276dae0
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetObjectTypeName {
-struct UnkObject {
+struct AutoPropSetFunction {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSScript_Internal_AutoPropSetFunction_GetObjectTypeName(UnkObject* self) {
+void* BSScript_Internal_AutoPropSetFunction_GetObjectTypeName(AutoPropSetFunction* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_GetObjectTypeName
@@ -783,20 +783,20 @@ public:
 }
 
 // A script function with its name and owning object type name.
-class NamedScriptFunction : public BSScript::IFunction
+class AutoPropGetFunction : public BSScript::IFunction
 {
 public:
     void BSScript_Internal_AutoPropGetFunction_dtor();
 
-    FixedString name;      // 0x10
-    FixedString typeName;  // 0x18
+    FixedString sObjName;      // 0x10
+    FixedString sPropName;  // 0x18
 };
 
 // Destructor body: releases both names, then tears down to the interface.
-void NamedScriptFunction::BSScript_Internal_AutoPropGetFunction_dtor()
+void AutoPropGetFunction::BSScript_Internal_AutoPropGetFunction_dtor()
 {
-    typeName.~FixedString();
-    name.~FixedString();
+    sPropName.~FixedString();
+    sObjName.~FixedString();
     this->BSScript::IFunction::~IFunction();
 }
 }   // namespace ns_BSScript_Internal_AutoPropGetFunction_dtor
@@ -817,18 +817,18 @@ namespace BSScript
     };
 }
 
-struct Object : BSScript::IFunction
+struct AutoPropSetFunction : BSScript::IFunction
 {
     uint8_t unknown008[0x8];
-    BSFixedString unknown010;
+    BSFixedString sObjName;
     uint8_t unknown011[0x7];
-    BSFixedString unknown018;
+    BSFixedString sPropName;
 };
 
-void BSScript_Internal_AutoPropSetFunction_dtor(Object* object)
+void BSScript_Internal_AutoPropSetFunction_dtor(AutoPropSetFunction* object)
 {
-    object->unknown018.~BSFixedString();
-    object->unknown010.~BSFixedString();
+    object->sPropName.~BSFixedString();
+    object->sObjName.~BSFixedString();
     object->IFunction::~IFunction();
 }
 }   // namespace ns_BSScript_Internal_AutoPropSetFunction_dtor
@@ -842,17 +842,17 @@ extern "C" void* BSScript_IFunction_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct IFunction {
+struct AutoPropGetFunction {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t sObjName;
+    uint64_t sPropName;
 };
 
-extern "C" IFunction* BSScript_Internal_AutoPropGetFunction_scalar_deleting_dtor(IFunction* self, uint32_t flags)
+extern "C" AutoPropGetFunction* BSScript_Internal_AutoPropGetFunction_scalar_deleting_dtor(AutoPropGetFunction* self, uint32_t flags)
 {
-    BSFixedString_dtor(&self->unk18);
-    BSFixedString_dtor(&self->unk10);
+    BSFixedString_dtor(&self->sPropName);
+    BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -873,17 +873,17 @@ extern "C" void* BSScript_IFunction_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct IFunction {
+struct AutoPropSetFunction {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t sObjName;
+    uint64_t sPropName;
 };
 
-extern "C" IFunction* BSScript_Internal_AutoPropSetFunction_scalar_deleting_dtor(IFunction* self, uint32_t flags)
+extern "C" AutoPropSetFunction* BSScript_Internal_AutoPropSetFunction_scalar_deleting_dtor(AutoPropSetFunction* self, uint32_t flags)
 {
-    BSFixedString_dtor(&self->unk18);
-    BSFixedString_dtor(&self->unk10);
+    BSFixedString_dtor(&self->sPropName);
+    BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

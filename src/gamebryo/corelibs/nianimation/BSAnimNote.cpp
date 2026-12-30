@@ -13,7 +13,7 @@
 // @f4 0x141c47c80
 namespace ns_BSAnimNote_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -23,48 +23,48 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSAnimNote@@); the two fields this function streams
-struct BSAnimNoteView {
+struct BSAnimNote {
     void* vtable;
     void* unk08;
-    uint32_t value10;  // 10
-    uint32_t value14;  // 14
+    uint32_t eType;  // 10
+    uint32_t fTime;  // 14
 };
 
-void NiObject_LoadBinary(BSAnimNoteView* object, PairStream& stream);  // the base class's LoadBinary
+void NiObject_LoadBinary(BSAnimNote* object, NiStream& stream);  // the base class's LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSAnimNote) and RTTI. Streams the base part, then
 // the fields at +0x10 and +0x14.
-void LoadBinary(BSAnimNoteView* object, PairStream& stream)
+void LoadBinary(BSAnimNote* object, NiStream& stream)
 {
     NiObject_LoadBinary(object, stream);
-    PairLoadBinary(stream, object->value10);
-    PairLoadBinary(stream, object->value14);
+    PairLoadBinary(stream, object->eType);
+    PairLoadBinary(stream, object->fTime);
 }
 }   // namespace ns_BSAnimNote_LoadBinary
 
@@ -89,7 +89,7 @@ bool BSAnimNote_RegisterStreamables()
 // @f4 0x141c47d20
 namespace ns_BSAnimNote_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -99,48 +99,48 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkIstr;   // 398
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    NiBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSAnimNote@@); the two fields this function streams
-struct BSAnimNoteView {
+struct BSAnimNote {
     void* vtable;
     void* unk08;
-    uint32_t value10;  // 10
-    uint32_t value14;  // 14
+    uint32_t eType;  // 10
+    uint32_t fTime;  // 14
 };
 
-void NiObject_SaveBinary(BSAnimNoteView* object, PairStream& stream);  // the base class's SaveBinary
+void NiObject_SaveBinary(BSAnimNote* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSAnimNote) and RTTI. Streams the base part, then
 // the fields at +0x10 and +0x14.
-void SaveBinary(BSAnimNoteView* object, PairStream& stream)
+void SaveBinary(BSAnimNote* object, NiStream& stream)
 {
     NiObject_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value10);
-    PairSaveBinary(stream, object->value14);
+    PairSaveBinary(stream, object->eType);
+    PairSaveBinary(stream, object->fTime);
 }
 }   // namespace ns_BSAnimNote_SaveBinary
 
@@ -154,14 +154,14 @@ BSAnimNote* BSAnimNote_CreateClone(BSAnimNote* self)
 
 // @f4 0x141c47df0
 namespace ns_BSAnimNote_CopyMembers {
-struct Object;
+struct BSAnimNote;
 struct Arg1;
 
-struct Object
+struct BSAnimNote
 {
 	char pad00[0x10];
 	unsigned int u10;
-	unsigned int u14;
+	unsigned int fTime;
 };
 
 struct Arg1
@@ -173,24 +173,24 @@ struct Arg1
 
 void NiObject_CopyMembers();
 
-void BSAnimNote_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSAnimNote_CopyMembers(BSAnimNote* apThis, Arg1* apArg1)
 {
 	NiObject_CopyMembers();
 	apArg1->u10 = apThis->u10;
-	unsigned int u142 = apThis->u14;
+	unsigned int u142 = apThis->fTime;
 	apArg1->u14 = u142;
 }
 }   // namespace ns_BSAnimNote_CopyMembers
 
 // @f4 0x141c47e30
 namespace ns_BSAnimNote_dtor {
-struct Obj {
+struct BSAnimNote {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void BSAnimNote_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void BSAnimNote_dtor(BSAnimNote* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_BSAnimNote_dtor
 
 // @f4 0x141c47e50
@@ -224,7 +224,7 @@ bool BSAnimNote::ParseTextKey(uint32_t* value)
 namespace ns_BSAnimNotes_LoadBinary {
 class Stream;
 
-class StreamReader
+class NiBinaryStream
 {
 public:
     virtual void unk00();
@@ -234,27 +234,27 @@ public:
     virtual void unk20();
     virtual uint64_t unk28(void* buffer, uint32_t size);
 
-    uint64_t field08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class LocalStream
+class NiStream
 {
 public:
     uint64_t unk000[115];
-    StreamReader* reader;   // 398
+    NiBinaryStream* m_pkIstr;   // 398
 };
 
-struct Holder
+struct BSAnimNotes
 {
     uint8_t field00[0x10];
-    void** items;       // 10
-    uint16_t count;     // 18
+    void** NoteA;       // 10
+    uint16_t usNumNotes;     // 18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 void NiObject_LoadBinary(void*,Stream*);
-void NiStream_ReadLinkID(LocalStream* stream);
+void NiStream_ReadLinkID(NiStream* stream);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
@@ -269,19 +269,19 @@ struct ArrayItem
     }
 };
 
-static inline void ReadBytes(LocalStream* stream, void* buffer, uint32_t size)
+static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 {
-    StreamReader* r = stream->reader;
-    r->field08 += r->unk28(buffer, size);
+    NiBinaryStream* r = stream->m_pkIstr;
+    r->m_uiAbsoluteCurrentPos += r->unk28(buffer, size);
 }
 
-void BSAnimNotes_LoadBinary(Holder* self, LocalStream* stream)
+void BSAnimNotes_LoadBinary(BSAnimNotes* self, NiStream* stream)
 {
     NiObject_LoadBinary(self, (Stream*)stream);
-    ReadBytes(stream, &self->count, 2);
-    if (self->count != 0)
-        self->items = (void**)new ArrayItem[self->count];
-    for (int i = 0; i < self->count; ++i)
+    ReadBytes(stream, &self->usNumNotes, 2);
+    if (self->usNumNotes != 0)
+        self->NoteA = (void**)new ArrayItem[self->usNumNotes];
+    for (int i = 0; i < self->usNumNotes; ++i)
         NiStream_ReadLinkID(stream);
 }
 }   // namespace ns_BSAnimNotes_LoadBinary
@@ -330,9 +330,9 @@ class NiStream;
 
 // src: RTTI (.?AVBSAnimNote@@) seen through NiObject's RegisterStreamables (vtable slot 29); a separate stand-in name
 // because another function of this file declares BSAnimNote without its virtual functions.
-class StreamableAnimNote {
+class BSAnimNote {
 public:
-    virtual ~StreamableAnimNote();
+    virtual ~BSAnimNote();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -365,25 +365,25 @@ public:
 };
 
 // src: RTTI (.?AVBSAnimNotes@@), the same layout another function of this file declares as BSAnimNotes
-struct StreamableAnimNotes {
+struct BSAnimNotes {
     void* vtable;
     void* unk08;
-    StreamableAnimNote** notes;  // 10
-    uint16_t noteCount;          // 18
+    BSAnimNote** NoteA;  // 10
+    uint16_t usNumNotes;          // 18
 };
 
-bool NiObject_RegisterStreamables(StreamableAnimNotes* notes, NiStream& stream);  // NiObject::RegisterStreamables
+bool NiObject_RegisterStreamables(BSAnimNotes* notes, NiStream& stream);  // NiObject::RegisterStreamables
 
 // src: modding community (NiObject::RegisterStreamables, slot 29, overridden by BSAnimNotes) and RTTI. Registers the
 // base object, then each note while every registration so far has succeeded.
-bool RegisterStreamables(StreamableAnimNotes* notes, NiStream& stream)
+bool RegisterStreamables(BSAnimNotes* notes, NiStream& stream)
 {
     bool result = true;
     if (!NiObject_RegisterStreamables(notes, stream)) {
         result = false;
     }
-    for (int i = 0; i < notes->noteCount && result; ++i) {
-        result = notes->notes[i]->RegisterStreamables(stream);
+    for (int i = 0; i < notes->usNumNotes && result; ++i) {
+        result = notes->NoteA[i]->RegisterStreamables(stream);
     }
     return result;
 }
@@ -392,7 +392,7 @@ bool RegisterStreamables(StreamableAnimNotes* notes, NiStream& stream)
 // @f4 0x141c48030
 namespace ns_BSAnimNotes_SaveBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, Write slot 6, both return the byte count; the count so far at +8)
-class PairBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -408,29 +408,29 @@ public:
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* input;   // 398
+    NiBinaryStream* output;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
+    NiBinaryStream* input = stream.input;
     input->bytesDone += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
+    NiBinaryStream* output = stream.output;
     output->bytesDone += output->Write(&value, sizeof(T));
 }
 
 class NiObject;
 
 // src: modding community (NiStream: SaveLinkID is vtable slot 11; its output stream at +0x3A0)
-class AnimNotesStream {
+class NiStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -446,28 +446,28 @@ public:
     virtual void SaveLinkID(NiObject* object);  // slot 11
 
     uint8_t unk008[0x3a0 - 8];
-    PairBinaryStream* output;  // 3A0
+    NiBinaryStream* output;  // 3A0
 };
 
 // src: RTTI (.?AVBSAnimNotes@@, a NiObject); fields from this function
-struct AnimNotesSaveView {
+struct BSAnimNotes {
     void* vtable;
     void* unk08;
-    NiObject** notes;      // 10
+    NiObject** NoteA;      // 10
     uint16_t noteCount;    // 18
 };
 
-void NiObject_SaveBinary(AnimNotesSaveView* notes, AnimNotesStream& stream);  // NiObject::SaveBinary
+void NiObject_SaveBinary(BSAnimNotes* notes, NiStream& stream);  // NiObject::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSAnimNotes) and RTTI. Saves the base part,
 // the note count, and a link to each note.
-void SaveBinary(AnimNotesSaveView* notes, AnimNotesStream& stream)
+void SaveBinary(BSAnimNotes* notes, NiStream& stream)
 {
     NiObject_SaveBinary(notes, stream);
-    PairBinaryStream* output = stream.output;
+    NiBinaryStream* output = stream.output;
     output->bytesDone += output->Write(&notes->noteCount, sizeof(notes->noteCount));
     for (unsigned int i = 0; i < notes->noteCount; ++i) {
-        stream.SaveLinkID(notes->notes[i]);
+        stream.SaveLinkID(notes->NoteA[i]);
     }
 }
 }   // namespace ns_BSAnimNotes_SaveBinary
@@ -576,22 +576,22 @@ void BSAnimNotes::CopyMembers(BSAnimNotes* pDest, NiCloningProcess& arCloneData)
 
 // @f4 0x141c481b0
 namespace ns_BSAnimNotes_ctor {
-struct Object
+struct BSAnimNotes
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned short u18;
+	unsigned __int64 NoteA;
+	unsigned short usNumNotes;
 };
 extern void* BSAnimNotes_vftable[];
-void NiObject_ctor(Object* apThis);
+void NiObject_ctor(BSAnimNotes* apThis);
 
-Object* BSAnimNotes_ctor(Object* apThis)
+BSAnimNotes* BSAnimNotes_ctor(BSAnimNotes* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = BSAnimNotes_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->NoteA = 0;
+	apThis->usNumNotes = 0;
 	return apThis;
 }
 }   // namespace ns_BSAnimNotes_ctor
@@ -657,7 +657,7 @@ void CreateNS_BSAnimNotes_Create(void)
 
 // @f4 0x141c482d0
 namespace ns_NiBinaryStreamLoad_BSAnimNote_AnimNoteType {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -665,12 +665,12 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_BSAnimNote_AnimNoteType(Object* object, uint64_t value, uint32_t count)
+void NiBinaryStreamLoad_BSAnimNote_AnimNoteType(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->total += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSAnimNote_AnimNoteType
 
@@ -746,15 +746,15 @@ void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* apThis, void* apValue)
 
 // @f4 0x141c48350
 namespace ns_NiStreamSaveBinary_BSAnimNote_AnimNoteType {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_BSAnimNote_AnimNoteType(Object* object, void* context)
+void NiStreamSaveBinary_BSAnimNote_AnimNoteType(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

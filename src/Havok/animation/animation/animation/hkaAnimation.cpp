@@ -10,12 +10,12 @@
 
 // @f4 0x141a61300
 namespace ns_hkaAnimation_getNumDataChunks {
-struct Obj
+struct hkaAnimation
 {
     int hkaAnimation_getNumDataChunks();
 };
 
-int Obj::hkaAnimation_getNumDataChunks()
+int hkaAnimation::hkaAnimation_getNumDataChunks()
 {
     return 0;
 }
@@ -53,12 +53,12 @@ int hkaAnimation_getMaxSizeOfCombinedDataChunks()
 
 // @f4 0x141a61390
 namespace ns_hkaAnimation_getMaxDecompressionTempBytes {
-struct Obj
+struct hkaAnimation
 {
     int hkaAnimation_getMaxDecompressionTempBytes();
 };
 
-int Obj::hkaAnimation_getMaxDecompressionTempBytes()
+int hkaAnimation::hkaAnimation_getMaxDecompressionTempBytes()
 {
     return 0;
 }
@@ -243,12 +243,12 @@ bool hkaAnimation_requiresSkeleton()
 
 // @f4 0x141a61660
 namespace ns_hkaAnimation_getSkeleton {
-struct Obj
+struct hkaAnimation
 {
     void* hkaAnimation_getSkeleton();
 };
 
-void* Obj::hkaAnimation_getSkeleton()
+void* hkaAnimation::hkaAnimation_getSkeleton()
 {
     return 0;
 }
@@ -256,12 +256,12 @@ void* Obj::hkaAnimation_getSkeleton()
 
 // @f4 0x141a61670
 namespace ns_hkaAnimation_setSkeleton {
-struct Obj
+struct hkaAnimation
 {
     void hkaAnimation_setSkeleton();
 };
 
-void Obj::hkaAnimation_setSkeleton()
+void hkaAnimation::hkaAnimation_setSkeleton()
 {
 }
 }   // namespace ns_hkaAnimation_setSkeleton
@@ -292,10 +292,10 @@ void hkArrayUtil_constructWithArray_hkaAnnotationTrack(unsigned __int64 apArg1, 
 
 // @f4 0x141a61920
 namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation {
-struct Object;
+struct Annotation;
 struct Object2;
 
-struct Object
+struct Annotation
 {
     int m0; // +0x0
     uint8_t pad4[0x4];
@@ -311,7 +311,7 @@ struct Object2
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(Object2* apArg1, Object* apArg2)
+void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(Object2* apArg1, Annotation* apArg2)
 {
     apArg1->m0 = apArg2->m0;
     hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
@@ -471,14 +471,14 @@ HashSlot* hkArrayBase_hkaAnnotationTrack_reserve(HashTable* table, HashSlot* slo
 // @f4 0x141a61e60
 namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_copy {
 
-struct LocalAnnotation {
+struct Annotation {
     float m_time;          // 00
     hkStringPtr m_text;    // 08
 };
 
 // src: PC_PDB_2019 0x141a61e60 (hkArrayBase<hkaAnnotationTrack::Annotation>::copy)
 // Assigns n annotations from src to dst.
-void hkArrayBase_hkaAnnotationTrack_Annotation_copy(LocalAnnotation* dst, const LocalAnnotation* src, int n)
+void hkArrayBase_hkaAnnotationTrack_Annotation_copy(Annotation* dst, const Annotation* src, int n)
 {
     for (int i = 0; i < n; ++i) {
         dst[i] = src[i];

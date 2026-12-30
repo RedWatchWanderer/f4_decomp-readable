@@ -329,21 +329,21 @@ bool NavMeshObstacleCoverManager::Load(TESFile *apFile) {
 // @f4 0x1402881a0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleCoverDataArray {
 
-struct CountedObject {
+struct BSNavmeshObstacleCoverDataArray {
     uint8_t unk00[0x18];
     volatile long refCount;
 };
 
 struct CountedPtr {
     CountedPtr(const CountedPtr& other) : object(other.object) {
-        CountedObject* held = other.object;
+        BSNavmeshObstacleCoverDataArray* held = other.object;
         if (held) {
             _InterlockedIncrement(&held->refCount);
         }
         object = held;
     }
 
-    CountedObject* object;
+    BSNavmeshObstacleCoverDataArray* object;
 };
 
 struct NamedBinding {

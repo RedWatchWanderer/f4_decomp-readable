@@ -163,12 +163,12 @@ struct EntryIterator
     InventoryEntry* ptr;
 };
 
-struct Inventory
+struct BGSInventoryList
 {
     uint8_t unk00[0x58];
-    struct InventoryEntry* entries;
+    struct InventoryEntry* DataA_pBuffer;
     uint8_t unk60[8];
-    uint32_t entryCount;
+    uint32_t DataA_iSize;
     uint8_t unk6c[0xc];
     uint8_t lock[8];
 };
@@ -197,7 +197,7 @@ public:
     virtual void A238(); virtual void A239(); virtual void A240(); virtual void A241(); virtual void A242(); virtual void A243(); virtual void A244(); virtual void A245(); virtual void A246(); virtual void A247(); virtual void A248();
     virtual void ResetCombat();
     uint8_t unke8[0x10];
-    Inventory* inventory;
+    BGSInventoryList* inventory;
     uint8_t unk100[0x28];
     ActorState state;
     uint8_t unk138[0x1c8];
@@ -694,11 +694,11 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 findObj.kind = kind;
                 findObj.result = 0;
                 findObj.count = 0;
-                Inventory* inventory = pActor->inventory;
+                BGSInventoryList* inventory = pActor->inventory;
                 if (inventory) {
                     BSReadLockGuard guard(inventory->lock);
-                    EntryIterator it(inventory->entryCount == 0 ? 0 : inventory->entries);
-                    EntryIterator end(inventory->entryCount == 0 ? 0 : inventory->entries + inventory->entryCount);
+                    EntryIterator it(inventory->DataA_iSize == 0 ? 0 : inventory->DataA_pBuffer);
+                    EntryIterator end(inventory->DataA_iSize == 0 ? 0 : inventory->DataA_pBuffer + inventory->DataA_iSize);
                     for (; it != end; ++it) {
                         if (GetObjectbyPackObjTypeFunctor_operator_call(&findObj, it.ptr) != 1)
                             break;
@@ -1160,29 +1160,29 @@ template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHa
 // @f4 0x14070e4c0
 namespace ns_TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -1190,8 +1190,8 @@ void TESContainer_ForEachContainerObject_lambda_53eb7f7a(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -1201,11 +1201,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_GetObjectbyPackObjTypeFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -1239,12 +1239,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -1261,7 +1261,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

@@ -77,7 +77,7 @@ public:
     virtual float Evaluate(uint64_t handle);
 };
 
-class Owner
+class Actor
 {
 public:
     float Actor_CalculateCombatStrength(void* key);
@@ -94,7 +94,7 @@ extern float real_ff7fffff;
 Source* BSTSingletonImplicit_ActorValue_QInstance();
 float ActorKnowledge_CalculateDamagePerSecond(Item* item);
 
-float Owner::Actor_CalculateCombatStrength(void* key)
+float Actor::Actor_CalculateCombatStrength(void* key)
 {
     float base;
     if (key)
@@ -122,27 +122,27 @@ float Owner::Actor_CalculateCombatStrength(void* key)
 
 // @f4 0x140e00510
 namespace ns_Actor_CheckInCombat {
-struct Object
+struct bhkCharacterController
 {
     char pad[0x300];
-    uint32_t flags;
+    uint32_t iFlags;
 
-    bool IsLocked() const { return (flags >> 28) & 1; }
+    bool IsLocked() const { return (iFlags >> 28) & 1; }
 };
 
-Object* Actor_GetCharController(void* self);
+bhkCharacterController* Actor_GetCharController(void* self);
 float Actor_GetSpeedMult(void* self);
 bool Actor_IsMovementAnimationDriven(void* self);
 
 void Actor_CheckInCombat(void* self)
 {
-    Object* object = Actor_GetCharController(self);
+    bhkCharacterController* object = Actor_GetCharController(self);
     if (object && !object->IsLocked())
     {
         if (Actor_GetSpeedMult(self) != 0.0f && !Actor_IsMovementAnimationDriven(self))
-            object->flags &= ~0x4000;
+            object->iFlags &= ~0x4000;
         else
-            object->flags |= 0x4000;
+            object->iFlags |= 0x4000;
     }
 }
 }   // namespace ns_Actor_CheckInCombat
@@ -597,10 +597,10 @@ struct Evaluator
     virtual float Evaluate(void* key); // slot 1
 };
 
-struct Object;
-Data* BSTSingletonImplicit_ActorValue_QInstance(Object* object);
+struct Actor;
+Data* BSTSingletonImplicit_ActorValue_QInstance(Actor* object);
 
-struct Object
+struct Actor
 {
     bool Actor_WouldKill(float threshold);
 
@@ -609,7 +609,7 @@ struct Object
 };
 
 // True when the evaluated value does not exceed the threshold.
-bool Object::Actor_WouldKill(float threshold)
+bool Actor::Actor_WouldKill(float threshold)
 {
     Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
     return evaluator.Evaluate(data->key) - threshold <= 0.0f;

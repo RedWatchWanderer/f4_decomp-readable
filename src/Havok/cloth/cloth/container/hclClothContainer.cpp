@@ -434,7 +434,7 @@ public:
     }
 };
 
-class Allocator
+class hkMemoryAllocator
 {
 public:
     virtual void v0();
@@ -450,10 +450,10 @@ struct Array
     int size;                   // 0x08
     int capacityAndFlags;       // 0x0c
 
-    void hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(Allocator* allocator);
+    void hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
-void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(Allocator* allocator)
+void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* allocator)
 {
     Shared** base = data;
     int n = size;

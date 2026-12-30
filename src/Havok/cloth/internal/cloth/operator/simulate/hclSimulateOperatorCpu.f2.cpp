@@ -284,26 +284,26 @@ inline void hkMonitorTimer(const char* command) {
     }
 }
 
-struct DampingSource {
+struct OverridableSimulationInfo {
     uint64_t unk00;
     uint64_t unk08;
-    float damping;
+    float m_globalDampingPerSecond;
 };
 
-class DampedBody;
-DampingSource* hclSimClothInstance_getSimulationInfo(DampedBody* body);
+class hclSimClothInstance;
+OverridableSimulationInfo* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* body);
 
 // A body whose damping is scaled by the time step.
-class DampedBody {
+class hclSimClothInstance {
 public:
     void updateEffectiveDamping(float timeStep);
     float& EffectiveDamping() { return *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10C); }
 };
 
 // Updates the effective damping: (1 - damping) ^ timeStep, clamped at the ends.
-void DampedBody::updateEffectiveDamping(float timeStep) {
+void hclSimClothInstance::updateEffectiveDamping(float timeStep) {
     hkMonitorTimer("TtUpdate Effective Damping");
-    float damping = hclSimClothInstance_getSimulationInfo(this)->damping;
+    float damping = hclSimClothInstance_getSimulationInfo(this)->m_globalDampingPerSecond;
     if (damping >= 1.0f) {
         EffectiveDamping() = 0.0f;
     } else if (damping == 0.0f) {

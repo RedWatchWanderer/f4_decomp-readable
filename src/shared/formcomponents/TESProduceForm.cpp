@@ -136,21 +136,21 @@ void TESHarvestEvent_UnregisterSink(Object* object)
 
 // @f4 0x140161f80
 namespace ns_TESProduceForm_ctor {
-struct Object
+struct TESProduceForm
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 pHarvestSound;
+	unsigned __int64 pProduceItem;
+	unsigned int iProduceChance;
 };
 extern void* TESProduceForm_vftable[];
 
-Object* TESProduceForm_ctor(Object* apThis)
+TESProduceForm* TESProduceForm_ctor(TESProduceForm* apThis)
 {
 	apThis->pVtable = TESProduceForm_vftable;
-	apThis->u10 = 0;
-	apThis->u8 = 0;
-	apThis->u18 = 0;
+	apThis->pProduceItem = 0;
+	apThis->pHarvestSound = 0;
+	apThis->iProduceChance = 0;
 	return apThis;
 }
 }   // namespace ns_TESProduceForm_ctor
@@ -699,7 +699,7 @@ uint32_t EnableQueriedObject(void *, void *object) {
 
 // @f4 0x140162a80
 namespace ns_TESProduceForm_lambda_1649b116_helper_func_cdecl {
-class Object
+class NiAVObject
 {
 public:
     virtual void unknown000();
@@ -750,7 +750,7 @@ public:
     virtual void unknown168(uint8_t flag);
 };
 
-int TESProduceForm_lambda_1649b116_helper_func_cdecl(Object* object)
+int TESProduceForm_lambda_1649b116_helper_func_cdecl(NiAVObject* object)
 {
     if (object->unknown0a0())
         object->unknown168(1);
@@ -772,7 +772,7 @@ uint32_t DisableQueriedObject(void *, void *object) {
 
 // @f4 0x140162b10
 namespace ns_TESProduceForm_lambda_71105d9a_helper_func_cdecl {
-class Object
+class NiAVObject
 {
 public:
     virtual void unknown000();
@@ -823,7 +823,7 @@ public:
     virtual void unknown168(void* context);
 };
 
-int TESProduceForm_lambda_71105d9a_helper_func_cdecl(Object* object)
+int TESProduceForm_lambda_71105d9a_helper_func_cdecl(NiAVObject* object)
 {
     if (object->unknown0a0())
         object->unknown168(0);
@@ -1341,11 +1341,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* a_object, vo
 
 // @f4 0x1401632f0
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a {
-struct Obj;
+struct NiAVObject;
 
 struct NiPointer {
-    Obj* ptr;
-    operator Obj*() const { return ptr; }
+    NiAVObject* ptr;
+    operator NiAVObject*() const { return ptr; }
 };
 
 struct NiTArray {
@@ -1360,7 +1360,7 @@ struct Node {
     NiTArray children;
 };
 
-struct Obj {
+struct NiAVObject {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -1409,7 +1409,7 @@ struct Obj {
     virtual void v45(void* arg);
 };
 
-int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(Obj* obj, void* arg)
+int BSVisit_TraverseScenegraphAVObjects_lambda_71105d9a(NiAVObject* obj, void* arg)
 {
     int result = 0;
     if (obj) {

@@ -574,10 +574,10 @@ uint32_t NiColorAArrayScrap::Add(const NiColorA& item)
 // @f4 0x141d08c60
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor {
 // One element of the array: three 32-bit values, copied one by one.
-struct ScrapElement {
-    int32_t first;
-    int32_t second;
-    int32_t third;
+struct NiPoint3 {
+    int32_t x;
+    int32_t y;
+    int32_t z;
 };
 
 // The scrap allocator's block: its owner, the element block it grows, and that block's capacity.
@@ -586,7 +586,7 @@ class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* owner;         // +0x00
-    ScrapElement* data;  // +0x08
+    NiPoint3* data;  // +0x08
     uint32_t capacity;   // +0x10
 };
 
@@ -596,15 +596,15 @@ struct ScrapElementArray {
     BSTArrayBase base;                // +0x18
 };
 
-uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, const ScrapElement* source)
+uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, const NiPoint3* source)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&self->allocator);
-    uint32_t index = self->base.AddUninitialized(functor, self->allocator.capacity, sizeof(ScrapElement));
-    ScrapElement* entry = self->allocator.data + index;
+    uint32_t index = self->base.AddUninitialized(functor, self->allocator.capacity, sizeof(NiPoint3));
+    NiPoint3* entry = self->allocator.data + index;
     if (entry) {
-        entry->first = source->first;
-        entry->second = source->second;
-        entry->third = source->third;
+        entry->x = source->x;
+        entry->y = source->y;
+        entry->z = source->z;
     }
     return index;
 }

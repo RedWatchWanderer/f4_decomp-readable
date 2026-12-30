@@ -64,7 +64,7 @@ public:
 
 // A skeleton partition: name followed by its bone-index range.
 // src: PC_PDB_2019 0x141987a10
-class hkaSkeletonPartition
+class Partition
 {
 public:
     hkStringPtr m_name;                                   // +0x00
@@ -77,7 +77,7 @@ class hkaSkeleton
 {
 public:
     char m_remainder[120];                                // +0x00
-    hkaSkeletonPartition* m_partitions;                    // +0x78
+    Partition* m_partitions;                    // +0x78
     int m_numPartitions;                                  // +0x80
     char m_tail[4];                                       // +0x84
 };

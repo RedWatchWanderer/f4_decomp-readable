@@ -502,7 +502,7 @@ protected:
     unsigned int nMoveMode, nWeaponState;
 };
 
-struct RaceModel
+struct TESModel
 {
     void* vtable;
     void* cModel;
@@ -536,7 +536,7 @@ public:
     void* propertySheetVtable;
     void* pProperties;
     void* preloadableVtable;
-    RaceModel pSkeletonModel[2], pSkeletonChargenModel[2];
+    TESModel pSkeletonModel[2], pSkeletonChargenModel[2];
     struct RaceData {
         float fHeight[2];
         NiPoint3 kWeight[2];

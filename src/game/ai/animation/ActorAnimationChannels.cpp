@@ -234,7 +234,7 @@ struct Callback
     virtual void unknown098(const char* source, void* context);
 };
 
-struct Object
+struct Actor
 {
     uint8_t unknown000[0x48];
     Callback callback;
@@ -242,7 +242,7 @@ struct Object
 
 extern unsigned char FixedStrings_strTurnDelta[];
 
-void ActorTurnDeltaChannel_Actor_float_Reset(void* context, Object* object)
+void ActorTurnDeltaChannel_Actor_float_Reset(void* context, Actor* object)
 {
     object->callback.unknown098((const char*)FixedStrings_strTurnDelta, context);
 }
@@ -424,13 +424,13 @@ public:
     virtual void unknown098(void* source, uint32_t* values);
 };
 
-struct Container
+struct Actor
 {
     uint8_t unknown000[0x48];
     Object object;
 };
 
-void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Container* container)
+void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* container)
 {
     container->object.unknown098(FixedStrings_strDirection, target);
     container->object.unknown088(2, target + 1);
@@ -586,13 +586,13 @@ public:
     virtual void unknown098(void* source, uint32_t* values);
 };
 
-struct Container
+struct Actor
 {
     uint8_t unknown000[0x48];
     Object object;
 };
 
-void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Container* container)
+void ActorDirectionDegreesChannel_Actor_float_Reset(uint32_t* target, Actor* container)
 {
     container->object.unknown098(FixedStrings_strDirection, target);
     container->object.unknown088(2, target + 1);
@@ -1166,7 +1166,7 @@ struct SubObject
     virtual void unknown040(Result* result);
 };
 
-struct Outer
+struct Actor
 {
     uint8_t unknown000[0x128];
     SubObject subObject;
@@ -1174,7 +1174,7 @@ struct Outer
 
 extern float RAD_TO_DEG_ActorAnimationChannels;
 
-float ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* context, Outer* object)
+float ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* context, Actor* object)
 {
     Result result;
     Result* resultPointer = &result;

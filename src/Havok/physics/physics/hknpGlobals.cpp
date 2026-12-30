@@ -63,26 +63,26 @@ public:
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void* hkBaseObject_vftable;
 
-struct PairBuffer {
+struct hknpGlobals {
     const void* const* vtable;
     uint8_t unk08[0xf8];
-    void* data;
-    uint32_t unk108;
-    int32_t count;
+    void* m_convexShapeDisplayExpansionNormals_m_data;
+    uint32_t m_convexShapeDisplayExpansionNormals_m_size;
+    int32_t m_convexShapeDisplayExpansionNormals_m_capacityAndFlags;
 };
 
-void hknpGlobals_dtor(PairBuffer* buffer)
+void hknpGlobals_dtor(hknpGlobals* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk108 = 0;
+    int32_t count = buffer->m_convexShapeDisplayExpansionNormals_m_capacityAndFlags;
+    buffer->m_convexShapeDisplayExpansionNormals_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
         Allocator* allocator = reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_convexShapeDisplayExpansionNormals_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_convexShapeDisplayExpansionNormals_m_data = 0;
+    buffer->m_convexShapeDisplayExpansionNormals_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = &hkBaseObject_vftable;
 }
 }   // namespace ns_hknpGlobals_dtor

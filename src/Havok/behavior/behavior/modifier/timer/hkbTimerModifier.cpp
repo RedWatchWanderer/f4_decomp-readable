@@ -11,9 +11,9 @@
 
 // @f4 0x141ef5fb0
 namespace ns_hkbTimerModifier_ctor {
-struct Object;
+struct hkbTimerModifier;
 
-struct Object
+struct hkbTimerModifier
 {
     void* __restrict m0;
     uint8_t pad8[0x48];
@@ -24,12 +24,12 @@ struct Object
     unsigned int m60;
     uint8_t pad64[0x4];
     void* m68;
-    int32_t m70;
+    int32_t m_secondsElapsed;
 };
 
 extern unsigned char hkbTimerModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int) throw();
-void* hkbTimerModifier_ctor(Object* apArg1)
+void* hkbTimerModifier_ctor(hkbTimerModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x59);
     apArg1->m50 = 1;
@@ -37,23 +37,23 @@ void* hkbTimerModifier_ctor(Object* apArg1)
     (&apArg1->m58)[0] = 0;
     apArg1->m68 = 0;
     (&apArg1->m60)[0] = 0xffffffff;
-    apArg1->m70 = 0;
+    apArg1->m_secondsElapsed = 0;
     return apArg1;
 }
 }   // namespace ns_hkbTimerModifier_ctor
 
 // @f4 0x141ef60e0
 namespace ns_hkbTimerModifier_activate {
-struct Object;
+struct hkbTimerModifier;
 
-struct Object
+struct hkbTimerModifier
 {
     uint8_t pad0[0x70];
     int m70; // +0x70
 };
 
 
-void hkbTimerModifier_activate(Object* apArg1)
+void hkbTimerModifier_activate(hkbTimerModifier* apArg1)
 {
     apArg1->m70 = 0;
 }
@@ -243,7 +243,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_mem
 
 
 
-class Shared
+class hkbEventPayload
 {
 public:
 	virtual void v0();
@@ -277,7 +277,7 @@ public:
 	void* hkbTimerModifier_scalar_deleting_dtor(uint32_t flags);
 
 	char pad10[0x58];
-	Shared* shared;       // 0x68
+	hkbEventPayload* shared;       // 0x68
 	char pad70[8];
 };
 
@@ -285,7 +285,7 @@ void hkbNode_dtor(hkbTimerModifier* self) throw();
 
 void* hkbTimerModifier::hkbTimerModifier_scalar_deleting_dtor(uint32_t flags)
 {
-	Shared* s = shared;
+	hkbEventPayload* s = shared;
 	if (s)
 		s->Release();
 	shared = 0;

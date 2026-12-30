@@ -9,10 +9,10 @@
 
 // @f4 0x141c802f0
 namespace ns_NiPSysFieldModifier_CopyMembers {
-struct Object;
+struct NiPSysFieldModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysFieldModifier
 {
 	char pad00[0x30];
 	unsigned __int64 u30;
@@ -21,7 +21,7 @@ struct Object
 	unsigned char u40;
 	char pad41[0x3];
 	unsigned int u44;
-	unsigned int u48;
+	unsigned int m_fMaxDistanceSqr;
 };
 
 struct Arg1
@@ -38,7 +38,7 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysFieldModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysFieldModifier_CopyMembers(NiPSysFieldModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u30 = apThis->u30;
@@ -46,7 +46,7 @@ void NiPSysFieldModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u3c = apThis->u3c;
 	apArg1->u40 = (unsigned char)apThis->u40;
 	apArg1->u44 = apThis->u44;
-	unsigned int u482 = apThis->u48;
+	unsigned int u482 = apThis->m_fMaxDistanceSqr;
 	apArg1->u48 = u482;
 }
 }   // namespace ns_NiPSysFieldModifier_CopyMembers
@@ -113,24 +113,24 @@ void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream* stream)
 
 // @f4 0x141c80410
 namespace ns_NiPSysFieldModifier_LinkObject {
-struct Object;
+struct NiPSysFieldModifier;
 
-struct Object
+struct NiPSysFieldModifier
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 m_pkFieldObj;
 };
 
 unsigned __int64 NiPSysModifier_LinkObject();
 unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
-void NiPSysFieldModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysFieldModifier_LinkObject(NiPSysFieldModifier* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
 	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
 	unsigned __int64 v1 = objectFromLinkID;
-	apThis->u30 = v1;
+	apThis->m_pkFieldObj = v1;
 }
 }   // namespace ns_NiPSysFieldModifier_LinkObject
 
@@ -343,27 +343,27 @@ void NiPSysFieldModifier_ProcessClone(NiPSysFieldModifier* self, NiCloningProces
 // @f4 0x141c80760
 namespace ns_NiPSysFieldModifier_ctor {
 #pragma pack(push, 1)
-struct Object
+struct NiPSysFieldModifier
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned __int64 u30;
+	unsigned __int64 m_pkFieldObj;
 	unsigned __int64 u38;
-	unsigned char u40;
+	unsigned char m_bUseMaxDistance;
 	char pad41[0x3];
 	unsigned __int64 u44;
 };
 #pragma pack(pop)
-void NiPSysModifier_ctor(Object* apThis);
+void NiPSysModifier_ctor(NiPSysFieldModifier* apThis);
 extern void* NiPSysFieldModifier_vftable[];
 
-Object* NiPSysFieldModifier_ctor(Object* apThis)
+NiPSysFieldModifier* NiPSysFieldModifier_ctor(NiPSysFieldModifier* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysFieldModifier_vftable;
-	apThis->u30 = 0;
+	apThis->m_pkFieldObj = 0;
 	apThis->u38 = 0;
-	apThis->u40 = 0;
+	apThis->m_bUseMaxDistance = 0;
 	apThis->u44 = 0;
 	return apThis;
 }

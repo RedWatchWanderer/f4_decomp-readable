@@ -29,7 +29,7 @@ extern void BSFixedStringCS_dtor(void*);
 extern void TESForm_dtor(void*);
 
 // Stand-in (Q5 flagged until include/ has the class).
-struct Cls {
+struct BGSSoundCategory {
     void* v00;              // +0x00 BGSSoundCategory vtable
     char pad1[0x18];        // Q4 debt (0x08-0x1f)
     void* v20;              // +0x20 (written twice: 2nd slot, then BaseFormComponent)
@@ -37,7 +37,7 @@ struct Cls {
     void* v30;              // +0x30 BSISoundCategory vtable
 };
 
-void BGSSoundCategory_dtor(Cls* self)
+void BGSSoundCategory_dtor(BGSSoundCategory* self)
 {
     self->v00 = &BGSSoundCategory_vftable_TESForm;
     self->v20 = &BGSSoundCategory_vftable_TESFullName;
@@ -843,7 +843,7 @@ float GetMaximumSoundCategoryValue(const void *category) {
 
 // @f4 0x1404bd890
 namespace ns_BGSSoundCategory_GetBlockSpeedChange {
-struct Object
+struct BGSSoundCategory
 {
     uint32_t BGSSoundCategory_GetBlockSpeedChange() const;
 
@@ -853,7 +853,7 @@ struct Object
 };
 
 // Returns flag bit 2.
-uint32_t Object::BGSSoundCategory_GetBlockSpeedChange() const
+uint32_t BGSSoundCategory::BGSSoundCategory_GetBlockSpeedChange() const
 {
     return flag;
 }
@@ -861,7 +861,7 @@ uint32_t Object::BGSSoundCategory_GetBlockSpeedChange() const
 
 // @f4 0x1404bd8a0
 namespace ns_BGSSoundCategory_GetSkipOPMOverrides {
-struct Object
+struct BGSSoundCategory
 {
     uint32_t BGSSoundCategory_GetSkipOPMOverrides() const;
 
@@ -871,7 +871,7 @@ struct Object
 };
 
 // Returns flag bit 5.
-uint32_t Object::BGSSoundCategory_GetSkipOPMOverrides() const
+uint32_t BGSSoundCategory::BGSSoundCategory_GetSkipOPMOverrides() const
 {
     return flag;
 }

@@ -164,10 +164,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -215,7 +215,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent_IgnoreComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -233,7 +233,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatCo
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else
@@ -265,10 +265,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -316,7 +316,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_IgnoreComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -334,7 +334,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else
@@ -366,10 +366,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -417,7 +417,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -435,7 +435,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else
@@ -467,10 +467,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -518,7 +518,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato_2(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTOperato_2(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -536,7 +536,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNT_PackedBlockData_SIMDCom
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else
@@ -569,10 +569,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -620,7 +620,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -638,7 +638,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else
@@ -671,10 +671,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -722,7 +722,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -740,7 +740,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockDa
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else
@@ -773,10 +773,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -824,7 +824,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -842,7 +842,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu(Work
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else
@@ -875,10 +875,10 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
-struct Source {
+struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* field_10;
+    void* m_transforms_m_data;
     int32_t count;
 };
 
@@ -926,7 +926,7 @@ inline void ReleaseStack(char* memory, int32_t size)
         block->cursor = memory;
 }
 // Reserves scratch space on the thread's stack allocator, runs two stages over it and releases it.
-void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2(Worker* worker, void* argument, Source* source, Output* output)
+void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2(Worker* worker, void* argument, hclTransformSet* source, Output* output)
 {
     int32_t count = worker->count;
     bool useWorker = count > 0;
@@ -944,7 +944,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTOperatorCpu_2(Wo
     RecordTimer(timers, "TtPrepare Matrices");
 
     void* first = worker->field_20;
-    void* input = source->field_10;
+    void* input = source->m_transforms_m_data;
     if (useWorker)
         hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu(output->field_c0, input, worker->field_30, first, count, memory);
     else

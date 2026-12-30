@@ -5,24 +5,24 @@
 
 // @f4 0x1428719a0
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_ctor {
-struct Object
+struct ImageSpaceEffectScalableAmbientObscurance
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char bIsActive;
 	char pad09[0xa7];
-	unsigned int ub0;
-	unsigned char ub4;
+	unsigned int m_CurrentFrame;
+	unsigned char EditorMode;
 };
 extern void* ImageSpaceEffectScalableAmbientObscurance_vftable[];
-void ImageSpaceEffect_ctor(Object* apThis);
+void ImageSpaceEffect_ctor(ImageSpaceEffectScalableAmbientObscurance* apThis);
 
-Object* ImageSpaceEffectScalableAmbientObscurance_ctor(Object* apThis)
+ImageSpaceEffectScalableAmbientObscurance* ImageSpaceEffectScalableAmbientObscurance_ctor(ImageSpaceEffectScalableAmbientObscurance* apThis)
 {
 	ImageSpaceEffect_ctor(apThis);
 	apThis->pVtable = ImageSpaceEffectScalableAmbientObscurance_vftable;
-	apThis->u8 = 0;
-	apThis->ub4 = 0;
-	apThis->ub0 = 0;
+	apThis->bIsActive = 0;
+	apThis->EditorMode = 0;
+	apThis->m_CurrentFrame = 0;
 	return apThis;
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_ctor
@@ -120,17 +120,17 @@ struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
 };
-struct ImageEffectBase { const void* dispatch; };
-struct ImageShader : ShaderBase, ImageEffectBase {
+struct ImageSpaceEffect { const void* dispatch; };
+struct ImageShader : ShaderBase, ImageSpaceEffect {
     bool enabled;
     char textureState[0xcf];
     unsigned textureCount;
     char targetState[0x14];
     unsigned targetCount;
 };
-struct ImageManager {
+struct ImageSpaceManager {
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageSpaceEffect** effects;
 };
 struct PassArray {
     ShaderPass** entries;
@@ -148,13 +148,13 @@ struct PassArray {
         entries[index] = pass;
     }
 };
-struct RenderTarget;
+struct ImageSpaceTexture;
 struct RenderTargets {
     const void* dispatch;
-    RenderTarget** entries;
+    ImageSpaceTexture** entries;
     unsigned short capacity, size, occupied, growBy;
 };
-struct ImageEffect {
+struct ImageSpaceEffectScalableAmbientObscurance {
     char effectState[0x30];
     PassArray passes;
     RenderTargets targets;
@@ -163,9 +163,9 @@ struct ImageEffect {
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
 
-void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectScalableAmbientObscurance*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectScalableAmbientObscurance*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 
 static inline ShaderPass* NewShaderPass() {
@@ -176,7 +176,7 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 
-struct RenderTarget {
+struct ImageSpaceTexture {
     bool active;
     void* texture;
     int colorTarget, depthTarget, cubeTarget;
@@ -187,103 +187,103 @@ struct RenderTarget {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
     }
-    RenderTarget() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
+    ImageSpaceTexture() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
                      filter(0), addressMode(0), external(false) {}
 };
-void ImageSpaceEffect_SetTexture(ImageEffect*,unsigned,RenderTarget*,unsigned);
-void ImageSpaceTexture_SetTextureRenderTarget(RenderTarget*,int);
-void ImageSpaceTexture_SetTextureDepthBuffer(RenderTarget*,int);
-void ImageSpaceTexture_SetClampMode(RenderTarget*,unsigned);
-void ImageSpaceTexture_SetFilterMode(RenderTarget*,unsigned);
-void ImageSpaceEffect_SetEffectInputs(ImageEffect*,unsigned,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectInputs_4(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetTexture(ImageSpaceEffectScalableAmbientObscurance*,unsigned,ImageSpaceTexture*,unsigned);
+void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture*,int);
+void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture*,int);
+void ImageSpaceTexture_SetClampMode(ImageSpaceTexture*,unsigned);
+void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture*,unsigned);
+void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectScalableAmbientObscurance*,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs_4(ImageSpaceEffectScalableAmbientObscurance*,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned);
 extern float fSAOIntensity_uValue_str,fSAORadius_uValue_str,fSAOBias_uValue_str;
 extern float ImageSpaceEffectScalableAmbientObscurance_fIntensity,ImageSpaceEffectScalableAmbientObscurance_fRadius,ImageSpaceEffectScalableAmbientObscurance_fBias;
 // Configure the render targets and connect the image-processing passes.
-void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageEffect* effect, ImageManager* manager) {
+void ImageSpaceEffectScalableAmbientObscurance_Setup(ImageSpaceEffectScalableAmbientObscurance* effect, ImageSpaceManager* manager) {
     ImageSpaceEffectScalableAmbientObscurance_fIntensity = fSAOIntensity_uValue_str;
     ImageSpaceEffectScalableAmbientObscurance_fRadius = fSAORadius_uValue_str;
     ImageSpaceEffectScalableAmbientObscurance_fBias = fSAOBias_uValue_str;
     ImageSpaceEffect_SetEffectCount(effect,10);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets,14);
     {
-        ImageSpaceEffect_SetTexture(effect,5,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[5];
+        ImageSpaceEffect_SetTexture(effect,5,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[5];
         ImageSpaceTexture_SetTextureRenderTarget(target,40);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,6,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[6];
+        ImageSpaceEffect_SetTexture(effect,6,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[6];
         ImageSpaceTexture_SetTextureRenderTarget(target,41);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,7,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[7];
+        ImageSpaceEffect_SetTexture(effect,7,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[7];
         ImageSpaceTexture_SetTextureRenderTarget(target,42);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,8,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[8];
+        ImageSpaceEffect_SetTexture(effect,8,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[8];
         ImageSpaceTexture_SetTextureRenderTarget(target,43);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,9,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[9];
+        ImageSpaceEffect_SetTexture(effect,9,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[9];
         ImageSpaceTexture_SetTextureRenderTarget(target,44);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,10,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[10];
+        ImageSpaceEffect_SetTexture(effect,10,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[10];
         ImageSpaceTexture_SetTextureRenderTarget(target,45);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,11,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[11];
+        ImageSpaceEffect_SetTexture(effect,11,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[11];
         ImageSpaceTexture_SetTextureRenderTarget(target,52);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,12,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[12];
+        ImageSpaceEffect_SetTexture(effect,12,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[12];
         ImageSpaceTexture_SetTextureRenderTarget(target,53);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,13,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[13];
+        ImageSpaceEffect_SetTexture(effect,13,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[13];
         ImageSpaceTexture_SetTextureRenderTarget(target,54);
         ImageSpaceTexture_SetClampMode(target,0);
         ImageSpaceTexture_SetFilterMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,2,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[2];
+        ImageSpaceEffect_SetTexture(effect,2,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[2];
         ImageSpaceTexture_SetTextureDepthBuffer(target,1);
         ImageSpaceTexture_SetClampMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,3,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[3];
+        ImageSpaceEffect_SetTexture(effect,3,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[3];
         ImageSpaceTexture_SetTextureRenderTarget(target,27);
         ImageSpaceTexture_SetClampMode(target,0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect,4,new RenderTarget,0);
-        RenderTarget* target = effect->targets.entries[4];
+        ImageSpaceEffect_SetTexture(effect,4,new ImageSpaceTexture,0);
+        ImageSpaceTexture* target = effect->targets.entries[4];
         ImageSpaceTexture_SetTextureRenderTarget(target,32);
         ImageSpaceTexture_SetClampMode(target,0);
     }
@@ -482,15 +482,15 @@ bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectPar
 // @f4 0x142873190
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_IsActive {
 extern bool bSAOEnable_uValue_str;
-struct Object {
+struct ImageSpaceEffectScalableAmbientObscurance {
     char pad00[8];
-    bool enabled;  // 08
+    bool bIsActive;  // 08
 };
 
 // True when both the global flag at 0x1438c9b28 and the object's flag are set.
-bool ImageSpaceEffectScalableAmbientObscurance_IsActive(Object* object)
+bool ImageSpaceEffectScalableAmbientObscurance_IsActive(ImageSpaceEffectScalableAmbientObscurance* object)
 {
-    return bSAOEnable_uValue_str && object->enabled;
+    return bSAOEnable_uValue_str && object->bIsActive;
 }
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_IsActive
 

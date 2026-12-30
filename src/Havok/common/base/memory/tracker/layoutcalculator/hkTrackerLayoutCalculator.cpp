@@ -421,9 +421,9 @@ hk_size_t hkTrackerLayoutCalculator::calcTypeSize(const hkTrackerTypeTreeNode* t
 
 // @f4 0x141abd670
 namespace ns_hkTrackerLayoutCalculator_setTypeSize {
-struct Object;
+struct hkTrackerLayoutCalculator;
 
-struct Object
+struct hkTrackerLayoutCalculator
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -432,7 +432,7 @@ struct Object
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, void*, void*);
 
-void hkTrackerLayoutCalculator_setTypeSize(Object* apArg1, void* apArg2, void* apArg3)
+void hkTrackerLayoutCalculator_setTypeSize(hkTrackerLayoutCalculator* apArg1, void* apArg2, void* apArg3)
 {
     hkMapBase_insert_uint64(&apArg1->m50, hkContainerHeapAllocator_s_alloc, apArg2, apArg3);
 }
@@ -2468,7 +2468,7 @@ namespace ns_hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2477,7 +2477,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkMemoryTracker_TypeDefinition_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2496,7 +2496,7 @@ namespace ns_hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -2505,7 +2505,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkTrackerLayoutBlock_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -2558,23 +2558,23 @@ template struct hkArrayBase<Elem>;
 namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_expandOne {
 struct LocalEntryArray;
 
-struct Object
+struct Member
 {
-    uint64_t unk00;
+    uint64_t m_type;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t unk18;
 };
 
 struct EntryArray
 {
-    Object* data;
+    Member* data;
     int32_t size;
     uint32_t flags;
 };
 void hkArrayUtil_reserveMore(void*, LocalEntryArray*, uint32_t);
 
-Object* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(EntryArray* array, void* lock)
+Member* hkArrayBase_hkTrackerTypeLayout_Member_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, reinterpret_cast<LocalEntryArray*>(array), 0x20);
@@ -2877,17 +2877,17 @@ template struct hkArray<Elem>;
 
 // @f4 0x141ac0a70
 namespace ns_hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne {
-struct Entry
+struct Member
 {
-    uint64_t unk00;
+    uint64_t m_type;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t unk18;
 };
 
 struct LocalEntryArray
 {
-    Entry* data;
+    Member* data;
     int32_t size;
     uint32_t flags;
 };
@@ -2896,7 +2896,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, LocalEntryArray* array, uint32_t count);
 
-Entry* hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne(LocalEntryArray* array)
+Member* hkArray_hkTrackerTypeLayout_Member_hkContainerHeapAllocator_expandOne(LocalEntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);

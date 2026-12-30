@@ -2266,39 +2266,39 @@ template BSContainer::ForEachResult BSTArray<TESForm*, BSTArrayHeapAllocator>::B
 
 // @f4 0x141260730
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313 {
-struct GridEntry
+struct TESObjectCELL
 {
     void* vtable_00;
-    void* field_08;
+    void* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
-    void* field_28;
-    void* field_30;
-    void* field_38;
+    void* strFullName;
+    void* GrassCreateLock;
+    void* GrassTaskLock;
     unsigned int field_40;
-    unsigned char kind_44;
+    unsigned char cCellState;
 };
 
-struct Grid
+struct GridCellArray
 {
     void* field_00;
     void* field_08;
-    unsigned int size_10;
+    unsigned int iDimension;
 };
 
-GridEntry** GridCellArray_Get(Grid* grid, unsigned int x, unsigned int y);
-int TESObjectCELL_ForEachReference_lambda_059ee313(GridEntry* entry, void* target);
+TESObjectCELL** GridCellArray_Get(GridCellArray* grid, unsigned int x, unsigned int y);
+int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(Grid* grid, void** target, GridEntry* only)
+int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridCellArray* grid, void** target, TESObjectCELL* only)
 {
     int ok = 1;
-    for (unsigned int x = 0; x < grid->size_10 && ok == 1; ++x)
+    for (unsigned int x = 0; x < grid->iDimension && ok == 1; ++x)
     {
-        for (unsigned int y = 0; y < grid->size_10 && ok == 1; ++y)
+        for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
-            GridEntry* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->kind_44 == 8)
+            TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
+            if (entry && entry->cCellState == 8)
             {
                 if (only)
                 {
@@ -2324,23 +2324,23 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-struct LocalTES {
+struct TES {
     char pad[0x18];
-    void* pGridCells;
+    void* pGridCellA;
 };
 
 extern "C" void* tes_2;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc);
-extern "C" TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);
+extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313(LocalTES* self, ForEachReferenceFunc& arFunc) {
+int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313(TES* self, ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(self->pGridCells, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(self->pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(self);
             if (pSky && pSky->cCellState == 8)
@@ -2494,26 +2494,26 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Visitor
+struct TESObjectCELL
 {
     char pad0[0x70];
-    void** items;               // 0x70
+    void** ReferencesA_pBuffer;               // 0x70
     char pad78[8];
-    int count;                  // 0x80
+    int ReferencesA_iSize;                  // 0x80
     char pad84[0xc0 - 0x84];
     BSSpinLock lock;            // 0xc0
 
     int TESObjectCELL_ForEachReference_lambda_059ee313(void* context);
 };
 
-int Visitor::TESObjectCELL_ForEachReference_lambda_059ee313(void* context)
+int TESObjectCELL::TESObjectCELL_ForEachReference_lambda_059ee313(void* context)
 {
     BSAutoLock guard(&lock);
     int result = 1;
-    for (int i = count - 1; i >= 0; --i)
+    for (int i = ReferencesA_iSize - 1; i >= 0; --i)
     {
         if (result != 1) break;
-        void* item = items[i];
+        void* item = ReferencesA_pBuffer[i];
         result = Console_lambda_059ee313_operator_call(context, item);
     }
     return result;
@@ -2907,38 +2907,38 @@ struct OwnedString
 };
 
 // A text command: its name and format, with the highest %N argument and the number of ';' separated parts.
-struct TextCommand
+struct ConsoleMacro
 {
     OwnedString name;    // 0x00
     OwnedString format;  // 0x10
-    int highestArgument; // 0x20
-    int partCount;       // 0x24
-    bool hidden;         // 0x28
-    bool enabled;        // 0x29
+    int iArgumentCount; // 0x20
+    int iLineCount;       // 0x24
+    bool bCommand;         // 0x28
+    bool bDefault;        // 0x29
 
-    TextCommand* ConsoleMacro_ctor(const char* nameText, const char* formatText, bool isEnabled);
+    ConsoleMacro* ConsoleMacro_ctor(const char* nameText, const char* formatText, bool isEnabled);
 };
 
 // Constructor body: copies the strings and scans the format for %N arguments (at most 9) and ';' parts.
-TextCommand* TextCommand::ConsoleMacro_ctor(const char* nameText, const char* formatText, bool isEnabled)
+ConsoleMacro* ConsoleMacro::ConsoleMacro_ctor(const char* nameText, const char* formatText, bool isEnabled)
 {
     name.Construct(nameText);
     format.Construct(formatText);
-    highestArgument = 0;
-    partCount = 1;
-    enabled = isEnabled;
+    iArgumentCount = 0;
+    iLineCount = 1;
+    bDefault = isEnabled;
 
     for (const char* percent = strchr(formatText, '%'); percent; percent = strchr(percent + 1, '%'))
     {
         int argument = percent[1] - '0';
-        highestArgument = highestArgument > argument ? highestArgument : argument;
+        iArgumentCount = iArgumentCount > argument ? iArgumentCount : argument;
     }
-    highestArgument = highestArgument < 9 ? highestArgument : 9;
+    iArgumentCount = iArgumentCount < 9 ? iArgumentCount : 9;
 
     for (const char* separator = strchr(formatText + 1, ';'); separator; separator = strchr(separator + 1, ';'))
-        ++partCount;
+        ++iLineCount;
 
-    hidden = *nameText == '!';
+    bCommand = *nameText == '!';
     return this;
 }
 }   // namespace ns_ConsoleMacro_ctor
@@ -3042,7 +3042,7 @@ void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 // @f4 0x141261840
 namespace ns_ConsoleCommand_dtor {
-struct Object {
+struct ConsoleCommand {
     char pad00[0x80];
     char member[8];  // 80
 
@@ -3051,10 +3051,10 @@ struct Object {
 // Destructor of the member at +0x80.
 void Script_dtor(void* member);
 // Base class destructor.
-void Script_dtor(Object* object);
+void Script_dtor(ConsoleCommand* object);
 
 // Destructor: destroy the member at +0x80, then the base.
-void Object::ConsoleCommand_dtor()
+void ConsoleCommand::ConsoleCommand_dtor()
 {
     Script_dtor(member);
     Script_dtor(this);
@@ -3279,10 +3279,10 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
 // Stand-in for the element type; its destructor is Script_dtor.
-class Element_Script_dtor
+class Script
 {
 public:
-    ~Element_Script_dtor() throw();
+    ~Script() throw();
 
     char data[0x80];
 };
@@ -3299,8 +3299,8 @@ public:
 
     void* ConsoleCommand_scalar_deleting_dtor(uint32_t flags);
 
-    Element_Script_dtor first;
-    Element_Script_dtor second;
+    Script first;
+    Script second;
 };
 
 void* Pair::ConsoleCommand_scalar_deleting_dtor(uint32_t flags)
@@ -3745,12 +3745,12 @@ void ConsoleLogPrinter_Forward(void* apArg1, void* apArg2)
 
 // @f4 0x141262530
 namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt {
-struct Item
+struct ConsoleMacro
 {
     uint8_t unknown000[0x30];
 };
 
-Item* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(Item** items, uint32_t index)
+ConsoleMacro* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(ConsoleMacro** items, uint32_t index)
 {
     return &(*items)[index];
 }
@@ -3781,32 +3781,32 @@ void* BSTArray_GetFirst_BSStringT(UnkObject* self) {
 
 // @f4 0x141262570
 namespace ns_NiPick_GetTarget {
-struct UnkObject {
+struct NiPick {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
+    void* m_spRoot;
 };
 
-void* NiPick_GetTarget(UnkObject* self) {
-    return self->unk18;
+void* NiPick_GetTarget(NiPick* self) {
+    return self->m_spRoot;
 }
 }   // namespace ns_NiPick_GetTarget
 
 // @f4 0x141262580
 namespace ns_Script_GetTextLength {
 // Reasoned: the length of the name at 0x38, 0 without one.
-struct Script_GetTextLength_Object
+struct Script
 {
     size_t Script_GetTextLength() const;
 
     uint8_t     unk00[0x38];
-    const char* name; // 0x38
+    const char* m_text; // 0x38
 };
 
-size_t Script_GetTextLength_Object::Script_GetTextLength() const
+size_t Script::Script_GetTextLength() const
 {
-    return name ? strlen(name) : 0;
+    return m_text ? strlen(m_text) : 0;
 }
 }   // namespace ns_Script_GetTextLength
 
@@ -4651,15 +4651,15 @@ struct Form
     uint8_t type;
 };
 
-struct ScriptHeader
+struct SCRIPT_HEADER
 {
     uint32_t variableCount;
-    uint32_t referenceCount;
-    uint32_t bytecodeSize;
-    uint32_t lastId;
-    bool questScript;
-    bool magicEffectScript;
-    bool compiled;
+    uint32_t refObjectCount;
+    uint32_t dataSize;
+    uint32_t m_uiLastID;
+    bool bIsQuestScript;
+    bool bIsMagicEffectScript;
+    bool bIsCompiled;
 };
 struct ScriptList
 {
@@ -4669,7 +4669,7 @@ struct ScriptList
 class TESQuest;
 struct Script : Form
 {
-    ScriptHeader header;
+    SCRIPT_HEADER header;
     char* source;
     uint8_t* bytecode;
     float profilerTimer;

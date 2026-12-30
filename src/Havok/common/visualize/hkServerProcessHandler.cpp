@@ -16,10 +16,10 @@
 
 // @f4 0x141a775e0
 namespace ns_hkServerProcessHandler_dtor {
-class hkDisplayHandler
+class hkDebugDisplayHandler
 {
 public:
-    virtual ~hkDisplayHandler() throw() {}
+    virtual ~hkDebugDisplayHandler() throw() {}
 };
 
 class hkProcessHandler
@@ -36,7 +36,7 @@ public:
     bool m_selected;                  // 24
     hkStreamReader* m_inStream;       // 28
     hkStreamWriter* m_outStream;      // 30
-    hkDisplayHandler* m_displayHandler;   // 38
+    hkDebugDisplayHandler* m_displayHandler;   // 38
     hkProcessHandler* m_processHandler;           // 40
 };
 
@@ -587,7 +587,7 @@ struct DelegateHolder {
     char m_rest[0x30];
 };
 
-struct Handler {
+struct hkServerProcessHandler {
     char m_pad0[0x10];
     hkDisplaySerializeIStream* m_stream;
     char m_pad18[8];
@@ -599,7 +599,7 @@ struct Handler {
     char m_pad68[0x10];
 };
 
-void hkServerProcessHandler_step(Handler* self, float frameTimeInMs)
+void hkServerProcessHandler_step(hkServerProcessHandler* self, float frameTimeInMs)
 {
     int count = self->m_processes.m_size - 1;
     for (int i = count; i >= 0; --i)
@@ -631,7 +631,7 @@ public:
     char pad08[0x10];
 };
 
-struct hkProcessFactoryEntry
+struct ProcessIdPair
 {
     const char* m_name;
     char pad[0x10];
@@ -640,7 +640,7 @@ struct hkProcessFactoryEntry
 struct hkProcessFactory
 {
     char pad[0x18];
-    hkProcessFactoryEntry* m_entries;
+    ProcessIdPair* m_entries;
     int m_size;
 };
 
@@ -669,25 +669,25 @@ hkResult hkServerProcessHandler::registerAllAvailableProcesss()
 
 // @f4 0x141a77d10
 namespace ns_hkServerProcessHandler_findProcessByTag {
-struct Item {
+struct hkProcess {
     virtual int unk00();
     virtual int unk08();
 };
 
-struct ItemList {
+struct hkServerProcessHandler {
     uint8_t unk00[0x70];
-    Item** items;
+    hkProcess** items;
     int32_t count;
 };
 
-int hkServerProcessHandler_findProcessByTag(ItemList* list, int id)
+int hkServerProcessHandler_findProcessByTag(hkServerProcessHandler* list, int id)
 {
     int64_t count = list->count;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
         do {
-            Item* item = list->items[i];
+            hkProcess* item = list->items[i];
             if (item->unk08() == id)
                 return index;
             ++i;
@@ -725,12 +725,12 @@ void* hkPointerMultiMap_unsigned_char_hkProcess_ctor(void* apArg1)
 
 // @f4 0x141a77e20
 namespace ns_hkCommandRouter_ctor {
-struct Object;
+struct hkCommandRouter;
 
-struct Object
+struct hkCommandRouter
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
 };
@@ -738,9 +738,9 @@ struct Object
 extern unsigned char hkCommandRouter_vftable[];
 void hkMultiMap_ctor_uint64_hkMultiMapOperations(void*);
 
-void* hkCommandRouter_ctor(Object* apArg1)
+void* hkCommandRouter_ctor(hkCommandRouter* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkCommandRouter_vftable;
     hkMultiMap_ctor_uint64_hkMultiMapOperations(&apArg1->m10);
     return apArg1;
@@ -749,9 +749,9 @@ void* hkCommandRouter_ctor(Object* apArg1)
 
 // @f4 0x141a77e70
 namespace ns_hkCommandRouter_dtor {
-struct Object;
+struct hkCommandRouter;
 
-struct Object
+struct hkCommandRouter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -761,7 +761,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkMultiMap_dtor_hkMultiMapOperations(void*);
 
-void* hkCommandRouter_dtor(Object* apArg1)
+void* hkCommandRouter_dtor(hkCommandRouter* apArg1)
 {
     hkMultiMap_dtor_hkMultiMapOperations(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;

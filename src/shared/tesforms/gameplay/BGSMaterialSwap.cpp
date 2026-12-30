@@ -133,20 +133,20 @@ struct NameEntry {
 
 void BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap(NameEntry* entry, BSFixedString* value);
 
-struct NameMap {
+struct BGSMaterialSwap {
     void BGSMaterialSwap_ClearData();
 
     uint8_t unk00[0x2c];
     uint32_t capacity;
     uint32_t free;
-    uint32_t freeIndex;
+    uint32_t SwapMap_uiLastFree;
     uint8_t unk38[0x10];
-    NameEntry* entries;
+    NameEntry* SwapMap_pTable;
 };
 
 // Destroys every used entry and resets the free counters.
-void NameMap::BGSMaterialSwap_ClearData() {
-    NameEntry* entry = entries;
+void BGSMaterialSwap::BGSMaterialSwap_ClearData() {
+    NameEntry* entry = SwapMap_pTable;
     if (entry) {
         uint32_t remaining = capacity;
         while (remaining) {
@@ -163,7 +163,7 @@ void NameMap::BGSMaterialSwap_ClearData() {
         capacity = 0;
     }
     free = capacity;
-    freeIndex = capacity;
+    SwapMap_uiLastFree = capacity;
 }
 }   // namespace ns_BGSMaterialSwap_ClearData
 
@@ -982,13 +982,13 @@ struct MaterialSwapKey {
 	unsigned char data[8];  // 00
 };
 
-struct MaterialSwapValue {
+struct Entry {
 	unsigned char data[0x10];  // 00
 };
 
 struct MaterialSwapEntry {
 	MaterialSwapKey key;       // 00
-	MaterialSwapValue value;   // 08
+	Entry value;   // 08
 	MaterialSwapEntry* pNext;  // 18
 };
 
@@ -1042,7 +1042,7 @@ static ScatterIterator tableEnd(MaterialSwapTable* table)
 }
 
 // src: PDB 1.10.155 - lambda_8b297e853be91dc3c22f6b8186142a5b::operator()
-extern "C" int BGSMaterialSwap_lambda_8b297e85_operator_call(MaterialSwapKey* functor, MaterialSwapKey* key, MaterialSwapValue* value);
+extern "C" int BGSMaterialSwap_lambda_8b297e85_operator_call(MaterialSwapKey* functor, MaterialSwapKey* key, Entry* value);
 
 // src: PDB 1.10.155 - BSTScatterTableBase::ForEachImpl<lambda_8b297e>
 void BSTScatterTableBase_ForEachImpl_lambda_8b297e85(MaterialSwapTable* table, MaterialSwapKey* functor)
@@ -1279,17 +1279,17 @@ void __fastcall BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint
 void __fastcall BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(void* dst, void* next, const void* key, const void* val);
 }
 
-struct FixedStr {
-    const char* data;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
-    __forceinline FixedStr& operator=(const FixedStr& o) { BSFixedString_operator_assign(this, &o); return *this; }
+struct BSFixedString {
+    const char* pData;
+    __forceinline BSFixedString(const BSFixedString& o) { BSFixedString_ctor_2(this, &o); }
+    __forceinline BSFixedString& operator=(const BSFixedString& o) { BSFixedString_operator_assign(this, &o); return *this; }
 };
 
-struct ValEntry {
-    FixedStr name;
+struct Entry {
+    BSFixedString name;
     uint32_t f08;
-    __forceinline ValEntry(const ValEntry& o) : name(o.name), f08(o.f08) {}
-    __forceinline ValEntry& operator=(const ValEntry& o) {
+    __forceinline Entry(const Entry& o) : name(o.name), f08(o.f08) {}
+    __forceinline Entry& operator=(const Entry& o) {
         name = o.name;
         f08 = o.f08;
         return *this;
@@ -1297,10 +1297,10 @@ struct ValEntry {
 };
 
 struct ScatterEntry {
-    FixedStr key;
-    ValEntry val;
+    BSFixedString key;
+    Entry val;
     ScatterEntry* next;
-    __forceinline ScatterEntry(const FixedStr& k, const ValEntry& v, ScatterEntry* n)
+    __forceinline ScatterEntry(const BSFixedString& k, const Entry& v, ScatterEntry* n)
         : key(k), val(v), next(n) {}
 };
 
@@ -1313,10 +1313,10 @@ struct ScatterTable {
 
     // Inserts or updates a fixed-string key/value entry in the scatter table.
     // src: PC_PDB_2019 0x1402d7950
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr& key, const ValEntry& val);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const Entry& val);
 };
 
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr& key, const ValEntry& val) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const BSFixedString& key, const Entry& val) {
     bool result = false;
     if (entries) {
         ScatterEntry* slot = &entries[(capacity - 1) & hash];
@@ -1326,10 +1326,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr& k
             result = true;
         } else {
             ScatterEntry* cur = slot;
-            const char* k = key.data;
+            const char* k = key.pData;
             bool found = false;
             do {
-                if (cur->key.data == k) {
+                if (cur->key.pData == k) {
                     found = true;
                     break;
                 }
@@ -1342,7 +1342,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr& k
                 ScatterEntry* spare = reinterpret_cast<ScatterEntry*>(BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(this, entries));
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.data), 0);
+                    BSCRC32_GenerateCRC_uint64(&homeHash, reinterpret_cast<uint64_t>(slot->key.pData), 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
                         BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(spare, slot->next, &key, &val);
@@ -1367,21 +1367,21 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr& k
 
 // @f4 0x1402d7ac0
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel {
-struct InternedName
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
-struct NameMapValue
+struct Entry
 {
-    InternedName name;
-    uint32_t flags;
+    BSFixedString cSwapMaterial;
+    uint32_t fColorRemappingIndex;
 };
 
 struct NameMapEntry
 {
-    InternedName key;
-    NameMapValue value;
+    BSFixedString key;
+    Entry value;
     NameMapEntry* next;
 };
 
@@ -1397,17 +1397,17 @@ struct NameMap
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(NameMap* map, NameMapEntry* entries, uint32_t hash, const InternedName& key, const NameMapValue& value, bool* inserted);
+bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(NameMap* map, NameMapEntry* entries, uint32_t hash, const BSFixedString& key, const Entry& value, bool* inserted);
 void BSTScatterTableBase_Rehash_BGSMaterialSwap(NameMap* map);
 
-inline uint32_t HashName(const InternedName& key)
+inline uint32_t HashName(const BSFixedString& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key.text, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel(NameMap* map, const InternedName& key, const NameMapValue& value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel(NameMap* map, const BSFixedString& key, const Entry& value, bool* inserted)
 {
     const uint32_t hash = HashName(key);
     if (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMaterialSwap_Entry_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, inserted))
@@ -1545,17 +1545,17 @@ void* BGSMaterialSwap_Entry_ctor(void* apArg1, void* apArg2)
 
 // @f4 0x1402d7e00
 namespace ns_BGSMaterialSwap_Entry_ctor_2 {
-struct Object
+struct Entry
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int fColorRemappingIndex;
 };
-void BSFixedString_ctor(Object* apThis);
+void BSFixedString_ctor(Entry* apThis);
 
-Object* BGSMaterialSwap_Entry_ctor_2(Object* apThis)
+Entry* BGSMaterialSwap_Entry_ctor_2(Entry* apThis)
 {
 	BSFixedString_ctor(apThis);
-	apThis->u8 = 0x7f7fffff;
+	apThis->fColorRemappingIndex = 0x7f7fffff;
 	return apThis;
 }
 }   // namespace ns_BGSMaterialSwap_Entry_ctor_2
@@ -1704,7 +1704,7 @@ void* BGSMaterialSwap_Entry_operator_assign(void* apArg1, void* apArg2)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMaterialSwap {
 
 // BGSMaterialSwap::Entry, the mapped value stored in the material swap table.  // src: PDB 1.10.155
-struct BGSMaterialSwapEntry {
+struct Entry {
     BSFixedString cSwapMaterial;
     float fColorRemappingIndex;
 };
@@ -1712,7 +1712,7 @@ struct BGSMaterialSwapEntry {
 // One bucket of a scatter table: key, mapped value, chain link.  // src: PDB 1.10.155
 struct BSTScatterTableEntry {
     BSFixedString Key;
-    BGSMaterialSwapEntry Value;
+    Entry Value;
     BSTScatterTableEntry* pNext;
 };
 
@@ -2028,7 +2028,7 @@ void NiCamera::BSTArray_char_BSScrapArrayAllocator_Clear_BGSMaterialSwap(bool en
 // @f4 0x1402d84b0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap {
 // BGSMaterialSwap::Entry  // src: PDB 1.10.155
-struct MaterialSwapEntry
+struct Entry
 {
     BSFixedString cSwapMaterial;
     uint32_t fColorRemappingIndex;
@@ -2038,7 +2038,7 @@ struct MaterialSwapEntry
 struct MaterialSwapTableEntry
 {
     BSFixedString Key;
-    MaterialSwapEntry Value;
+    Entry Value;
     void* pNext;
 };
 
@@ -2048,11 +2048,11 @@ extern "C" void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedSt
 // Copies the key and value into a material-swap scatter-table entry and links it into its chain.
 // src: PDB 1.10.155 (BSTScatterTableKernel<...>::ConstructEntry)
 void BSTScatterTableKernel_ConstructEntry_BGSMaterialSwap(MaterialSwapTableEntry* apEntry, void* apNext,
-                   const BSFixedString* aKey, const MaterialSwapEntry* aValue)
+                   const BSFixedString* aKey, const Entry* aValue)
 {
     if (apEntry != nullptr)
     {
-        MaterialSwapEntry* pValue = &apEntry->Value;
+        Entry* pValue = &apEntry->Value;
         BSFixedString_ctor_2(&apEntry->Key, aKey);
         BSFixedString_ctor_2(&pValue->cSwapMaterial, &aValue->cSwapMaterial);
         pValue->fColorRemappingIndex = aValue->fColorRemappingIndex;

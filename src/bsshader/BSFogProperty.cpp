@@ -19,18 +19,18 @@ inline void* Allocate(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-struct Node { char b[0x88]; };
-Node* BSFogProperty_ctor(Node* self);
+struct NiObject { char b[0x88]; };
+NiObject* BSFogProperty_ctor(NiObject* self);
 
-struct Owner {
-    Node* BSFogProperty_CreateClone(void* arg);
+struct BSFogProperty {
+    NiObject* BSFogProperty_CreateClone(void* arg);
 };
 
-void NiFogProperty_CopyMembers(Owner* self, Node* node, void* arg);
+void NiFogProperty_CopyMembers(BSFogProperty* self, NiObject* node, void* arg);
 
-Node* Owner::BSFogProperty_CreateClone(void* arg) {
-    Node* mem = (Node*)Allocate(0x88);
-    Node* node = mem ? BSFogProperty_ctor(mem) : 0;
+NiObject* BSFogProperty::BSFogProperty_CreateClone(void* arg) {
+    NiObject* mem = (NiObject*)Allocate(0x88);
+    NiObject* node = mem ? BSFogProperty_ctor(mem) : 0;
     NiFogProperty_CopyMembers(this, node, arg);
     return node;
 }
@@ -38,31 +38,31 @@ Node* Owner::BSFogProperty_CreateClone(void* arg) {
 
 // @f4 0x14289a6f0
 namespace ns_BSFogProperty_ctor {
-struct Object;
+struct BSFogProperty;
 
-struct Object
+struct BSFogProperty
 {
     void* m0; // +0x0
     uint8_t pad8[0x24];
-    float m2c; // +0x2c
+    float m_fDepth; // +0x2c
     uint8_t pad30[0x18];
-    float m48; // +0x48
-    int m4c; // +0x4c
+    float fStartDistance; // +0x48
+    int fEndDistance; // +0x4c
     void* m50; // +0x50
     void* m58; // +0x58
     void* m60; // +0x60
     void* m68; // +0x68
     void* m70; // +0x70
-    int m78; // +0x78
-    int m7c; // +0x7c
-    int m80; // +0x80
+    int kWaterColor_b; // +0x78
+    int fPower; // +0x7c
+    int fClamp; // +0x80
 };
 
 extern unsigned char BSFogProperty_vftable[];
 void NiPlane_ctor(void*);
 void NiFogProperty_ctor(void*);
 
-void* BSFogProperty_ctor(Object* apArg1)
+void* BSFogProperty_ctor(BSFogProperty* apArg1)
 {
     NiFogProperty_ctor(apArg1);
     apArg1->m0 = BSFogProperty_vftable;
@@ -70,33 +70,33 @@ void* BSFogProperty_ctor(Object* apArg1)
     NiPlane_ctor(&apArg1->m58);
     (&apArg1->m68)[0] = 0;
     apArg1->m70 = 0;
-    apArg1->m78 = 0;
-    float value = apArg1->m2c;
+    apArg1->kWaterColor_b = 0;
+    float value = apArg1->m_fDepth;
     apArg1->m58 = 0;
     apArg1->m60 = 0;
-    apArg1->m4c = 0x48200000;
-    apArg1->m7c = 0x3f800000;
-    apArg1->m48 = (1.0f - (value * 0.83f)) * 1.6384e+05f;
-    apArg1->m80 = 0x3f800000;
+    apArg1->fEndDistance = 0x48200000;
+    apArg1->fPower = 0x3f800000;
+    apArg1->fStartDistance = (1.0f - (value * 0.83f)) * 1.6384e+05f;
+    apArg1->fClamp = 0x3f800000;
     return apArg1;
 }
 }   // namespace ns_BSFogProperty_ctor
 
 // @f4 0x14289a7b0
 namespace ns_BSFogProperty_SetDepth {
-struct Object;
+struct BSFogProperty;
 
-struct Object
+struct BSFogProperty
 {
 	char pad00[0x48];
-	float f48;
-	unsigned int u4c;
+	float fStartDistance;
+	unsigned int fEndDistance;
 };
 
-void BSFogProperty_SetDepth(Object* apThis, float afArg1)
+void BSFogProperty_SetDepth(BSFogProperty* apThis, float afArg1)
 {
-	apThis->u4c = 0x48200000;
-	apThis->f48 = (1.0f - (afArg1 * 0.83f)) * 163840.0f;
+	apThis->fEndDistance = 0x48200000;
+	apThis->fStartDistance = (1.0f - (afArg1 * 0.83f)) * 163840.0f;
 }
 }   // namespace ns_BSFogProperty_SetDepth
 

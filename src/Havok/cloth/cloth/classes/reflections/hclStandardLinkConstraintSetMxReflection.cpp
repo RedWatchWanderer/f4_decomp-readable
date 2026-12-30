@@ -145,8 +145,8 @@ struct Allocator {virtual void slot0();virtual void slot1();virtual void slot2()
 template<class T>struct Array {T* data;int count;unsigned capacity;void Clear(Allocator* allocator){count=0;if((capacity&0x80000000)==0)allocator->ReturnMemory(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
 struct SmallEntry {unsigned __int64 field0,field8;};
 struct LargeEntry {unsigned __int64 field0;unsigned __int64 field8;unsigned __int64 field10;unsigned __int64 field18;unsigned __int64 field20;unsigned __int64 field28;unsigned __int64 field30;unsigned __int64 field38;unsigned __int64 field40;unsigned __int64 field48;unsigned __int64 field50;unsigned __int64 field58;unsigned __int64 field60;unsigned __int64 field68;unsigned __int64 field70;unsigned __int64 field78;unsigned __int64 field80;unsigned __int64 field88;unsigned __int64 field90;unsigned __int64 field98;unsigned __int64 fielda0;unsigned __int64 fielda8;unsigned __int64 fieldb0;unsigned __int64 fieldb8;unsigned __int64 fieldc0;unsigned __int64 fieldc8;unsigned __int64 fieldd0;unsigned __int64 fieldd8;unsigned __int64 fielde0;unsigned __int64 fielde8;unsigned __int64 fieldf0;unsigned __int64 fieldf8;};
-struct Object {void* field0;void* field8;void* field10;void* field18;Array<LargeEntry> first;Array<SmallEntry> second;void hclConstraintSet_dtor();void hclStandardLinkConstraintSetMx_dtor();};
-void Object::hclStandardLinkConstraintSetMx_dtor(){second.Clear(&hkContainerHeapAllocator_s_alloc);first.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();}
+struct hclStandardLinkConstraintSetMx {void* field0;void* field8;void* field10;void* field18;Array<LargeEntry> first;Array<SmallEntry> second;void hclConstraintSet_dtor();void hclStandardLinkConstraintSetMx_dtor();};
+void hclStandardLinkConstraintSetMx::hclStandardLinkConstraintSetMx_dtor(){second.Clear(&hkContainerHeapAllocator_s_alloc);first.Clear(&hkContainerHeapAllocator_s_alloc);hclConstraintSet_dtor();}
 }   // namespace ns_hclStandardLinkConstraintSetMx_dtor
 
 // @f4 0x141e02820
@@ -219,8 +219,8 @@ void hkArrayBase_hclStandardLinkConstraintSetMx_Batch_clearAndDeallocate(hkArray
 
 // @f4 0x141e02930
 namespace ns_hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate {
-struct Element { void* agent; void* collidable; };
-struct Allocator {
+struct Single { void* agent; void* collidable; };
+struct hkMemoryAllocator {
     virtual void slot0();
     virtual void slot1();
     virtual void slot2();
@@ -228,16 +228,16 @@ struct Allocator {
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
-    Element* data;
+    Single* data;
     int count;
     int capacity;
-    void hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& allocator);
+    void hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& allocator) {
+void Array::hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate(hkMemoryAllocator& allocator) {
     count = 0;
     if ((capacity & 0x80000000) == 0)
-        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Single));
     data = 0;
     capacity = 0x80000000;
 }
@@ -260,7 +260,7 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkArrayElement256
+struct Batch
 {
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -306,7 +306,7 @@ struct hkArrayOfElement256
 
 	void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Batch();
 
-	hkArrayElement256* data;  // 00
+	Batch* data;  // 00
 	int32_t size;              // 08
 	int32_t capacityAndFlags;  // 0C
 };
@@ -316,7 +316,7 @@ void hkArrayOfElement256::hkArray_clearAndDeallocate_hclStandardLinkConstraintSe
 	size = 0;
 	if ((capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
 		hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-		allocator.bufFree(data, (capacityAndFlags & CAPACITY_MASK) * (int)sizeof(hkArrayElement256));
+		allocator.bufFree(data, (capacityAndFlags & CAPACITY_MASK) * (int)sizeof(Batch));
 	}
 	data = 0;
 	capacityAndFlags = DONT_DEALLOCATE_FLAG;

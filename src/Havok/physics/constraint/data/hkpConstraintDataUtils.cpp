@@ -2056,20 +2056,20 @@ struct SourceObject {
     char data[0x50];
 };
 
-struct ResultObject {
+struct hkpBallAndSocketConstraintData {
     char unk00[0x20];
     char data[0x50];
 };
 
-ResultObject* hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData(SourceObject* source)
+hkpBallAndSocketConstraintData* hkpConstraintDataUtils_copyAtoms_hkpBallAndSocketConstraintData(SourceObject* source)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)tls->allocatorVtable;
     void* memory = allocator->unk08(0x70);
 
-    ResultObject* result;
+    hkpBallAndSocketConstraintData* result;
     if (memory != 0)
-        result = (ResultObject*)hkpBallAndSocketConstraintData_ctor(memory);
+        result = (hkpBallAndSocketConstraintData*)hkpBallAndSocketConstraintData_ctor(memory);
     else
         result = 0;
 
@@ -2100,19 +2100,19 @@ struct Source {
     char data[0xc0];
 };
 
-struct Result {
+struct hkpFixedConstraintData {
     char unk00[0x20];
     char data[0xc0];
 };
 
-Result* hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData(Source* source)
+hkpFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpFixedConstraintData(Source* source)
 {
     TlsContext* context = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* raw = context->allocator->unk08(0xe0);
 
-    Result* result;
+    hkpFixedConstraintData* result;
     if (raw != 0)
-        result = (Result*)hkpFixedConstraintData_ctor(raw);
+        result = (hkpFixedConstraintData*)hkpFixedConstraintData_ctor(raw);
     else
         result = 0;
 
@@ -2143,19 +2143,19 @@ struct Source {
     char data[0x150];
 };
 
-struct Result {
+struct hkpDeformableFixedConstraintData {
     char unk00[0x20];
     char data[0x150];
 };
 
-Result* hkpConstraintDataUtils_copyAtoms_hkpDeformableFixedConstraintData(Source* source)
+hkpDeformableFixedConstraintData* hkpConstraintDataUtils_copyAtoms_hkpDeformableFixedConstraintData(Source* source)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* allocated = tls->allocator->unk08(0x170);
 
-    Result* result;
+    hkpDeformableFixedConstraintData* result;
     if (allocated != 0)
-        result = (Result*)hkpDeformableFixedConstraintData_ctor(allocated);
+        result = (hkpDeformableFixedConstraintData*)hkpDeformableFixedConstraintData_ctor(allocated);
     else
         result = 0;
 
@@ -2186,19 +2186,19 @@ struct Source {
     char data[0xc0];
 };
 
-struct Result {
+struct hkpHingeConstraintData {
     char unk00[0x20];
     char data[0xc0];
 };
 
-Result* hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData(Source* source)
+hkpHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpHingeConstraintData(Source* source)
 {
     TlsContext* context = (TlsContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* raw = context->allocator->Allocate(0xe0);
 
-    Result* result;
+    hkpHingeConstraintData* result;
     if (raw != 0)
-        result = (Result*)hkpHingeConstraintData_ctor(raw);
+        result = (hkpHingeConstraintData*)hkpHingeConstraintData_ctor(raw);
     else
         result = 0;
 
@@ -2229,19 +2229,19 @@ struct Source {
     char data[0x4c];
 };
 
-struct Result {
+struct hkpStiffSpringConstraintData {
     char unk00[0x20];
     char data[0x4c];
 };
 
-Result* hkpConstraintDataUtils_copyAtoms_hkpStiffSpringConstraintData(Source* source)
+hkpStiffSpringConstraintData* hkpConstraintDataUtils_copyAtoms_hkpStiffSpringConstraintData(Source* source)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = tls->allocator->unk08(0x70);
 
-    Result* result;
+    hkpStiffSpringConstraintData* result;
     if (mem != 0)
-        result = (Result*)hkpStiffSpringConstraintData_ctor(mem);
+        result = (hkpStiffSpringConstraintData*)hkpStiffSpringConstraintData_ctor(mem);
     else
         result = 0;
 
@@ -2272,19 +2272,19 @@ struct Source {
     char data[0x150];
 };
 
-struct Result {
+struct hkpWheelConstraintData {
     char unk00[0x20];
     char data[0x150];
 };
 
-Result* hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData(Source* source)
+hkpWheelConstraintData* hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData(Source* source)
 {
     TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* allocated = tls->allocator->unk08(0x190);
 
-    Result* result;
+    hkpWheelConstraintData* result;
     if (allocated != 0)
-        result = (Result*)hkpWheelConstraintData_ctor(allocated);
+        result = (hkpWheelConstraintData*)hkpWheelConstraintData_ctor(allocated);
     else
         result = 0;
 
@@ -2347,21 +2347,21 @@ struct Allocator {
     void** vtbl;
 };
 
-struct Node {
+struct hkpPulleyConstraintData {
     char unk00[0x20];
     char payload[0x70];
 };
 
-Node* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData(char* source)
+hkpPulleyConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData(char* source)
 {
     TlsSlot* tls = static_cast<TlsSlot*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     Allocator* allocator = static_cast<Allocator*>(tls->allocator);
 
     void* memory = reinterpret_cast<void* (*)(void*, size_t)>(allocator->vtbl[1])(allocator, 0x90);
 
-    Node* node;
+    hkpPulleyConstraintData* node;
     if (memory != 0)
-        node = static_cast<Node*>(hkpPulleyConstraintData_ctor(memory));
+        node = static_cast<hkpPulleyConstraintData*>(hkpPulleyConstraintData_ctor(memory));
     else
         node = 0;
 
@@ -2392,20 +2392,20 @@ struct SourceObject {
     char payload[0xd0];
 };
 
-struct ResultObject {
+struct hkpRagdollLimitsData {
     char unk00[0x20];
     char payload[0xd0];
 };
 
-ResultObject* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(SourceObject* source)
+hkpRagdollLimitsData* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(SourceObject* source)
 {
     TlsSlot* tls = (TlsSlot*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     AllocatorVtbl* vtbl = tls->vtbl;
     void* mem = (vtbl)->unk08(0xf0);
 
-    ResultObject* result;
+    hkpRagdollLimitsData* result;
     while (mem != 0) {
-        result = (ResultObject*)hkpRagdollLimitsData_ctor(mem);
+        result = (hkpRagdollLimitsData*)hkpRagdollLimitsData_ctor(mem);
         break;
     }
     if (mem == 0)
@@ -2433,20 +2433,20 @@ struct Allocator {
     virtual void* unk08(uint32_t size);
 };
 
-struct Result {
+struct hkpLimitedHingeConstraintData {
     char unk00[0x20];
     char data[0x108];
 };
 
-Result* hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData(void* source)
+hkpLimitedHingeConstraintData* hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData(void* source)
 {
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)tls->unk58;
     void* raw = allocator->unk08(0x130);
 
-    Result* result;
+    hkpLimitedHingeConstraintData* result;
     if (raw != 0)
-        result = (Result*)hkpLimitedHingeConstraintData_ctor(raw);
+        result = (hkpLimitedHingeConstraintData*)hkpLimitedHingeConstraintData_ctor(raw);
     else
         result = 0;
 
@@ -2460,7 +2460,7 @@ namespace ns_hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct hkpPointToPathConstraintData;
 
 struct Object
 {
@@ -2480,7 +2480,7 @@ struct Object3
     unsigned char m20; // +0x20
 };
 
-struct Object4
+struct hkpPointToPathConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -2488,17 +2488,17 @@ struct Object4
 
 extern int hkMemoryRouter_s_memoryRouter;
 void* hkString_memCpy(void*, void*, int);
-Object4* hkpPointToPathConstraintData_ctor(void*);
+hkpPointToPathConstraintData* hkpPointToPathConstraintData_ctor(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-Object4* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* apArg1)
+hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* apArg1)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0xd0);
-    Object4* value5;
+    hkpPointToPathConstraintData* value5;
     if (result2 != 0)
     {
-        Object4* result3 = hkpPointToPathConstraintData_ctor(result2);
+        hkpPointToPathConstraintData* result3 = hkpPointToPathConstraintData_ctor(result2);
         value5 = result3;
     }
     else

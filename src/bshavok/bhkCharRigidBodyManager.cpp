@@ -367,31 +367,31 @@ struct Item
     uint64_t unknown010;
 };
 
-struct Object
+struct bhkCharRigidBodyManager
 {
     uint8_t unknown000[0x10];
-    uint64_t unknown010;
+    uint64_t RigidBodyControllersA_pBuffer;
     uint8_t unknown018[0x8];
-    uint32_t unknown020;
+    uint32_t RigidBodyControllersA_iSize;
     uint8_t unknown024[0x10];
-    uint32_t count;
-    uint32_t unknown038;
-    uint32_t unknown03c;
+    uint32_t mRigidBodyControllerIndex_uiSize;
+    uint32_t mRigidBodyControllerIndex_uiFree;
+    uint32_t mRigidBodyControllerIndex_uiLastFree;
     uint8_t unknown040[0x10];
-    Item* items;
+    Item* mRigidBodyControllerIndex_pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_bhkCharRigidBodyController(Item* item, void** data);
 
-void bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers(Object* object)
+void bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers(bhkCharRigidBodyManager* object)
 {
-    if (object->unknown010 != 0)
-        object->unknown020 = 0;
+    if (object->RigidBodyControllersA_pBuffer != 0)
+        object->RigidBodyControllersA_iSize = 0;
 
-    Item* items = object->items;
+    Item* items = object->mRigidBodyControllerIndex_pTable;
     if (items != NULL)
     {
-        uint32_t remaining = object->count;
+        uint32_t remaining = object->mRigidBodyControllerIndex_uiSize;
         while (remaining--)
         {
             if (items->unknown010 != 0)
@@ -404,12 +404,12 @@ void bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers(Object* objec
     }
     else
     {
-        object->count = 0;
+        object->mRigidBodyControllerIndex_uiSize = 0;
     }
 
-    uint32_t finalCount = object->count;
-    object->unknown038 = finalCount;
-    object->unknown03c = finalCount;
+    uint32_t finalCount = object->mRigidBodyControllerIndex_uiSize;
+    object->mRigidBodyControllerIndex_uiFree = finalCount;
+    object->mRigidBodyControllerIndex_uiLastFree = finalCount;
 }
 }   // namespace ns_bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers
 
@@ -523,7 +523,7 @@ struct Item {
     SubObj* subObj;
 };
 
-struct RefObject {
+struct hkTask {
     void* vtbl;
     union {
         struct {
@@ -533,14 +533,14 @@ struct RefObject {
         long memSizeAndRefCount;
     };
 
-    RefObject() : memSizeAndRefCount(static_cast<long>(0xffff0001u)) {}
+    hkTask() : memSizeAndRefCount(static_cast<long>(0xffff0001u)) {}
     void Destroy() {
-        typedef void (*Fn)(RefObject*);
+        typedef void (*Fn)(hkTask*);
         ((Fn*)vtbl)[3](this);
     }
 };
 
-struct CharRigidBodyBetweenCollideAndSolveTask : RefObject {
+struct CharRigidBodyBetweenCollideAndSolveTask : hkTask {
     Item* item;
     void* arg4;
     void* field58;
@@ -555,34 +555,34 @@ struct CharRigidBodyBetweenCollideAndSolveTask : RefObject {
     }
 };
 
-struct TaskSlot {
-    RefObject* task;
-    int32_t priority;
+struct TaskInfo {
+    hkTask* task;
+    int32_t m_multiplicity;
     int32_t pad;
 
-    TaskSlot() : task(0) {}
+    TaskInfo() : task(0) {}
 };
 
-struct TaskArray {
-    TaskSlot* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkTaskGraph {
+    TaskInfo* m_tasks_m_data;
+    int32_t m_tasks_m_size;
+    int32_t m_tasks_m_capacityAndFlags;
 };
 
-struct Manager {
+struct bhkCharRigidBodyManager {
     void* pad0;
-    void* field8;
-    Item** items;
-    uint32_t capacity;
+    void* pDeferredReleaseColObjs;
+    Item** RigidBodyControllersA_pBuffer;
+    uint32_t RigidBodyControllersA_iAllocSize;
     uint8_t pad1c[0x4];
-    uint32_t count;
+    uint32_t RigidBodyControllersA_iSize;
     uint8_t pad24[0x34];
     uint8_t field58;
 
-    void bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t arg2, TaskArray* arr, void* arg4);
+    void bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t arg2, hkTaskGraph* arr, void* arg4);
 };
 
-void Manager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t self, TaskArray* arr, void* apTaskGraphOut)
+void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t self, hkTaskGraph* arr, void* apTaskGraphOut)
 {
     TlsProfile* prof = (TlsProfile*)TlsGetValue(hkMonitorStream_m_instance);
     if (prof->cur < prof->end) {
@@ -594,20 +594,20 @@ void Manager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGrap
 
     BSTArray_SetSize_bhkCharRigidBodyManager(&this->field58, self + 1);
 
-    for (uint32_t i = 0; i < this->count; ++i) {
-        Item* item = this->items[i];
+    for (uint32_t i = 0; i < this->RigidBodyControllersA_iSize; ++i) {
+        Item* item = this->RigidBodyControllersA_pBuffer[i];
         if (item->subObj->flag != 0) {
             TlsAlloc* tlsAlloc = (TlsAlloc*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = tlsAlloc->alloc->Allocate(0x30);
-            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(item, apTaskGraphOut, &this->field58, this->field8);
+            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(item, apTaskGraphOut, &this->field58, this->pDeferredReleaseColObjs);
 
-            if (arr->size == (arr->capacityAndFlags & 0x3fffffff)) {
+            if (arr->m_tasks_m_size == (arr->m_tasks_m_capacityAndFlags & 0x3fffffff)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x10);
             }
-            new (&arr->data[arr->size]) TaskSlot();
-            TaskSlot& elem = arr->data[arr->size++];
+            new (&arr->m_tasks_m_data[arr->m_tasks_m_size]) TaskInfo();
+            TaskInfo& elem = arr->m_tasks_m_data[arr->m_tasks_m_size++];
 
-            RefObject* old = elem.task;
+            hkTask* old = elem.task;
             if (old && old != task) {
                 if (old->memSizeAndFlags != 0) {
                     long oldVal;
@@ -622,7 +622,7 @@ void Manager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGrap
                 }
             }
             elem.task = task;
-            elem.priority = 1;
+            elem.m_multiplicity = 1;
         }
     }
 
@@ -680,7 +680,7 @@ struct BodyList {
     uint32_t size;          // 0x10
 };
 
-struct Manager {
+struct bhkCharRigidBodyManager {
     char pad00[0x58];
     BodyList bodies;  // 0x58
 
@@ -694,7 +694,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 void hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve_Finish(BodyList* list);
 
-void Manager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_FinishImpl() {
+void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_FinishImpl() {
     MonitorStream* stream = static_cast<MonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
     {
         MonitorEvent* entry = stream->head;

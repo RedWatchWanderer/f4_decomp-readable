@@ -15,7 +15,7 @@ struct Dev {
     virtual bool Check();
 };
 #pragma pack(push,1)
-struct Obj {
+struct BSInputDeviceManager {
     char pad0[8];
     uint64_t f8, f10;
     Dev* dev;
@@ -31,14 +31,14 @@ struct Flags {
     uint8_t flag;
 };
 
-extern Obj* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern char BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer;
 extern Flags* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void* BSInputEventQueue_ctor(void* p);
-void BSInputDeviceManager_CreateInputDevices(Obj* self);
+void BSInputDeviceManager_CreateInputDevices(BSInputDeviceManager* self);
 
-Obj* BSInputDeviceManager_ctor(Obj* self) {
+BSInputDeviceManager* BSInputDeviceManager_ctor(BSInputDeviceManager* self) {
     BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = self;
     self->b33 = 1;
     self->b34 = 0;
@@ -65,12 +65,12 @@ extern "C" void BSInputEventQueue_dtor(void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
-struct Cls {
+struct BSInputDeviceManager {
     uint8_t unk00[8];
     void* slots[5];
 };
 
-extern "C" void BSInputDeviceManager_dtor(Cls* self)
+extern "C" void BSInputDeviceManager_dtor(BSInputDeviceManager* self)
 {
     void* p = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
     if (p != nullptr) {
@@ -187,7 +187,7 @@ struct Part {
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
-struct Owner {
+struct BSInputDeviceManager {
     char unknown000[0x18];
     Part* part;
 
@@ -195,7 +195,7 @@ struct Owner {
 };
 
 // True when there is a part and it says yes.
-bool Owner::BSInputDeviceManager_QUsingGamepad() const
+bool BSInputDeviceManager::BSInputDeviceManager_QUsingGamepad() const
 {
     return part && part->Check();
 }
@@ -212,7 +212,7 @@ struct Part {
 };
 
 // An object with an optional part at +0x18.  src: reasoned name
-struct Owner {
+struct BSInputDeviceManager {
     char unknown000[0x18];
     Part* part;
 
@@ -220,7 +220,7 @@ struct Owner {
 };
 
 // True when there is a part and it says yes.
-bool Owner::BSInputDeviceManager_IsGamepadConnected() const
+bool BSInputDeviceManager::BSInputDeviceManager_IsGamepadConnected() const
 {
     return part && part->Check();
 }
@@ -237,7 +237,7 @@ struct Part {
 };
 
 // An object with an optional part at +0x20.  src: reasoned name
-struct Owner {
+struct BSInputDeviceManager {
     char unknown000[0x20];
     Part* part;
 
@@ -245,7 +245,7 @@ struct Owner {
 };
 
 // True when there is a part and it says yes.
-bool Owner::BSInputDeviceManager_IsDebugGamepadConnected() const
+bool BSInputDeviceManager::BSInputDeviceManager_IsDebugGamepadConnected() const
 {
     return part && part->Check();
 }
@@ -253,21 +253,21 @@ bool Owner::BSInputDeviceManager_IsDebugGamepadConnected() const
 
 // @f4 0x141b2bfd0
 namespace ns_BSInputDeviceManager_QGamepad {
-struct UnkObject {
+struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     void* unk18;
 };
 
-void* BSInputDeviceManager_QGamepad(UnkObject* self) {
+void* BSInputDeviceManager_QGamepad(BSInputDeviceManager* self) {
     return self->unk18;
 }
 }   // namespace ns_BSInputDeviceManager_QGamepad
 
 // @f4 0x141b2bfe0
 namespace ns_BSInputDeviceManager_QDebugGamepad {
-struct UnkObject {
+struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -275,26 +275,26 @@ struct UnkObject {
     void* unk20;
 };
 
-void* BSInputDeviceManager_QDebugGamepad(UnkObject* self) {
+void* BSInputDeviceManager_QDebugGamepad(BSInputDeviceManager* self) {
     return self->unk20;
 }
 }   // namespace ns_BSInputDeviceManager_QDebugGamepad
 
 // @f4 0x141b2bff0
 namespace ns_BSInputDeviceManager_QKeyboard {
-struct UnkObject {
+struct BSInputDeviceManager {
     uint64_t unk00;
     void* unk08;
 };
 
-void* BSInputDeviceManager_QKeyboard(UnkObject* self) {
+void* BSInputDeviceManager_QKeyboard(BSInputDeviceManager* self) {
     return self->unk08;
 }
 }   // namespace ns_BSInputDeviceManager_QKeyboard
 
 // @f4 0x141b2c000
 namespace ns_BSInputDeviceManager_QVkeyboard {
-struct UnkObject {
+struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -303,20 +303,20 @@ struct UnkObject {
     void* unk28;
 };
 
-void* BSInputDeviceManager_QVkeyboard(UnkObject* self) {
+void* BSInputDeviceManager_QVkeyboard(BSInputDeviceManager* self) {
     return self->unk28;
 }
 }   // namespace ns_BSInputDeviceManager_QVkeyboard
 
 // @f4 0x141b2c010
 namespace ns_BSInputDeviceManager_QMouse {
-struct UnkObject {
+struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
 };
 
-void* BSInputDeviceManager_QMouse(UnkObject* self) {
+void* BSInputDeviceManager_QMouse(BSInputDeviceManager* self) {
     return self->unk10;
 }
 }   // namespace ns_BSInputDeviceManager_QMouse
@@ -353,18 +353,18 @@ namespace ns_BSInputDeviceManager_ProcessGamepadEnabledChange {
 extern unsigned char bGamepadEnable_G_uValue_str;
 
 // src: reasoned layout: a pending byte at +0x33 and its flag at +0x34
-struct Object {
+struct BSInputDeviceManager {
     char unk00[0x33];
-    unsigned char value;  // 33
-    bool pending;         // 34
+    unsigned char bQueuedGamepadEnableValue;  // 33
+    bool bValueQueued;         // 34
 };
 
 // src: reasoned; publishes the pending byte to the global once. Name unknown.
-void BSInputDeviceManager_ProcessGamepadEnabledChange(Object* object)
+void BSInputDeviceManager_ProcessGamepadEnabledChange(BSInputDeviceManager* object)
 {
-    if (object->pending) {
-        bGamepadEnable_G_uValue_str = object->value;
-        object->pending = false;
+    if (object->bValueQueued) {
+        bGamepadEnable_G_uValue_str = object->bQueuedGamepadEnableValue;
+        object->bValueQueued = false;
     }
 }
 }   // namespace ns_BSInputDeviceManager_ProcessGamepadEnabledChange
@@ -401,7 +401,7 @@ struct Interface {
     virtual void unk50() = 0;
 };
 
-struct Owner {
+struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -411,7 +411,7 @@ struct Owner {
     uint8_t flags[3];
 };
 
-void BSInputDeviceManager_SetInputDeviceLightState(Owner* self, int index, bool value)
+void BSInputDeviceManager_SetInputDeviceLightState(BSInputDeviceManager* self, int index, bool value)
 {
     if (self->iface == 0)
         return;
@@ -499,12 +499,12 @@ void BSInputDeviceManager_CreateInputDevices(uint64_t self)
 
 // @f4 0x141b2c220
 namespace ns_BSInputDeviceManager_DestroyInputDevices {
-struct Cls {
+struct BSInputDeviceManager {
     uint8_t unk00[8];
     void* slots[5];
 };
 
-extern "C" void BSInputDeviceManager_DestroyInputDevices(Cls* self)
+extern "C" void BSInputDeviceManager_DestroyInputDevices(BSInputDeviceManager* self)
 {
     void** slot = &self->slots[0];
     uint64_t count = 5;
@@ -567,31 +567,31 @@ CursorMoveEvent* CursorMoveEvent::CursorMoveEvent_ctor()
 
 // @f4 0x141b2c8d0
 namespace ns_KinectEvent_ctor {
-struct Member38
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct KinectEvent
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int eDevice;
 	char pad0c[0x4];
-	unsigned int u10;
+	unsigned int eEventType;
 	char pad14[0x24];
-	Member38 k38;
+	BSFixedString strHeard;
 };
-void IDEvent_ctor(Object* apThis);
+void IDEvent_ctor(KinectEvent* apThis);
 extern void* KinectEvent_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* KinectEvent_ctor(Object* apThis)
+KinectEvent* KinectEvent_ctor(KinectEvent* apThis)
 {
 	IDEvent_ctor(apThis);
 	apThis->pVtable = KinectEvent_vftable;
-	BSFixedString_ctor(&apThis->k38);
-	apThis->u8 = 3;
-	apThis->u10 = 6;
+	BSFixedString_ctor(&apThis->strHeard);
+	apThis->eDevice = 3;
+	apThis->eEventType = 6;
 	return apThis;
 }
 }   // namespace ns_KinectEvent_ctor
@@ -638,27 +638,27 @@ MouseMoveEvent* MouseMoveEvent::MouseMoveEvent_ctor()
 
 // @f4 0x141b2c950
 namespace ns_ThumbstickEvent_ctor {
-struct Object
+struct ThumbstickEvent
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int eDevice;
 	char pad0c[0x4];
-	unsigned int u10;
+	unsigned int eEventType;
 	char pad14[0x24];
 	unsigned __int64 u38;
 	unsigned __int64 u40;
 };
 extern void* ThumbstickEvent_vftable[];
-void IDEvent_ctor(Object* apThis);
+void IDEvent_ctor(ThumbstickEvent* apThis);
 
-Object* ThumbstickEvent_ctor(Object* apThis)
+ThumbstickEvent* ThumbstickEvent_ctor(ThumbstickEvent* apThis)
 {
 	IDEvent_ctor(apThis);
 	apThis->pVtable = ThumbstickEvent_vftable;
-	apThis->u8 = 2;
+	apThis->eDevice = 2;
 	apThis->u38 = 0;
 	apThis->u40 = 0;
-	apThis->u10 = 4;
+	apThis->eEventType = 4;
 	return apThis;
 }
 }   // namespace ns_ThumbstickEvent_ctor
@@ -669,11 +669,11 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* InputEvent_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-struct Cls {
+struct BSInputEventQueue {
     uint8_t unk00[0x788];
 };
 
-extern "C" void BSInputEventQueue_dtor(Cls* self)
+extern "C" void BSInputEventQueue_dtor(BSInputEventQueue* self)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     void* vft = &InputEvent_vftable;
@@ -757,14 +757,14 @@ struct InputEvent
     uint8_t unknown008[0x20];
 };
 
-struct DerivedEvent : InputEvent
+struct CursorMoveEvent : InputEvent
 {
-    BSFixedString unknown028;
+    BSFixedString strUserEvent;
 };
 
-void CursorMoveEvent_dtor(DerivedEvent* event)
+void CursorMoveEvent_dtor(CursorMoveEvent* event)
 {
-    event->unknown028.~BSFixedString();
+    event->strUserEvent.~BSFixedString();
     event->InputEvent::~InputEvent();
 }
 }   // namespace ns_CursorMoveEvent_dtor
@@ -814,14 +814,14 @@ struct InputEvent
     uint8_t unknown008[0x20];
 };
 
-struct DerivedEvent : InputEvent
+struct MouseMoveEvent : InputEvent
 {
-    BSFixedString unknown028;
+    BSFixedString strUserEvent;
 };
 
-void MouseMoveEvent_dtor(DerivedEvent* event)
+void MouseMoveEvent_dtor(MouseMoveEvent* event)
 {
-    event->unknown028.~BSFixedString();
+    event->strUserEvent.~BSFixedString();
     event->InputEvent::~InputEvent();
 }
 }   // namespace ns_MouseMoveEvent_dtor
@@ -839,14 +839,14 @@ struct InputEvent
     uint8_t unknown008[0x20];
 };
 
-struct DerivedEvent : InputEvent
+struct ThumbstickEvent : InputEvent
 {
-    BSFixedString unknown028;
+    BSFixedString strUserEvent;
 };
 
-void ThumbstickEvent_dtor(DerivedEvent* event)
+void ThumbstickEvent_dtor(ThumbstickEvent* event)
 {
-    event->unknown028.~BSFixedString();
+    event->strUserEvent.~BSFixedString();
     event->InputEvent::~InputEvent();
 }
 }   // namespace ns_ThumbstickEvent_dtor

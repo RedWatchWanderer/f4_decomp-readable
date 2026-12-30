@@ -419,10 +419,10 @@ public:
 };
 
 // DATA of a class.  src: modding community (TESClass::Data)
-struct TESClassData
+struct CLASS_DATA
 {
-    uint32_t m_unk00;           // 00
-    float m_bleedoutDefault;    // 04
+    uint32_t iServiceFlags;           // 00
+    float fBleedoutDefault;    // 04
 };
 
 // The 0x24-byte DATA of older plugins.  src: reasoned name
@@ -439,7 +439,7 @@ class TESClass : public TESForm, public TESFullName, public TESDescription, publ
 public:
     bool Load(TESFile* file);
 
-    TESClassData m_data;        // 68
+    CLASS_DATA m_data;        // 68
 };
 
 // src: RTTI (TESClass vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -489,8 +489,8 @@ bool TESClass::Load(TESFile* file)
             if (file->m_chunkSize == sizeof(TESClassOldData)) {
                 TESClassOldData oldData;
                 file->GetChunkData(&oldData, sizeof(oldData));
-                m_data.m_unk00 = oldData.m_unk00;
-                m_data.m_bleedoutDefault = oldData.m_bleedoutDefault;
+                m_data.iServiceFlags = oldData.m_unk00;
+                m_data.fBleedoutDefault = oldData.m_bleedoutDefault;
             } else {
                 file->GetChunkData(&m_data, sizeof(m_data));
             }

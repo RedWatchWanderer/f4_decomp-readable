@@ -8,18 +8,18 @@
 // @f4 0x1428bcf10
 namespace ns_BSMeshLODTriShape_CopyMembers {
 // src: reasoned
-struct Object
+struct BSMeshLODTriShape
 {
-    void BSMeshLODTriShape_CopyMembers(Object* clone);
+    void BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* clone);
 
     uint8_t  unk000[0x170];
     uint32_t values[3]; // 0x170
 };
 
-void BSTriShape_CopyMembers(Object* object, Object* clone); // the base class's CopyMembers
+void BSTriShape_CopyMembers(BSMeshLODTriShape* object, BSMeshLODTriShape* clone); // the base class's CopyMembers
 
 // CopyMembers: the base part, then the three values.
-void Object::BSMeshLODTriShape_CopyMembers(Object* clone)
+void BSMeshLODTriShape::BSMeshLODTriShape_CopyMembers(BSMeshLODTriShape* clone)
 {
     BSTriShape_CopyMembers(this, clone);
     clone->values[0] = values[0];
@@ -30,7 +30,7 @@ void Object::BSMeshLODTriShape_CopyMembers(Object* clone)
 
 // @f4 0x1428bcf60
 namespace ns_BSMeshLODTriShape_LoadBinary {
-class Stream {
+class NiBinaryStream {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -38,24 +38,24 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual size_t Read(void* buffer, size_t size);  // slot 5
-    uint64_t position;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
-struct Source {
+struct NiStream {
     char pad00[0x398];
-    Stream* stream;  // 398
+    NiBinaryStream* m_pkIstr;  // 398
 };
-struct Object {
+struct BSMeshLODTriShape {
     char pad00[0x170];
     char header[0xc];  // 170
 };
-void BSTriShape_LoadBinary(Object* object, Source* source);
+void BSTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream* source);
 
 // Loads the base (BSTriShape_LoadBinary), then reads the 12-byte header at +0x170 from the source's stream.
-void BSMeshLODTriShape_LoadBinary(Object* object, Source* source)
+void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream* source)
 {
     BSTriShape_LoadBinary(object, source);
-    Stream* stream = source->stream;
-    stream->position += stream->Read(object->header, 0xC);
+    NiBinaryStream* stream = source->m_pkIstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Read(object->header, 0xC);
 }
 }   // namespace ns_BSMeshLODTriShape_LoadBinary
 

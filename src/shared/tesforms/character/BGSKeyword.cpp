@@ -1161,9 +1161,9 @@ KeywordFactory* KeywordFactory::ConcreteObjectFormFactory_BGSKeyword_4_70_4_scal
 
 // @f4 0x140569d20
 namespace ns_BGSKeyword_scalar_deleting_dtor {
-struct Object;
+struct BGSKeyword;
 
-struct Object
+struct BGSKeyword
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -1174,12 +1174,12 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSKeyword_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESForm_dtor(void*);
-void* BGSKeyword_ClearData(Object*, int);
+void* BGSKeyword_ClearData(BGSKeyword*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* BGSKeyword_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSKeyword_scalar_deleting_dtor(BGSKeyword* apArg1, int apArg2)
 {
     apArg1->m0 = BGSKeyword_vftable;
     BGSKeyword_ClearData(apArg1, apArg2);

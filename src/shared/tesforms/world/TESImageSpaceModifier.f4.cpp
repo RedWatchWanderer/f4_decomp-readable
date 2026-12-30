@@ -266,9 +266,9 @@ struct ColorRef
     NiRefObject* ptr;
 };
 
-struct DefaultColor
+struct NiColorA
 {
-    DefaultColor(float r_, float g_, float b_, float a_) : r(r_), g(g_), b(b_), a(a_) {}
+    NiColorA(float r_, float g_, float b_, float a_) : r(r_), g(g_), b(b_), a(a_) {}
     float r;
     float g;
     float b;
@@ -352,7 +352,7 @@ void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
 void    TESForm_LoadSoundTagComponent(TESImageSpaceModifier* form, TESFile* file);
 NiRefObject* LoadChunk(TESFile* file, uint32_t* id, uint8_t flags, float scale);
-NiRefObject* LoadChunkColor(TESFile* file, uint32_t* id, uint8_t flags, const DefaultColor& color);
+NiRefObject* LoadChunkColor(TESFile* file, uint32_t* id, uint8_t flags, const NiColorA& color);
 void    NiPointer_NiFloatInterpolator_operator_assign(TextureRef* ref, NiRefObject* object);
 void    NiPointer_NiColorInterpolator_operator_assign(ColorRef* ref, NiRefObject* object);
 extern "C" const float TESImageSpaceModifier_fOpDefault[];
@@ -378,7 +378,7 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                 NiPointer_NiFloatInterpolator_operator_assign(&name4, LoadChunk(apFile, &name4Id, flags, 0.0f));
                 break;
             case '3MAN':
-                NiPointer_NiColorInterpolator_operator_assign(&name3, LoadChunkColor(apFile, &name3Id, flags, DefaultColor(1.0f, 1.0f, 1.0f, 0.0f)));
+                NiPointer_NiColorInterpolator_operator_assign(&name3, LoadChunkColor(apFile, &name3Id, flags, NiColorA(1.0f, 1.0f, 1.0f, 0.0f)));
                 break;
             case '2MAN':
                 NiPointer_NiFloatInterpolator_operator_assign(&name2, LoadChunk(apFile, &name2Id, flags, 0.0f));
@@ -420,7 +420,7 @@ bool TESImageSpaceModifier::Load(TESFile* apFile)
                 NiPointer_NiFloatInterpolator_operator_assign(&u, LoadChunk(apFile, &uId, flags, 0.0f));
                 break;
             case 'MANT':
-                NiPointer_NiColorInterpolator_operator_assign(&tint, LoadChunkColor(apFile, &tintId, flags, DefaultColor(1.0f, 1.0f, 1.0f, 0.0f)));
+                NiPointer_NiColorInterpolator_operator_assign(&tint, LoadChunkColor(apFile, &tintId, flags, NiColorA(1.0f, 1.0f, 1.0f, 0.0f)));
                 break;
             case 'MANW':
                 NiPointer_NiFloatInterpolator_operator_assign(&w, LoadChunk(apFile, &wId, flags, 0.0f));

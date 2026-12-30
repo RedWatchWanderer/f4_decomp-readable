@@ -13,47 +13,47 @@
 
 // @f4 0x1404a87b0
 namespace ns_BGSColorForm_ctor {
-struct Member28
+struct BGSLocalizedString
 {
 	char data[0x8];
 };
 
-struct Member38
+struct TESCondition
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSColorForm
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
 	void** pVtable20;
-	Member28 k28;
-	unsigned int u30;
+	BGSLocalizedString strFullName;
+	unsigned int uiColor;
 	char pad34[0x4];
-	Member38 k38;
-	unsigned int u40;
+	TESCondition Conditions;
+	unsigned int uiFlags;
 };
-void TESForm_ctor(Object* apThis);
+void TESForm_ctor(BGSColorForm* apThis);
 extern void* TESFullName_vftable[];
 void BGSLocalizedString_ctor(void* apThis);
 extern void* BGSColorForm_vftable_TESForm[];
 extern void* BGSColorForm_vftable_TESFullName[];
 void TESCondition_ctor(void* apThis);
 
-Object* BGSColorForm_ctor(Object* apThis)
+BGSColorForm* BGSColorForm_ctor(BGSColorForm* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable20 = TESFullName_vftable;
-	BGSLocalizedString_ctor(&apThis->k28);
+	BGSLocalizedString_ctor(&apThis->strFullName);
 	apThis->pVtable = BGSColorForm_vftable_TESForm;
 	apThis->pVtable20 = BGSColorForm_vftable_TESFullName;
-	TESCondition_ctor(&apThis->k38);
-	apThis->u30 = 0;
-	apThis->u40 = 0;
-	apThis->u1a = 0x89;
+	TESCondition_ctor(&apThis->Conditions);
+	apThis->uiColor = 0;
+	apThis->uiFlags = 0;
+	apThis->cFormType = 0x89;
 	return apThis;
 }
 }   // namespace ns_BGSColorForm_ctor
@@ -67,23 +67,23 @@ void InitializeFields30And40(uint8_t* fields) {
 
 // @f4 0x1404a8820
 namespace ns_BGSColorForm_ClearData {
-struct Object;
+struct BGSColorForm;
 
-struct Object
+struct BGSColorForm
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int uiColor;
 	char pad34[0x4];
 	Member38_Object k38;
-	unsigned int u40;
+	unsigned int uiFlags;
 };
 
 void TESCondition_ClearAllConditionItems(void*);
 
-void BGSColorForm_ClearData(Object* apThis)
+void BGSColorForm_ClearData(BGSColorForm* apThis)
 {
-	apThis->u30 = 0;
-	apThis->u40 = 0;
+	apThis->uiColor = 0;
+	apThis->uiFlags = 0;
 	TESCondition_ClearAllConditionItems(&apThis->k38);
 }
 }   // namespace ns_BGSColorForm_ClearData
@@ -409,32 +409,32 @@ ConcreteFormFactory<BGSColorForm, 137>::~ConcreteFormFactory()
 
 // @f4 0x1404a8b90
 namespace ns_BGSColorForm_dtor {
-struct Member28
+struct BGSLocalizedString
 {
 	char data[0x10];
 };
 
-struct Member38
+struct TESCondition
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSColorForm
 {
 	char pad00[0x20];
 	void** pVtable20;
-	Member28 k28;
-	Member38 k38;
+	BGSLocalizedString strFullName;
+	TESCondition Conditions;
 };
 void TESCondition_dtor(void* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSColorForm* apThis);
 
-void BGSColorForm_dtor(Object* apThis)
+void BGSColorForm_dtor(BGSColorForm* apThis)
 {
-	TESCondition_dtor(&apThis->k38);
-	BSFixedStringCS_dtor(&apThis->k28);
+	TESCondition_dtor(&apThis->Conditions);
+	BSFixedStringCS_dtor(&apThis->strFullName);
 	apThis->pVtable20 = BaseFormComponent_vftable;
 	TESForm_dtor(apThis);
 }
@@ -522,32 +522,32 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member28
+struct BGSLocalizedString
 {
 	char data[0x10];
 };
 
-struct Member38
+struct TESCondition
 {
 	char data[0x8];
 };
 
-struct Object
+struct BGSColorForm
 {
 	char pad00[0x20];
 	void** pVtable20;
-	Member28 k28;
-	Member38 k38;
+	BGSLocalizedString strFullName;
+	TESCondition Conditions;
 };
 void TESCondition_dtor(void* apThis);
 void BSFixedStringCS_dtor(void* apThis);
 extern void* BaseFormComponent_vftable[];
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSColorForm* apThis);
 
-Object* BGSColorForm_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+BGSColorForm* BGSColorForm_scalar_deleting_dtor(BGSColorForm* apThis, unsigned int auiFlags)
 {
-	TESCondition_dtor(&apThis->k38);
-	BSFixedStringCS_dtor(&apThis->k28);
+	TESCondition_dtor(&apThis->Conditions);
+	BSFixedStringCS_dtor(&apThis->strFullName);
 	apThis->pVtable20 = BaseFormComponent_vftable;
 	TESForm_dtor(apThis);
 	if (auiFlags & 1)

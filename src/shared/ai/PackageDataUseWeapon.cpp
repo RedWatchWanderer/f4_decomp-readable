@@ -76,59 +76,59 @@ bool PackageDataUseWeapon_lambda_4b841932_operator_call(const void*, Asset* cons
 
 // @f4 0x140724070
 namespace ns_TESUseWeaponPackageData_ctor_PackageDataUseWeapon {
-struct Object
+struct TESUseWeaponPackageData
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pAttackTarget;
+	unsigned __int64 pTargetLocation;
 	unsigned int u18;
 	unsigned int u1c;
 	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
+	unsigned int fVolleyWaitMin;
+	unsigned int fVolleyWaitMax;
 	char pad2c[0x4];
-	unsigned __int64 u30;
+	unsigned __int64 pWeapon;
 };
 extern void* TESUseWeaponPackageData_vftable[];
 
-Object* TESUseWeaponPackageData_ctor_PackageDataUseWeapon(Object* apThis)
+TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PackageDataUseWeapon(TESUseWeaponPackageData* apThis)
 {
 	apThis->u18 = 0x1010000;
 	apThis->u1c = 0x10000;
 	apThis->pVtable = TESUseWeaponPackageData_vftable;
 	apThis->u20 = 0x60001;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u30 = 0;
-	apThis->u24 = 0x3f800000;
-	apThis->u28 = 0x40000000;
+	apThis->pAttackTarget = 0;
+	apThis->pTargetLocation = 0;
+	apThis->pWeapon = 0;
+	apThis->fVolleyWaitMin = 0x3f800000;
+	apThis->fVolleyWaitMax = 0x40000000;
 	return apThis;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PackageDataUseWeapon
 
 // @f4 0x1407240c0
 namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3 {
-struct Object;
+struct TESUseWeaponPackageData;
 struct Arg1;
 
-struct Object
+struct TESUseWeaponPackageData
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned char u18;
-	unsigned char u19;
-	unsigned char u1a;
-	unsigned char u1b;
-	unsigned char u1c;
-	unsigned char u1d;
-	unsigned short u1e;
-	unsigned short u20;
-	unsigned short u22;
-	unsigned int u24;
-	unsigned int u28;
+	unsigned __int64 pAttackTarget;
+	unsigned __int64 pTargetLocation;
+	unsigned char bAlwaysHit;
+	unsigned char bDoNoDamage;
+	unsigned char bCrouch;
+	unsigned char bHoldFire;
+	unsigned char bVolleyFire;
+	unsigned char bRepeatFire;
+	unsigned short sBurstCount;
+	unsigned short sVolleyShotsMin;
+	unsigned short sVolleyShotsMax;
+	unsigned int fVolleyWaitMin;
+	unsigned int fVolleyWaitMax;
 	char pad2c[0x4];
-	unsigned __int64 u30;
+	unsigned __int64 pWeapon;
 };
 
 struct Arg1
@@ -149,23 +149,23 @@ struct Arg1
 
 extern void* TESUseWeaponPackageData_vftable[];
 
-Object* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(Object* apThis, Arg1* apArg1)
+TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(TESUseWeaponPackageData* apThis, Arg1* apArg1)
 {
 	apThis->pVtable = TESUseWeaponPackageData_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u30 = (unsigned __int64)apArg1->u14;
-	apThis->u18 = (unsigned char)apArg1->u0;
-	apThis->u19 = (unsigned char)apArg1->u1;
-	apThis->u1a = (unsigned char)apArg1->u2;
-	apThis->u1b = (unsigned char)apArg1->u3;
-	apThis->u1c = (unsigned char)apArg1->u4;
-	apThis->u1d = (unsigned char)apArg1->u5;
-	apThis->u1e = (unsigned short)apArg1->u6;
-	apThis->u20 = (unsigned short)apArg1->u8;
-	apThis->u22 = (unsigned short)apArg1->ua;
-	apThis->u24 = apArg1->uc;
-	apThis->u28 = apArg1->u10;
+	apThis->pAttackTarget = 0;
+	apThis->pTargetLocation = 0;
+	apThis->pWeapon = (unsigned __int64)apArg1->u14;
+	apThis->bAlwaysHit = (unsigned char)apArg1->u0;
+	apThis->bDoNoDamage = (unsigned char)apArg1->u1;
+	apThis->bCrouch = (unsigned char)apArg1->u2;
+	apThis->bHoldFire = (unsigned char)apArg1->u3;
+	apThis->bVolleyFire = (unsigned char)apArg1->u4;
+	apThis->bRepeatFire = (unsigned char)apArg1->u5;
+	apThis->sBurstCount = (unsigned short)apArg1->u6;
+	apThis->sVolleyShotsMin = (unsigned short)apArg1->u8;
+	apThis->sVolleyShotsMax = (unsigned short)apArg1->ua;
+	apThis->fVolleyWaitMin = apArg1->uc;
+	apThis->fVolleyWaitMax = apArg1->u10;
 	return apThis;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3
@@ -404,46 +404,46 @@ void PackageTarget_LoadGame(PartA* part, Reader* reader);
 PartB* PackageLocation_ctor(void* memory);
 void PackageLocation_LoadGame(PartB* part, Reader* reader);
 
-struct Record
+struct TESUseWeaponPackageData
 {
     void* unk00;            // 00
-    PartA* partA; // 08
-    PartB* partB; // 10
-    uint8_t unk18;          // 18
-    uint8_t unk19;          // 19
-    uint8_t unk1a;          // 1A
-    uint8_t unk1b;          // 1B
-    uint8_t unk1c;          // 1C
-    uint8_t unk1d;          // 1D
-    uint16_t unk1e;         // 1E
-    uint16_t unk20;         // 20
-    uint16_t unk22;         // 22
-    uint32_t unk24;         // 24
-    uint32_t unk28;         // 28
-    TESObjectWEAP* weapon;  // 30
+    PartA* pAttackTarget; // 08
+    PartB* pTargetLocation; // 10
+    uint8_t bAlwaysHit;          // 18
+    uint8_t bDoNoDamage;          // 19
+    uint8_t bCrouch;          // 1A
+    uint8_t bHoldFire;          // 1B
+    uint8_t bVolleyFire;          // 1C
+    uint8_t bRepeatFire;          // 1D
+    uint16_t sBurstCount;         // 1E
+    uint16_t sVolleyShotsMin;         // 20
+    uint16_t sVolleyShotsMax;         // 22
+    uint32_t fVolleyWaitMin;         // 24
+    uint32_t fVolleyWaitMax;         // 28
+    TESObjectWEAP* pWeapon;  // 30
 };
 
-void TESUseWeaponPackageData_LoadGame(Record* record, Reader* reader)
+void TESUseWeaponPackageData_LoadGame(TESUseWeaponPackageData* record, Reader* reader)
 {
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk18, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk19, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk1a, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk1b, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk1c, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk1d, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk1e, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk20, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk22, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk24, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &record->unk28, 4, 4);
-    record->weapon = dynamic_cast<TESObjectWEAP*>(ReadForm(reader));
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bAlwaysHit, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bDoNoDamage, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bCrouch, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bHoldFire, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bVolleyFire, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->bRepeatFire, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->sBurstCount, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->sVolleyShotsMin, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->sVolleyShotsMax, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->fVolleyWaitMin, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->fVolleyWaitMax, 4, 4);
+    record->pWeapon = dynamic_cast<TESObjectWEAP*>(ReadForm(reader));
 
     bool hasPartA = false;
     BGSLoadGameBuffer_LoadDataEndian(reader, &hasPartA, 1, 1);
     if (hasPartA) {
         void* memory = HeapAllocate(0x18);
         PartA* part = memory ? PackageTarget_ctor(memory) : 0;
-        record->partA = part;
+        record->pAttackTarget = part;
         PackageTarget_LoadGame(part, reader);
     }
 
@@ -452,7 +452,7 @@ void TESUseWeaponPackageData_LoadGame(Record* record, Reader* reader)
     if (hasPartB) {
         void* memory = HeapAllocate(0x20);
         PartB* part = memory ? PackageLocation_ctor(memory) : 0;
-        record->partB = part;
+        record->pTargetLocation = part;
         PackageLocation_LoadGame(part, reader);
     }
 }
@@ -460,9 +460,9 @@ void TESUseWeaponPackageData_LoadGame(Record* record, Reader* reader)
 
 // @f4 0x140724b20
 namespace ns_UseWeaponActorPackageData_ctor {
-struct Object;
+struct UseWeaponActorPackageData;
 
-struct Object
+struct UseWeaponActorPackageData
 {
 	void** pVtable;
 	unsigned int u8;
@@ -471,7 +471,7 @@ struct Object
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern void* UseWeaponActorPackageData_vftable[];
 
-Object* UseWeaponActorPackageData_ctor(Object* apThis)
+UseWeaponActorPackageData* UseWeaponActorPackageData_ctor(UseWeaponActorPackageData* apThis)
 {
 	apThis->pVtable = UseWeaponActorPackageData_vftable;
 	apThis->u8 = BSUntypedPointerHandle_21_5_hNull;
@@ -526,18 +526,18 @@ namespace ns_UseWeaponActorPackageData_LoadGame {
 extern int BSUntypedPointerHandle_21_5_hNull;
 
 // An object whose 32-bit value at +0x8 is reset from a global default.
-struct DefaultedValue
+struct UseWeaponActorPackageData
 {
 	void* unk00;   // 00
-	int m_value;   // 08
+	int hAttackTarget;   // 08
 
 	void UseWeaponActorPackageData_LoadGame();
 };
 
 // Copies the global default into the value at +0x8.
-void DefaultedValue::UseWeaponActorPackageData_LoadGame()
+void UseWeaponActorPackageData::UseWeaponActorPackageData_LoadGame()
 {
-	m_value = BSUntypedPointerHandle_21_5_hNull;
+	hAttackTarget = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_UseWeaponActorPackageData_LoadGame
 
@@ -546,18 +546,18 @@ namespace ns_UseWeaponActorPackageData_InitLoadGame {
 extern int BSUntypedPointerHandle_21_5_hNull;
 
 // An object whose 32-bit value at +0x8 is reset from a global default.
-struct DefaultedValue
+struct UseWeaponActorPackageData
 {
 	void* unk00;   // 00
-	int m_value;   // 08
+	int hAttackTarget;   // 08
 
 	void UseWeaponActorPackageData_InitLoadGame();
 };
 
 // Copies the global default into the value at +0x8.
-void DefaultedValue::UseWeaponActorPackageData_InitLoadGame()
+void UseWeaponActorPackageData::UseWeaponActorPackageData_InitLoadGame()
 {
-	m_value = BSUntypedPointerHandle_21_5_hNull;
+	hAttackTarget = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_UseWeaponActorPackageData_InitLoadGame
 

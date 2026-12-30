@@ -85,13 +85,13 @@ void NiInterpolator_IsEqual(void)
 
 // @f4 0x141c2bd20
 namespace ns_NiInterpolator_dtor {
-struct Obj {
+struct NiInterpolator {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void NiInterpolator_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void NiInterpolator_dtor(NiInterpolator* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_NiInterpolator_dtor
 
 // @f4 0x141c2bd40

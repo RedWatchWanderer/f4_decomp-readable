@@ -132,17 +132,17 @@ bool TESIdleManager_lambda_4b841932_operator_call(void* unused, Record** recordS
 
 // @f4 0x1405aa0f0
 namespace ns_EVENT_COLLECT_FILTER_ctor_TESIdleManager {
-struct Object
+struct EVENT_COLLECT_FILTER
 {
-	unsigned int u0;
-	unsigned char u4;
+	unsigned int AnimationFilter;
+	unsigned char bDefaultCheckConditions;
 };
 
 
-Object* EVENT_COLLECT_FILTER_ctor_TESIdleManager(Object* apThis)
+EVENT_COLLECT_FILTER* EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FILTER* apThis)
 {
-	apThis->u0 = 0xffffffff;
-	apThis->u4 = 0;
+	apThis->AnimationFilter = 0xffffffff;
+	apThis->bDefaultCheckConditions = 0;
 	return apThis;
 }
 }   // namespace ns_EVENT_COLLECT_FILTER_ctor_TESIdleManager
@@ -261,15 +261,15 @@ namespace ns_TESIdleManager_RemoveLoadedIdle {
 struct Member {
     uint64_t value;
 };
-struct Owner {
+struct TESIdleManager {
     uint8_t pad00[0x30];
-    Member member;   // 0x30
+    Member LoadedIdleArray;   // 0x30
 };
 void RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm(Member* member, void* const* item);
 
-void TESIdleManager_RemoveLoadedIdle(Owner* owner, void* item)
+void TESIdleManager_RemoveLoadedIdle(TESIdleManager* owner, void* item)
 {
-    RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm(&owner->member, &item);
+    RemoveFirstEqual_TESIdleForm_BSTArrayHeapAllocator_TESIdleForm(&owner->LoadedIdleArray, &item);
 }
 }   // namespace ns_TESIdleManager_RemoveLoadedIdle
 
@@ -310,19 +310,19 @@ void TESIdleManager_AddIdleForAction(void* unused, void* value, TESIdleManager_A
 // @f4 0x1405aa550
 namespace ns_TESIdleManager_IsRootIdle {
 class TESForm;
-struct FormList {
+struct IDLE_ANIM_ROOT {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t count;
+    uint64_t ActionAnimA_m_pBase;
+    uint32_t ActionAnimA_m_uiMaxSize;
+    uint32_t ActionAnimA_m_uiSize;
 };
-TESForm* NiFormArray_GetFormAt(FormList* list, uint32_t index);
+TESForm* NiFormArray_GetFormAt(IDLE_ANIM_ROOT* list, uint32_t index);
 
 // True when form is one of the list's entries.
-bool TESIdleManager_IsRootIdle(void* unused, TESForm* form, FormList* list) {
+bool TESIdleManager_IsRootIdle(void* unused, TESForm* form, IDLE_ANIM_ROOT* list) {
     bool found = false;
     if (form && list) {
-        uint32_t count = list->count;
+        uint32_t count = list->ActionAnimA_m_uiSize;
         for (uint32_t i = 0; i < count && !found; ++i) {
             if (NiFormArray_GetFormAt(list, i) == form) {
                 found = true;
@@ -463,7 +463,7 @@ struct MemoryManager;
 struct NamedEntry;
 struct EntryIndex;
 
-struct EntryCatalog
+struct TESIdleManager
 {
     void* vtable;
     EntryIndex* index;
@@ -472,7 +472,7 @@ struct EntryCatalog
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-NamedEntry* TESIdleManager_GetIdleAnimRoot_char(EntryCatalog* catalog, const char* name);
+NamedEntry* TESIdleManager_GetIdleAnimRoot_char(TESIdleManager* catalog, const char* name);
 NamedEntry* IDLE_ANIM_ROOT_ctor(void* storage, const char* name);
 void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(EntryIndex** index, const char* name, NamedEntry* entry);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -486,7 +486,7 @@ inline void* AllocateNamedEntry()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, entrySize, 0, false);
 }
 
-NamedEntry* TESIdleManager_AddIdleAnimRoot_char(EntryCatalog* catalog, const char* name)
+NamedEntry* TESIdleManager_AddIdleAnimRoot_char(TESIdleManager* catalog, const char* name)
 {
     struct LookupResult { NamedEntry* entry; } result = { 0 };
     if (name && *name)
@@ -503,27 +503,27 @@ NamedEntry* TESIdleManager_AddIdleAnimRoot_char(EntryCatalog* catalog, const cha
 
 // @f4 0x1405aaac0
 namespace ns_TESIdleManager_AddIdleAnimRoot_TESIdleForm {
-struct Arg1;
+struct TESIdleForm;
 
-struct Member48_Arg1
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct TESIdleForm
 {
 	char pad00[0x48];
-	Member48_Arg1 k48;
+	BSFixedString BehaviorGraphName;
 };
 
 unsigned __int64 BSFixedString_QString(void*);
 unsigned int TESIdleManager_AddIdleAnimRoot_char(unsigned __int64, unsigned __int64);
 
-unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0, Arg1* apArg1)
+unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0, TESIdleForm* apArg1)
 {
 	if (apArg1)
 	{
-	unsigned __int64 k482 = BSFixedString_QString(&apArg1->k48);
+	unsigned __int64 k482 = BSFixedString_QString(&apArg1->BehaviorGraphName);
 	unsigned __int64 v0 = k482;
 	return TESIdleManager_AddIdleAnimRoot_char(auiArg0, k482);
 
@@ -1034,13 +1034,13 @@ public:
     uint32_t growBy;
 };
 
-struct FormListMap
+struct TESIdleManager
 {
     NiTLargePrimitiveArray<TESForm*>* TESIdleManager_GetIdleAnimRoot_TESForm(TESForm* form);
     void TESIdleManager_RemoveAsActionRoot(TESForm* form);
 };
 
-void FormListMap::TESIdleManager_RemoveAsActionRoot(TESForm* form)
+void TESIdleManager::TESIdleManager_RemoveAsActionRoot(TESForm* form)
 {
     if (form)
     {
@@ -1075,16 +1075,16 @@ struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
 };
 
 
-struct OwnerInfo
+struct BGSAction
 {
     char unk00[0x28];
-    uint32_t unk28;            // 0x28
+    uint32_t uiIndex;            // 0x28
 };
 
 struct GlobalState
 {
     char unk000[0x1c8];
-    OwnerInfo* owner;          // 0x1c8
+    BGSAction* owner;          // 0x1c8
 };
 
 struct Entry
@@ -1131,7 +1131,7 @@ QueryContext* ConditionCheckParams_ctor_TESForm(QueryContext* context, Form* for
 Match* TESIdleForm_GetIdleToPlay(Entry* entry, QueryContext* context, void* referenceData);
 bool TESIdleForm_CheckIdleEvent(Match* match);
 
-Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(void* source, Form* form, void* target, OwnerInfo* owner)
+Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(void* source, Form* form, void* target, BGSAction* owner)
 {
     Match* result = 0;
     if (owner == 0)
@@ -1171,7 +1171,7 @@ Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(void* source, Form* form, void
         for (uint32_t i = 0; i < list.size && !result; ++i) {
             void* item = list.entries[i];
             if (item) {
-                uint32_t key = owner->unk28;
+                uint32_t key = owner->uiIndex;
                 Entry* entry = NiFormArray_GetFormAt(item, key);
                 if (entry && !((uint8_t)(entry->flags >> 5) & 1)) {
                     QueryContext context;
@@ -1668,17 +1668,17 @@ uint32_t TESIdleManager_lambda_88342bdd_operator_call(uint64_t self, uint64_t pi
 namespace ns_TESIdleManager_lambda_88342bdd_helper_func_cdecl {
 extern "C" void TESForm_InitItem(void* self);
 
-struct TESIdleManager_lambda_88342bdd_helper_func_cdecl_Struct {
+struct TESIdleForm {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
 };
 
-extern "C" int TESIdleManager_lambda_88342bdd_helper_func_cdecl(TESIdleManager_lambda_88342bdd_helper_func_cdecl_Struct** self, uint8_t* out)
+extern "C" int TESIdleManager_lambda_88342bdd_helper_func_cdecl(TESIdleForm** self, uint8_t* out)
 {
-    TESIdleManager_lambda_88342bdd_helper_func_cdecl_Struct* obj = *self;
+    TESIdleForm* obj = *self;
     if (obj != nullptr) {
-        uint32_t flags = obj->unk10;
+        uint32_t flags = obj->iFormFlags;
         uint8_t bit = (uint8_t)((flags >> 3) & 1);
         if (bit == 0) {
             TESForm_InitItem(obj);
@@ -2145,39 +2145,39 @@ uint32_t ItemArray::BSTArray_ForEach_TESIdleForm()
 
 // @f4 0x1405ac6e0
 namespace ns_TESIdleForm_ForEachIdle_lambda_75c70356 {
-struct Node;
+struct TESIdleForm;
 
-struct Children
+struct NiFormArray
 {
     char pad00[8];
-    Node** data;  // 0x08
+    TESIdleForm** data;  // 0x08
     char pad10[4];
     uint32_t size;          // 0x14
 };
 
-struct Node
+struct TESIdleForm
 {
     char pad00[0x30];
-    Children* children;  // 0x30
+    NiFormArray* pChildIdles;  // 0x30
 
     void TESIdleForm_ForEachIdle_lambda_75c70356(void* arg);
 };
 
-int TESIdleManager_lambda_75c70356_operator_call(void* arg, Node* node);
+int TESIdleManager_lambda_75c70356_operator_call(void* arg, TESIdleForm* node);
 
-void Node::TESIdleForm_ForEachIdle_lambda_75c70356(void* arg)
+void TESIdleForm::TESIdleForm_ForEachIdle_lambda_75c70356(void* arg)
 {
-    if (TESIdleManager_lambda_75c70356_operator_call(arg, this) == 1 && children)
+    if (TESIdleManager_lambda_75c70356_operator_call(arg, this) == 1 && pChildIdles)
     {
         uint32_t i = 0;
         bool done = false;
         while (!done)
         {
-            if (i >= children->size)
+            if (i >= pChildIdles->size)
                 done = true;
             else
             {
-                Node* child = children->data[i];
+                TESIdleForm* child = pChildIdles->data[i];
                 if (child)
                     child->TESIdleForm_ForEachIdle_lambda_75c70356(arg);
                 ++i;
@@ -2189,39 +2189,39 @@ void Node::TESIdleForm_ForEachIdle_lambda_75c70356(void* arg)
 
 // @f4 0x1405ac750
 namespace ns_TESIdleForm_ForEachIdle_ObjectEventFinder {
-struct Node;
+struct TESIdleForm;
 
-struct Children
+struct NiFormArray
 {
     char pad00[8];
-    Node** data;  // 0x08
+    TESIdleForm** data;  // 0x08
     char pad10[4];
     uint32_t size;          // 0x14
 };
 
-struct Node
+struct TESIdleForm
 {
     char pad00[0x30];
-    Children* children;  // 0x30
+    NiFormArray* pChildIdles;  // 0x30
 
     void TESIdleForm_ForEachIdle_ObjectEventFinder(void* arg);
 };
 
-int ObjectEventFinder_operator_call(void* arg, Node* node);
+int ObjectEventFinder_operator_call(void* arg, TESIdleForm* node);
 
-void Node::TESIdleForm_ForEachIdle_ObjectEventFinder(void* arg)
+void TESIdleForm::TESIdleForm_ForEachIdle_ObjectEventFinder(void* arg)
 {
-    if (ObjectEventFinder_operator_call(arg, this) == 1 && children)
+    if (ObjectEventFinder_operator_call(arg, this) == 1 && pChildIdles)
     {
         uint32_t i = 0;
         bool done = false;
         while (!done)
         {
-            if (i >= children->size)
+            if (i >= pChildIdles->size)
                 done = true;
             else
             {
-                Node* child = children->data[i];
+                TESIdleForm* child = pChildIdles->data[i];
                 if (child)
                     child->TESIdleForm_ForEachIdle_ObjectEventFinder(arg);
                 ++i;
@@ -2828,23 +2828,23 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void NiFree_NiMemoryDefines(void* self);
 extern "C" void* NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
 
-struct NiTLargeArray {
+struct IDLE_ANIM_ROOT {
     void* vtable;
-    void* unk08;
+    void* ActionAnimA_m_pBase;
     uint8_t unk10[0x10];
     void* vtable20;
-    void* unk28;
+    void* LooseAnimA_m_pBase;
     uint8_t unk30[0x10];
     uint8_t unk40[0x10];
 };
 
-extern "C" void IDLE_ANIM_ROOT_dtor(NiTLargeArray* self)
+extern "C" void IDLE_ANIM_ROOT_dtor(IDLE_ANIM_ROOT* self)
 {
     BSFixedString_dtor(&self->unk40);
-    void* p28 = self->unk28;
+    void* p28 = self->LooseAnimA_m_pBase;
     self->vtable20 = &NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
     NiFree_NiMemoryDefines(p28);
-    void* p08 = self->unk08;
+    void* p08 = self->ActionAnimA_m_pBase;
     self->vtable = &NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
     NiFree_NiMemoryDefines(p08);
 }
@@ -2929,13 +2929,13 @@ struct TESConditionItem {
 struct AnimationGraphHolder {
     void* vtable;
 };
-struct ConditionReference {
+struct TESObjectREFR {
     char formAndHandle[0x48];
     AnimationGraphHolder graph;
 };
 struct ConditionCheckParams {
-    ConditionReference* subject;
-    ConditionReference* target;
+    TESObjectREFR* subject;
+    TESObjectREFR* target;
 };
 struct FurnitureConditionFilter {
     unsigned entryExitMask;
@@ -3189,15 +3189,15 @@ void* NiTStringTemplateMap_scalar_deleting_dtor_NiTMap(void* object, uint32_t fl
 
 // @f4 0x1405ad870
 namespace ns_IDLE_ANIM_ROOT_scalar_deleting_dtor {
-struct Object;
+struct IDLE_ANIM_ROOT;
 
-struct Object
+struct IDLE_ANIM_ROOT
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* ActionAnimA_m_pBase; // +0x8
     uint8_t pad10[0x10];
     void* m20; // +0x20
-    void* m28; // +0x28
+    void* LooseAnimA_m_pBase; // +0x28
     uint8_t pad30[0x10];
     unsigned char m40; // +0x40
 };
@@ -3210,13 +3210,13 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void* BSFixedString_dtor(void*, int);
 
-void* IDLE_ANIM_ROOT_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* IDLE_ANIM_ROOT_scalar_deleting_dtor(IDLE_ANIM_ROOT* apArg1, int apArg2)
 {
     BSFixedString_dtor(&apArg1->m40, apArg2);
-    void* value2 = apArg1->m28;
+    void* value2 = apArg1->LooseAnimA_m_pBase;
     apArg1->m20 = NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
     NiFree_NiMemoryDefines(value2);
-    void* value4 = apArg1->m8;
+    void* value4 = apArg1->ActionAnimA_m_pBase;
     apArg1->m0 = NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
     NiFree_NiMemoryDefines(value4);
     if ((apArg2 & 1) != 0)

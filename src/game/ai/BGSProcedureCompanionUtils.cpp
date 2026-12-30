@@ -142,11 +142,11 @@ namespace ns_CompanionWarpUtil_ProcessPathFailureWarpRequest {
 struct Actor;
 struct MovementContext;
 
-struct MovementProbe
+struct CompanionWarpUtil
 {
-    uint32_t flags;
-    uint16_t elapsedSamples;
-    uint16_t sampleInterval;
+    uint32_t PathToStraightLineFailRatio;
+    uint16_t FailCount;
+    uint16_t FailThreshold;
 
     bool CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* context, Actor* actor, float timeStep, bool allowUpdate);
 };
@@ -155,13 +155,13 @@ extern bool bUseCompanionWarping_uValue_str;
 extern float fDistanceModForInteriorCompanionWarping_uValue_str;
 bool TESObjectREFR_GetInterior(Actor* actor);
 void MakeRearOffsetVector(__m128* direction, Actor* actor, float timeStep);
-bool CompanionWarpUtil_ProcessWarpRequestInternal(MovementProbe* probe, MovementContext* context, Actor* actor,
+bool CompanionWarpUtil_ProcessWarpRequestInternal(CompanionWarpUtil* probe, MovementContext* context, Actor* actor,
                    const __m128* direction, bool allowUpdate);
 
-bool MovementProbe::CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* context, Actor* actor, float timeStep, bool allowUpdate)
+bool CompanionWarpUtil::CompanionWarpUtil_ProcessPathFailureWarpRequest(MovementContext* context, Actor* actor, float timeStep, bool allowUpdate)
 {
-    ++elapsedSamples;
-    if (elapsedSamples >= sampleInterval && bUseCompanionWarping_uValue_str)
+    ++FailCount;
+    if (FailCount >= FailThreshold && bUseCompanionWarping_uValue_str)
     {
         const float adjustedTime = TESObjectREFR_GetInterior(actor) ? fDistanceModForInteriorCompanionWarping_uValue_str * timeStep : timeStep;
         __m128 direction;
@@ -297,15 +297,15 @@ extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 extern "C" bool TESObjectCELL_PlayerFollowersCantWarpHere(void* self);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-struct Cls {
+struct CompanionWarpUtil {
     uint8_t unk00[4];
-    uint16_t unk04;
+    uint16_t FailCount;
     uint8_t unk06[2];
-    uint16_t unk08;
-    uint16_t unk0a;
+    uint16_t FramesToSkip;
+    uint16_t FramesToWaitAfterWarp;
 };
 
-extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(Cls* self, void* aWarpToSubject, void* aWarpToTarget)
+extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(CompanionWarpUtil* self, void* aWarpToSubject, void* aWarpToTarget)
 {
     if (aWarpToTarget == TESObjectREFR_pPlayerRefr) {
         if (!Actor_IsInPlayerFollowerWarpRestrictedArea(aWarpToSubject)) {
@@ -325,8 +325,8 @@ extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(Cls* self, v
                     return true;
                 }
             }
-            self->unk04 = 0;
-            self->unk08 = self->unk0a;
+            self->FailCount = 0;
+            self->FramesToSkip = self->FramesToWaitAfterWarp;
             return false;
         }
     }
@@ -604,26 +604,26 @@ bool BGSProcedureCompanionUtils_lambda_7c8174b0_helper_func_cdecl(ManagedObject*
 namespace ns_ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor {
 extern "C" bool Pathing_AddAvoidNodesForActorFunctor_operator_call(void* self, uint32_t* value);
 
-struct Cls {
+struct ProcessLists {
     uint8_t unk00[0x40];
-    uint32_t* data;
+    uint32_t* HighActorHandleArray_pBuffer;
     uint8_t unk48[0x8];
-    uint32_t count;
+    uint32_t HighActorHandleArray_iSize;
 };
 
-extern "C" void ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor(Cls* self, void* arg)
+extern "C" void ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor(ProcessLists* self, void* arg)
 {
     uint32_t i = 0;
     bool ok = true;
-    if (self->count > 0) {
+    if (self->HighActorHandleArray_iSize > 0) {
         do {
             if (!ok) {
                 break;
             }
-            uint32_t value = self->data[i];
+            uint32_t value = self->HighActorHandleArray_pBuffer[i];
             ok = Pathing_AddAvoidNodesForActorFunctor_operator_call(arg, &value);
             ++i;
-        } while (i < self->count);
+        } while (i < self->HighActorHandleArray_iSize);
     }
 }
 }   // namespace ns_ProcessLists_ForHighProcessArray_Pathing_AddAvoidNodesForActorFunctor

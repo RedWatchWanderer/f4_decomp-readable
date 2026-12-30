@@ -74,20 +74,20 @@ struct Member180
 	char data[0x8];
 };
 
-struct Object
+struct NavMeshSearchFitSphere
 {
 	void** pVtable;
 	char pad08[0x178];
-	Member180 k180;
+	Member180 keepMeshesAround;
 };
 extern void* NavMeshSearchFitSphere_vftable[];
 void BSTArray_dtor_BSTSmartPointer_BSNavmesh(void* apThis);
-void AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(Object* apThis);
+void AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(NavMeshSearchFitSphere* apThis);
 
-void NavMeshSearchFitSphere_dtor(Object* apThis)
+void NavMeshSearchFitSphere_dtor(NavMeshSearchFitSphere* apThis)
 {
 	apThis->pVtable = NavMeshSearchFitSphere_vftable;
-	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->k180);
+	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->keepMeshesAround);
 	AStarSearch_BSFastNavmeshTriLocation_void_3_dtor(apThis);
 }
 }   // namespace ns_NavMeshSearchFitSphere_dtor
@@ -121,14 +121,14 @@ struct EntryKey {
 };
 
 // What a new entry is made from.
-struct EntryData {
+struct BSFastNavmeshTriLocation {
     EntryKey key;
     NiPoint3 position;
 };
 
 // One entry of the pool.
 struct Entry {
-    Entry(const EntryData& data) : next(0), key(data.key), position(data.position)
+    Entry(const BSFastNavmeshTriLocation& data) : next(0), key(data.key), position(data.position)
     {
         links[0] = 0;
         links[1] = 0;
@@ -145,13 +145,13 @@ struct Entry {
 };
 
 struct EntryPool {
-    Entry* BSTObjectArena_Allocate_NavMeshSearchFitSphere(const EntryData& data);
+    Entry* BSTObjectArena_Allocate_NavMeshSearchFitSphere(const BSFastNavmeshTriLocation& data);
 };
 
 Entry* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(EntryPool* pool);
 
 // Takes an entry from the pool and fills it from data.
-Entry* EntryPool::BSTObjectArena_Allocate_NavMeshSearchFitSphere(const EntryData& data)
+Entry* EntryPool::BSTObjectArena_Allocate_NavMeshSearchFitSphere(const BSFastNavmeshTriLocation& data)
 {
     Entry* entry = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(this);
     return entry ? new (entry) Entry(data) : 0;
@@ -1767,9 +1767,9 @@ uint32_t BSTArray_void_BSTArrayHeapAllocator_Add(PointerArray* array, void* cons
 
 // @f4 0x140787c50
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add {
-struct Element
+struct BSFastNavmeshTriLocation
 {
-    Element(const Element& other) : a(other.a), b(other.b), c(other.c), d(other.d), e(other.e) {}
+    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& other) : a(other.a), b(other.b), c(other.c), d(other.d), e(other.e) {}
 
     uint64_t a;     // 0
     uint16_t b;     // 8
@@ -1784,13 +1784,13 @@ struct Array : public BSTArrayHeapAllocator
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(Array* array, const Element* item)
+uint32_t BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add(Array* array, const BSFastNavmeshTriLocation* item)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Element));
+    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(BSFastNavmeshTriLocation));
     if (index != 0xffffffff)
-        new ((Element*)array->data + index) Element(*item);
+        new ((BSFastNavmeshTriLocation*)array->data + index) BSFastNavmeshTriLocation(*item);
     return index;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_Add
@@ -2229,14 +2229,14 @@ struct EntryKey {
 };
 
 // What a new entry is made from.
-struct EntryData {
+struct BSFastNavmeshTriLocation {
     EntryKey key;
     NiPoint3 position;
 };
 
 // One entry of the pool.
 struct Entry {
-    Entry(const EntryData& data) : next(0), key(data.key), position(data.position)
+    Entry(const BSFastNavmeshTriLocation& data) : next(0), key(data.key), position(data.position)
     {
         links[0] = 0;
         links[1] = 0;
@@ -2253,14 +2253,14 @@ struct Entry {
 };
 
 struct EntryPool {
-    Entry* AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const EntryData& data);
+    Entry* AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const BSFastNavmeshTriLocation& data);
 };
 
 Entry* BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(EntryPool* pool);
 
 // Takes an entry from the pool and fills it from data.
 // AStarNodeHeap<BSFastNavmeshTriLocation,void * __ptr64,512>::AllocateNode in the 2019 PC symbols; placeholder name kept (template: AStarNodeHeap<BSFastNavmeshTriLocation,void * __ptr64,512>::AllocateNode)
-Entry* EntryPool::AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const EntryData& data)
+Entry* EntryPool::AStarNodeHeap_BSFastNavmeshTriLocation_void_512_AllocateNode(const BSFastNavmeshTriLocation& data)
 {
     Entry* entry = BSTObjectArena_Reserve_AStarNode_BSFastNavmeshTriLocation(this);
     return entry ? new (entry) Entry(data) : 0;

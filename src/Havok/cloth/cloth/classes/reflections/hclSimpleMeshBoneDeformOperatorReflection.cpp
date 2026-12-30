@@ -153,7 +153,7 @@ void* DeletehclSimpleMeshBoneDeformOperator(void* object, uint32_t flags) {
 namespace ns_hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator {
 typedef float Element;
 
-struct Allocator
+struct hkMemoryAllocator
 {
     virtual void slot0();
     virtual void slot1();
@@ -166,10 +166,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(Allocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(Allocator& allocator)
+void Array::hkArrayBase_clearAndDeallocate_hclSimpleMeshBoneDeformOperator(hkMemoryAllocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)

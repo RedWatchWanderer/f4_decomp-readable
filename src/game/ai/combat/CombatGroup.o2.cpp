@@ -289,15 +289,15 @@ Entry* BSTScatterTableKernel_GetOccupied_BSPointerHandle_Actor(Entry* a_begin, E
 
 // @f4 0x14103ba60
 namespace ns_BSPathingLOSGridMap_GetSeenPercent {
-struct Self {
+struct BSPathingLOSGridMap {
     void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
-    float value;
+    float fPercentSeen;
 };
 
 // src: reasoned - float accessor at offset 0x38
-float BSPathingLOSGridMap_GetSeenPercent(Self* self)
+float BSPathingLOSGridMap_GetSeenPercent(BSPathingLOSGridMap* self)
 {
-    return self->value;
+    return self->fPercentSeen;
 }
 }   // namespace ns_BSPathingLOSGridMap_GetSeenPercent
 
@@ -1058,31 +1058,31 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_C
 
 // @f4 0x14103c910
 namespace ns_CombatMember_SetCluster {
-struct Cluster
+struct CombatCluster
 {
     virtual void vf0();
     virtual void DeleteThis();
-    uint32_t refCount; // +0x8
+    uint32_t m_uiRefCount; // +0x8
 };
 
 struct CombatMember
 {
     uint8_t pad0[0xc];
     uint32_t flags; // +0xc
-    Cluster* spCluster; // +0x10
+    CombatCluster* spCluster; // +0x10
 };
 
-unsigned char CombatMember_SetCluster(CombatMember* apMember, Cluster* apCluster, unsigned char abActiveCluster)
+unsigned char CombatMember_SetCluster(CombatMember* apMember, CombatCluster* apCluster, unsigned char abActiveCluster)
 {
-    Cluster* oldCluster = apMember->spCluster;
+    CombatCluster* oldCluster = apMember->spCluster;
     if (oldCluster != apCluster)
     {
         if (apCluster != nullptr)
-            _InterlockedIncrement((long*)&apCluster->refCount);
+            _InterlockedIncrement((long*)&apCluster->m_uiRefCount);
         apMember->spCluster = apCluster;
         if (oldCluster != nullptr)
         {
-            uint32_t newRefCount = _InterlockedDecrement((long*)&oldCluster->refCount);
+            uint32_t newRefCount = _InterlockedDecrement((long*)&oldCluster->m_uiRefCount);
             if (newRefCount == 0)
                 oldCluster->DeleteThis();
         }
@@ -1233,11 +1233,11 @@ template bool BSTArray<NiPointer<CombatCluster> , BSTArrayHeapAllocator>::SetSiz
 // @f4 0x14103cd80
 namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_SetSize {
 // A refcounted payload held by one combat member.  // src: PDB 1.10.155
-struct CombatMemberRef
+struct CombatCluster
 {
     virtual void OnZeroRefs() = 0;  // src: PDB 1.10.155
     virtual void Release() = 0;     // src: PDB 1.10.155
-    long refCount;
+    long m_uiRefCount;
 };
 
 // CombatMember  // src: PDB 1.10.155
@@ -1245,7 +1245,7 @@ struct CombatMember
 {
     unsigned __int64 field0;
     unsigned __int64 field8;
-    CombatMemberRef* object;
+    CombatCluster* object;
 };
 
 // BSTArray<CombatMember,BSTArrayHeapAllocator>  // src: PDB 1.10.155
@@ -1273,14 +1273,14 @@ bool CombatMemberArray::BSTArray_CombatMember_BSTArrayHeapAllocator_SetSize(unsi
             unsigned int existingSize = array->size;
             if (existingSize != 0)
             {
-                CombatMemberRef** slot = &((CombatMember*)array->data)->object;
+                CombatCluster** slot = &((CombatMember*)array->data)->object;
                 __int64 remaining = existingSize;
                 do
                 {
-                    CombatMemberRef* object = *slot;
+                    CombatCluster* object = *slot;
                     if (object != nullptr)
                     {
-                        long newRefCount = _InterlockedDecrement(&object->refCount);
+                        long newRefCount = _InterlockedDecrement(&object->m_uiRefCount);
                         if (newRefCount == 0)
                             object->Release();
                     }

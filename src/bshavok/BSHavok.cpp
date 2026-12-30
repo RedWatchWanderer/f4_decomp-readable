@@ -514,20 +514,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
-struct RefCountedData {
+struct bhkThreadMemoryRouter {
     volatile long refCount;
 };
 
-void bhkThreadMemoryRouter_dtor(RefCountedData* data);
+void bhkThreadMemoryRouter_dtor(bhkThreadMemoryRouter* data);
 
 struct RefHolder {
     uint64_t unk00;
-    RefCountedData* data;
+    bhkThreadMemoryRouter* data;
 };
 
 void BSTScatterTableDefaultKVStorage_dtor_BSThread(RefHolder* holder)
 {
-    RefCountedData* data = holder->data;
+    bhkThreadMemoryRouter* data = holder->data;
     if (data && _InterlockedDecrement(&data->refCount) == 0) {
         bhkThreadMemoryRouter_dtor(data);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -549,11 +549,11 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
-struct SharedBlock
+struct bhkThreadMemoryRouter
 {
     void bhkThreadMemoryRouter_dtor();
 
-    long refCount;
+    long uiRefCount;
 };
 
 struct SharedHandle
@@ -561,16 +561,16 @@ struct SharedHandle
     void BSTScatterTableEntry_dtor_BSThread();
 
     void* unk00;
-    SharedBlock* block;
+    bhkThreadMemoryRouter* block;
     void* unk10;
     void* cached;
 };
 
 void SharedHandle::BSTScatterTableEntry_dtor_BSThread()
 {
-    SharedBlock* shared = block;
+    bhkThreadMemoryRouter* shared = block;
     cached = 0;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
+    if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
         shared->bhkThreadMemoryRouter_dtor();
         if (MemoryManager_Instance_uiinitFence.state != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -885,19 +885,19 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSThread
 // @f4 0x141dbbd70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSThread {
 struct Object;
-struct Object2;
+struct bhkThreadMemoryRouter;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    bhkThreadMemoryRouter* m8; // +0x8
     uint8_t pad10[0x8];
     void* m18; // +0x18
 };
 
-struct Object2
+struct bhkThreadMemoryRouter
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 
@@ -909,11 +909,11 @@ void* bhkThreadMemoryRouter_dtor(void*, int);
 
 Object* BSTScatterTableEntry_scalar_deleting_dtor_BSThread(Object* apArg1, int apArg2)
 {
-    Object2* value = apArg1->m8;
+    bhkThreadMemoryRouter* value = apArg1->m8;
     apArg1->m18 = 0;
     if (value != 0)
     {
-        if (_InterlockedDecrement((long*)&value->m0) == 0)
+        if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
             bhkThreadMemoryRouter_dtor(value, apArg2);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1216,19 +1216,19 @@ void BSTScatterTableBase_Rehash_BSThread_Table::BSTScatterTableBase_Rehash_BSThr
 namespace ns_BSTSmartPointerIntrusiveRefCount_bhkThreadMemoryRouter_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorag {
+struct bhkThreadMemoryRouter {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void bhkThreadMemoryRouter_dtor(ReferencedResourceStorag* resource);
+void bhkThreadMemoryRouter_dtor(bhkThreadMemoryRouter* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+void ReleaseReferencedResourceStorage(bhkThreadMemoryRouter* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         bhkThreadMemoryRouter_dtor(resource);

@@ -23,7 +23,7 @@ namespace BSCRC32 {
 }
 
 // The per-thread value kept in the table; its fields are not identified yet.
-struct Unknown_Value {
+struct PerThreadErrorCounts {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
@@ -31,7 +31,7 @@ struct Unknown_Value {
 
 struct Unknown_Entry {
     uint32_t key;
-    Unknown_Value value;
+    PerThreadErrorCounts value;
     Unknown_Entry* next;
 };
 
@@ -58,7 +58,7 @@ public:
         return found;
     }
 
-    bool GetAt(uint32_t key, Unknown_Value& value) const
+    bool GetAt(uint32_t key, PerThreadErrorCounts& value) const
     {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, key, 0);
@@ -95,7 +95,7 @@ private:
     BSSpinLock* lock;
 };
 
-class Unknown {
+class ErrorLogger {
 public:
     uint32_t BSScript_ErrorLogger_GetThreadWarningCount();
 
@@ -117,10 +117,10 @@ public:
 };
 
 // Returns the third field of the calling thread's entry, or 0 if it has none.
-uint32_t Unknown::BSScript_ErrorLogger_GetThreadWarningCount()
+uint32_t ErrorLogger::BSScript_ErrorLogger_GetThreadWarningCount()
 {
     ScopedLock guard(&lock);
-    Unknown_Value value;
+    PerThreadErrorCounts value;
     value.unk08 = 0;
     table.GetAt(GetCurrentThreadId(), value);
     return value.unk08;

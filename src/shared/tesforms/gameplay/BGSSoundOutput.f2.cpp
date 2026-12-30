@@ -72,13 +72,13 @@ struct KeyList {
     return beginKey == next ? end() : KeyIterator(first ? beginKey : 0, first);
   }
 };
-struct Envelope {
+struct DynamicAttenuationCharacteristics {
   char header[8];
   float attackStart, attackEnd, releaseStart, releaseEnd;
   unsigned char attack[4], release[4];
 };
 extern float fAbsoluteMaxDistC;
-void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Envelope &shape, KeyList &keys) {
+void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const DynamicAttenuationCharacteristics &shape, KeyList &keys) {
   if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
     key->set(0.0f, 1.0f);
   if (shape.attackEnd != 0.0f) {
@@ -181,15 +181,15 @@ struct CurveKeyQueue {
     return front == back ? end() : KeyIterator(head ? front : 0, head);
   }
 };
-struct AttenuationCurve {
-  virtual ~AttenuationCurve();
+struct DynamicAttenuationCharacteristics {
+  virtual ~DynamicAttenuationCharacteristics();
   virtual void reset() = 0;
   virtual void fillKeys(CurveKeyQueue &) const = 0;
   float start, fullStart, fullEnd, end;
   unsigned char levels[8];
   float BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float distance) const;
 };
-float AttenuationCurve::BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float distance) const {
+float DynamicAttenuationCharacteristics::BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float distance) const {
   float result = 0.00001f;
   if (fullStart != 0.0f && distance <= start)
     return levels[0] * 0.01f;

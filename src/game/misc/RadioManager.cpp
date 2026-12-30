@@ -1175,11 +1175,11 @@ extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_FadeOutAndRelease(void* self, uint32_t value);
 extern "C" void BSSoundHandle_Release(void* self, uint32_t value);
 
-struct Cls {
+struct Handles {
     uint8_t unk00[8];
 };
 
-extern "C" void SceneChannel_Handles_Stop(Cls* self, uint16_t value)
+extern "C" void SceneChannel_Handles_Stop(Handles* self, uint16_t value)
 {
     if (BSSoundHandle_IsValid(&self->unk00[8])) {
         if (value != 0) {
@@ -1241,12 +1241,12 @@ namespace ns_SceneChannel_GetBestHandles {
 // addr: 0x140cc3780
 // src: reasoned from PC_PDB_2019 0x140cc3780 (SceneChannel::GetBestHandles)
 
-struct SceneHandles { unsigned int h[4]; };
+struct Handles { unsigned int h[4]; };
 
 struct SceneEntry
 {   static bool IsSlotUnused(const SceneEntry* cur, const SceneEntry* end) { return cur < end && cur->next == nullptr; }
     unsigned int key;                    // 0x00
-    SceneHandles value;        // 0x04
+    Handles value;        // 0x04
     char pad14[4];                       // 0x14
     SceneEntry* next;          // 0x18
 };  // size 0x20
@@ -1261,16 +1261,16 @@ struct SceneMap
     SceneEntry* entries;       // 0x20
 };
 
-struct LocalSceneChannel
+struct SceneChannel
 {
     char pad0[8];                        // 0x00
     SceneMap map;              // 0x08
     char pad30[8];                       // 0x30
 };
 
-bool BSTScatterTableBase_GetAtImpl_Handles(SceneMap* map, void* key, SceneHandles* out);
+bool BSTScatterTableBase_GetAtImpl_Handles(SceneMap* map, void* key, Handles* out);
 
-void SceneChannel_GetBestHandles(LocalSceneChannel* self, SceneHandles* arOutHandles)
+void SceneChannel_GetBestHandles(SceneChannel* self, Handles* arOutHandles)
 {
     SceneMap* map = &self->map;
     if (BSTScatterTableBase_GetAtImpl_Handles(map, self->pad30, arOutHandles)) return;
@@ -1469,7 +1469,7 @@ struct HashEntry {
 };
 
 // The table: bucket array at 0x28.
-struct HashTable {
+struct ReceiverData {
 	uint8_t unk00[0xc];
 	uint32_t count;     // 0c
 	uint32_t limit;     // 10
@@ -1488,7 +1488,7 @@ void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 
 // Releases every node of the table and frees its bucket array.
-void ReceiverData_ClearRangeMap(HashTable* table)
+void ReceiverData_ClearRangeMap(ReceiverData* table)
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
@@ -4227,17 +4227,17 @@ uint32_t RadioManager_lambda_140beac6_operator_call(uint8_t* self, uint64_t a1, 
 // @f4 0x140cc84c0
 namespace ns_RadioManager_lambda_626279af_operator_call {
 // A script handle: an id and two small tag bytes.  src: reasoned name
-struct Handle
+struct BSSoundHandle
 {
-    int32_t m_iId;      // +0x00
-    uint8_t m_ucKind;   // +0x04
-    uint8_t m_ucFlags;  // +0x05
+    int32_t iSoundID;      // +0x00
+    uint8_t bAssumeSuccess;   // +0x04
+    uint8_t eState;  // +0x05
 };
 
 // The two handles a lookup can fill.  src: reasoned name
 struct HandlePair
 {
-    Handle m_auHandles[2];
+    BSSoundHandle m_auHandles[2];
 };
 
 // The header of the table the lookup reads.  src: reasoned name
@@ -4268,9 +4268,9 @@ struct KeyedObject
 extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_Handles(LookupMap* pMap, void* pBuckets, uint32_t uiHash,
                               const uint32_t* pKey, HandlePair** ppHandles);
 extern "C" uint16_t BGSAudio_QRadioStaticAttackTimeMS();
-extern "C" bool BSSoundHandle_IsValid(Handle* pHandle);
-extern "C" bool BSSoundHandle_FadeOutAndRelease(Handle* pHandle, uint16_t usKind);
-extern "C" bool BSSoundHandle_Release(Handle* pHandle, uint8_t ucFlags);
+extern "C" bool BSSoundHandle_IsValid(BSSoundHandle* pHandle);
+extern "C" bool BSSoundHandle_FadeOutAndRelease(BSSoundHandle* pHandle, uint16_t usKind);
+extern "C" bool BSSoundHandle_Release(BSSoundHandle* pHandle, uint8_t ucFlags);
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* pOut, uint32_t uiKey, uint32_t uiSeed);
 
 // Resolves the object's key and releases whatever handles the lookup returned.
@@ -5035,7 +5035,7 @@ done: ;
 
 // @f4 0x140cc9280
 namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_Handles {
-struct SceneChannelHandles {
+struct Handles {
     uint32_t data[4];
 };
 
@@ -5044,12 +5044,12 @@ namespace BSCRC32 {
 }
 
 extern "C" {
-    int __fastcall RadioManager_lambda_b2753e73_operator_call(void* ctx, uint32_t* key, SceneChannelHandles* val, bool* removeFlag);
+    int __fastcall RadioManager_lambda_b2753e73_operator_call(void* ctx, uint32_t* key, Handles* val, bool* removeFlag);
 }
 
 struct ScatterTableEntry {
     uint32_t key;
-    SceneChannelHandles val;
+    Handles val;
     uint32_t pad;
     ScatterTableEntry* next;
 };
@@ -5085,7 +5085,7 @@ void ScatterTable::ConditionalRemoveImpl(void* ctx) {
     }
     ScatterTableEntry* end2 = entries ? entries + capacity : 0;
     int cont = 1;
-    __declspec(align(16)) SceneChannelHandles val;
+    __declspec(align(16)) Handles val;
     while (cur != end2 && cont == 1) {
         bool removeItem = false;
         val = cur->val;
@@ -6190,7 +6190,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_d6be22a3(EntryTable* table, Visitor* 
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8f3db67f {
 struct TableValue;
 
-struct ValueOwner
+struct ReceiverData
 {
     bool ReceiverData_ActivelyReceives(TableValue* value);
     bool SyncToTransmitter(TableValue* value);
@@ -6205,7 +6205,7 @@ struct TableEntry
 
 struct ChangeVisitor
 {
-    ValueOwner* owner;  // 00
+    ReceiverData* owner;  // 00
     bool* changed;      // 08
 
     void operator()(TableValue* value) const
@@ -8286,7 +8286,7 @@ void BSTScatterTableBase_KillTable_lambda_6e35c7d1(HashTable* table, void* unuse
 // @f4 0x140ccbef0
 namespace ns_BSTScatterTableBase_KillTable_lambda_7cda01f4 {
 
-struct PoolObject
+struct ReceiverData
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -8300,7 +8300,7 @@ struct PoolObject
 struct PoolEntry
 {
     uint64_t unk00;
-    PoolObject* object;
+    ReceiverData* object;
     uint64_t unk10;
 };
 
@@ -8321,7 +8321,7 @@ extern uint8_t ReceiverDataCache;
 
 bool BSSoundHandle_IsValid(uint64_t* item);
 void BSSoundHandle_Release(uint64_t* item, int arg);
-void StaticObjectCache_ReceiverData_64_Release(void* global, PoolObject* object);
+void StaticObjectCache_ReceiverData_64_Release(void* global, ReceiverData* object);
 void MemoryManager_UpdateInitState(uint64_t* allocator, int* lockState);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
@@ -8335,7 +8335,7 @@ int BSTScatterTableBase_KillTable_lambda_7cda01f4(PoolTable* self, void* unused,
         {
             if (entry->unk10 != 0)
             {
-                PoolObject* object = entry->object;
+                ReceiverData* object = entry->object;
                 if (BSSoundHandle_IsValid(&object->unk30))
                     BSSoundHandle_Release(&object->unk30, 0);
                 StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache, object);
@@ -8848,13 +8848,13 @@ bool BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Tr
 
 // @f4 0x140cccb30
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_5 {
-struct ValT { uint32_t a, b, c, d;  };
+struct Handles { uint32_t a, b, c, d;  };
 
 struct ScatterEntry {
     uint32_t key;
-    ValT value;
+    Handles value;
     ScatterEntry* next;
-    ScatterEntry(const uint32_t& newKey, const ValT& newValue, ScatterEntry* nextEntry)
+    ScatterEntry(const uint32_t& newKey, const Handles& newValue, ScatterEntry* nextEntry)
         : key(newKey), value(newValue), next(nextEntry) {}
 };
 
@@ -8868,11 +8868,11 @@ struct ScatterTable {
     uint32_t freeCount;
     uint32_t lastFreeIndex;
     ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const ValT* value);
+    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Handles* value);
 };
 
 // src: PC_PDB_2019 0x140cccb30
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const ValT* value) {
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const Handles* value) {
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[hash & (capacity - 1)];
@@ -9990,17 +9990,17 @@ DispatchObject* LoadGameListener_ctor(DispatchObject* self)
 // @f4 0x140cce330
 namespace ns_RadioManager_PipboyFrequencyDetectionEvent_ctor {
 // A small record holding a scalar value at offset 0 and a byte flag at offset 4.
-struct ValueRecord {
-    float value;        // offset 0x0
-    uint8_t flag;       // offset 0x4
+struct PipboyFrequencyDetectionEvent {
+    float fFrequency;        // offset 0x0
+    uint8_t bDetected;       // offset 0x4
 };
 
 // Stores the supplied scalar and flag into the record and returns the record.
 // src: reasoned from the instruction sequence (12-byte leaf setter).
-ValueRecord* RadioManager_PipboyFrequencyDetectionEvent_ctor(ValueRecord* record, float value, uint8_t flag)
+PipboyFrequencyDetectionEvent* RadioManager_PipboyFrequencyDetectionEvent_ctor(PipboyFrequencyDetectionEvent* record, float value, uint8_t flag)
 {
-    record->value = value;
-    record->flag = flag;
+    record->fFrequency = value;
+    record->bDetected = flag;
     return record;
 }
 }   // namespace ns_RadioManager_PipboyFrequencyDetectionEvent_ctor
@@ -10017,19 +10017,19 @@ char* RadioManager_PipboyRadioTuningEvent_ctor(char* self, float afFrequency, ui
 // @f4 0x140cce350
 namespace ns_RadioManager_PipboyTransmitterDetectionEvent_ctor {
 // A pointer paired with a one-byte flag.
-struct FlaggedPointer
+struct PipboyTransmitterDetectionEvent
 {
-	void* m_pointer;       // 00
-	bool m_flag;           // 08
+	void* rTransmitter;       // 00
+	bool Detected;           // 08
 
-	FlaggedPointer* RadioManager_PipboyTransmitterDetectionEvent_ctor(void* a_pointer, bool a_flag);
+	PipboyTransmitterDetectionEvent* RadioManager_PipboyTransmitterDetectionEvent_ctor(void* a_pointer, bool a_flag);
 };
 
 // Sets both members and returns the object, as an initialiser does.
-FlaggedPointer* FlaggedPointer::RadioManager_PipboyTransmitterDetectionEvent_ctor(void* a_pointer, bool a_flag)
+PipboyTransmitterDetectionEvent* PipboyTransmitterDetectionEvent::RadioManager_PipboyTransmitterDetectionEvent_ctor(void* a_pointer, bool a_flag)
 {
-	m_pointer = a_pointer;
-	m_flag = a_flag;
+	rTransmitter = a_pointer;
+	Detected = a_flag;
 	return this;
 }
 }   // namespace ns_RadioManager_PipboyTransmitterDetectionEvent_ctor
@@ -10050,40 +10050,40 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 // src: reasoned name -- initializes a six-component vector record with extent bounds
-struct BoundsRecord {
-    float    v0;      // 0x00
-    float    v1;      // 0x04
-    float    v2;      // 0x08
-    float    v3;      // 0x0c
-    float    v4;      // 0x10
-    float    v5;      // 0x14
-    uint64_t z18;     // 0x18
+struct RangeInfo {
+    float    LastTransLoc_x;      // 0x00
+    float    LastTransLoc_y;      // 0x04
+    float    LastTransLoc_z;      // 0x08
+    float    LastRcvrLoc_x;      // 0x0c
+    float    LastRcvrLoc_y;      // 0x10
+    float    LastRcvrLoc_z;      // 0x14
+    uint64_t spPathMessageQueue;     // 0x18
     uint64_t z20;     // 0x20
-    float    extent0; // 0x28
-    uint32_t z2c;     // 0x2c
-    uint32_t z30;     // 0x30
-    float    extent1; // 0x34
-    uint32_t z38;     // 0x38
+    float    LastRange; // 0x28
+    uint32_t fSignalLevel;     // 0x2c
+    uint32_t fNextCheckCountdown;     // 0x30
+    float    BestRange; // 0x34
+    uint32_t BestSignalLevel;     // 0x38
     uint32_t z3c;     // 0x3c
 };
 
-BoundsRecord* RangeInfo_ctor(BoundsRecord* self)
+RangeInfo* RangeInfo_ctor(RangeInfo* self)
 {
-    self->v0 = NiPoint3_ZERO;
-    self->v1 = NiPoint3_ZERO_y;
-    self->v2 = NiPoint3_ZERO_z;
-    self->v3 = NiPoint3_ZERO;
-    self->v4 = NiPoint3_ZERO_y;
-    float& rf = self->v5;
+    self->LastTransLoc_x = NiPoint3_ZERO;
+    self->LastTransLoc_y = NiPoint3_ZERO_y;
+    self->LastTransLoc_z = NiPoint3_ZERO_z;
+    self->LastRcvrLoc_x = NiPoint3_ZERO;
+    self->LastRcvrLoc_y = NiPoint3_ZERO_y;
+    float& rf = self->LastRcvrLoc_z;
     float t = NiPoint3_ZERO_z;
-    self->z18 = 0;
+    self->spPathMessageQueue = 0;
     rf = t;
     self->z20 = 0;
-    self->extent0 = 3.4028234663852886e+38f;
-    self->z2c = 0;
-    self->z30 = 0;
-    self->extent1 = 3.4028234663852886e+38f;
-    self->z38 = 0;
+    self->LastRange = 3.4028234663852886e+38f;
+    self->fSignalLevel = 0;
+    self->fNextCheckCountdown = 0;
+    self->BestRange = 3.4028234663852886e+38f;
+    self->BestSignalLevel = 0;
     self->z3c = 0;
     return self;
 }
@@ -10166,7 +10166,7 @@ extern "C" uint8_t BSTScatterTableKernel_deadbeef_Handles[];
 extern "C" int BSUntypedPointerHandle_21_5_hNull;
 
 #pragma pack(push, 1)
-struct Self
+struct SceneChannel
 {
     uint8_t  m_auGap00[0x0c];
     uint64_t m_uField0c;   // 0x0c
@@ -10181,7 +10181,7 @@ struct Self
 };
 #pragma pack(pop)
 
-Self* SceneChannel_ctor(Self* self)
+SceneChannel* SceneChannel_ctor(SceneChannel* self)
 {
     self->m_pField18 = BSTScatterTableKernel_deadbeef_Handles;
     self->m_uField0c = 0;
@@ -10202,9 +10202,9 @@ extern uint8_t  BSTScatterTableKernel_deadbeef_uint_SceneChannel[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 #pragma pack(push, 4)
-struct Object
+struct TransmitterData
 {
-    Object* TransmitterData_ctor(); // constructor
+    TransmitterData* TransmitterData_ctor(); // constructor
 
     uint8_t  unk00[0xc];
     uint64_t unk0C; // 0x0c
@@ -10224,7 +10224,7 @@ struct Object
 };
 #pragma pack(pop)
 
-Object* Object::TransmitterData_ctor()
+TransmitterData* TransmitterData::TransmitterData_ctor()
 {
     unk18 = BSTScatterTableKernel_deadbeef_uint_SceneChannel;
     unk0C = 0;
@@ -11761,18 +11761,18 @@ void* BSTEventSink<BGSActorCellEvent>::PlayerCellListener_scalar_deleting_dtor(u
 
 // @f4 0x140ccff40
 namespace ns_RangeInfo_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct RangeInfo;
+struct BSActorPathingMessageQueue;
 
-struct Object
+struct RangeInfo
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    BSActorPathingMessageQueue* spPathMessageQueue; // +0x18
 };
 
-struct Object2
+struct BSActorPathingMessageQueue
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 
@@ -11782,12 +11782,12 @@ void BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* RangeInfo_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* RangeInfo_scalar_deleting_dtor(RangeInfo* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->spPathMessageQueue != 0)
     {
-        void* value = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m0) == 0)
+        void* value = apArg1->spPathMessageQueue;
+        if (_InterlockedDecrement((long*)&apArg1->spPathMessageQueue->uiRefCount) == 0)
         {
             BSActorPathingMessageQueue_scalar_deleting_dtor(value, 1);
         }
@@ -11811,7 +11811,7 @@ namespace ns_ReceiverData_scalar_deleting_dtor {
 // to the engine heap when the low flag bit is set.  src: reasoned name
 struct Container { void* pad; };
 
-struct Composite
+struct ReceiverData
 {
     Container first;   // 0x00
     Container second;  // 0x08
@@ -11823,7 +11823,7 @@ extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int* state
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-extern "C" void* ReceiverData_scalar_deleting_dtor(Composite* self, unsigned int flags)
+extern "C" void* ReceiverData_scalar_deleting_dtor(ReceiverData* self, unsigned int flags)
 {
     ReceiverData_ClearRangeMap(&self->first);
     BSTScatterTableBase_dtor_RangeInfo(&self->second);
@@ -11862,9 +11862,9 @@ void* RepeaterData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140cd0070
 namespace ns_SceneChannel_scalar_deleting_dtor {
-struct Object;
+struct SceneChannel;
 
-struct Object
+struct SceneChannel
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
@@ -11877,7 +11877,7 @@ void* BSTScatterTableBase_dtor_Handles(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* SceneChannel_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* SceneChannel_scalar_deleting_dtor(SceneChannel* apArg1, int apArg2)
 {
     int tmp;
     BSTScatterTableBase_KillTable_lambda_90003d2a(&apArg1->m8, &tmp, 1);
@@ -14077,7 +14077,7 @@ bool BSTScatterTableBase_GetAtImpl_TransmitterData(const HashMap* a_map, const u
 
 // @f4 0x140cd1e00
 namespace ns_BSTScatterTableBase_GetAtImpl_Handles {
-struct Value
+struct Handles
 {
     uint32_t v[4];
 };
@@ -14085,7 +14085,7 @@ struct Value
 struct HashEntry
 {
     uint32_t key;                     // 0x00
-    Value value;            // 0x04
+    Handles value;            // 0x04
     char pad14[4];
     HashEntry* next;        // 0x18: null when the slot is empty
 };
@@ -14124,7 +14124,7 @@ static inline HashEntry* Find(HashTable* table, HashEntry* entries, uint32_t has
     return result;
 }
 
-bool BSTScatterTableBase_GetAtImpl_Handles(HashTable* table, const uint32_t* key, Value* out)
+bool BSTScatterTableBase_GetAtImpl_Handles(HashTable* table, const uint32_t* key, Handles* out)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
@@ -16409,12 +16409,12 @@ void StaticObjectCache_RangeInfo_256_Release(Pool* pool, char* object)
 
 // @f4 0x140cd4490
 namespace ns_StaticObjectCache_ReceiverData_64_Release {
-struct Item96 {
+struct ReceiverData {
     uint64_t pad00;
     uint8_t sub08[0x58];
 };
 
-extern "C" void ReceiverData_ClearRangeMap(Item96* item);
+extern "C" void ReceiverData_ClearRangeMap(ReceiverData* item);
 extern "C" void BSTScatterTableBase_dtor_RangeInfo(void* sub);
 
 extern char MemoryManager_Instance_cbuffer[];
@@ -16434,12 +16434,12 @@ public:
 };
 
 struct Pool96 {
-    Item96 items[64];
+    ReceiverData items[64];
     uint8_t bitmap[8];
     int32_t overflowCount;
 };
 
-void StaticObjectCache_ReceiverData_64_Release(Pool96* self, Item96* item) {
+void StaticObjectCache_ReceiverData_64_Release(Pool96* self, ReceiverData* item) {
     if (item >= &self->items[0] && item <= &self->items[63]) {
         ReceiverData_ClearRangeMap(item);
         BSTScatterTableBase_dtor_RangeInfo(item->sub08);
@@ -16475,7 +16475,7 @@ struct BlockTable
 };
 
 // One block of the pool.
-struct PoolBlock
+struct RepeaterData
 {
     unsigned char m_header[8];  // 0x00
     BlockTable m_table;         // 0x08
@@ -16485,14 +16485,14 @@ struct PoolBlock
 // which inline slots are in use.
 struct BlockPool
 {
-    PoolBlock m_blocks[16];    // 0x000
+    RepeaterData m_blocks[16];    // 0x000
     unsigned char m_used[2];   // 0x300
     unsigned int m_heapCount;  // 0x304
 };
 
 // Releases a block back to the pool: inline blocks only clear their bit, heap
 // blocks go back to the memory manager first.
-void StaticObjectCache_RepeaterData_16_Release(BlockPool* self, PoolBlock* block)
+void StaticObjectCache_RepeaterData_16_Release(BlockPool* self, RepeaterData* block)
 {
     if (block >= self->m_blocks && block <= &self->m_blocks[15])
     {
@@ -16579,11 +16579,11 @@ void StaticObjectCache_SceneChannel_32::Release(SceneChannel* apObject)
 
 // @f4 0x140cd4720
 namespace ns_StaticObjectCache_TransmitterData_64_Release {
-struct Item64 {
+struct TransmitterData {
     uint8_t data[0x40];
 };
 
-extern "C" void TransmitterData_dtor(Item64* item);
+extern "C" void TransmitterData_dtor(TransmitterData* item);
 
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -16602,12 +16602,12 @@ public:
 };
 
 struct Pool64 {
-    Item64 items[64];
+    TransmitterData items[64];
     uint8_t bitmap[8];
     int32_t overflowCount;
 };
 
-void StaticObjectCache_TransmitterData_64_Release(Pool64* self, Item64* item) {
+void StaticObjectCache_TransmitterData_64_Release(Pool64* self, TransmitterData* item) {
     if (item >= &self->items[0] && item <= &self->items[63]) {
         TransmitterData_dtor(item);
         uint32_t idx = static_cast<uint32_t>(item - &self->items[0]);

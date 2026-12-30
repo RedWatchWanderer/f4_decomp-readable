@@ -85,11 +85,11 @@ struct HashMap
     }
 };
 
-struct LocalPipboyWorkshopData;
+struct PipboyWorkshopData;
 
-void PipboyDataGroup_ctor(LocalPipboyWorkshopData* apThis, PipboyThrottleManager& arThrottleManager, PipboyValue& arValue);
+void PipboyDataGroup_ctor(PipboyWorkshopData* apThis, PipboyThrottleManager& arThrottleManager, PipboyValue& arValue);
 
-struct LocalPipboyWorkshopData
+struct PipboyWorkshopData
 {
     void** vtblDataGroup;                      // 00
     uint8_t pad08[0x90];
@@ -100,10 +100,10 @@ struct LocalPipboyWorkshopData
     HashMap RatingUpdateFunctions;   // E0
     HashMap GetValueFunctions;       // 110
 
-    LocalPipboyWorkshopData* PipboyWorkshopData_ctor(PipboyThrottleManager& arThrottleManager, PipboyValue& arWorkshopArray);
+    PipboyWorkshopData* PipboyWorkshopData_ctor(PipboyThrottleManager& arThrottleManager, PipboyValue& arWorkshopArray);
 };
 
-LocalPipboyWorkshopData* LocalPipboyWorkshopData::PipboyWorkshopData_ctor(PipboyThrottleManager& arThrottleManager, PipboyValue& arWorkshopArray)
+PipboyWorkshopData* PipboyWorkshopData::PipboyWorkshopData_ctor(PipboyThrottleManager& arThrottleManager, PipboyValue& arWorkshopArray)
 {
     PipboyDataGroup_ctor(this, arThrottleManager, arWorkshopArray);
     rWorkshopArray = &arWorkshopArray;
@@ -407,9 +407,9 @@ struct RecordTest {
     virtual void slot0();
     virtual unsigned char test(void* keyword, unsigned flags);
 };
-struct PropertyRecord { unsigned char header[0x50]; RecordTest keywords; };
-typedef int (*Evaluation)(PropertyRecord*);
-struct PropertyUpdater {
+struct TESObjectREFR { unsigned char header[0x50]; RecordTest keywords; };
+typedef int (*Evaluation)(TESObjectREFR*);
+struct PipboyWorkshopData {
     unsigned char header[0xe0];
     PropertyIndex<Evaluation> evaluators;
 };
@@ -417,7 +417,7 @@ extern unsigned PipboyArray_GetSize(PipboyArray* array);
 extern BSFixedString PipboyWorkshopData_WorkshopDataListKeySC, PipboyWorkshopData_TextKeySC, PipboyWorkshopData_RatingKeySC, PipboyWorkshopData_RaiderKeySC;
 extern void* MapMarkerRaider_DO_pForm;
 
-void PipboyWorkshopData_UpdateWorkshopRatings(PropertyUpdater* updater, PipboyObject* root, PropertyRecord* record) {
+void PipboyWorkshopData_UpdateWorkshopRatings(PipboyWorkshopData* updater, PipboyObject* root, TESObjectREFR* record) {
     PipboyArray* list = root->get<PipboyArray>(PipboyWorkshopData_WorkshopDataListKeySC);
     unsigned count = PipboyArray_GetSize(list);
     int status = 0;
@@ -825,25 +825,25 @@ bool BSTScatterTableKernel_SetAt_PipboyObject_NoOpPreviousValueFunctor(HashTable
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_int_TESObjectREFR_NoOpPreviousValueFunctor {
 // A pooled engine string of a second kind, one pointer wide; its copy routine (takes a reference on the pool entry)
 // is not named in the symbol map, so it is bound by address.
-struct PoolString;
-PoolString* BSFixedStringCS_ctor_2(PoolString* a_this, const PoolString& a_other) throw();
+struct BSFixedStringCS;
+BSFixedStringCS* BSFixedStringCS_ctor_2(BSFixedStringCS* a_this, const BSFixedStringCS& a_other) throw();
 
-struct PoolString
+struct BSFixedStringCS
 {
-	PoolString(const PoolString& a_other) { BSFixedStringCS_ctor_2(this, a_other); }
+	BSFixedStringCS(const BSFixedStringCS& a_other) { BSFixedStringCS_ctor_2(this, a_other); }
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
 struct ScatterEntry
 {
-	PoolString m_key;           // 00
+	BSFixedStringCS m_key;           // 00
 	void* m_value;                 // 08
 	ScatterEntry* m_next;     // 10
 
-	ScatterEntry(const PoolString& a_key, void* const& a_value, ScatterEntry* a_next) :
+	ScatterEntry(const BSFixedStringCS& a_key, void* const& a_value, ScatterEntry* a_next) :
 		m_key(a_key), m_value(a_value), m_next(a_next)
 	{
 	}
@@ -853,7 +853,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_int(ScatterEntry* a_entry, ScatterEntry* a_next, const PoolString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_int(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedStringCS& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -866,22 +866,22 @@ struct ScatterTable
 	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_int(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const PoolString& a_key) const
+	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedStringCS& a_key) const
 	{
 		ScatterEntry* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->m_key.pData == a_key.pData) {
 				return iter;
 			}
 			iter = iter->m_next;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedStringCS_int_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const PoolString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedStringCS_int_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedStringCS& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedStringCS_int_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const PoolString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedStringCS_int_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedStringCS& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -899,7 +899,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedStringCS_int_TESObjectREFR
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_int(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.pData, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_int(freeEntry, entry->m_next, a_key, a_value);
@@ -926,25 +926,25 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedStringCS_int_TESObjectREFR
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoOpPreviousValueFunctor {
 // A pooled engine string of a second kind, one pointer wide; its copy routine (takes a reference on the pool entry)
 // is not named in the symbol map, so it is bound by address.
-struct PoolString;
-PoolString* BSFixedStringCS_ctor_2(PoolString* a_this, const PoolString& a_other) throw();
+struct BSFixedStringCS;
+BSFixedStringCS* BSFixedStringCS_ctor_2(BSFixedStringCS* a_this, const BSFixedStringCS& a_other) throw();
 
-struct PoolString
+struct BSFixedStringCS
 {
-	PoolString(const PoolString& a_other) { BSFixedStringCS_ctor_2(this, a_other); }
+	BSFixedStringCS(const BSFixedStringCS& a_other) { BSFixedStringCS_ctor_2(this, a_other); }
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
 struct ScatterEntry
 {
-	PoolString m_key;           // 00
+	BSFixedStringCS m_key;           // 00
 	void* m_value;                 // 08
 	ScatterEntry* m_next;     // 10
 
-	ScatterEntry(const PoolString& a_key, void* const& a_value, ScatterEntry* a_next) :
+	ScatterEntry(const BSFixedStringCS& a_key, void* const& a_value, ScatterEntry* a_next) :
 		m_key(a_key), m_value(a_value), m_next(a_next)
 	{
 	}
@@ -954,7 +954,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_TESObjectREFR(ScatterEntry* a_entry, ScatterEntry* a_next, const PoolString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_TESObjectREFR(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedStringCS& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -967,22 +967,22 @@ struct ScatterTable
 	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_TESObjectREFR(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const PoolString& a_key) const
+	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedStringCS& a_key) const
 	{
 		ScatterEntry* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->m_key.pData == a_key.pData) {
 				return iter;
 			}
 			iter = iter->m_next;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const PoolString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedStringCS& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const PoolString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedStringCS& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -1000,7 +1000,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedStringCS_TESObjectREFR_NoO
 				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_TESObjectREFR(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.pData, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
 						BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_TESObjectREFR(freeEntry, entry->m_next, a_key, a_value);

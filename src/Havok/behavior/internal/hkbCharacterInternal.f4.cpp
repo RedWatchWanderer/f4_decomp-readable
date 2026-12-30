@@ -47,7 +47,7 @@ struct CharacterData {
     char characterInfo[176];
     CharacterStringData* m_stringData;
 };
-struct CharacterSetup {
+struct hkbCharacterSetup {
     char skeletonAndAnimation[64];
     CharacterData* m_data;
 };
@@ -56,7 +56,7 @@ extern void hkbUtils_collectNodesLeafFirst(hkbNode*, const hkbBehaviorGraph*, in
 extern void* hkbLuaBase_initLua();
 class hkbCharacter {
     char drivers[120];
-    CharacterSetup* m_setup;
+    hkbCharacterSetup* m_setup;
     hkbBehaviorGraph* m_behaviorGraph;
     char worldAndAssets[56];
     void* m_characterLuaState;
@@ -141,27 +141,27 @@ public:
 
 inline hkMemoryAllocator& getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
 
-class PathBuf
+class hkStringBuf
 {
 public:
-    __forceinline PathBuf()
+    __forceinline hkStringBuf()
     {
-        m_capacityAndFlags = 0x80000080;
-        m_data = m_inplace;
-        m_size = 1;
+        m_string_m_capacityAndFlags = 0x80000080;
+        m_string_m_data = m_inplace;
+        m_string_m_size = 1;
         m_inplace[0] = 0;
     }
-    __forceinline ~PathBuf()
+    __forceinline ~hkStringBuf()
     {
-        m_size = 0;
-        if (m_capacityAndFlags >= 0)
+        m_string_m_size = 0;
+        if (m_string_m_capacityAndFlags >= 0)
         {
-            getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
+            getTempAllocator().bufFree(m_string_m_data, m_string_m_capacityAndFlags & 0x3fffffff);
         }
     }
-    char* m_data;
-    int m_size;
-    int m_capacityAndFlags;
+    char* m_string_m_data;
+    int m_string_m_size;
+    int m_string_m_capacityAndFlags;
     char m_inplace[128];
 };
 
@@ -176,10 +176,10 @@ public:
     hkUlong m_mapState[3];
 };
 
-extern bool hkbLuaBase_precompileFileContents(void* vL, void* outBytecode, const PathBuf& fullPath, void* fileContents);
+extern bool hkbLuaBase_precompileFileContents(void* vL, void* outBytecode, const hkStringBuf& fullPath, void* fileContents);
 extern int hkbLuaBase_loadFileContents(void* vL, const hkbLuaBase::LuaOptions* options, void* fileContents, const char* filepath);
 extern int hkbLuaBase_loadFile(void* vL, const hkbLuaBase::LuaOptions* options, const char* filename);
-extern void hkbProjectAssetManager_getFullNormalizedPath(const char* rootPath, const char* fileName, PathBuf& fullPath);
+extern void hkbProjectAssetManager_getFullNormalizedPath(const char* rootPath, const char* fileName, hkStringBuf& fullPath);
 
 struct ScriptEntry
 {
@@ -264,13 +264,13 @@ void hkbCharacter::initScriptFiles()
             hkbCharacterStringData* stringData = m_setup->m_data->m_stringData;
             for (int i = 0; i < stringData->m_luaFiles.getSize(); ++i)
             {
-                PathBuf fullPath;
+                hkStringBuf fullPath;
                 hkbProjectAssetManager_getFullNormalizedPath(options.m_rootPath, stringData->m_luaFiles[i].cString(), fullPath);
-                Dummy* it = entries.findKey(reinterpret_cast<hkUlong>(fullPath.m_data));
+                Dummy* it = entries.findKey(reinterpret_cast<hkUlong>(fullPath.m_string_m_data));
                 hkBool valid = entries.isValid(it);
                 if (valid)
                 {
-                    ScriptEntry* entry = reinterpret_cast<ScriptEntry*>(entries.getWithDefault(reinterpret_cast<hkUlong>(fullPath.m_data), 0));
+                    ScriptEntry* entry = reinterpret_cast<ScriptEntry*>(entries.getWithDefault(reinterpret_cast<hkUlong>(fullPath.m_string_m_data), 0));
                     if (loader->m_precompileScripts && !entry->m_precompiled)
                     {
                         entry->m_precompiled = hkbLuaBase_precompileFileContents(m_characterLuaState, &entry->m_content, fullPath, &entry->m_content);

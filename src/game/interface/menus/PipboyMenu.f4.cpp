@@ -60,11 +60,11 @@ struct Message
     int32_t type;                // 10
 };
 
-struct GFxValue;
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
+struct Value;
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value* val, void* data);
 
-struct GFxValue
+struct Value
 {
     void*    pObjectInterface;
     uint32_t type;
@@ -75,9 +75,9 @@ struct GFxValue
     } value;
     uint64_t dataAux;            // 18
 
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManagedValue()) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
@@ -89,7 +89,7 @@ struct GFxValue
     bool IsManagedValue() const { return (type & 0x40) != 0; }
     bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
 
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Value& val)
     {
         return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
     }
@@ -141,19 +141,19 @@ struct Movie
     virtual void GetViewport(Viewport* out);
 };
 
-struct InputMode
+struct BSGamepadDevice
 {
-    virtual ~InputMode();
+    virtual ~BSGamepadDevice();
     virtual void Enter();
     virtual void Leave();
     virtual bool Active();
 };
 
-struct Player
+struct Actor
 {
     void* Root(bool firstPerson)
     {
-        typedef void* (*RootFn)(Player*, bool);
+        typedef void* (*RootFn)(Actor*, bool);
         return ((RootFn)vtable[0x8b])(this, firstPerson);
     }
 
@@ -166,39 +166,39 @@ struct Camera
     void*   node;                // 140
 };
 
-struct ScreenModel
+struct Renderer
 {
     uint8_t pad000[0x1b0];
     void*   node;                // 1B0
 };
 
-struct MenuManager
+struct PipboyManager
 {
     uint8_t pad00[0x40];
-    Key     topics;              // 40
+    Key     _3DModelManager;              // 40
     uint8_t pad48[0x17c];
-    bool    locked;              // 1C4
+    bool    bPipboyExamineMode;              // 1C4
 };
 
-struct Menu
+struct PipboyMenu
 {
     uint8_t  pad00[0x40];
-    Movie*   movie;              // 40
-    Key      name;               // 48
-    uint64_t unk50;
-    uint32_t flags;              // 58
+    Movie*   pUIMovie;              // 40
+    Key      CustomRendererName;               // 48
+    uint64_t MenuName;
+    uint32_t uiMenuFlags;              // 58
     uint8_t  pad5C[0x94];
-    GFxValue root;               // F0
+    Value DataObj;               // F0
     uint8_t  pad110[0x50];
     uint8_t  tabs;               // 160
 };
 
 extern uint32_t CurrPage;
 extern uint32_t StoredTabs[];
-extern MenuManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern Player* pPlayer_2;
+extern Actor* pPlayer_2;
 extern Camera* Main_spWorldRoot;
 extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern float fPipboyScreenGlassDepth_uValue_str;
@@ -208,39 +208,39 @@ extern float fPipboyScreenGlassRefractStrength_PowerArmor_uValue_str;
 
 void     UIUtils_KillScreenEffects();
 uint32_t PipboyInventoryMenu_GetTabByFilter(void* tabs, uint32_t mask);
-void     PipboyMenu_OnEnterPage(Menu* menu, uint32_t page);
-void     PipboyMenu_UpdatePipboyData(Menu* menu);
+void     PipboyMenu_OnEnterPage(PipboyMenu* menu, uint32_t page);
+void     PipboyMenu_UpdatePipboyData(PipboyMenu* menu);
 void*    InterfaceStrings_QLevelUpMenu();
 void     BSUIMessageData_SendUIBoolMessage(void* target, uint32_t kind, bool enable);
 Key*     InterfaceStrings_QClosingAllMenus();
-void     PipboyManager_PlayPipboyCloseAnim(MenuManager* manager, bool enable);
+void     PipboyManager_PlayPipboyCloseAnim(PipboyManager* manager, bool enable);
 Key*     InterfaceStrings_QOnPipboyOpening();
 Key*     InterfaceStrings_QTerminalRenderOverride();
-void     PipboyMenu_DoInitAnimation(Menu* menu);
+void     PipboyMenu_DoInitAnimation(PipboyMenu* menu);
 Key*     BSFixedString_QEmptyString();
 Key*     BSFixedString_operator_assign(Key* target, Key* source);
 void     Inventory3DManager_DisableRendering(Key* list, Key* name);
 void     Inventory3DManager_EnableRendering(Key* list, Key* name);
-Key*     PipboyManager_Get3DRendererName(MenuManager* manager);
-void     PipboyMenu_UpdateSitWaitVisibility(Menu* menu);
+Key*     PipboyManager_Get3DRendererName(PipboyManager* manager);
+void     PipboyMenu_UpdateSitWaitVisibility(PipboyMenu* menu);
 void     PipboyInventoryMenu_HandleInventoryUpdate(void* tabs);
-bool     PipboyMenu_ShouldProcessInput(Menu* menu);
+bool     PipboyMenu_ShouldProcessInput(PipboyMenu* menu);
 bool     BSInputDeviceManager_QUsingGamepad(void* modes);
-bool     PowerArmor_QActorInPowerArmor(Player* player);
+bool     PowerArmor_QActorInPowerArmor(Actor* player);
 void**   PowerArmorGeometry_GetPipboyPAGeometry(void* world);
-ScreenModel* Interface3D_Renderer_GetByName(Key* name);
+Renderer* Interface3D_Renderer_GetByName(Key* name);
 void*    BSUtilities_GetObjectByName(void* root, const BSFixedString& name, bool recurse, bool exact);
 void     UIUtils_SetScreenGeometry(void* screen);
 bool     UIUtils_PickScreen(void* node, bool firstPerson, float horizontal, float vertical);
 void     UIUtils_GetMouseScreenPos(float* x, float* y);
 void     UIUtils_GetRefractionOffset(float* left, float* top);
-uint32_t IMenu_ProcessMessage(Menu* menu, Message* message);
-InputMode* BSInputDeviceManager_QGamepad(void* modes);
+uint32_t IMenu_ProcessMessage(PipboyMenu* menu, Message* message);
+BSGamepadDevice* BSInputDeviceManager_QGamepad(void* modes);
 void     ControlMap_PushInputContext(void* audio, uint32_t id);
 void     ControlMap_PopInputContext(void* audio, uint32_t id);
-void     PipboyMenu_RefreshCursor(Menu* menu);
+void     PipboyMenu_RefreshCursor(PipboyMenu* menu);
 
-uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
+uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
 {
     ContextScope context(66);
     uint32_t result = 2;
@@ -250,8 +250,8 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
         if (message->Data() && message->Data()->enabled) {
             CurrPage = 1;
             StoredTabs[CurrPage] = PipboyInventoryMenu_GetTabByFilter(&menu->tabs, 512);
-            menu->root.SetMember("CurrentPage", GFxValue(CurrPage));
-            menu->root.SetMember("CurrentTab", GFxValue(StoredTabs[CurrPage]));
+            menu->DataObj.SetMember("CurrentPage", Value(CurrPage));
+            menu->DataObj.SetMember("CurrentTab", Value(StoredTabs[CurrPage]));
             PipboyMenu_OnEnterPage(menu, CurrPage);
             PipboyMenu_UpdatePipboyData(menu);
         }
@@ -275,13 +275,13 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
                     PipboyMenu_DoInitAnimation(menu);
                 } else if (data->name.data == InterfaceStrings_QTerminalRenderOverride()->data) {
                     if (data->enabled) {
-                        BSFixedString_operator_assign(&menu->name, BSFixedString_QEmptyString());
-                        MenuManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-                        Inventory3DManager_DisableRendering(&manager->topics, InterfaceStrings_QTerminalRenderOverride());
+                        BSFixedString_operator_assign(&menu->CustomRendererName, BSFixedString_QEmptyString());
+                        PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
+                        Inventory3DManager_DisableRendering(&manager->_3DModelManager, InterfaceStrings_QTerminalRenderOverride());
                     } else {
-                        BSFixedString_operator_assign(&menu->name, PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager));
-                        MenuManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-                        Inventory3DManager_EnableRendering(&manager->topics, InterfaceStrings_QTerminalRenderOverride());
+                        BSFixedString_operator_assign(&menu->CustomRendererName, PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager));
+                        PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
+                        Inventory3DManager_EnableRendering(&manager->_3DModelManager, InterfaceStrings_QTerminalRenderOverride());
                     }
                 }
             }
@@ -294,7 +294,7 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
             PipboyInventoryMenu_HandleInventoryUpdate(&menu->tabs);
         break;
     case 5: {
-        if (!PipboyMenu_ShouldProcessInput(menu) || BSTSingletonSDMBase_pinstanceS_PipboyManager->locked) {
+        if (!PipboyMenu_ShouldProcessInput(menu) || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyExamineMode) {
             result = 0;
             break;
         }
@@ -316,7 +316,7 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
             firstPerson = true;
         } else {
             root = *PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry);
-            ScreenModel* model = Interface3D_Renderer_GetByName(&menu->name);
+            Renderer* model = Interface3D_Renderer_GetByName(&menu->CustomRendererName);
             if (model)
                 node = model->node;
             horizontal = fPipboyScreenGlassDepth_PowerArmor_uValue_str;
@@ -333,7 +333,7 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
                 UIUtils_GetMouseScreenPos(&x, &y);
                 UIUtils_GetRefractionOffset(&left, &top);
                 Viewport view;
-                menu->movie->GetViewport(&view);
+                menu->pUIMovie->GetViewport(&view);
                 event->x = (left + x) * view.bufferWidth;
                 event->y = (top + y) * view.bufferHeight;
                 IMenu_ProcessMessage(menu, message);
@@ -348,12 +348,12 @@ uint32_t PipboyMenu_ProcessMessage(Menu* menu, Message* message)
     }
     case 11:
         if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Active()) {
-            menu->flags |= 0x10000;
+            menu->uiMenuFlags |= 0x10000;
             if (CurrPage == 3)
                 ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
         } else {
             ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 5);
-            menu->flags &= ~0x10000u;
+            menu->uiMenuFlags &= ~0x10000u;
         }
         PipboyMenu_RefreshCursor(menu);
     default:

@@ -658,22 +658,22 @@ struct MemoryScope
     uint32_t saved;
 };
 
-class Target
+class HAL
 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void Run();     // 0x28
 };
 
-struct Owner
+struct BSScaleformRenderer
 {
     char pad00[0x60];
-    Target* target;   // 0x60
+    HAL* target;   // 0x60
 
     void BSScaleformRenderer_BeginFrame();
 };
 
-void Owner::BSScaleformRenderer_BeginFrame()
+void BSScaleformRenderer::BSScaleformRenderer_BeginFrame()
 {
     MemoryScope scope(0x45);
     target->Run();

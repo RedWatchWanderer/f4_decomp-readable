@@ -126,10 +126,10 @@ hkbTwistModifier::hkbTwistModifier() :
 
 // @f4 0x141ef6730
 namespace ns_hkbTwistModifier_ctor_2 {
-struct Object;
+struct hkbTwistModifier;
 struct Object2;
 
-struct Object
+struct hkbTwistModifier
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
@@ -160,7 +160,7 @@ extern unsigned char hkbTwistModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
 void hkbNode_ctor(void*, void*);
 
-void* hkbTwistModifier_ctor(Object2* apArg1, Object* apArg2)
+void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
@@ -243,21 +243,21 @@ void hkbTwistModifier::activate(const hkbContext& context)
 
 // @f4 0x141ef68b0
 namespace ns_hkbTwistModifier_deactivate {
-struct Object;
+struct hkbTwistModifier;
 
-struct Object
+struct hkbTwistModifier
 {
     uint8_t pad0[0x88];
-    int m88; // +0x88
+    int m_boneChainIndices_m_size; // +0x88
     uint8_t pad8c[0xc];
-    int m98; // +0x98
+    int m_parentBoneIndices_m_size; // +0x98
 };
 
 
-int hkbTwistModifier_deactivate(Object* apArg1)
+int hkbTwistModifier_deactivate(hkbTwistModifier* apArg1)
 {
-    apArg1->m88 = 0;
-    apArg1->m98 = 0;
+    apArg1->m_boneChainIndices_m_size = 0;
+    apArg1->m_parentBoneIndices_m_size = 0;
     return 0;
 }
 }   // namespace ns_hkbTwistModifier_deactivate
@@ -285,40 +285,40 @@ void hkbTwistModifier_cloneNode(uint64_t self)
 
 // @f4 0x141ef6ae0
 namespace ns_hkbTwistModifier_modify {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbCharacterSetup;
 
-struct Object
+struct hkbContext
 {
-    Object2* m0; // +0x0
+    hkbCharacter* m_character; // +0x0
 };
 
-struct Object2
+struct hkbCharacter
 {
     uint8_t pad0[0x78];
-    Object3* m78; // +0x78
+    hkbCharacterSetup* m_setup; // +0x78
 };
 
-struct Object3
+struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_animationSkeleton; // +0x20
 };
 
 void hkbTwistModifierUtils_modifyInternal(void*, void*);
 
-void hkbTwistModifier_modify(void* apArg1, Object* apArg2)
+void hkbTwistModifier_modify(void* apArg1, hkbContext* apArg2)
 {
-    hkbTwistModifierUtils_modifyInternal(apArg1, apArg2->m0->m78->m20);
+    hkbTwistModifierUtils_modifyInternal(apArg1, apArg2->m_character->m_setup->m_animationSkeleton);
 }
 }   // namespace ns_hkbTwistModifier_modify
 
 // @f4 0x141ef6b00
 namespace ns_hkbTwistModifier_predictiveModify {
-struct Object;
+struct hkbTwistModifier;
 
-struct Object
+struct hkbTwistModifier
 {
     virtual void vf0();
     virtual void vf1();
@@ -347,7 +347,7 @@ struct Object
 };
 
 
-void hkbTwistModifier_predictiveModify(Object* apArg1)
+void hkbTwistModifier_predictiveModify(hkbTwistModifier* apArg1)
 {
     apArg1->vf23();
 }
@@ -454,39 +454,39 @@ public:
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkbNode_dtor(Object*);
 
-struct BufferPair {
+struct hkbTwistModifier {
     uint8_t unk000[0x80];
-    void* dataLow;
-    uint32_t flagLow;
-    int32_t countLow;
-    void* dataHigh;
-    uint32_t flagHigh;
-    int32_t countHigh;
+    void* m_boneChainIndices_m_data;
+    uint32_t m_boneChainIndices_m_size;
+    int32_t m_boneChainIndices_m_capacityAndFlags;
+    void* m_parentBoneIndices_m_data;
+    uint32_t m_parentBoneIndices_m_size;
+    int32_t m_parentBoneIndices_m_capacityAndFlags;
 };
 
-void hkbTwistModifier_dtor(BufferPair* object)
+void hkbTwistModifier_dtor(hkbTwistModifier* object)
 {
-    int32_t highCount = object->countHigh;
-    object->flagHigh = 0;
+    int32_t highCount = object->m_parentBoneIndices_m_capacityAndFlags;
+    object->m_parentBoneIndices_m_size = 0;
     if (highCount >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(highCount & 0x3fffffff) * 2;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->dataHigh, bytes);
+        allocator->unk20(object->m_parentBoneIndices_m_data, bytes);
     }
-    object->dataHigh = 0;
-    int32_t* highCountSlot = &object->countHigh;
+    object->m_parentBoneIndices_m_data = 0;
+    int32_t* highCountSlot = &object->m_parentBoneIndices_m_capacityAndFlags;
     *highCountSlot = static_cast<int32_t>(0x80000000u);
     int32_t lowCount = highCountSlot[-4];
-    object->flagLow = 0;
+    object->m_boneChainIndices_m_size = 0;
     if (lowCount >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(lowCount & 0x3fffffff) * 2;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->unk20(object->dataLow, bytes);
+        allocator->unk20(object->m_boneChainIndices_m_data, bytes);
     }
-    object->dataLow = 0;
-    object->countLow = static_cast<int32_t>(0x80000000u);
+    object->m_boneChainIndices_m_data = 0;
+    object->m_boneChainIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     hkbNode_dtor(reinterpret_cast<Object*>(object));
 }
 }   // namespace ns_hkbTwistModifier_dtor

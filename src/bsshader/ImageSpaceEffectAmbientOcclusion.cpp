@@ -95,17 +95,17 @@ struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
 };
-struct ImageEffectBase { const void* dispatch; };
-struct ImageShader : ShaderBase, ImageEffectBase {
+struct ImageSpaceEffect { const void* dispatch; };
+struct ImageShader : ShaderBase, ImageSpaceEffect {
     bool enabled;
     char textureState[0xcf];
     unsigned textureCount;
     char targetState[0x14];
     unsigned targetCount;
 };
-struct ImageManager {
+struct ImageSpaceManager {
     char managerState[0x18];
-    ImageEffectBase** effects;
+    ImageSpaceEffect** effects;
 };
 struct PassArray {
     ShaderPass** entries;
@@ -123,13 +123,13 @@ struct PassArray {
         entries[index] = pass;
     }
 };
-struct RenderTarget;
+struct ImageSpaceTexture;
 struct RenderTargets {
     const void* dispatch;
-    RenderTarget** entries;
+    ImageSpaceTexture** entries;
     unsigned short capacity, size, occupied, growBy;
 };
-struct ImageEffect {
+struct ImageSpaceEffectAmbientOcclusion {
     char effectState[0x30];
     PassArray passes;
     RenderTargets targets;
@@ -138,9 +138,9 @@ struct ImageEffect {
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
 
-void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
+void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectAmbientOcclusion*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageSpaceEffectAmbientOcclusion*, unsigned index, ImageSpaceEffect& shader, ShaderPass* pass, unsigned flags);
 
 
 static inline ShaderPass* NewShaderPass() {
@@ -151,7 +151,7 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 
-struct RenderTarget {
+struct ImageSpaceTexture {
     bool active;
     void* texture;
     int colorTarget, depthTarget, cubeTarget;
@@ -162,22 +162,22 @@ struct RenderTarget {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
     }
-    RenderTarget() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
+    ImageSpaceTexture() : active(false), texture(0), colorTarget(-1), depthTarget(-1), cubeTarget(-1),
                      filter(0), addressMode(0), external(false) {}
 };
-void ImageSpaceEffect_SetTexture(ImageEffect*,unsigned,RenderTarget*,unsigned);
-void ImageSpaceTexture_SetTextureRenderTarget(RenderTarget*,int);
-void ImageSpaceTexture_SetTextureDepthBuffer(RenderTarget*,int);
-void ImageSpaceTexture_SetClampMode(RenderTarget*,unsigned);
-void ImageSpaceTexture_SetFilterMode(RenderTarget*,unsigned);
+void ImageSpaceEffect_SetTexture(ImageSpaceEffectAmbientOcclusion*,unsigned,ImageSpaceTexture*,unsigned);
+void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture*,int);
+void ImageSpaceTexture_SetTextureDepthBuffer(ImageSpaceTexture*,int);
+void ImageSpaceTexture_SetClampMode(ImageSpaceTexture*,unsigned);
+void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture*,unsigned);
 
 void ComputeKernel(float radius);
-void ImageSpaceEffect_SetEffectInputs_3(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
-void ImageSpaceEffect_SetEffectInputs_2(ImageEffect*, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffectAmbientOcclusion*, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
+void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectAmbientOcclusion*, unsigned, unsigned, unsigned, unsigned, unsigned);
 extern float fAOLightingStrength_uValue_str, fAORadius_uValue_str, fAOBlurSigma_uValue_str;
 extern float ImageSpaceEffectAmbientOcclusion_fLightingStrength, ImageSpaceEffectAmbientOcclusion_fRadius, ImageSpaceEffectAmbientOcclusion_fBlurSigma;
 
-void ImageSpaceEffectAmbientOcclusion_Setup(ImageEffect* effect, ImageManager* manager) {
+void ImageSpaceEffectAmbientOcclusion_Setup(ImageSpaceEffectAmbientOcclusion* effect, ImageSpaceManager* manager) {
     ComputeKernel(fAOBlurSigma_uValue_str);
     ImageSpaceEffectAmbientOcclusion_fLightingStrength = fAOLightingStrength_uValue_str;
     ImageSpaceEffectAmbientOcclusion_fRadius = fAORadius_uValue_str;
@@ -185,35 +185,35 @@ void ImageSpaceEffectAmbientOcclusion_Setup(ImageEffect* effect, ImageManager* m
     ImageSpaceEffect_SetEffectCount(effect, 4);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->targets, 7);
     {
-        ImageSpaceEffect_SetTexture(effect, 3, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[3];
+        ImageSpaceEffect_SetTexture(effect, 3, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[3];
         ImageSpaceTexture_SetTextureRenderTarget(target, 38);
         ImageSpaceTexture_SetClampMode(target, 0);
         ImageSpaceTexture_SetFilterMode(target, 1);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 4, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[4];
+        ImageSpaceEffect_SetTexture(effect, 4, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[4];
         ImageSpaceTexture_SetTextureRenderTarget(target, 37);
         ImageSpaceTexture_SetClampMode(target, 0);
         ImageSpaceTexture_SetFilterMode(target, 1);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 5, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[5];
+        ImageSpaceEffect_SetTexture(effect, 5, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[5];
         ImageSpaceTexture_SetTextureRenderTarget(target, 62);
         ImageSpaceTexture_SetClampMode(target, 0);
         ImageSpaceTexture_SetFilterMode(target, 1);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 2, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[2];
+        ImageSpaceEffect_SetTexture(effect, 2, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[2];
         ImageSpaceTexture_SetTextureDepthBuffer(target, 1);
         ImageSpaceTexture_SetClampMode(target, 0);
     }
     {
-        ImageSpaceEffect_SetTexture(effect, 6, new RenderTarget, 0);
-        RenderTarget* target = effect->targets.entries[6];
+        ImageSpaceEffect_SetTexture(effect, 6, new ImageSpaceTexture, 0);
+        ImageSpaceTexture* target = effect->targets.entries[6];
         ImageSpaceTexture_SetTextureRenderTarget(target, 27);
         ImageSpaceTexture_SetClampMode(target, 0);
     }
@@ -260,12 +260,12 @@ struct TargetInfo {
 };
 struct TextureBinding;
 struct ConstantBuffer;
-struct ImageSpaceFilter {
+struct ImageSpaceEffectAmbientOcclusion {
     char effectState[0x30];
-    ConstantBuffer** passes;
+    ConstantBuffer** pEffectParamList_m_pBase;
     void* resources;
     void* renderTargets;
-    TextureBinding** textures;
+    TextureBinding** pTextures_m_pBase;
 };
 extern Camera* BSShaderManager_spCamera;
 extern bool ImageSpaceEffectAmbientOcclusion_bBlurEnabled;
@@ -280,18 +280,18 @@ int32_t ImageSpaceTexture_GetRenderTarget(TextureBinding* texture);
 void ImageSpaceShaderParam_SetPixelConstant_2(ConstantBuffer* constants, uint32_t slot, float x, float y, float z, float w);
 void ImageSpaceShaderParam_SetPixelConstant_3(ConstantBuffer* constants, uint32_t slot, const float* data, uint32_t size);
 
-bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceFilter* effect) {
+bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceEffectAmbientOcclusion* effect) {
     const float nearPlane = BSShaderManager_spCamera->nearPlane;
     const float farPlane = BSShaderManager_spCamera->farPlane;
     const float depthRange = farPlane - nearPlane;
     const float depthProduct = farPlane * nearPlane;
-    ImageSpaceTexture_SetFilterMode(effect->textures[3], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
-    ImageSpaceTexture_SetFilterMode(effect->textures[4], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
-    ImageSpaceTexture_SetFilterMode(effect->textures[5], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
-    ImageSpaceShaderParam_SetPixelConstant_2(effect->passes[0], 1, -100000000.0f, nearPlane, depthRange, depthProduct);
+    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[3], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
+    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[4], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
+    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[5], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
+    ImageSpaceShaderParam_SetPixelConstant_2(effect->pEffectParamList_m_pBase[0], 1, -100000000.0f, nearPlane, depthRange, depthProduct);
 
-    ConstantBuffer* pass = effect->passes[0];
-    const int32_t targetIndex = ImageSpaceTexture_GetRenderTarget(effect->textures[0]);
+    ConstantBuffer* pass = effect->pEffectParamList_m_pBase[0];
+    const int32_t targetIndex = ImageSpaceTexture_GetRenderTarget(effect->pTextures_m_pBase[0]);
     const float width = static_cast<float>(static_cast<uint32_t>(BSGraphics_gRenderTargetManager[targetIndex].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
     const float height = static_cast<float>(static_cast<uint32_t>(BSGraphics_gRenderTargetManager[targetIndex].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     const float texelWidth = 1.0f / width, texelHeight = 1.0f / height;
@@ -300,7 +300,7 @@ bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceFilter* effect) {
     const float inverseWidth = 1.0f / BSGraphics_gRenderTargetManager_pRenderTargetDataA_38_uiWidth;
     const float inverseHeight = 1.0f / BSGraphics_gRenderTargetManager_pRenderTargetDataA_38_uiHeight;
     float unitWeight = 1.0f;
-    pass = effect->passes[2];
+    pass = effect->pEffectParamList_m_pBase[2];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, texelWidth, texelHeight, inverseWidth, inverseHeight);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, -100000000.0f, nearPlane, depthRange, depthProduct);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, 1, 0, 0, 0);
@@ -313,7 +313,7 @@ bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceFilter* effect) {
         ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, 1, 0, 0, 0);
         ImageSpaceShaderParam_SetPixelConstant_3(pass, 4, &unitWeight, sizeof(unitWeight));
     }
-    pass = effect->passes[3];
+    pass = effect->pEffectParamList_m_pBase[3];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, texelWidth, texelHeight, inverseWidth, inverseHeight);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, -100000000.0f, nearPlane, depthRange, depthProduct);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, 0, 1, 0, 0);

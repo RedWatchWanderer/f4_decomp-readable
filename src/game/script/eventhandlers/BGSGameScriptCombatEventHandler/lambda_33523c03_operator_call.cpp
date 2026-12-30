@@ -248,13 +248,13 @@ namespace BSScript
 
 extern BSFixedString sOnMagicEffectApplyEventC;   // combat event name
 
-struct Target
+struct MagicEffectApplyFilterSet
 {
 	char pad00[0x18];
-	int iCount;
+	int Filters_iSize;
 };
 
-bool GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(Target* apTarget, void* apA, void* apB, void* apC);
+bool GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(MagicEffectApplyFilterSet* apTarget, void* apA, void* apB, void* apC);
 
 struct EventClosure
 {
@@ -263,14 +263,14 @@ struct EventClosure
 	BSScript::IVirtualMachine* pVM;
 	void* pCapture3;
 
-	BSContainer::ForEachResult BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, Target* const& arpTarget, bool& arbOut) const;
+	BSContainer::ForEachResult BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, MagicEffectApplyFilterSet* const& arpTarget, bool& arbOut) const;
 };
 
 // src: PC_PDB_2019 0x1412ef700
-BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, Target* const& arpTarget, bool& arbOut) const
+BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_33523c03_operator_call(const ObjectPtr& apSelf, MagicEffectApplyFilterSet* const& arpTarget, bool& arbOut) const
 {
 	arbOut = true;
-	Target* pTarget = arpTarget;
+	MagicEffectApplyFilterSet* pTarget = arpTarget;
 	if (pTarget)
 	{
 		if (GameScript_MagicEffectApplyFilterSet_CheckFilterAndRemove(pTarget, pCapture0, *ppCapture1, pVM->GetSlot198()))
@@ -282,7 +282,7 @@ BSContainer::ForEachResult EventClosure::BGSGameScriptCombatEventHandler_lambda_
 			pVM->DispatchMethodCall(apSelf, sOnMagicEffectApplyEventC, kFunc, spCallback);
 			}
 		}
-		arbOut = arpTarget->iCount == 0;
+		arbOut = arpTarget->Filters_iSize == 0;
 	}
 	return BSContainer::Continue;
 }

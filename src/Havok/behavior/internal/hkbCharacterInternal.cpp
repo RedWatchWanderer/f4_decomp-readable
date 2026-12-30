@@ -8,9 +8,9 @@
 
 // @f4 0x14198c900
 namespace ns_hkbCharacter_clearLuaState {
-struct Object;
+struct hkbCharacter;
 
-struct Object
+struct hkbCharacter
 {
     uint8_t pad0[0xc0];
     void* mc0; // +0xc0
@@ -18,7 +18,7 @@ struct Object
 
 void hkbLuaBase_closeLua(void*);
 
-void hkbCharacter_clearLuaState(Object* apArg1)
+void hkbCharacter_clearLuaState(hkbCharacter* apArg1)
 {
     if (apArg1->mc0 != 0)
     {
@@ -34,19 +34,19 @@ struct Object;
 struct LocalObject;
 struct Outer;
 
-struct Context
+struct hkbContext
 {
     uint8_t data[0x58];
 };
 
-struct Source
+struct hkbWorld
 {
     uint8_t unk00[0xf0];
-    uint64_t field_f0;
-    uint64_t field_f8;
+    uint64_t m_attachmentManager;
+    uint64_t m_physicsInterface;
 };
 
-struct Interface
+struct hkbBehaviorGraph
 {
     virtual void unk00();
     virtual void unk08();
@@ -60,47 +60,47 @@ struct Interface
     virtual void unk48();
     virtual void unk50(void* context);
     uint8_t pad08[0x1a2];
-    uint8_t flag1aa;
+    uint8_t m_isActive;
 };
 
-struct Task
+struct hkbCharacter
 {
     uint8_t unk00[0x80];
-    Interface* listener;
+    hkbBehaviorGraph* listener;
     uint8_t unk88[0x18];
-    Source* source;
+    hkbWorld* source;
     uint8_t unka8[0x18];
     uint64_t handle;
 };
 
-void hkbContext_ctor_hkbCharacter(Context* context, Task* task, uint64_t arg3, uint64_t arg4);
-void hkbContext_dtor(Context* context);
+void hkbContext_ctor_hkbCharacter(hkbContext* context, hkbCharacter* task, uint64_t arg3, uint64_t arg4);
+void hkbContext_dtor(hkbContext* context);
 bool hkbCharacter_isLuaDebuggerConnected(LocalObject*);
 void hkbCharacter_disconnectLuaDebugger(Object*);
-void hkbCharacter_clearLuaState(Task* task);
+void hkbCharacter_clearLuaState(hkbCharacter* task);
 uint64_t hkbLuaBase_initLua();
-void hkbCharacter_initScriptFiles(Task* task);
+void hkbCharacter_initScriptFiles(hkbCharacter* task);
 bool hkbCharacter_connectLuaDebugger(Outer*);
 
-void hkbCharacter_rebuildLuaScripts(Task* task)
+void hkbCharacter_rebuildLuaScripts(hkbCharacter* task)
 {
     if (task->handle == 0)
         return;
 
-    Context context;
+    hkbContext context;
 
     uint64_t arg3 = 0;
     uint64_t arg4 = 0;
-    Source* source = task->source;
+    hkbWorld* source = task->source;
     if (source != 0) {
-        arg4 = source->field_f0;
-        arg3 = source->field_f8;
+        arg4 = source->m_attachmentManager;
+        arg3 = source->m_physicsInterface;
     }
     hkbContext_ctor_hkbCharacter(&context, task, arg3, arg4);
 
     bool flag;
-    Interface* listener = task->listener;
-    if (listener != 0 && listener->flag1aa != 0) {
+    hkbBehaviorGraph* listener = task->listener;
+    if (listener != 0 && listener->m_isActive != 0) {
         flag = true;
         listener->unk50(&context);
     } else {
@@ -125,29 +125,29 @@ void hkbCharacter_rebuildLuaScripts(Task* task)
 
 // @f4 0x14198cca0
 namespace ns_hkbCharacter_connectLuaDebugger {
-struct Inner
+struct hkbWorld
 {
     uint8_t unk00[0x11c];
-    uint32_t value;
+    uint32_t m_scriptDebuggerPort;
 };
 
-struct Outer
+struct hkbCharacter
 {
     uint8_t unk00[0xa0];
-    Inner* inner;
+    hkbWorld* inner;
     uint8_t unkA8[0x18];
     void* target;
 };
 
 bool hkbLuaBase_initDebugger(void* target, uint32_t value);
 
-bool hkbCharacter_connectLuaDebugger(Outer* obj)
+bool hkbCharacter_connectLuaDebugger(hkbCharacter* obj)
 {
     void* target = obj->target;
     if (target)
     {
-        Inner* inner = obj->inner;
-        uint32_t value = inner ? inner->value : 0xffffffff;
+        hkbWorld* inner = obj->inner;
+        uint32_t value = inner ? inner->m_scriptDebuggerPort : 0xffffffff;
         return hkbLuaBase_initDebugger(target, value);
     }
     return false;
@@ -156,16 +156,16 @@ bool hkbCharacter_connectLuaDebugger(Outer* obj)
 
 // @f4 0x14198cce0
 namespace ns_hkbCharacter_disconnectLuaDebugger {
-struct Object {
+struct hkbCharacter {
     char pad00[0xc0];
-    void* pTarget;
+    void* m_characterLuaState;
 };
 
-void hkbLuaBase_closeLuaDebugger(Object* object);
+void hkbLuaBase_closeLuaDebugger(hkbCharacter* object);
 
-void hkbCharacter_disconnectLuaDebugger(Object* object)
+void hkbCharacter_disconnectLuaDebugger(hkbCharacter* object)
 {
-    Object* target = (Object*)object->pTarget;
+    hkbCharacter* target = (hkbCharacter*)object->m_characterLuaState;
     if (target != 0)
         hkbLuaBase_closeLuaDebugger(target);
 }
@@ -173,14 +173,14 @@ void hkbCharacter_disconnectLuaDebugger(Object* object)
 
 // @f4 0x14198cd00
 namespace ns_hkbCharacter_isLuaDebuggerConnected {
-struct LocalObject {
+struct hkbCharacter {
     char pad00[0xc0];
     void* pTarget;
 };
 
 bool hkbLuaBase_isLuaDebuggerConnected(void* target);
 
-bool hkbCharacter_isLuaDebuggerConnected(LocalObject* object)
+bool hkbCharacter_isLuaDebuggerConnected(hkbCharacter* object)
 {
     void* target = object->pTarget;
     if (target != 0)
@@ -218,7 +218,7 @@ uint64_t hkbCharacter_getFilenameFromFunction(int64_t argument1,uint64_t argumen
 
 // @f4 0x14198cdd0
 namespace ns_hkbCharacter_getLineNumberFromFunction {
-struct LookupContext {
+struct hkbCharacter {
     uint8_t unk00[0xc0];
     void* container;
 };
@@ -232,7 +232,7 @@ void hkStringPtr_ctor(LookupResult* result);
 void hkStringPtr_dtor(LookupResult* result);
 int hkbLuaBase_getFileInfoFromFunction(void* container, uint64_t key, LookupResult* result);
 
-int hkbCharacter_getLineNumberFromFunction(LookupContext* context, uint64_t* keyPtr)
+int hkbCharacter_getLineNumberFromFunction(hkbCharacter* context, uint64_t* keyPtr)
 {
     if (context->container == 0)
         return -1;
@@ -257,7 +257,7 @@ int hkbCharacter_getLineNumberFromFunction(LookupContext* context, uint64_t* key
 namespace ns_hkbCharacter_activateInternal {
 struct LookupResult;
 
-struct Object
+struct hkbCharacter
 {
     uint8_t unk00[0x78];
     void* linkA;
@@ -308,13 +308,13 @@ struct EventData
 };
 
 
-void hkbCharacter_initializeLua(Object* source, void* argument);
+void hkbCharacter_initializeLua(hkbCharacter* source, void* argument);
 void hkbLuaBase_LuaOptions_ctor(EventData* data, void* argument);
-uint64_t* hkbCharacter_getName(Object* source, Scratch* scratch);
+uint64_t* hkbCharacter_getName(hkbCharacter* source, Scratch* scratch);
 void hkStringPtr_dtor(LookupResult*);
 void hkbLuaBase_callLua(EventData* data, uint32_t first, uint32_t second);
 
-void hkbCharacter_activateInternal(Object* source, void* argument)
+void hkbCharacter_activateInternal(hkbCharacter* source, void* argument)
 {
     hkbCharacter_initializeLua(source, argument);
     if (source->active == 0)

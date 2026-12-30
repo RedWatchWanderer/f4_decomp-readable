@@ -18,17 +18,17 @@
 
 // @f4 0x141e1d3f0
 namespace ns_hknpBSCharacterRigidBody_setWorld {
-struct Object;
+struct hknpBSCharacterRigidBody;
 
-struct Object
+struct hknpBSCharacterRigidBody
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_world; // +0x20
     uint8_t pad28[0x80];
-    unsigned char ma8; // +0xa8
+    unsigned char m_subscribedToWorld; // +0xa8
 };
 
-void* hknpBSCharacterRigidBody_removeWorldSubscriptions(Object*, void*);
+void* hknpBSCharacterRigidBody_removeWorldSubscriptions(hknpBSCharacterRigidBody*, void*);
 
 static inline void HkAddReference(void* p)
 {
@@ -64,19 +64,19 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterRigidBody_setWorld(Object* apArg1, void* apArg2)
+void hknpBSCharacterRigidBody_setWorld(hknpBSCharacterRigidBody* apArg1, void* apArg2)
 {
-    if (apArg1->m20 != (void*)apArg2)
+    if (apArg1->m_world != (void*)apArg2)
     {
-        if (apArg1->m20 != 0)
+        if (apArg1->m_world != 0)
         {
-            if (apArg1->ma8 != 0)
+            if (apArg1->m_subscribedToWorld != 0)
             {
                 hknpBSCharacterRigidBody_removeWorldSubscriptions(apArg1, apArg2);
             }
-            HkRemoveReference(apArg1->m20);
+            HkRemoveReference(apArg1->m_world);
         }
-        apArg1->m20 = apArg2;
+        apArg1->m_world = apArg2;
         if (apArg2 != 0)
         {
             HkAddReference(apArg2);
@@ -1177,7 +1177,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x141e1f8b0
 namespace ns_BSTArray_Add_AddConstraintImmediateCmd {
 struct Object;
-struct Object2;
+struct AddConstraintImmediateCmd;
 struct Object3;
 
 struct Object
@@ -1188,7 +1188,7 @@ struct Object
     unsigned char m10;
 };
 
-struct Object2
+struct AddConstraintImmediateCmd
 {
     __m128 m0;
     __m128 m10;
@@ -1217,7 +1217,7 @@ struct StackObj20
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, Object2* apArg2)
+int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediateCmd* apArg2)
 {
     StackObj20 tmp;
     int value = apArg1->m8;
@@ -1244,7 +1244,7 @@ int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, Object2* apArg2)
 // @f4 0x141e1f940
 namespace ns_BSTArray_Add_SetCharRBLinVelCmd {
 struct Object;
-struct Object2;
+struct SetCharRBLinVelCmd;
 struct Object3;
 
 struct Object
@@ -1255,7 +1255,7 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-struct Object2
+struct SetCharRBLinVelCmd
 {
     void* m0; // +0x0
     __m128 m10; // +0x10
@@ -1278,7 +1278,7 @@ struct StackObj20
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, Object2* apArg2)
+int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* apArg2)
 {
     StackObj20 tmp;
     int value = apArg1->m8;
@@ -1550,8 +1550,8 @@ hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int numE
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // A 64-byte element whose two indices start out as "none".
-struct Element {
-    Element() : m_firstIndex(-1), m_secondIndex(-1) {}
+struct ContactPointInfo {
+    ContactPointInfo() : m_firstIndex(-1), m_secondIndex(-1) {}
 
     uint64_t unk00;
     uint64_t unk08;
@@ -1571,16 +1571,16 @@ struct ElementArray {
     int getCapacity() const { return m_capacityAndFlags & static_cast<int>(CAPACITY_MASK); }
 
     // Constructs a run of elements in place.
-    static void Construct(Element* elements, int count)
+    static void Construct(ContactPointInfo* elements, int count)
     {
         for (int i = 0; i < count; ++i) {
-            new (&elements[i]) Element;
+            new (&elements[i]) ContactPointInfo;
         }
     }
 
     void hkArray_setSize_hknpCharacterRigidBody(int newSize);
 
-    Element* m_data;
+    ContactPointInfo* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
@@ -1593,7 +1593,7 @@ void ElementArray::hkArray_setSize_hknpCharacterRigidBody(int newSize)
     if (capacity < newSize) {
         int doubled = 2 * capacity;
         int newCapacity = (newSize < doubled) ? doubled : newSize;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(Element));
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(ContactPointInfo));
     }
 
     Construct(m_data + m_size, newSize - m_size);

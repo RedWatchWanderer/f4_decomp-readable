@@ -168,15 +168,15 @@ struct Inner {
     Mover* mover;
 };
 
-struct ActionData {
+struct ActorPackage {
     __forceinline bool IsQueued() const {
-        return ((flags >> 13) & 1) != 0;
+        return ((iModifiedPackageFlag >> 13) & 1) != 0;
     }
     __forceinline uint8_t GetSlot() const {
         return slot;
     }
     uint8_t unk00[0x24];
-    uint32_t flags;
+    uint32_t iModifiedPackageFlag;
     uint8_t unk28[3];
     uint8_t slot;
 };
@@ -191,38 +191,38 @@ struct Actor {
 
 int32_t Actor_GetProcessLevel(Actor* actor);
 
-struct ActionInfo {
-    Actor* actor;
+struct BGSProcessParams {
+    Actor* rProcessingActor;
     uint8_t unk08[0x10];
-    ActionData* data;
+    ActorPackage* rActorPackage;
 };
 
-struct ActionContext {
-    ActionInfo* info;
-    Inner* inner;
+struct BGSProcessContext {
+    BGSProcessParams* rParams;
+    Inner* rExecState;
 };
 
-void BGSProcessContext_SetNodeFailed(ActionContext* context);
+void BGSProcessContext_SetNodeFailed(BGSProcessContext* context);
 
-struct Handler {
-    void BGSProcedureBase_AllocateLocation(ActionContext* context, void* unused, Mover** mover);
-    void BGSProcedureOrbit_InitExecState(ActionContext* context);
+struct BGSProcedureOrbit {
+    void BGSProcedureBase_AllocateLocation(BGSProcessContext* context, void* unused, Mover** mover);
+    void BGSProcedureOrbit_InitExecState(BGSProcessContext* context);
 };
 
 // Starts the mover if needed and queues the equipment change.
-void Handler::BGSProcedureOrbit_InitExecState(ActionContext* context) {
-    Inner* inner = context->inner;
+void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext* context) {
+    Inner* inner = context->rExecState;
     if (inner->mover && inner->mover->IsActive()) {
         return;
     }
     BGSProcedureBase_AllocateLocation(context, 0, &inner->mover);
     if (inner->mover && inner->mover->IsActive()) {
-        Actor* actor = context->info->actor;
+        Actor* actor = context->rParams->rProcessingActor;
         int32_t state = Actor_GetProcessLevel(actor);
         if (state != 2 && state != 3) {
             return;
         }
-        ActionData* data = context->info->data;
+        ActorPackage* data = context->rParams->rActorPackage;
         if (!data->IsQueued()) {
             return;
         }
@@ -331,16 +331,16 @@ struct BGSProcedureOrbitExecState {
     bool bLanded;
 };
 
-struct PackageContext {
-    Actor *actor;
-    void *package;
-    BGSPackageDataList *data;
+struct BGSProcessParams {
+    Actor *rProcessingActor;
+    void *pQuest;
+    BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
 public:
-    PackageContext *package;
+    BGSProcessParams *package;
     BGSProcedureOrbitExecState *state;
-    BGSPackageDataList &Data() const { return *package->data; }
+    BGSPackageDataList &Data() const { return *package->PackageData; }
 };
 
 class BGSVisitProceduresInitActorLocation {
@@ -392,7 +392,7 @@ void BGSProcedureOrbit::InitActorLocation(BGSProcessContext &arContext, BGSVisit
     if (!pState->pLocation || !pState->pLocation->IsValid())
         InitExecState(arContext);
     if (pState->pLocation && pState->pLocation->IsValid()) {
-        Actor *pActor = arContext.package->actor;
+        Actor *pActor = arContext.package->rProcessingActor;
         const IAIWorldLocation *pLocation = pState->pLocation;
         NiPoint3 elevatedPos = pLocation->GetLocation();
         elevatedPos.z += GetFloat(arContext, 3, 1000.0f);
@@ -440,7 +440,7 @@ bool BGSProcedureOrbit_GetContinueWhenDone(const BGSProcedureOrbit*)
 // @f4 0x1406ea500
 namespace ns_BGSProcedureOrbit_Process {
 struct ActorProcess;
-struct OrbitContext;
+struct BGSProcessContext;
 struct OrbitController;
 class BGSProcedureOrbit;
 
@@ -457,15 +457,15 @@ struct OrbitController
     bool IsActive() { return methods->isActive(this); }
 };
 
-struct OrbitActor
+struct Actor
 {
     uint8_t actorState[0x300];
-    ActorProcess* process;
+    ActorProcess* pCurrentProcess;
 };
 
-struct OrbitSubject
+struct BGSProcessParams
 {
-    OrbitActor* actor;
+    Actor* rProcessingActor;
 };
 
 struct OrbitState
@@ -474,35 +474,35 @@ struct OrbitState
     OrbitController* controller;
 };
 
-struct OrbitContext
+struct BGSProcessContext
 {
-    OrbitSubject* subject;
-    OrbitState* state;
+    BGSProcessParams* rParams;
+    OrbitState* rExecState;
 };
 
 struct OrbitProcedureDispatch
 {
     void (*baseMethods[9])();
-    void (*initialize)(BGSProcedureOrbit*, OrbitContext&);
+    void (*initialize)(BGSProcedureOrbit*, BGSProcessContext&);
 };
 
-int32_t Actor_GetProcessLevel(OrbitActor* actor);
-void BGSProcedureOrbit_ProcessHigh(BGSProcedureOrbit* procedure, OrbitContext& context);
-void BGSProcedureOrbit_ProcessLow(BGSProcedureOrbit* procedure, OrbitContext& context);
+int32_t Actor_GetProcessLevel(Actor* actor);
+void BGSProcedureOrbit_ProcessHigh(BGSProcedureOrbit* procedure, BGSProcessContext& context);
+void BGSProcedureOrbit_ProcessLow(BGSProcedureOrbit* procedure, BGSProcessContext& context);
 
 class BGSProcedureOrbit
 {
     OrbitProcedureDispatch* methods;
 
 public:
-    void Process(OrbitContext& context);
+    void Process(BGSProcessContext& context);
 };
 
-void BGSProcedureOrbit::Process(OrbitContext& context)
+void BGSProcedureOrbit::Process(BGSProcessContext& context)
 {
-    OrbitActor* actor = context.subject->actor;
-    ActorProcess* process = actor->process;
-    OrbitController* controller = context.state->controller;
+    Actor* actor = context.rParams->rProcessingActor;
+    ActorProcess* process = actor->pCurrentProcess;
+    OrbitController* controller = context.rExecState->controller;
 
     if (!controller || !controller->IsActive())
         methods->initialize(this, context);
@@ -830,20 +830,20 @@ void BGSProcedureOrbit::ProcessLow(BGSProcessContext &arContext) const
 
 // @f4 0x1406eaf80
 namespace ns_BGSProcedureOrbitExecState_ctor {
-struct Object
+struct BGSProcedureOrbitExecState
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pTargetLocation;
+	unsigned __int64 spPathRequest;
 	unsigned short u18;
 };
 extern void* BGSProcedureOrbitExecState_vftable[];
 
-Object* BGSProcedureOrbitExecState_ctor(Object* apThis)
+BGSProcedureOrbitExecState* BGSProcedureOrbitExecState_ctor(BGSProcedureOrbitExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureOrbitExecState_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->pTargetLocation = 0;
+	apThis->spPathRequest = 0;
 	apThis->u18 = 0;
 	return apThis;
 }
@@ -855,22 +855,22 @@ extern "C" void BGSProcedureOrbitExecState_RecycleChildren(void* self);
 extern "C" void* BGSProcedureOrbitExecState_vftable;
 extern "C" void* IProcedureTreeExecState_vftable;
 
-struct RefCounted {
+struct PathingRequest {
     virtual void Release(uint32_t flags);
     volatile long refCount;
 };
 
-struct Obj {
+struct BGSProcedureOrbitExecState {
     void* vtable;
-    uint64_t unk08;
-    RefCounted* ref;
+    uint64_t pTargetLocation;
+    PathingRequest* spPathRequest;
 };
 
-extern "C" void BGSProcedureOrbitExecState_dtor(Obj* self)
+extern "C" void BGSProcedureOrbitExecState_dtor(BGSProcedureOrbitExecState* self)
 {
     self->vtable = &BGSProcedureOrbitExecState_vftable;
     BGSProcedureOrbitExecState_RecycleChildren(self);
-    RefCounted* ref = self->ref;
+    PathingRequest* ref = self->spPathRequest;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
             ref->Release(1);
@@ -885,14 +885,14 @@ namespace ns_BGSProcedureOrbitExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
-struct Obj {
+struct BGSProcedureOrbitExecState {
     uint64_t unk00;
-    void* unk08;
+    void* pTargetLocation;
 };
 
-extern "C" void BGSProcedureOrbitExecState_RecycleChildren(Obj* self)
+extern "C" void BGSProcedureOrbitExecState_RecycleChildren(BGSProcedureOrbitExecState* self)
 {
-    void* p = self->unk08;
+    void* p = self->pTargetLocation;
     if (p != nullptr) {
         void** vtable = *reinterpret_cast<void***>(p);
         typedef void* (*FnB8)(void*);
@@ -904,9 +904,9 @@ extern "C" void BGSProcedureOrbitExecState_RecycleChildren(Obj* self)
             typedef void (*Fn10)(void*, void*);
             reinterpret_cast<Fn10>(vt[2])(b, p);
         }
-        self->unk08 = nullptr;
+        self->pTargetLocation = nullptr;
     } else {
-        self->unk08 = nullptr;
+        self->pTargetLocation = nullptr;
     }
 }
 }   // namespace ns_BGSProcedureOrbitExecState_RecycleChildren
@@ -969,19 +969,19 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 };
 
-class LocalBGSProcedureOrbitExecState
+class BGSProcedureOrbitExecState
 {
 public:
     virtual void BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, void* __formal);
 
     const IAIWorldLocation* pTargetLocation;
-    void* spPathingRequest;
+    void* spPathRequest;
     bool bInitInFlight;
     bool bHasPathingRequest;
 };
 
 // Writes the in-flight flag, the target location (if any) and the pathing request flag.
-void LocalBGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, void* __formal)
+void BGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, void* __formal)
 {
     apSaveGameBuffer->Put(bInitInFlight, sizeof(bool));
     bool bhasTargetLocation = pTargetLocation != 0;
@@ -990,7 +990,7 @@ void LocalBGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSav
         apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pTargetLocation->GetSaveTypeName().BSFixedString_QString(), 0);
         pTargetLocation->SaveGame(apSaveGameBuffer);
     }
-    bHasPathingRequest = spPathingRequest != 0;
+    bHasPathingRequest = spPathRequest != 0;
     apSaveGameBuffer->Put(bHasPathingRequest, sizeof(bool));
 }
 }   // namespace ns_BGSProcedureOrbitExecState_SaveGame
@@ -1170,7 +1170,7 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, C
 // @f4 0x1406eb3b0
 namespace ns_BGSProcedureOrbitExecState_CleanUp {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
-struct Object
+struct PathingRequest
 {
     virtual void DeleteThis(uint32_t free); // slot 0
 
@@ -1334,7 +1334,7 @@ public:
     void CleanUp(Actor** actor);
 
     uint8_t           unk00[0x10];
-    Object* target; // 0x10
+    PathingRequest* target; // 0x10
     bool              active; // 0x18
 };
 
@@ -1346,7 +1346,7 @@ void BGSProcedureOrbitExecState::CleanUp(Actor** actorRef)
     {
         active = false;
         Actor_StartFlight(actor, 2);
-        Object* old = target;
+        PathingRequest* old = target;
         if (old)
         {
             target = NULL;
@@ -1673,11 +1673,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1686,7 +1686,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1716,9 +1716,9 @@ namespace ns_BGSProcedureOrbit_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1744,7 +1744,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1940,25 +1940,25 @@ void* BGSProcedureOrbit::BGSProcedureOrbit_scalar_deleting_dtor(unsigned int fla
 // @f4 0x1406ebc60
 namespace ns_BGSProcedureOrbitExecState_scalar_deleting_dtor {
 struct OrbitTarget;
-struct SharedOrbitData;
-typedef void (*DeleteOrbitData)(SharedOrbitData*, uint32_t);
+struct PathingRequest;
+typedef void (*DeleteOrbitData)(PathingRequest*, uint32_t);
 
 struct SharedOrbitDispatch
 {
     DeleteOrbitData destroy;
 };
 
-struct SharedOrbitData
+struct PathingRequest
 {
     const SharedOrbitDispatch* dispatchTable;
     volatile long references;
 };
 
-struct OrbitExecutionState
+struct BGSProcedureOrbitExecState
 {
     const void* dispatchTable;
-    OrbitTarget* target;
-    SharedOrbitData* sharedData;
+    OrbitTarget* pTargetLocation;
+    PathingRequest* spPathRequest;
 };
 
 struct MemoryManager;
@@ -1966,15 +1966,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const BGSProcedureOrbitExecState_vftable[];
 extern const void* const IProcedureTreeExecState_vftable[];
-void BGSProcedureOrbitExecState_RecycleChildren(OrbitExecutionState* state);
+void BGSProcedureOrbitExecState_RecycleChildren(BGSProcedureOrbitExecState* state);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-OrbitExecutionState* BGSProcedureOrbitExecState_scalar_deleting_dtor(OrbitExecutionState* state, uint32_t flags)
+BGSProcedureOrbitExecState* BGSProcedureOrbitExecState_scalar_deleting_dtor(BGSProcedureOrbitExecState* state, uint32_t flags)
 {
     state->dispatchTable = BGSProcedureOrbitExecState_vftable;
     BGSProcedureOrbitExecState_RecycleChildren(state);
-    SharedOrbitData* shared = state->sharedData;
+    PathingRequest* shared = state->spPathRequest;
     if (shared && !_InterlockedDecrement(&shared->references))
         shared->dispatchTable->destroy(shared, 1);
 
@@ -2121,16 +2121,16 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureOrbitParamTypes_QTypeS(
 
 // @f4 0x1406ebe70
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyOrbit_Release {
-struct RefCounted
+struct PathingRequestFlyOrbit
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long uiRefCount;
 };
 
-void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyOrbit_Release(RefCounted* apObject)
+void BSTSmartPointerIntrusiveRefCount_PathingRequestFlyOrbit_Release(PathingRequestFlyOrbit* apObject)
 {
-	if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+	if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
 		apObject->Dtor(1);
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingRequestFlyOrbit_Release

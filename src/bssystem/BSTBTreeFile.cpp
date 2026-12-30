@@ -657,36 +657,36 @@ void BSBTreeFile::PageInfoTable::RemoveUnusedDirtyPages(PageInfo const*& arpHead
 
 // @f4 0x141b59bc0
 namespace ns_BSBTreeFile_PageInfoTable_AllocatePage {
-struct CacheNode
+struct PageInfo
 {
-    CacheNode* next;
-    CacheNode* previous;
-    uint32_t flags;
-    uint32_t key;
+    PageInfo* pLeft;
+    PageInfo* pRight;
+    uint32_t uiFlags;
+    uint32_t uiData;
 
     uint32_t GetKey() const
     {
-        return (flags & 0x80000000u) ? key : 0;
+        return (uiFlags & 0x80000000u) ? uiData : 0;
     }
 };
 
-struct NodeCache
+struct PageInfoTable
 {
-    CacheNode* freeNodes;
-    CacheNode* leastRecent;
+    PageInfo* pAvail;
+    PageInfo* pLRU;
 
-    CacheNode* BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey);
+    PageInfo* BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey);
 };
 
-CacheNode* BSBTreeFile_PageInfoTable_PopLRU(NodeCache* cache);
+PageInfo* BSBTreeFile_PageInfoTable_PopLRU(PageInfoTable* cache);
 
-CacheNode* NodeCache::BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey)
+PageInfo* PageInfoTable::BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey)
 {
-    CacheNode* node = freeNodes;
+    PageInfo* node = pAvail;
     if (node)
     {
-        freeNodes = node->next;
-        node->next = 0;
+        pAvail = node->pLeft;
+        node->pLeft = 0;
         previousKey = 0;
     }
     else
@@ -702,67 +702,67 @@ CacheNode* NodeCache::BSBTreeFile_PageInfoTable_AllocatePage(size_t& previousKey
 // @f4 0x141b59c30
 namespace ns_BSBTreeFile_PageInfoTable_PopLRU {
 // Cached entry: ring links, state flags (bit 30 queued, bit 31 pinned) and its hash.
-struct CacheEntry
+struct PageInfo
 {
-    CacheEntry* prev;
-    CacheEntry* next;  // 0x08
-    uint32_t flags;    // 0x10
-    uint32_t hash;     // 0x14
+    PageInfo* pLeft;
+    PageInfo* pRight;  // 0x08
+    uint32_t uiFlags;    // 0x10
+    uint32_t uiData;     // 0x14
 };
 
 // Placeholder stored in a hash slot whose entry was removed.
 extern uint32_t uiPageCacheTombstone;
 
 // Cache: a ring of queued entries plus an open-addressed table of them.
-struct EntryCache
+struct PageInfoTable
 {
-    uint64_t unk00;
-    CacheEntry* head;       // 0x08
-    CacheEntry** slots;     // 0x10
-    uint64_t unk18;
-    uint32_t capacity;      // 0x20
-    uint32_t used;          // 0x24
-    uint32_t pinnedCount;   // 0x28
+    uint64_t pAvail;
+    PageInfo* pLRU;       // 0x08
+    PageInfo** ppTable;     // 0x10
+    uint64_t pInfoA;
+    uint32_t uiTableSize;      // 0x20
+    uint32_t uiActiveCount;          // 0x24
+    uint32_t uiDirtyOnLRU;   // 0x28
 
-    CacheEntry* BSBTreeFile_PageInfoTable_PopLRU();
+    PageInfo* BSBTreeFile_PageInfoTable_PopLRU();
 };
 
 // Takes the entry at the head of the ring out of the table and the ring and returns it (null when empty).
-CacheEntry* EntryCache::BSBTreeFile_PageInfoTable_PopLRU()
+PageInfo* PageInfoTable::BSBTreeFile_PageInfoTable_PopLRU()
 {
-    CacheEntry* entry = head;
+    PageInfo* entry = pLRU;
     if (entry)
     {
-        uint32_t mask = capacity - 1;
-        uint32_t index = entry->hash & mask;
+        uint32_t mask = uiTableSize - 1;
+        uint32_t index = entry->uiData & mask;
         bool removed = false;
         do
         {
-            if (slots[index] == entry)
+            if (ppTable[index] == entry)
             {
-                slots[index] = reinterpret_cast<CacheEntry*>(&uiPageCacheTombstone);
-                --used;
+                ppTable[index] = reinterpret_cast<PageInfo*>(&uiPageCacheTombstone);
+                --uiActiveCount;
                 removed = true;
             }
             index = (index * 5 + 1) & mask;
         } while (!removed);
 
-        CacheEntry* next = entry->next;
+        PageInfo* next = entry->pRight;
         if (next == entry)
         {
-            head = 0;
+            pLRU = 0;
         }
         else
         {
-            if (head == entry)
-                head = next;
-            next->prev = entry->prev;
-            entry->prev->next = next;
+            if (pLRU == entry)
+                pLRU = next;
+            next->pLeft = entry->pLeft;
+            entry->pLeft->pRight = next;
         }
-        entry->flags &= ~0x40000000u;
-        entry->next = 0;
-        entry->prev = 0;
-        pinnedCount -= entry->flags >> 31;
+        entry->uiFlags &= ~0x40000000u;
+        entry->pRight = 0;
+        entry->pLeft = 0;
+        uiDirtyOnLRU -= entry->uiFlags >> 31;
     }
     return entry;
 }
@@ -772,19 +772,19 @@ CacheEntry* EntryCache::BSBTreeFile_PageInfoTable_PopLRU()
 namespace ns_BSBTreeFile_PageInfoTable_RemoveFromTable {
 // The open-addressed slot table: the slot block at 0x10, the capacity at 0x20
 // (a power of two) and the live count at 0x24.  src: reasoned name
-struct HashSlotTable {
+struct PageInfoTable {
     unsigned char pad00[0x10];
-    void** slots;                    // 0x10
+    void** ppTable;                    // 0x10
     unsigned char pad18[0x20 - 0x18];
-    uint32_t capacity;               // 0x20
-    uint32_t count;                  // 0x24
+    uint32_t uiTableSize;               // 0x20
+    uint32_t uiActiveCount;                  // 0x24
 };
 
 // The key object as far as removal needs it: its stored hash at 0x14.
 // src: reasoned name
-struct HashKey {
+struct PageInfo {
     unsigned char pad00[0x14];
-    uint32_t hash;                   // 0x14
+    uint32_t uiData;                   // 0x14
 };
 
 // The vacated-slot marker object.  src: reasoned name (its first dword is
@@ -792,16 +792,16 @@ struct HashKey {
 extern "C" unsigned char uiPageCacheTombstone[];
 
 // Removes the key from the open-addressed table.  src: reasoned name
-void BSBTreeFile_PageInfoTable_RemoveFromTable(HashSlotTable* self, HashKey* key)
+void BSBTreeFile_PageInfoTable_RemoveFromTable(PageInfoTable* self, PageInfo* key)
 {
-    uint32_t mask = self->capacity - 1;
-    uint32_t index = key->hash & mask;
+    uint32_t mask = self->uiTableSize - 1;
+    uint32_t index = key->uiData & mask;
     bool removed = false;
 
     do {
-        if (self->slots[index] == key) {
-            self->slots[index] = uiPageCacheTombstone;
-            --self->count;
+        if (self->ppTable[index] == key) {
+            self->ppTable[index] = uiPageCacheTombstone;
+            --self->uiActiveCount;
             removed = true;
         }
 

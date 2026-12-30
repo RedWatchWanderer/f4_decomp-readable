@@ -112,9 +112,9 @@ hkStringObject::hkStringObject(hkFinishLoadedObjectFlag flag)
 
 // @f4 0x141de5f00
 namespace ns_hkStringObject_dtor {
-struct Object;
+struct hkStringObject;
 
-struct Object
+struct hkStringObject
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -124,7 +124,7 @@ struct Object
 extern unsigned char hkBaseObject_vftable[];
 void hkStringPtr_dtor(void*);
 
-void* hkStringObject_dtor(Object* apArg1)
+void* hkStringObject_dtor(hkStringObject* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;

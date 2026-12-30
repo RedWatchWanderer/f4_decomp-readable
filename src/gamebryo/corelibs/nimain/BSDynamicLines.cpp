@@ -174,9 +174,9 @@ void BSDynamicLines_RegisterStreamables(void)
 // @f4 0x142976b10
 namespace ns_BSDynamicLines_SaveBinary {
 // Binary stream (NiBinaryStream layout): raw writes go through slot 6, the running position follows the vtable.
-struct BinaryStream
+struct NiBinaryStream
 {
-    virtual ~BinaryStream();
+    virtual ~NiBinaryStream();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -184,17 +184,17 @@ struct BinaryStream
     virtual void Slot05();
     virtual uint64_t WriteRaw(const void* buffer, uint32_t size);
 
-    uint64_t position;  // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
 
     // Writes size bytes and advances the position.
-    void Write(const void* buffer, uint32_t size) { position += WriteRaw(buffer, size); }
+    void Write(const void* buffer, uint32_t size) { m_uiAbsoluteCurrentPos += WriteRaw(buffer, size); }
 };
 
 // Scene-graph stream (NiStream layout); only the binary stream is used here.
-struct ObjectStream
+struct NiStream
 {
     uint8_t unk000[0x3a0];
-    BinaryStream* binaryStream;  // 0x3a0
+    NiBinaryStream* m_pkOstr;  // 0x3a0
 };
 
 // Dynamic line geometry (BSDynamicLines, RTTI).
@@ -203,16 +203,16 @@ struct BSDynamicLines
     uint8_t unk000[0x170];
     uint32_t lineCount;  // 0x170
 
-    void BSDynamicLines_SaveBinary(ObjectStream* stream);
+    void BSDynamicLines_SaveBinary(NiStream* stream);
 };
 
-void BSGeometry_SaveBinary(BSDynamicLines* object, ObjectStream* stream);
+void BSGeometry_SaveBinary(BSDynamicLines* object, NiStream* stream);
 
 // Saves the base geometry, then the line count.
-void BSDynamicLines::BSDynamicLines_SaveBinary(ObjectStream* stream)
+void BSDynamicLines::BSDynamicLines_SaveBinary(NiStream* stream)
 {
     BSGeometry_SaveBinary(this, stream);
-    stream->binaryStream->Write(&lineCount, 4);
+    stream->m_pkOstr->Write(&lineCount, 4);
 }
 }   // namespace ns_BSDynamicLines_SaveBinary
 
@@ -579,26 +579,26 @@ extern "C" void NiFree_NiMemoryDefines(void* p);
 extern "C" void BSGeometry_SetRendererData(void* self, void* p);
 extern "C" void BSLines_dtor(void* self);
 
-struct BSDynamicLines_142976d50 {
+struct BSDynamicLines {
     void* vtable;
     uint8_t unk08[0x140];
-    void* ptr148;
+    void* pRendererData;
     uint8_t unk150[0x30];
-    void* ptr180;
+    void* pDynamicData;
 };
 
-extern "C" void BSDynamicLines_dtor(BSDynamicLines_142976d50* self)
+extern "C" void BSDynamicLines_dtor(BSDynamicLines* self)
 {
     self->vtable = &BSDynamicLines_vftable;
-    if (self->ptr180 != nullptr) {
-        NiFree_NiMemoryDefines(self->ptr180);
+    if (self->pDynamicData != nullptr) {
+        NiFree_NiMemoryDefines(self->pDynamicData);
     }
-    if (self->ptr148 != nullptr) {
+    if (self->pRendererData != nullptr) {
         void* obj = IRendererResourceManager_pInstance;
         void** vtbl = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, void*);
         Fn fn = reinterpret_cast<Fn>(vtbl[0x19]);
-        fn(obj, self->ptr148);
+        fn(obj, self->pRendererData);
         BSGeometry_SetRendererData(self, nullptr);
     }
     BSLines_dtor(self);

@@ -263,7 +263,7 @@ struct EventSink
 	virtual int GameScript_BasicEventHandler_ProcessEvent_WorkshopNPCTransferEvent(const LocalEvent* apEvent, void* apSource) = 0;
 };
 
-struct Handler : HandlerBase, EventSink
+struct BasicEventHandler : HandlerBase, EventSink
 {
 	virtual int GameScript_BasicEventHandler_ProcessEvent_WorkshopNPCTransferEvent(const LocalEvent* apEvent, void* apSource);
 
@@ -274,7 +274,7 @@ struct Handler : HandlerBase, EventSink
 };
 
 // src: PC_PDB_2019 0x14145e720
-int Handler::GameScript_BasicEventHandler_ProcessEvent_WorkshopNPCTransferEvent(const LocalEvent* apEvent, void*)
+int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_WorkshopNPCTransferEvent(const LocalEvent* apEvent, void*)
 {
 	MemoryContextScope kContext(0x12);
 	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(apEvent->pForm->GetFormType(), apEvent->pForm);

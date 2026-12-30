@@ -6,18 +6,18 @@ extern "C" {
     extern float real_c0000000;
 }
 
-struct TargetStruct
+struct MenuTopicManager
 {
     uint8_t unk00[0x28];
-    float field_28;
+    float fReLookTimer;
 };
 
-extern "C" bool MenuTopicManager_StopRotation(TargetStruct* self)
+extern "C" bool MenuTopicManager_StopRotation(MenuTopicManager* self)
 {
-    if (self->field_28 == real_c0000000)
+    if (self->fReLookTimer == real_c0000000)
     {
         return true;
     }
-    self->field_28 = -1.0f;
+    self->fReLookTimer = -1.0f;
     return false;
 }

@@ -192,14 +192,14 @@ float BGSAIWorldLocationPointRadius::GetOrientation(void)
 
 // @f4 0x140007f20
 namespace ns_BGSAIWorldLocationPointRadius_GetLocationCoord {
-struct Object
+struct BGSAIWorldLocationPointRadius
 {
     uint8_t unk00[0x8];
     uint8_t value; // 0x08
 };
 
 // Returns the address of the member at offset 0x8.
-uint8_t* BGSAIWorldLocationPointRadius_GetLocationCoord(Object* object)
+uint8_t* BGSAIWorldLocationPointRadius_GetLocationCoord(BGSAIWorldLocationPointRadius* object)
 {
     return &object->value;
 }
@@ -207,31 +207,31 @@ uint8_t* BGSAIWorldLocationPointRadius_GetLocationCoord(Object* object)
 
 // @f4 0x140007f30
 namespace ns_BGSAIWorldLocationPointRadius_GetParentCell {
-struct Object
+struct BGSAIWorldLocationPointRadius
 {
     uint8_t unk00[0x18];
-    uint64_t value; // 0x18
+    uint64_t pParentCell; // 0x18
 };
 
 // Returns the 64-bit field at offset 0x18.
-uint64_t BGSAIWorldLocationPointRadius_GetParentCell(const Object* object)
+uint64_t BGSAIWorldLocationPointRadius_GetParentCell(const BGSAIWorldLocationPointRadius* object)
 {
-    return object->value;
+    return object->pParentCell;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetParentCell
 
 // @f4 0x140007f40
 namespace ns_BGSAIWorldLocationPointRadius_GetWorldSpace {
-struct Object
+struct BGSAIWorldLocationPointRadius
 {
     uint8_t unk00[0x20];
-    uint64_t value; // 0x20
+    uint64_t pWorldSpace; // 0x20
 };
 
 // Returns the 64-bit field at offset 0x20.
-uint64_t BGSAIWorldLocationPointRadius_GetWorldSpace(const Object* object)
+uint64_t BGSAIWorldLocationPointRadius_GetWorldSpace(const BGSAIWorldLocationPointRadius* object)
 {
-    return object->value;
+    return object->pWorldSpace;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetWorldSpace
 
@@ -244,18 +244,18 @@ bool BGSAIWorldLocationPointRadius_IsMobile()
 
 // @f4 0x140007f60
 namespace ns_BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd {
-struct UnkObject {
+struct BGSAIWorldLocationPointRadius {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pParentCell;
+    uint64_t pWorldSpace;
     uint64_t unk28;
-    uint8_t unk30;
+    uint8_t bShouldOrient;
 };
 
-unsigned int BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd(UnkObject* self) {
-    return self->unk30;
+unsigned int BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd(BGSAIWorldLocationPointRadius* self) {
+    return self->bShouldOrient;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd
 
@@ -302,19 +302,19 @@ bool CopyPointRadiusLocation(const PointRadiusLocation *location,
 
 // @f4 0x140007fd0
 namespace ns_BGSAIWorldLocationPointRadius_GetPreferSoftPathing {
-struct UnkObject {
+struct BGSAIWorldLocationPointRadius {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pParentCell;
+    uint64_t pWorldSpace;
     uint64_t unk28;
-    uint8_t unk30;
-    uint8_t unk31;
+    uint8_t bShouldOrient;
+    uint8_t bPreferSoftPathing;
 };
 
-unsigned int BGSAIWorldLocationPointRadius_GetPreferSoftPathing(UnkObject* self) {
-    return self->unk31;
+unsigned int BGSAIWorldLocationPointRadius_GetPreferSoftPathing(BGSAIWorldLocationPointRadius* self) {
+    return self->bPreferSoftPathing;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetPreferSoftPathing
 
@@ -322,11 +322,11 @@ unsigned int BGSAIWorldLocationPointRadius_GetPreferSoftPathing(UnkObject* self)
 namespace ns_BGSAIWorldLocationPointRadius_SetRadius {
 // BGSAIWorldLocationPointRadius_SetRadius: float setter at offset 0x28.
 // src: reasoned â€” movss setter shape.
-struct Self {
+struct BGSAIWorldLocationPointRadius {
     void* f00; void* f08; void* f10; void* f18; void* f20;
-    float value;
+    float fRadius;
 };
-void BGSAIWorldLocationPointRadius_SetRadius(Self* self, float v) { self->value = v; }
+void BGSAIWorldLocationPointRadius_SetRadius(BGSAIWorldLocationPointRadius* self, float v) { self->fRadius = v; }
 }   // namespace ns_BGSAIWorldLocationPointRadius_SetRadius
 
 // @f4 0x140007ff0
@@ -340,8 +340,8 @@ struct TESObjectREFR {
     void* parent;
 };
 
-struct Point3 {
-    __forceinline Point3& operator=(const Point3& other) {
+struct NiPoint3 {
+    __forceinline NiPoint3& operator=(const NiPoint3& other) {
         x = other.x;
         y = other.y;
         z = other.z;
@@ -355,7 +355,7 @@ struct Point3 {
 
 struct ImpactEvent {
     uint64_t unk00;
-    Point3 position;
+    NiPoint3 position;
     uint32_t unk14;
     TESObjectREFR* ref;
     void* owner;
@@ -376,7 +376,7 @@ extern const float fAIDistanceRadiusForceToMinLocation_uValue_str;
 extern const float fAIDistanceRadiusMinLocation_uValue_str;
 
 // Queues an impact event.
-void BGSAIWorldLocationPointRadius_Allocate(const Point3* position, TESObjectREFR* ref, void* owner, float strength, float radius) {
+void BGSAIWorldLocationPointRadius_Allocate(const NiPoint3* position, TESObjectREFR* ref, void* owner, float strength, float radius) {
     ImpactEvent* event = BGSAIWorldLocationPointRadius_LocFactory->Create();
     bool clamped = strength < fAIDistanceRadiusForceToMinLocation_uValue_str;
     event->position = *position;
@@ -584,32 +584,32 @@ inline TESForm* ReadForm(Reader* reader)
 }
 
 // What the loader fills in for a cell reference.
-struct CellLoadData
+struct BGSAIWorldLocationPointRadius
 {
     uint64_t        unk00;
-    uint32_t        unk08;
-    uint32_t        unk0c;
-    uint32_t        unk10;
+    uint32_t        Point_x;
+    uint32_t        Point_y;
+    uint32_t        Point_z;
     uint32_t        unk14;
-    TESObjectCELL*  cell;        // 18
-    TESWorldSpace*  worldSpace;  // 20
-    uint32_t        unk28;
-    uint32_t        unk2c;
-    uint8_t         unk30;
-    uint8_t         unk31;
+    TESObjectCELL*  pParentCell;        // 18
+    TESWorldSpace*  pWorldSpace;  // 20
+    uint32_t        fRadius;
+    uint32_t        fOrientation;
+    uint8_t         bShouldOrient;
+    uint8_t         bPreferSoftPathing;
 };
 
-void BGSAIWorldLocationPointRadius_LoadGame(CellLoadData* data, Reader* reader)
+void BGSAIWorldLocationPointRadius_LoadGame(BGSAIWorldLocationPointRadius* data, Reader* reader)
 {
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk08, 12, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data->Point_x, 12, 4);
 
-    data->cell = dynamic_cast<TESObjectCELL*>(ReadForm(reader));
-    data->worldSpace = dynamic_cast<TESWorldSpace*>(ReadForm(reader));
+    data->pParentCell = dynamic_cast<TESObjectCELL*>(ReadForm(reader));
+    data->pWorldSpace = dynamic_cast<TESWorldSpace*>(ReadForm(reader));
 
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk28, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk2c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk30, 1, 1);
-    return BGSLoadGameBuffer_LoadDataEndian(reader, &data->unk31, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data->fRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data->fOrientation, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &data->bShouldOrient, 1, 1);
+    return BGSLoadGameBuffer_LoadDataEndian(reader, &data->bPreferSoftPathing, 1, 1);
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_LoadGame
 
@@ -812,25 +812,25 @@ void* BGSAIWorldLocationPointRadius_scalar_deleting_dtor(void* object, uint32_t 
 namespace ns_BGSAIWorldLocationPointRadius_GetRadius {
 // BGSAIWorldLocationPointRadius_GetRadius: float getter at offset 0x28.
 // src: reasoned â€” movss getter shape.
-struct Self {
+struct BGSAIWorldLocationPointRadius {
     void* f00; void* f08; void* f10; void* f18; void* f20;
-    float value;
+    float fRadius;
 };
-float BGSAIWorldLocationPointRadius_GetRadius(Self* self) { return self->value; }
+float BGSAIWorldLocationPointRadius_GetRadius(BGSAIWorldLocationPointRadius* self) { return self->fRadius; }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetRadius
 
 // @f4 0x140008870
 namespace ns_BGSWorldLocation_GetSpace {
-struct Object
+struct BGSWorldLocation
 {
     uint8_t unk00[0x10];
-    uint64_t value; // 0x10
+    uint64_t pSpace; // 0x10
 };
 
 // Returns the 64-bit field at offset 0x10.
-uint64_t BGSWorldLocation_GetSpace(const Object* object)
+uint64_t BGSWorldLocation_GetSpace(const BGSWorldLocation* object)
 {
-    return object->value;
+    return object->pSpace;
 }
 }   // namespace ns_BGSWorldLocation_GetSpace
 
@@ -874,28 +874,28 @@ void* BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_QType()
 
 // @f4 0x1400088c0
 namespace ns_BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius {
-struct ByteBuffer
+struct BGSSaveGameBuffer
 {
     void* vtable;
-    unsigned char* bytes;
-    uint32_t capacity;
-    uint32_t size;
+    unsigned char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
-void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* buffer, uint32_t requiredCapacity);
-void BGSSaveGameBuffer_SaveDataEndian(ByteBuffer* buffer, const void* source, uint32_t byteCount,
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredCapacity);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, const void* source, uint32_t byteCount,
                    uint32_t elementSize, uint32_t writeFlags);
 
-void BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius(ByteBuffer* buffer, const float& source, uint32_t byteCount, uint32_t writeFlags)
+void BGSSaveGameBuffer_SaveData_BGSAIWorldLocationPointRadius(BGSSaveGameBuffer* buffer, const float& source, uint32_t byteCount, uint32_t writeFlags)
 {
     if (byteCount == sizeof(float))
     {
         const float value = source;
-        const uint32_t newSize = buffer->size + byteCount;
-        if (newSize > buffer->capacity)
+        const uint32_t newSize = buffer->iBufferPosition + byteCount;
+        if (newSize > buffer->iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(buffer, newSize);
-        *reinterpret_cast<float __unaligned*>(buffer->bytes + buffer->size) = value;
-        buffer->size = newSize;
+        *reinterpret_cast<float __unaligned*>(buffer->Buffer + buffer->iBufferPosition) = value;
+        buffer->iBufferPosition = newSize;
     }
     else
     {

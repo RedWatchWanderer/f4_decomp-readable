@@ -30,20 +30,20 @@ bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFade
 // @f4 0x141c73d90
 // Reference: FNV nipsysgrowfademodifier.cpp; target data layout and result adapted.
 extern const float NiPSysModifier_ms_fEpsilon;
-struct Particle {float field0,field4,field8,age,lifeSpan,field14;unsigned short generation,field1a;unsigned int field1c;};
-struct Data {
+struct NiParticleInfo {float field0,field4,field8,age,lifeSpan,field14;unsigned short generation,field1a;unsigned int field1c;};
+struct NiPSysData {
 unsigned int field0;
 unsigned int field4;
-unsigned int field8;
+unsigned int m_uiRefCount;
 unsigned int fieldc;
 unsigned int field10;
 unsigned short activeCount,field16;
 unsigned int field18;
 unsigned int field1c;
-unsigned int field20;
-unsigned int field24;
-unsigned int field28;
-unsigned int field2c;
+unsigned int m_kBound_m_kCenter_x;
+unsigned int m_kBound_m_kCenter_y;
+unsigned int m_kBound_m_kCenter_z;
+unsigned int m_kBound_m_fRadius;
 unsigned int field30;
 unsigned int field34;
 unsigned int field38;
@@ -52,7 +52,7 @@ unsigned int field40;
 unsigned int field44;
 unsigned int field48;
 unsigned int field4c;
-float* scales;
+float* m_pfSizes;
 unsigned int field58;
 unsigned int field5c;
 unsigned int field60;
@@ -61,13 +61,13 @@ unsigned int field68;
 unsigned int field6c;
 unsigned int field70;
 unsigned int field74;
-unsigned int field78;
-unsigned int field7c;
-unsigned int field80;
-unsigned int field84;
-unsigned int field88;
+unsigned int m_uiSubTextureOffsetCount;
+unsigned int fAspectRatio;
+unsigned int fSpeedToAspectAspect2;
+unsigned int fSpeedToAspectSpeed1;
+unsigned int fSpeedToAspectSpeed2;
 unsigned int field8c;
-Particle* particles;};
+NiParticleInfo* m_pkParticleInfo;};
 struct Modifier {
 unsigned int field0;
 unsigned int field4;
@@ -81,8 +81,8 @@ unsigned int field20;
 unsigned int field24;
 unsigned int field28;
 unsigned int field2c;
-float m_fGrowthTime;unsigned short m_usGrowGenerationLimit,field36;float m_fFadeDuration;unsigned short m_usFadeGenerationLimit,field3e;float m_fInitialScale;bool NiPSysGrowFadeModifier_Update(unsigned int,Data*);};
-bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, Data* data)
+float m_fGrowthTime;unsigned short m_usGrowGenerationLimit,field36;float m_fFadeDuration;unsigned short m_usFadeGenerationLimit,field3e;float m_fInitialScale;bool NiPSysGrowFadeModifier_Update(unsigned int,NiPSysData*);};
+bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* data)
 
 {
 
@@ -92,7 +92,7 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, Data* data)
 
     {
 
-        const Particle& particle = data->particles[i];
+        const NiParticleInfo& particle = data->m_pkParticleInfo[i];
 
         float fade = 1.0f;
 
@@ -128,7 +128,7 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, Data* data)
 
         }
 
-        data->scales[i] = scale;
+        data->m_pfSizes[i] = scale;
 
     }
 

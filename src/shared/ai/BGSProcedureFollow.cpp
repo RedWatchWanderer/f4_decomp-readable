@@ -161,7 +161,7 @@ namespace ns_BGSProcedureFollow_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -183,7 +183,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -199,7 +199,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -255,11 +255,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureFollow_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureFollow_CreateExecState()
+struct BGSProcedureFollow { void* pad[7]; IProcedureTreeExecState* BGSProcedureFollow_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureFollow::BGSProcedureFollow_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_TypeName_BGSProcedureFollowExecState, uiHash);
     if (pEntry)
     {
@@ -278,7 +278,7 @@ struct Result
     void* unknown000;
 };
 
-struct Object
+struct IProcedureTreeExecState
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -290,7 +290,7 @@ struct Object
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-bool BGSProcedureFollow_ValidateExecState(void* context, Object* object)
+bool BGSProcedureFollow_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
     Result* result = object->unknown028();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
@@ -423,9 +423,9 @@ struct FollowData {
     ObjectRefHandle hTarget;
 };
 
-struct ProcedureContext {
-    void* vtbl;
-    FollowData* pData;
+struct BGSProcessContext {
+    void* rParams;
+    FollowData* rExecState;
 };
 
 class BGSProcedureFollow {
@@ -439,12 +439,12 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void UpdateTarget(ProcedureContext& arContext);
-    ObjectRefHandle BGSProcedureFollow_GetFollowTarget(ProcedureContext& arContext);
+    virtual void UpdateTarget(BGSProcessContext& arContext);
+    ObjectRefHandle BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext);
 };
 
-ObjectRefHandle BGSProcedureFollow::BGSProcedureFollow_GetFollowTarget(ProcedureContext& arContext) {
-    FollowData* pData = arContext.pData;
+ObjectRefHandle BGSProcedureFollow::BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext) {
+    FollowData* pData = arContext.rExecState;
     if (!pData->hTarget.IsValid()) {
         UpdateTarget(arContext);
     }
@@ -596,7 +596,7 @@ namespace ns_BGSProcedureFollowTo_CreateExecState {
 // BGSProcedureLock::CreateExecState
 
 class LocalBGSLoadGameBuffer;
-class LocalIProcedureTreeExecState;
+class IProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
 void BSFixedString_ctor(void* apString) throw();
@@ -618,7 +618,7 @@ public:
     const char* m_pData;
 };
 
-class LocalIProcedureTreeExecState
+class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -634,7 +634,7 @@ public:
 struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual LocalIProcedureTreeExecState* Create() const throw();
+    virtual IProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
@@ -690,11 +690,11 @@ LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState()
 
 extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-struct LocalBGSProcedureLock { void* pad[7]; LocalIProcedureTreeExecState* BGSProcedureFollowTo_CreateExecState(); };
-LocalIProcedureTreeExecState* LocalBGSProcedureLock::BGSProcedureFollowTo_CreateExecState()
+struct BGSProcedureFollowTo { void* pad[7]; IProcedureTreeExecState* BGSProcedureFollowTo_CreateExecState(); };
+IProcedureTreeExecState* BGSProcedureFollowTo::BGSProcedureFollowTo_CreateExecState()
 {
     unsigned int uiHash;
-    LocalIProcedureTreeExecState* pState = 0;
+    IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(BGSTypedItem_TypeName_BGSProcedureFollowExecState, uiHash);
     if (pEntry)
     {
@@ -713,7 +713,7 @@ struct Result
     void* unknown000;
 };
 
-struct Object
+struct IProcedureTreeExecState
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -725,7 +725,7 @@ struct Object
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-bool BGSProcedureFollowTo_ValidateExecState(void* context, Object* object)
+bool BGSProcedureFollowTo_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
     Result* result = object->unknown028();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
@@ -788,9 +788,9 @@ struct FollowData {
     ObjectRefHandle hTarget;
 };
 
-struct ProcedureContext {
-    void* vtbl;
-    FollowData* pData;
+struct BGSProcessContext {
+    void* rParams;
+    FollowData* rExecState;
 };
 
 class BGSProcedureFollow {
@@ -804,12 +804,12 @@ public:
     virtual void Validate();
     virtual void ValidateExecState();
     virtual void CreateExecState();
-    virtual void UpdateTarget(ProcedureContext& arContext);
-    ObjectRefHandle BGSProcedureFollowTo_GetFollowTarget(ProcedureContext& arContext);
+    virtual void UpdateTarget(BGSProcessContext& arContext);
+    ObjectRefHandle BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext);
 };
 
-ObjectRefHandle BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(ProcedureContext& arContext) {
-    FollowData* pData = arContext.pData;
+ObjectRefHandle BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
+    FollowData* pData = arContext.rExecState;
     if (!pData->hTarget.IsValid()) {
         UpdateTarget(arContext);
     }
@@ -952,28 +952,28 @@ uint64_t BGSProcedureFollowExecState_ctor(uint64_t self)
 
 // @f4 0x1406db1e0
 namespace ns_BGSProcedureFollowExecState_dtor {
-struct Object;
-struct Type1_40;
-class Type2_38;
-struct Type3_30;
+struct BGSProcedureFollowExecState;
+struct BSPathingSolution;
+class PathingRequest;
+struct BSActorPathingMessageQueue;
 class Type4_28;
 
-struct Object
+struct BGSProcedureFollowExecState
 {
 	void** pVtable;
 	char pad08[0x20];
-	Type4_28* p28;
-	Type3_30* p30;
-	Type2_38* p38;
-	Type1_40* p40;
+	Type4_28* spRequest;
+	BSActorPathingMessageQueue* spTargetNotFollowingPathBuildingQueue;
+	PathingRequest* spTargetNotFollowingPathRequest;
+	BSPathingSolution* spTargetNotFollowingPathNextPath;
 };
 
-struct Type1_40
+struct BSPathingSolution
 {
 	volatile long u0;
 };
 
-class Type2_38
+class PathingRequest
 {
 
 public:
@@ -981,7 +981,7 @@ public:
 	volatile long u8;
 };
 
-struct Type3_30
+struct BSActorPathingMessageQueue
 {
 	volatile long u0;
 };
@@ -999,15 +999,15 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSProcedureFollowExecState_vftable[];
 extern void* IProcedureTreeExecState_vftable[];
 void BGSProcedureFollowExecState_RecycleChildren();
-void BSPathingSolution_dtor(Type1_40*);
+void BSPathingSolution_dtor(BSPathingSolution*);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSActorPathingMessageQueue_scalar_deleting_dtor(Type3_30*, unsigned int);
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue*, unsigned int);
 
-void BGSProcedureFollowExecState_dtor(Object* apThis)
+void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 {
 	apThis->pVtable = BGSProcedureFollowExecState_vftable;
 	BGSProcedureFollowExecState_RecycleChildren();
-	Type1_40* p402 = apThis->p40;
+	BSPathingSolution* p402 = apThis->spTargetNotFollowingPathNextPath;
 	if (p402)
 	{
 	if (!_InterlockedDecrement(&p402->u0))
@@ -1020,7 +1020,7 @@ void BGSProcedureFollowExecState_dtor(Object* apThis)
 	MemoryManager_Instance_cbuffer.Deallocate(p402, false);
 	}
 	}
-	Type2_38* p382 = apThis->p38;
+	PathingRequest* p382 = apThis->spTargetNotFollowingPathRequest;
 	if (p382)
 	{
 	if (!_InterlockedDecrement(&p382->u8))
@@ -1028,7 +1028,7 @@ void BGSProcedureFollowExecState_dtor(Object* apThis)
 	p382->V0(1);
 	}
 	}
-	Type3_30* p302 = apThis->p30;
+	BSActorPathingMessageQueue* p302 = apThis->spTargetNotFollowingPathBuildingQueue;
 	if (p302)
 	{
 	if (!_InterlockedDecrement(&p302->u0))
@@ -1036,7 +1036,7 @@ void BGSProcedureFollowExecState_dtor(Object* apThis)
 	BSActorPathingMessageQueue_scalar_deleting_dtor(p302, 1);
 	}
 	}
-	Type4_28* p282 = apThis->p28;
+	Type4_28* p282 = apThis->spRequest;
 	if (p282)
 	{
 	if (!_InterlockedDecrement(&p282->u8))
@@ -1050,17 +1050,17 @@ void BGSProcedureFollowExecState_dtor(Object* apThis)
 
 // @f4 0x1406db2b0
 namespace ns_BGSProcedureFollowExecState_CleanUp {
-struct Object_6db2b0;
+struct BGSProcedureCleanUpContext;
 struct Object2_6db2b0;
 struct Object3_6db2b0;
-struct Object4_6db2b0;
-struct Object5_6db2b0;
+struct BGSProcedureFollowExecState;
+struct Actor;
 struct Object6_6db2b0;
 struct Object7_6db2b0;
 
-struct Object_6db2b0
+struct BGSProcedureCleanUpContext
 {
-    Object5_6db2b0* m0;
+    Actor* rActor;
 };
 
 struct Object2_6db2b0
@@ -1074,18 +1074,18 @@ struct Object3_6db2b0
     int m8;
 };
 
-struct Object4_6db2b0
+struct BGSProcedureFollowExecState
 {
     uint8_t pad0[0x6b];
-    unsigned char m6b;
+    unsigned char bWarnToLeave;
 };
 
-struct Object5_6db2b0
+struct Actor
 {
     uint8_t pad0[0xb8];
-    void* mb8;
+    void* pParentCell;
     uint8_t padc0[0x240];
-    void* m300;
+    void* pCurrentProcess;
 };
 
 struct Object6_6db2b0
@@ -1113,11 +1113,11 @@ extern "C" void* Actor_GetMount(void*, void*);
 extern "C" void AIProcess_SetFollowTarget(void*, void*);
 extern "C" void MovementControllerNPC_SetSprinting(void*, int);
 
-void BGSProcedureFollowExecState_CleanUp(Object4_6db2b0* apArg1, Object_6db2b0* apArg2)
+void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BGSProcedureCleanUpContext* apArg2)
 {
     StackObj48_6db2b0 tmp;
     int tmp2;
-    Object5_6db2b0* value = apArg2->m0;
+    Actor* value = apArg2->rActor;
     tmp.m0 = 0;
     Actor_GetMount(value, &tmp);
     Object2_6db2b0* result2 = Actor_QMovementControllerNPC(value);
@@ -1151,13 +1151,13 @@ void BGSProcedureFollowExecState_CleanUp(Object4_6db2b0* apArg1, Object_6db2b0* 
             value11 = value8;
         }
     }
-    if (apArg1->m6b != 0 && value->mb8 != 0)
+    if (apArg1->bWarnToLeave != 0 && value->pParentCell != 0)
     {
-        TESObjectCELL_SetWarnToLeave(value->mb8, 0);
+        TESObjectCELL_SetWarnToLeave(value->pParentCell, 0);
     }
-    if (value->m300 != 0)
+    if (value->pCurrentProcess != 0)
     {
-        void* value13 = value->m300;
+        void* value13 = value->pCurrentProcess;
         tmp2 = BSUntypedPointerHandle_21_5_hNull;
         AIProcess_SetFollowTarget(value13, &tmp2);
     }
@@ -1184,7 +1184,7 @@ void BGSProcedureFollowExecState_CleanUp(Object4_6db2b0* apArg1, Object_6db2b0* 
 // @f4 0x1406db3e0
 namespace ns_BGSProcedureFollowExecState_RecycleChildren {
 // An object the follow procedure holds: virtual slot 23 (vtable offset 0xB8) gives the key its handler is filed under.
-class FollowExecObjectVirtuals23 {
+class IAIWorldLocation {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1217,16 +1217,16 @@ class FollowExecHandler {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Release(FollowExecObjectVirtuals23* object);  // 2
+    virtual void Release(IAIWorldLocation* object);  // 2
 };
 
 // The follow procedure's running state.
-struct FollowExecState {
+struct BGSProcedureFollowExecState {
     void* vtable;                           // 00
-    uint32_t targetHandle;                  // 08
-    FollowExecObjectVirtuals23* object10;   // 10
-    FollowExecObjectVirtuals23* object18;   // 18
-    FollowExecObjectVirtuals23* object20;   // 20
+    uint32_t hTarget;                  // 08
+    IAIWorldLocation* pEndWhenFollowerAtLocation;   // 10
+    IAIWorldLocation* pEndWhenLeaderAtLocation;   // 18
+    IAIWorldLocation* pEndWhenLeaderLeavesLocation;   // 20
     char unk28[0x20];                       // 28
     char timer[0x08];                       // 48
 };
@@ -1240,7 +1240,7 @@ FollowExecHandler* BSTFactoryManager_GetFactory_IAIWorldLocation(void* registry,
 void CompanionWarpUtil_Initialize(void* timer, uint32_t interval, float duration, uint32_t unk1, bool unk2);  // restarts a timer
 
 // Hands an object back to its handler.
-inline void FollowExecRelease(FollowExecObjectVirtuals23* object)
+inline void FollowExecRelease(IAIWorldLocation* object)
 {
     if (object) {
         FollowExecHandler* handler = BSTFactoryManager_GetFactory_IAIWorldLocation(BSTSingletonImplicit_QInstance_IAIWorldLocation(), object->GetHandlerKey());
@@ -1253,47 +1253,47 @@ inline void FollowExecRelease(FollowExecObjectVirtuals23* object)
 // src: RTTI .?AVBGSProcedureFollowExecState@@, virtual function slot 2; the real name is not known yet.
 // Clears the state: hands its three objects back to their handlers, forgets them and the target, and restarts its
 // timer from the follow settings.
-void BGSProcedureFollowExecState_RecycleChildren(FollowExecState* state)
+void BGSProcedureFollowExecState_RecycleChildren(BGSProcedureFollowExecState* state)
 {
-    FollowExecRelease(state->object10);
-    FollowExecRelease(state->object18);
-    FollowExecRelease(state->object20);
-    state->object10 = NULL;
-    state->object18 = NULL;
-    state->object20 = NULL;
-    state->targetHandle = BSUntypedPointerHandle_21_5_hNull;
+    FollowExecRelease(state->pEndWhenFollowerAtLocation);
+    FollowExecRelease(state->pEndWhenLeaderAtLocation);
+    FollowExecRelease(state->pEndWhenLeaderLeavesLocation);
+    state->pEndWhenFollowerAtLocation = NULL;
+    state->pEndWhenLeaderAtLocation = NULL;
+    state->pEndWhenLeaderLeavesLocation = NULL;
+    state->hTarget = BSUntypedPointerHandle_21_5_hNull;
     CompanionWarpUtil_Initialize(state->timer, uFollowingCompanionFailsBeforeWarpAttempt_uValue_str, fFollowingCompanionFailsAtDistanceRatio_uValue_str, 0x96, true);
 }
 }   // namespace ns_BGSProcedureFollowExecState_RecycleChildren
 
 // @f4 0x1406db4f0
 namespace ns_BGSProcedureFollowExecState_Process {
-struct Arg1;
-struct Type1_0;
-struct Type2_0;
-struct Object;
+struct BGSProcessContext;
+struct BGSProcessParams;
+struct Actor;
+struct BGSProcedureFollowExecState;
 struct Local10;
 
-struct Arg1
+struct BGSProcessContext
 {
-	Type1_0* p0;
+	BGSProcessParams* p0;
 };
 
-struct Type1_0
+struct BGSProcessParams
 {
-	Type2_0* p0;
+	Actor* p0;
 };
 
-struct Type2_0
+struct Actor
 {
 	char pad00[0x300];
 	unsigned __int64 u300;
 };
 
-struct Object
+struct BGSProcedureFollowExecState
 {
 	char pad00[0x8];
-	unsigned int u8;
+	unsigned int hTarget;
 };
 
 struct Local10
@@ -1305,20 +1305,20 @@ struct Local10
 extern unsigned int hPlayer_2;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 void AIProcess_SetFollowTarget(unsigned __int64, void*);
-unsigned int Actor_GetProcessLevel(Type2_0*);
-void BGSProcedureFollowExecState_ProcessLow(Object*, Arg1*, unsigned int);
-void BGSProcedureFollowExecState_ProcessHigh(Object*, Arg1*, unsigned int);
+unsigned int Actor_GetProcessLevel(Actor*);
+void BGSProcedureFollowExecState_ProcessLow(BGSProcedureFollowExecState*, BGSProcessContext*, unsigned int);
+void BGSProcedureFollowExecState_ProcessHigh(BGSProcedureFollowExecState*, BGSProcessContext*, unsigned int);
 float Calendar_GetHour(unsigned __int64);
 void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 
-void BGSProcedureFollowExecState_Process(Object* apThis, Arg1* apArg1, unsigned char auiArg2)
+void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BGSProcessContext* apArg1, unsigned char auiArg2)
 {
 	Local10 kLocal10;
-	Type2_0* v0 = apArg1->p0->p0;
+	Actor* v0 = apArg1->p0->p0;
 	unsigned __int64 u3002 = apArg1->p0->p0->u300;
 	if (u3002)
 	{
-	kLocal10.u0 = apThis->u8;
+	kLocal10.u0 = apThis->hTarget;
 	AIProcess_SetFollowTarget(u3002, &kLocal10);
 	unsigned int processLevel = Actor_GetProcessLevel(v0);
 	if ((unsigned int)processLevel)
@@ -1332,7 +1332,7 @@ void BGSProcedureFollowExecState_Process(Object* apThis, Arg1* apArg1, unsigned 
 	return;
 	}
 	BGSProcedureFollowExecState_ProcessHigh(apThis, apArg1, (unsigned char)((unsigned char)auiArg2));
-	if (apThis->u8 == hPlayer_2)
+	if (apThis->hTarget == hPlayer_2)
 	{
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
 	AIProcess_SetLastTimeProcessed(u3002, hour - 1.0f, 1);
@@ -1378,11 +1378,11 @@ extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *, TESForm *,
 extern void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer *, const char *, bool);
 struct TypeName;
 extern const char *BSFixedString_QString(const TypeName *);
-struct ProcedureItem {
+struct IAIWorldLocation {
   struct Methods {
     void (*baseMethods[23])();
-    const TypeName *(*type)(ProcedureItem *);
-    void (*save)(ProcedureItem *, BGSSaveFormBuffer *);
+    const TypeName *(*type)(IAIWorldLocation *);
+    void (*save)(IAIWorldLocation *, BGSSaveFormBuffer *);
   } *methods;
 };
 struct ProcedureState {
@@ -1414,18 +1414,18 @@ struct ResolvedReference {
 };
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle &, ObjectReference *&);
 
-struct SavedPath {
-  virtual ~SavedPath();
-  long references;
-  static void release(SavedPath *p) {
-    if (p && !_InterlockedDecrement(&p->references))
+struct PathingRequest {
+  virtual ~PathingRequest();
+  long uiRefCount;
+  static void release(PathingRequest *p) {
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[12];
-    void (*writePath)(PathingStreamSaveGame *, SavedPath **);
+    void (*writePath)(PathingStreamSaveGame *, PathingRequest **);
     void (*writeLocation)(PathingStreamSaveGame *, const void *);
   } *methods;
   BGSSaveFormBuffer *buffer;
@@ -1436,10 +1436,10 @@ extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 struct BGSProcedureFollowExecState {
   void *methods;
   ReferenceHandle followHandle;
-  ProcedureItem *target, *location, *destination;
-  SavedPath *path;
+  IAIWorldLocation *target, *location, *destination;
+  PathingRequest *path;
   BSActorPathingMessageQueue* followData;
-  SavedPath *previousPath;
+  PathingRequest *previousPath;
   char savedLocation[0x14];
   float delay, distance, speed, timer;
   char followState[4];
@@ -1480,24 +1480,24 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *out,
   out->SaveData(&timer, sizeof(timer));
   PathingStreamSaveGame archive;
   PathingStreamSaveGame_ctor(&archive, out);
-  SavedPath *first = path;
+  PathingRequest *first = path;
   if (first)
-    _InterlockedIncrement(&first->references);
+    _InterlockedIncrement(&first->uiRefCount);
   archive.methods->writePath(&archive, &first);
   out->SaveData(&flags[0], sizeof(flags[0]));
   out->SaveData(&flags[1], sizeof(flags[1]));
   out->SaveData(&flags[2], sizeof(flags[2]));
   out->SaveData(&flags[3], sizeof(flags[3]));
   out->SaveData(&flags[4], sizeof(flags[4]));
-  SavedPath *previous = previousPath;
+  PathingRequest *previous = previousPath;
   if (previous)
-    _InterlockedIncrement(&previous->references);
+    _InterlockedIncrement(&previous->uiRefCount);
   archive.methods->writePath(&archive, &previous);
-  SavedPath::release(previous);
+  PathingRequest::release(previous);
   archive.methods->writeLocation(&archive, &savedLocation);
   out->SaveData(&delay, sizeof(delay));
   out->SaveData(&flags[5], sizeof(flags[5]));
-  SavedPath::release(first);
+  PathingRequest::release(first);
   PathingStreamSaveGame_dtor(&archive);
 }
 }   // namespace ns_BGSProcedureFollowExecState_SaveGame
@@ -2058,30 +2058,30 @@ struct RefCounted8 {
     volatile long refCount;
 };
 
-struct Cls {
+struct BGSProcedureFollowExecState {
     uint8_t unk00[0x28];
-    uint8_t* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
+    uint8_t* spRequest;
+    void* spTargetNotFollowingPathBuildingQueue;
+    void* spTargetNotFollowingPathRequest;
+    void* spTargetNotFollowingPathNextPath;
     uint8_t unk48[0xc];
-    uint32_t unk54;
+    uint32_t SpliceParameter;
 };
 
-extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(Cls* self)
+extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSProcedureFollowExecState* self)
 {
-    void* p30 = self->unk30;
+    void* p30 = self->spTargetNotFollowingPathBuildingQueue;
     if (p30 != nullptr) {
-        self->unk30 = nullptr;
+        self->spTargetNotFollowingPathBuildingQueue = nullptr;
         RefCounted* rc = static_cast<RefCounted*>(p30);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             BSActorPathingMessageQueue_scalar_deleting_dtor(p30, 1);
         }
     }
 
-    void* p38 = self->unk38;
+    void* p38 = self->spTargetNotFollowingPathRequest;
     if (p38 != nullptr) {
-        self->unk38 = nullptr;
+        self->spTargetNotFollowingPathRequest = nullptr;
         RefCounted8* rc = static_cast<RefCounted8*>(p38);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(p38);
@@ -2089,9 +2089,9 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(Cls*
         }
     }
 
-    void* p40 = self->unk40;
+    void* p40 = self->spTargetNotFollowingPathNextPath;
     if (p40 != nullptr) {
-        self->unk40 = nullptr;
+        self->spTargetNotFollowingPathNextPath = nullptr;
         RefCounted* rc = static_cast<RefCounted*>(p40);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
             BSPathingSolution_dtor(p40);
@@ -2102,11 +2102,11 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(Cls*
         }
     }
 
-    uint8_t* p28 = self->unk28;
-    self->unk54 = 0xff7fffffU;
+    uint8_t* p28 = self->spRequest;
+    self->SpliceParameter = 0xff7fffffU;
     if (p28 != nullptr) {
         *reinterpret_cast<uint32_t*>(p28 + 0x90) = 0;
-        uint8_t* p28b = self->unk28;
+        uint8_t* p28b = self->spRequest;
         *(p28b + 0x13a) = 0;
     }
 }
@@ -2121,21 +2121,21 @@ extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" int uFollowingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern "C" float fFollowingCompanionFailsAtDistanceRatio_uValue_str;
 
-struct Cls {
+struct BGSProcedureFollowExecState {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* spRequest;
     uint8_t unk30[0x18];
 };
 
-extern "C" void BGSProcedureFollowExecState_CheckForPlayerFollowerWarping(Cls* self, void* a, void* b)
+extern "C" void BGSProcedureFollowExecState_CheckForPlayerFollowerWarping(BGSProcedureFollowExecState* self, void* a, void* b)
 {
     if (b == TESObjectREFR_pPlayerRefr) {
         if (CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun(&self->unk30[0x18])) {
             CompanionWarpUtil_Initialize(&self->unk30[0x18], uFollowingCompanionFailsBeforeWarpAttempt_uValue_str, fFollowingCompanionFailsAtDistanceRatio_uValue_str, 0x96, 0);
             if (CompanionWarpUtil_CheckDistancesWarpRequest(&self->unk30[0x18], a, b, 0)) {
-                void* ptr = self->unk28;
+                void* ptr = self->spRequest;
                 if (ptr != nullptr) {
-                    self->unk28 = nullptr;
+                    self->spRequest = nullptr;
                     RefCounted* rc = static_cast<RefCounted*>(ptr);
                     if (_InterlockedDecrement(&rc->refCount) == 0) {
                         void** vtbl = *reinterpret_cast<void***>(rc);
@@ -2651,11 +2651,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -2664,7 +2664,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2719,13 +2719,13 @@ inline ConditionLock::ConditionLock() throw()
     BSTArrayBase_ctor(this);
 }
 
-struct ProcedureConditions
+struct ParameterArray
 {
-    ConditionList list;
+    ConditionList ParametersA;
     ConditionLock lock;
     bool enabled;
 
-    ProcedureConditions() throw() : enabled(false) {}
+    ParameterArray() throw() : enabled(false) {}
 };
 
 class BGSProcedureBase
@@ -2733,7 +2733,7 @@ class BGSProcedureBase
 public:
     virtual void Execute();
 
-    ProcedureConditions conditions;
+    ParameterArray conditions;
     uint32_t parameterCount;
     ProcedureParameter* parameters;
 
@@ -2769,9 +2769,9 @@ namespace ns_BGSProcedureFollow_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -2797,7 +2797,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -2819,12 +2819,12 @@ namespace ns_BGSProcedureFollowTo_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* apBase);
 
-struct ProcedureParamsArray
+struct ParameterArray
 {
     BSTArrayHeapAllocator kAlloc;
     BSTArrayBase kBase;
 
-    ProcedureParamsArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&kAlloc);
         BSTArrayBase_ctor(&kBase);
@@ -2844,7 +2844,7 @@ public:
     BGSProcedureBase() : bFlag20(false) {}
     virtual ~BGSProcedureBase();
 
-    ProcedureParamsArray kParams;
+    ParameterArray kParams;
     bool bFlag20;
     uint32_t uiUnk24;
     ProcedureSub28 kSub28;
@@ -3465,17 +3465,17 @@ bool BSPathingRequest_GetFaceTargetAtGoal(const void* self)
 
 // @f4 0x1406e08c0
 namespace ns_BSPathingGoal_GetGoalAngleToFace {
-struct Object;
+struct BSPathingGoal;
 
-struct Object
+struct BSPathingGoal
 {
 	char pad00[0x10];
 	Member10_Object k10;
 };
 
-void BSPathingGoal_GetZAngle(Object*, void*, float);
+void BSPathingGoal_GetZAngle(BSPathingGoal*, void*, float);
 
-void BSPathingGoal_GetGoalAngleToFace(Object* apThis, float afArg1)
+void BSPathingGoal_GetGoalAngleToFace(BSPathingGoal* apThis, float afArg1)
 {
 	BSPathingGoal_GetZAngle(apThis, &apThis->k10, afArg1);
 }

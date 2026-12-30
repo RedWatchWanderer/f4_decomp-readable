@@ -30,9 +30,9 @@ uint64_t * Scaleform_LockSafe_Locker_ctor(uint64_t *self,uint64_t lock)
 
 // @f4 0x142039120
 namespace ns_Scaleform_MemoryHeapMH_ctor {
-struct Object;
+struct MemoryHeapMH;
 
-struct Object
+struct MemoryHeapMH
 {
     void* m0; // +0x0
     uint8_t pad8[0xc0];
@@ -43,7 +43,7 @@ struct Object
 extern unsigned char Scaleform_MemoryHeapMH_vftable[];
 void Scaleform_MemoryHeap_ctor(void*);
 
-void* Scaleform_MemoryHeapMH_ctor(Object* apArg1)
+void* Scaleform_MemoryHeapMH_ctor(MemoryHeapMH* apArg1)
 {
     Scaleform_MemoryHeap_ctor(apArg1);
     apArg1->m0 = Scaleform_MemoryHeapMH_vftable;
@@ -55,9 +55,9 @@ void* Scaleform_MemoryHeapMH_ctor(Object* apArg1)
 
 // @f4 0x1420391c0
 namespace ns_Scaleform_MemoryHeap_scalar_deleting_dtor {
-struct Object;
+struct MemoryHeap;
 
-struct Object
+struct MemoryHeap
 {
     void* m0; // +0x0
     uint8_t pad8[0x90];
@@ -68,7 +68,7 @@ extern unsigned char Scaleform_MemoryHeap_vftable[];
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_Lock_dtor(void*, int);
 
-void* Scaleform_MemoryHeap_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* Scaleform_MemoryHeap_scalar_deleting_dtor(MemoryHeap* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_MemoryHeap_vftable;
     Scaleform_Lock_dtor(&apArg1->m98, apArg2);
@@ -86,7 +86,7 @@ struct ResourceState;
 struct ResourceDispatch;
 extern const ResourceDispatch Scaleform_MemoryHeap_vftable;
 
-struct Resource
+struct MemoryHeapMH
 {
     const ResourceDispatch* dispatch;
 
@@ -95,13 +95,13 @@ struct Resource
         return reinterpret_cast<ResourceState*>(reinterpret_cast<uint8_t*>(this) + 0x98);
     }
 
-    Resource* Scaleform_MemoryHeapMH_scalar_deleting_dtor(uint32_t deleteFlags);
+    MemoryHeapMH* Scaleform_MemoryHeapMH_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
 void Scaleform_Lock_dtor(ResourceState* state);
 void operator_delete_BGSAIWorldLocation(void* allocation);
 
-Resource* Resource::Scaleform_MemoryHeapMH_scalar_deleting_dtor(uint32_t deleteFlags)
+MemoryHeapMH* MemoryHeapMH::Scaleform_MemoryHeapMH_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     dispatch = &Scaleform_MemoryHeap_vftable;
     Scaleform_Lock_dtor(State());
@@ -180,12 +180,12 @@ namespace ns_Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
-struct Pool {
+struct RootMH {
     char pad00[8];
     char lock[0x28];            // 0x08 CRITICAL_SECTION
 };
 
-struct Params {
+struct HeapDesc {
     uint64_t data[6];           // 0x00
     uint64_t flag;              // 0x30
     uint64_t tail;              // 0x38
@@ -193,13 +193,13 @@ struct Params {
 
 struct Node;
 
-extern Pool* Scaleform_HeapMH_GlobalRootMH;
+extern RootMH* Scaleform_HeapMH_GlobalRootMH;
 extern Node* Scaleform_Memory_pGlobalHeap;
-Node* Scaleform_HeapMH_RootMH_CreateHeap(Pool* pool, const char* name, void* owner, Params* params);
+Node* Scaleform_HeapMH_RootMH_CreateHeap(RootMH* pool, const char* name, void* owner, HeapDesc* params);
 
-Node* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(const Params& source)
+Node* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(const HeapDesc& source)
 {
-    Pool* pool = Scaleform_HeapMH_GlobalRootMH;
+    RootMH* pool = Scaleform_HeapMH_GlobalRootMH;
     if (!pool)
         return 0;
     EnterCriticalSection(pool->lock);
@@ -207,7 +207,7 @@ Node* Scaleform_MemoryHeap_CreateRootHeapMH_HeapDesc(const Params& source)
         LeaveCriticalSection(pool->lock);
         return 0;
     }
-    Params params = source;
+    HeapDesc params = source;
     params.flag = 1;
     Scaleform_Memory_pGlobalHeap = Scaleform_HeapMH_RootMH_CreateHeap(Scaleform_HeapMH_GlobalRootMH, "Global", 0, &params);
     LeaveCriticalSection(pool->lock);
@@ -273,19 +273,19 @@ void Scaleform_LockSafe_DoLock(void)
 
 // @f4 0x1420399c0
 namespace ns_Scaleform_RadixTree_FindGrEq_HeapMH {
-struct Node {
-    void* unk00;
-    Node* child[2];
+struct NodeMH {
+    void* Parent;
+    NodeMH* child[2];
 };
 
-Node* Scaleform_RadixTree_FindGrEq_HeapMH(Node** root, uint64_t key)
+NodeMH* Scaleform_RadixTree_FindGrEq_HeapMH(NodeMH** root, uint64_t key)
 {
-    Node* best = 0;
+    NodeMH* best = 0;
     uint64_t bestDist = (uint64_t)-1;
-    Node* node = *root;
+    NodeMH* node = *root;
 
     if (node != 0) {
-        Node* candidate = 0;
+        NodeMH* candidate = 0;
         uint64_t shiftedKey = key;
 
         for (;;) {
@@ -296,7 +296,7 @@ Node* Scaleform_RadixTree_FindGrEq_HeapMH(Node** root, uint64_t key)
                 if (diff == 0)
                     return node;
             }
-            Node* right = node->child[1];
+            NodeMH* right = node->child[1];
             uint64_t bit = shiftedKey >> 63;
             node = node->child[bit];
             if (right != 0 && right != node)
@@ -582,23 +582,23 @@ struct LockScope
 
 struct SharedObject;
 
-struct SharedState
+struct AllocEngineMH
 {
     unsigned char stateBeforeObject[0x238];
     SharedObject* object;
 };
 
-struct LockedState
+struct MemoryHeapMH
 {
     unsigned char stateBeforeLock[0x98];
     CriticalSection lock;
     uint64_t stateAfterLock;
-    SharedState* sharedState;
+    AllocEngineMH* sharedState;
 
     SharedObject* Scaleform_MemoryHeapMH_GetUsedSpace();
 };
 
-SharedObject* LockedState::Scaleform_MemoryHeapMH_GetUsedSpace()
+SharedObject* MemoryHeapMH::Scaleform_MemoryHeapMH_GetUsedSpace()
 {
     LockScope scope;
     scope.Enter(&lock);
@@ -932,14 +932,14 @@ namespace ns_Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap
 extern "C" void Scaleform_HeapMH_AllocEngineMH_Alloc_2(void* handler, void* request, void* storage, uint8_t flag);
 
 // The object that owns the handler at +0xc8.  src: reasoned name
-struct RequestOwner {
+struct MemoryHeapMH {
     char pad00[0xc8];
     void* handler;   // +0x0c8
 };
 
 // Runs one request through the owner's handler, passing a scratch buffer.
 // src: reasoned name
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap_2(RequestOwner* self, void* parentInfo, void* thisPtr, void* request,
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap_2(MemoryHeapMH* self, void* parentInfo, void* thisPtr, void* request,
                    void* unused, uint8_t flag)
 {
     char storage[0x20];
@@ -979,11 +979,11 @@ void Scaleform_MemoryHeapMH_checkIntegrity()
 
 // @f4 0x14203a6a0
 namespace ns_Scaleform_MemoryHeapMH_destroyItself {
-class ListNode;
+class MemoryHeap;
 
 struct ListLink {
-    ListNode* prev;
-    ListNode* next;
+    MemoryHeap* prev;
+    MemoryHeap* next;
 };
 
 class NodeBase {
@@ -1020,15 +1020,15 @@ public:
     virtual void Release();
 };
 
-class ListNode : public NodeBase, public ListLink {
+class MemoryHeap : public NodeBase, public ListLink {
 };
 
 struct NodeManager;
 extern NodeManager* Scaleform_HeapMH_GlobalRootMH;
-struct NodeOwner;
-void Scaleform_HeapMH_RootMH_DestroyHeap(NodeManager* manager, NodeOwner* owner);
+struct MemoryHeapMH;
+void Scaleform_HeapMH_RootMH_DestroyHeap(NodeManager* manager, MemoryHeapMH* owner);
 
-struct NodeOwner {
+struct MemoryHeapMH {
     void Scaleform_MemoryHeapMH_destroyItself();
 
     uint8_t unk00[0x88];
@@ -1036,11 +1036,11 @@ struct NodeOwner {
 };
 
 // Releases every node, then unregisters.
-void NodeOwner::Scaleform_MemoryHeapMH_destroyItself() {
-    ListNode* node = nodes.next;
+void MemoryHeapMH::Scaleform_MemoryHeapMH_destroyItself() {
+    MemoryHeap* node = nodes.next;
     ListLink* sentinel = &nodes;
-    while (node != static_cast<ListNode*>(sentinel)) {
-        ListNode* next = node->next;
+    while (node != static_cast<MemoryHeap*>(sentinel)) {
+        MemoryHeap* next = node->next;
         node->Release();
         node = next;
     }

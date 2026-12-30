@@ -286,32 +286,32 @@ struct NiPointer {
     NiRefObject* object;
 };
 
-struct KeywordList {
+struct BaseExtraList {
     bool BaseExtraList_HasExtra(uint8_t keyword);
 };
 
-struct ActorRecord {
+struct ExtraDataList {
     uint8_t unk00[8];
-    KeywordList keywords;
+    BaseExtraList ExtraData;
     uint8_t unk09[0x17];
-    BSReadLock* lockAnchor;
+    BSReadLock* ExtraRWLock;
 };
 
-struct KeywordActor {
+struct TESObjectREFR {
     bool TESObjectREFR_GetInteraction(NiPointer* out);
     void RefrInteraction_EndInteractionFinalize();
 
     uint8_t unk00[0x100];
-    ActorRecord* record;
+    ExtraDataList* spExtraList;
 };
 
 // Updates the linked object when the record has keyword 0xa9.
-void KeywordActor::RefrInteraction_EndInteractionFinalize() {
-    ActorRecord* current = record;
+void TESObjectREFR::RefrInteraction_EndInteractionFinalize() {
+    ExtraDataList* current = spExtraList;
     bool hasKeyword;
     {
         ReadGuard guard(reinterpret_cast<BSReadLock*>(reinterpret_cast<uint8_t*>(current) + 0x20));
-        hasKeyword = current->keywords.BaseExtraList_HasExtra(0xa9);
+        hasKeyword = current->ExtraData.BaseExtraList_HasExtra(0xa9);
     }
     if (hasKeyword) {
         NiPointer linked;

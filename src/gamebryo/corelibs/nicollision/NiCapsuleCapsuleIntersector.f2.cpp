@@ -43,12 +43,12 @@ struct NiPoint3 {
   }
 };
 
-struct CapsuleVolume {
-  virtual ~CapsuleVolume();
+struct NiCapsuleBV {
+  virtual ~NiCapsuleBV();
   NiPoint3 center, axis;
-  float extent;
+  float m_fExtent;
   Segment segment;
-  float radius;
+  float m_kCapsule_m_fRadius;
 };
 struct NiCapsuleCapsuleIntersector {
   virtual ~NiCapsuleCapsuleIntersector();
@@ -56,7 +56,7 @@ struct NiCapsuleCapsuleIntersector {
   unsigned maxIterations, type;
   float time;
   NiPoint3 point, normal;
-  CapsuleVolume *first, *second;
+  NiCapsuleBV *first, *second;
   float distanceSquared, firstParameter, secondParameter;
   void ComputeContactInformation(const NiPoint3 &, const NiPoint3 &);
 };
@@ -78,7 +78,7 @@ void NiCapsuleCapsuleIntersector::ComputeContactInformation(
     normal -= first;
     NiPoint3_Unitize(normal);
     point = normal;
-    point *= this->first->radius;
+    point *= this->first->m_kCapsule_m_fRadius;
     point += contactCenter;
   } else {
     point = second;

@@ -410,11 +410,11 @@ struct NiPSysGravityFieldModifier : NiPSysFieldModifier {
     NiPoint3 direction;
 };
 
-struct Particle {
-    NiPoint3 velocity;
-    float age;
-    float lifespan;
-    float lastUpdate;
+struct NiParticleInfo {
+    NiPoint3 m_kVelocity;
+    float m_fAge;
+    float m_fLifeSpan;
+    float m_fLastUpdate;
     unsigned char particleState[8];
 };
 
@@ -422,7 +422,7 @@ struct NiPSysData {
     unsigned char geometryState[0x14];
     unsigned short activeCount;
     unsigned char particleState[0x7a];
-    Particle *particles;
+    NiParticleInfo *particles;
 };
 
 // src: reasoned from the NiPSysGravityFieldModifier update caller
@@ -450,15 +450,15 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
     }
     force *= modifier.magnitude;
     for (unsigned short i = 0; i < data.activeCount; ++i) {
-        Particle &particle = data.particles[i];
-        float delta = time - particle.lastUpdate;
+        NiParticleInfo &particle = data.particles[i];
+        float delta = time - particle.m_fLastUpdate;
         if (delta < 0.0f)
             delta = 0.0f;
         if (delta != 0.0f) {
             const NiPoint3 impulse = force * delta;
-            particle.velocity =
-                NiPoint3(particle.velocity.x + impulse.x, particle.velocity.y + impulse.y,
-                         particle.velocity.z + impulse.z);
+            particle.m_kVelocity =
+                NiPoint3(particle.m_kVelocity.x + impulse.x, particle.m_kVelocity.y + impulse.y,
+                         particle.m_kVelocity.z + impulse.z);
         }
     }
 }

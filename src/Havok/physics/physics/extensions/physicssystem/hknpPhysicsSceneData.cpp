@@ -34,16 +34,16 @@
 
 // @f4 0x141f93850
 namespace ns_hknpPhysicsSceneData_ctor {
-struct Object;
+struct hknpPhysicsSceneData;
 
-struct Object
+struct hknpPhysicsSceneData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpPhysicsSceneData_vftable[];
 
-Object* hknpPhysicsSceneData_ctor(Object* apArg1)
+hknpPhysicsSceneData* hknpPhysicsSceneData_ctor(hknpPhysicsSceneData* apArg1)
 {
     apArg1->m0 = hknpPhysicsSceneData_vftable;
     return apArg1;
@@ -1465,25 +1465,25 @@ void hknpPhysicsSceneData::addWorld(const hknpWorld* world) throw()
 
 // @f4 0x141f93af0
 namespace ns_hknpPhysicsSceneData_getSystemByName {
-struct Item {
+struct hknpPhysicsSystemData {
     uint8_t unk00[0x70];
-    uint64_t flags;
+    uint64_t m_name;
 };
 
-struct Container {
+struct hknpPhysicsSceneData {
     uint8_t unk00[0x10];
-    Item** items;
-    int32_t count;
+    hknpPhysicsSystemData** m_systemDatas_m_data;
+    int32_t m_systemDatas_m_size;
 };
 
 int hkString_strCmp(uint64_t key, void* context);
 
-Item* hknpPhysicsSceneData_getSystemByName(Container* container, void* context)
+hknpPhysicsSystemData* hknpPhysicsSceneData_getSystemByName(hknpPhysicsSceneData* container, void* context)
 {
-    for (int index = 0; index < container->count; ++index)
+    for (int index = 0; index < container->m_systemDatas_m_size; ++index)
     {
-        Item* item = container->items[index];
-        uint64_t flags = item->flags & ~1ull;
+        hknpPhysicsSystemData* item = container->m_systemDatas_m_data[index];
+        uint64_t flags = item->m_name & ~1ull;
         int result;
         if (flags != 0)
         {
@@ -1496,7 +1496,7 @@ Item* hknpPhysicsSceneData_getSystemByName(Container* container, void* context)
             result = context ? -1 : 0;
         }
         if (result == 0)
-            return container->items[index];
+            return container->m_systemDatas_m_data[index];
     }
     return 0;
 }
@@ -1504,27 +1504,27 @@ Item* hknpPhysicsSceneData_getSystemByName(Container* container, void* context)
 
 // @f4 0x141f93c30
 namespace ns_hknpPhysicsSceneData_getBodyCinfo {
-struct Entry
+struct hknpBodyCinfo
 {
     uint8_t unk00[0x40];
     void* data;
 };
 
-struct Container
+struct hknpPhysicsSystemData
 {
     uint8_t unk00[0x40];
-    Entry* entries;
+    hknpBodyCinfo* m_bodyCinfos_m_data;
 };
 
-Container* hknpPhysicsSceneData_getBodySystem(void* self, int* index);
+hknpPhysicsSystemData* hknpPhysicsSceneData_getBodySystem(void* self, int* index);
 
 void* hknpPhysicsSceneData_getBodyCinfo(void* self, int index)
 {
-    Container* container = hknpPhysicsSceneData_getBodySystem(self, &index);
+    hknpPhysicsSystemData* container = hknpPhysicsSceneData_getBodySystem(self, &index);
     if (container != 0)
     {
         long long idx = index;
-        return (char*)container->entries + (idx * 3) * 32;
+        return (char*)container->m_bodyCinfos_m_data + (idx * 3) * 32;
     }
     return 0;
 }
@@ -1681,20 +1681,20 @@ struct Segment {
     int32_t length;
 };
 
-struct SegmentList {
+struct hknpPhysicsSceneData {
     uint8_t unk00[0x10];
-    Segment** segments;
-    int32_t count;
+    Segment** m_systemDatas_m_data;
+    int32_t m_systemDatas_m_size;
 };
 
-Segment* hknpPhysicsSceneData_getBodySystem(SegmentList* list, int32_t* offset)
+Segment* hknpPhysicsSceneData_getBodySystem(hknpPhysicsSceneData* list, int32_t* offset)
 {
-    int64_t count = list->count;
+    int64_t count = list->m_systemDatas_m_size;
     int32_t target = *offset;
     int32_t base = 0;
     int64_t i = 0;
     if (count > 0) {
-        Segment** entry = list->segments;
+        Segment** entry = list->m_systemDatas_m_data;
         do {
             Segment* segment = *entry;
             int32_t relative = target - base;
@@ -1741,12 +1741,12 @@ template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hknpPhysicsSystemData<h
 
 // @f4 0x141f93ff0
 namespace ns_hknpRefWorldCinfo_ctor_hknpPhysicsSceneData {
-struct Object;
+struct hknpRefWorldCinfo;
 
-struct Object
+struct hknpRefWorldCinfo
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
 };
@@ -1754,9 +1754,9 @@ struct Object
 extern unsigned char hknpRefWorldCinfo_vftable[];
 void hknpWorldCinfo_ctor(void*);
 
-void* hknpRefWorldCinfo_ctor(Object* apArg1)
+void* hknpRefWorldCinfo_ctor(hknpRefWorldCinfo* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hknpRefWorldCinfo_vftable;
     hknpWorldCinfo_ctor(&apArg1->m10);
     return apArg1;

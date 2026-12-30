@@ -51,10 +51,10 @@ struct ScopedMemoryContext
 
 
 // neutral stand-in: NiParticleSystem (ctor 0x141c57f20)
-class ParticleSystem_NiParticleSystem_ctor
+class NiParticleSystem
 {
 public:
-    ParticleSystem_NiParticleSystem_ctor() throw();
+    NiParticleSystem() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -63,16 +63,16 @@ public:
         return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0x10, true);
     }
 
-    void NiParticleSystem_CopyMembers(ParticleSystem_NiParticleSystem_ctor* clone, NiCloningProcess& cloning) throw();   // CopyMembers
-    ParticleSystem_NiParticleSystem_ctor* NiParticleSystem_CreateClone(NiCloningProcess& cloning);                      // CreateClone
+    void NiParticleSystem_CopyMembers(NiParticleSystem* clone, NiCloningProcess& cloning) throw();   // CopyMembers
+    NiParticleSystem* NiParticleSystem_CreateClone(NiCloningProcess& cloning);                      // CreateClone
 
     char data[0x1a0];
 };
 
-ParticleSystem_NiParticleSystem_ctor* ParticleSystem_NiParticleSystem_ctor::NiParticleSystem_CreateClone(NiCloningProcess& cloning)
+NiParticleSystem* NiParticleSystem::NiParticleSystem_CreateClone(NiCloningProcess& cloning)
 {
     ScopedMemoryContext context(0x3e);
-    ParticleSystem_NiParticleSystem_ctor* clone = new ParticleSystem_NiParticleSystem_ctor;
+    NiParticleSystem* clone = new NiParticleSystem;
     NiParticleSystem_CopyMembers(clone, cloning);
     return clone;
 }
@@ -80,13 +80,13 @@ ParticleSystem_NiParticleSystem_ctor* ParticleSystem_NiParticleSystem_ctor::NiPa
 
 // @f4 0x141c571a0
 namespace ns_NiParticleSystem_LoadBinary {
-struct ParticleTransform {
+struct NiTransform {
     float rotation[3][4];
     float translation[3];
-    float scale;
+    float m_fScale;
 };
 
-struct ParticleBinaryStream {
+struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -94,33 +94,33 @@ struct ParticleBinaryStream {
     virtual void Slot4();
     virtual size_t Read(void* data, uint32_t size);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
-struct ParticleStream {
+struct NiStream {
     char unknown[0x398];
-    ParticleBinaryStream* binary;
+    NiBinaryStream* m_pkIstr;
 };
 
 struct NiParticleSystem {
     char unknown0[0x70];
-    ParticleTransform transform;
+    NiTransform transform;
     char unknown1[0xee];
     bool resetTransform;
 
-    void LoadBinary(ParticleStream* stream);
+    void LoadBinary(NiStream* stream);
 };
 
-void NiParticles_LoadBinary(NiParticleSystem* system, ParticleStream* stream);
-void NiTransform_MakeIdentity(ParticleTransform* transform);
-void NiStream_ReadMultipleLinkIDs(ParticleStream* stream);
+void NiParticles_LoadBinary(NiParticleSystem* system, NiStream* stream);
+void NiTransform_MakeIdentity(NiTransform* transform);
+void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 
-void NiParticleSystem::LoadBinary(ParticleStream* stream)
+void NiParticleSystem::LoadBinary(NiStream* stream)
 {
     NiParticles_LoadBinary(this, stream);
     uint8_t flag;
-    ParticleBinaryStream* input = stream->binary;
-    input->position += input->Read(&flag, sizeof(flag));
+    NiBinaryStream* input = stream->m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&flag, sizeof(flag));
     resetTransform = flag != 0;
     if (resetTransform) {
         NiTransform_MakeIdentity(&transform);
@@ -448,9 +448,9 @@ uint64_t * NiParticleSystem_ctor_NiPSysData(uint64_t *self,uint64_t pkData,uint8
 
 // @f4 0x141c57840
 namespace ns_NiParticleSystem_UpdateSystem {
-struct Object;
+struct NiParticleSystem;
 
-struct Object
+struct NiParticleSystem
 {
     virtual void vf0();
     virtual void vf1();
@@ -523,7 +523,7 @@ struct Object
 };
 
 
-void NiParticleSystem_UpdateSystem(Object* apArg1)
+void NiParticleSystem_UpdateSystem(NiParticleSystem* apArg1)
 {
     apArg1->vf67();
 }
@@ -531,7 +531,7 @@ void NiParticleSystem_UpdateSystem(Object* apArg1)
 
 // @f4 0x141c57bc0
 namespace ns_NiParticleSystem_InitializeNewParticle {
-class Node
+class NiParticlesData
 {
 public:
     virtual void unknown000();
@@ -575,33 +575,33 @@ public:
     virtual void unknown130();
     virtual void unknown138();
     virtual void unknown140();
-    virtual void unknown148(Node* node, uint16_t kind, void* context);
+    virtual void unknown148(NiParticlesData* node, uint16_t kind, void* context);
 };
 
 struct ListNode
 {
     ListNode* next;
     uint8_t unknown008[0x8];
-    Node* node;
+    NiParticlesData* node;
 };
 
-struct Owner
+struct NiParticleSystem
 {
     uint8_t unknown000[0x160];
-    Node* node;
+    NiParticlesData* m_spModelData;
     uint8_t unknown168[0x8];
-    ListNode* list;
+    ListNode* m_kModifierList_m_pkHead;
 };
 
-void NiParticleSystem_InitializeNewParticle(Owner* object, uint16_t kind, void* context)
+void NiParticleSystem_InitializeNewParticle(NiParticleSystem* object, uint16_t kind, void* context)
 {
-    Node* node = object->node;
-    ListNode* current = object->list;
+    NiParticlesData* m_spModelData = object->m_spModelData;
+    ListNode* current = object->m_kModifierList_m_pkHead;
     while (current)
     {
-        Node** slot = &current->node;
+        NiParticlesData** slot = &current->node;
         ListNode* next = current->next;
-        (*slot)->unknown148(node, kind, context);
+        (*slot)->unknown148(m_spModelData, kind, context);
         current = next;
     }
 }
@@ -1673,13 +1673,13 @@ struct Inner {
     void NiTPointerListBase_RemoveAll_NiPSysModifier();
 };
 
-struct Object {
+struct NiParticleSystem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t m_kName;  // 10
+    uint64_t m_spControllers;  // 18
+    uint64_t pExtra;  // 20
+    uint64_t m_pkParent;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1706,19 +1706,19 @@ struct Object {
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
+    uint64_t m_spCollisionObject;  // 100
+    uint64_t m_uFlags;  // 108
+    uint64_t uiUserData;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
     uint64_t unk130;  // 130
     uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
+    uint64_t spSkinInstance;  // 140
+    uint64_t pRendererData;  // 148
+    uint64_t uiVertexDesc;  // 150
     uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
+    uint64_t m_spModelData;  // 160
     uint64_t unk168;  // 168
     Inner part;  // 170
 
@@ -1726,7 +1726,7 @@ struct Object {
     void NiParticleSystem_dtor();
 };
 
-void Object::NiParticleSystem_dtor()
+void NiParticleSystem::NiParticleSystem_dtor()
 {
     part.NiTPointerListBase_RemoveAll_NiPSysModifier();
     NiParticles_dtor();
@@ -1877,16 +1877,16 @@ uint64_t NiTPointerListBase_AddHead_NiPSysModifier(ObservedLayout1* typed1, uint
 
 // @f4 0x141c585f0
 namespace ns_NiTPointerListBase_AddTail_NiPSysModifier {
-struct RefObject {
+struct NiPSysModifier {
     virtual void slot0();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct ListNode {
     ListNode* next;
     ListNode* previous;
-    RefObject* item;
+    NiPSysModifier* item;
 };
 
 struct List {
@@ -1898,18 +1898,18 @@ struct List {
 extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 
 // Appends a node holding a counted reference to the list.
-void NiTPointerListBase_AddTail_NiPSysModifier(List* list, RefObject** value)
+void NiTPointerListBase_AddTail_NiPSysModifier(List* list, NiPSysModifier** value)
 {
     ListNode* node = BSPointerAllocator_Allocate(&list->count);
-    RefObject* old = node->item;
-    RefObject* item = *value;
+    NiPSysModifier* old = node->item;
+    NiPSysModifier* item = *value;
     if (old != item) {
         if (item) {
-            _InterlockedIncrement(&item->refCount);
+            _InterlockedIncrement(&item->m_uiRefCount);
         }
         node->item = item;
         if (old) {
-            unsigned int newRefCount = _InterlockedDecrement(&old->refCount);
+            unsigned int newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
             if (newRefCount == 0) {
                 old->DeleteThis();
             }
@@ -2146,7 +2146,7 @@ namespace ns_NiPointer_NiPSysModifier_Release {
 // NiPointer_NiPSysModifier_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiPSysModifier {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -2157,10 +2157,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiPSysModifier_Release(Inner* a_object);
+    void NiPointer_NiPSysModifier_Release(NiPSysModifier* a_object);
 };
 
-void Object::NiPointer_NiPSysModifier_Release(Inner* a_object)
+void Object::NiPointer_NiPSysModifier_Release(NiPSysModifier* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

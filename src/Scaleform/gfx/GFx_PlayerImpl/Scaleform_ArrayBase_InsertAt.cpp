@@ -35,14 +35,14 @@ struct RefPointer {
 };
 
 // One stored record.  src: reasoned name
-struct Element {
-    uint32_t id;        // +0x00
-    RefPointer pointer;  // +0x08
+struct LevelInfo {
+    uint32_t Level;        // +0x00
+    RefPointer pSprite;  // +0x08
 };
 
 // The dynamic array the records live in.  src: reasoned name
 struct ElementArray {
-    Element* items;   // +0x00
+    LevelInfo* items;   // +0x00
     size_t size;      // +0x08
     size_t capacity;  // +0x10
 };
@@ -52,23 +52,23 @@ extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(ElementArray
 
 // Inserts a record before the given index, shifting the rest up by one.
 // src: reasoned name
-void ElementArray_Insert(ElementArray* self, size_t index, const Element* value)
+void ElementArray_Insert(ElementArray* self, size_t index, const LevelInfo* value)
 {
     size_t oldSize = self->size;
     size_t newSize = oldSize + 1;
     Scaleform_ArrayDataBase_ResizeNoConstruct_LevelInfo(self, self, newSize);
     if (newSize > oldSize)
     {
-        Element* item = self->items + oldSize;
+        LevelInfo* item = self->items + oldSize;
         size_t count = newSize - oldSize;
         while (count != 0)
         {
-            new (item) Element;
+            new (item) LevelInfo;
             ++item;
             --count;
         }
     }
     if (index < self->size - 1)
-        memmove(&self->items[index + 1], &self->items[index], (self->size - index - 1) * sizeof(Element));
-    new (&self->items[index]) Element(*value);
+        memmove(&self->items[index + 1], &self->items[index], (self->size - index - 1) * sizeof(LevelInfo));
+    new (&self->items[index]) LevelInfo(*value);
 }

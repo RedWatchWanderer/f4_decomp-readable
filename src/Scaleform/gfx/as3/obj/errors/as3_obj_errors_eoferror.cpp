@@ -14,7 +14,7 @@
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfc30)
 
-struct Heap {
+struct MemoryHeap {
     virtual void V0() = 0;
     virtual void V1() = 0;
     virtual void V2() = 0;
@@ -28,9 +28,9 @@ struct Heap {
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
-struct LocalVM {
+struct VM {
     uint64_t f0[6];
-    Heap* MHeap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -38,7 +38,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Ctor {
+struct Class {
     uint8_t data[80];
 };
 
@@ -50,18 +50,18 @@ struct Pickable {
 
 extern "C" void* Scaleform_GFx_AS3_fl_errors_IOErrorCI;
 extern "C" void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_vftable;
-extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, LocalVM* vm, void* ci);
-extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, LocalVM* vm, void* ci);
+extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, VM* vm, void* ci);
+extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, VM* vm, void* ci);
 extern "C" void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* t, InstTraits* it);
-extern "C" void Scaleform_GFx_AS3_Class_ctor(Ctor* c, Traits* t);
+extern "C" void Scaleform_GFx_AS3_Class_ctor(Class* c, Traits* t);
 
-Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits(LocalVM& vm) {
-    Heap* heap = vm.MHeap;
+Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits(VM& vm) {
+    MemoryHeap* heap = vm.MHeap;
     Traits* mem = static_cast<Traits*>(heap->Alloc(0xd0, 0));
     Pickable result(mem ? (Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(mem, &vm, &Scaleform_GFx_AS3_fl_errors_IOErrorCI), mem->vftable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_vftable, mem) : nullptr);
     InstTraits* mem2 = static_cast<InstTraits*>(heap->Alloc(0xf0, 0));
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(result.p, mem2 ? Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(mem2, &vm, &Scaleform_GFx_AS3_fl_errors_IOErrorCI) : nullptr);
-    Ctor* mem3 = static_cast<Ctor*>(heap->Alloc(0x50, 0));
+    Class* mem3 = static_cast<Class*>(heap->Alloc(0x50, 0));
     if (mem3) {
         Scaleform_GFx_AS3_Class_ctor(mem3, result.p);
     }
@@ -73,7 +73,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits(LocalVM
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfd10)
 
-struct Heap {
+struct MemoryHeap {
     virtual void V0() = 0;
     virtual void V1() = 0;
     virtual void V2() = 0;
@@ -87,9 +87,9 @@ struct Heap {
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
-struct LocalVM {
+struct VM {
     uint64_t f0[6];
-    Heap* MHeap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -97,7 +97,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Ctor {
+struct Class {
     uint8_t data[80];
 };
 
@@ -109,18 +109,18 @@ struct Pickable {
 
 extern "C" void* Scaleform_GFx_AS3_fl_errors_EOFErrorCI;
 extern "C" void* Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_vftable;
-extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, LocalVM* vm, void* ci);
-extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, LocalVM* vm, void* ci);
+extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, VM* vm, void* ci);
+extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, VM* vm, void* ci);
 extern "C" void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* t, InstTraits* it);
-extern "C" void Scaleform_GFx_AS3_Class_ctor(Ctor* c, Traits* t);
+extern "C" void Scaleform_GFx_AS3_Class_ctor(Class* c, Traits* t);
 
-Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits(LocalVM& vm) {
-    Heap* heap = vm.MHeap;
+Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits(VM& vm) {
+    MemoryHeap* heap = vm.MHeap;
     Traits* mem = static_cast<Traits*>(heap->Alloc(0xd0, 0));
     Pickable result(mem ? (Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(mem, &vm, &Scaleform_GFx_AS3_fl_errors_EOFErrorCI), mem->vftable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_vftable, mem) : nullptr);
     InstTraits* mem2 = static_cast<InstTraits*>(heap->Alloc(0xf0, 0));
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(result.p, mem2 ? Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(mem2, &vm, &Scaleform_GFx_AS3_fl_errors_EOFErrorCI) : nullptr);
-    Ctor* mem3 = static_cast<Ctor*>(heap->Alloc(0x50, 0));
+    Class* mem3 = static_cast<Class*>(heap->Alloc(0x50, 0));
     if (mem3) {
         Scaleform_GFx_AS3_Class_ctor(mem3, result.p);
     }
@@ -132,7 +132,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits(LocalV
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfdf0)
 
-struct Heap {
+struct MemoryHeap {
     virtual void V0() = 0;
     virtual void V1() = 0;
     virtual void V2() = 0;
@@ -146,9 +146,9 @@ struct Heap {
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
-struct LocalVM {
+struct VM {
     uint64_t f0[6];
-    Heap* MHeap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -156,7 +156,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Ctor {
+struct Class {
     uint8_t data[80];
 };
 
@@ -168,18 +168,18 @@ struct Pickable {
 
 extern "C" void* Scaleform_GFx_AS3_fl_errors_IllegalOperationErrorCI;
 extern "C" void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_vftable;
-extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, LocalVM* vm, void* ci);
-extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, LocalVM* vm, void* ci);
+extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, VM* vm, void* ci);
+extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, VM* vm, void* ci);
 extern "C" void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* t, InstTraits* it);
-extern "C" void Scaleform_GFx_AS3_Class_ctor(Ctor* c, Traits* t);
+extern "C" void Scaleform_GFx_AS3_Class_ctor(Class* c, Traits* t);
 
-Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeClassTraits(LocalVM& vm) {
-    Heap* heap = vm.MHeap;
+Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeClassTraits(VM& vm) {
+    MemoryHeap* heap = vm.MHeap;
     Traits* mem = static_cast<Traits*>(heap->Alloc(0xd0, 0));
     Pickable result(mem ? (Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(mem, &vm, &Scaleform_GFx_AS3_fl_errors_IllegalOperationErrorCI), mem->vftable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_vftable, mem) : nullptr);
     InstTraits* mem2 = static_cast<InstTraits*>(heap->Alloc(0xf0, 0));
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(result.p, mem2 ? Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(mem2, &vm, &Scaleform_GFx_AS3_fl_errors_IllegalOperationErrorCI) : nullptr);
-    Ctor* mem3 = static_cast<Ctor*>(heap->Alloc(0x50, 0));
+    Class* mem3 = static_cast<Class*>(heap->Alloc(0x50, 0));
     if (mem3) {
         Scaleform_GFx_AS3_Class_ctor(mem3, result.p);
     }
@@ -191,7 +191,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeClass
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cfed0)
 
-struct Heap {
+struct MemoryHeap {
     virtual void V0() = 0;
     virtual void V1() = 0;
     virtual void V2() = 0;
@@ -205,9 +205,9 @@ struct Heap {
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
-struct LocalVM {
+struct VM {
     uint64_t f0[6];
-    Heap* MHeap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -215,7 +215,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Ctor {
+struct Class {
     uint8_t data[80];
 };
 
@@ -227,18 +227,18 @@ struct Pickable {
 
 extern "C" void* Scaleform_GFx_AS3_fl_errors_MemoryErrorCI;
 extern "C" void* Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_vftable;
-extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, LocalVM* vm, void* ci);
-extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, LocalVM* vm, void* ci);
+extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, VM* vm, void* ci);
+extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, VM* vm, void* ci);
 extern "C" void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* t, InstTraits* it);
-extern "C" void Scaleform_GFx_AS3_Class_ctor(Ctor* c, Traits* t);
+extern "C" void Scaleform_GFx_AS3_Class_ctor(Class* c, Traits* t);
 
-Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits(LocalVM& vm) {
-    Heap* heap = vm.MHeap;
+Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits(VM& vm) {
+    MemoryHeap* heap = vm.MHeap;
     Traits* mem = static_cast<Traits*>(heap->Alloc(0xd0, 0));
     Pickable result(mem ? (Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(mem, &vm, &Scaleform_GFx_AS3_fl_errors_MemoryErrorCI), mem->vftable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_vftable, mem) : nullptr);
     InstTraits* mem2 = static_cast<InstTraits*>(heap->Alloc(0xf0, 0));
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(result.p, mem2 ? Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(mem2, &vm, &Scaleform_GFx_AS3_fl_errors_MemoryErrorCI) : nullptr);
-    Ctor* mem3 = static_cast<Ctor*>(heap->Alloc(0x50, 0));
+    Class* mem3 = static_cast<Class*>(heap->Alloc(0x50, 0));
     if (mem3) {
         Scaleform_GFx_AS3_Class_ctor(mem3, result.p);
     }
@@ -250,7 +250,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits(Loc
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422cffb0)
 
-struct Heap {
+struct MemoryHeap {
     virtual void V0() = 0;
     virtual void V1() = 0;
     virtual void V2() = 0;
@@ -264,9 +264,9 @@ struct Heap {
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
-struct LocalVM {
+struct VM {
     uint64_t f0[6];
-    Heap* MHeap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -274,7 +274,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Ctor {
+struct Class {
     uint8_t data[80];
 };
 
@@ -286,18 +286,18 @@ struct Pickable {
 
 extern "C" void* Scaleform_GFx_AS3_fl_errors_ScriptTimeoutErrorCI;
 extern "C" void* Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_vftable;
-extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, LocalVM* vm, void* ci);
-extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, LocalVM* vm, void* ci);
+extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, VM* vm, void* ci);
+extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, VM* vm, void* ci);
 extern "C" void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* t, InstTraits* it);
-extern "C" void Scaleform_GFx_AS3_Class_ctor(Ctor* c, Traits* t);
+extern "C" void Scaleform_GFx_AS3_Class_ctor(Class* c, Traits* t);
 
-Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClassTraits(LocalVM& vm) {
-    Heap* heap = vm.MHeap;
+Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClassTraits(VM& vm) {
+    MemoryHeap* heap = vm.MHeap;
     Traits* mem = static_cast<Traits*>(heap->Alloc(0xd0, 0));
     Pickable result(mem ? (Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(mem, &vm, &Scaleform_GFx_AS3_fl_errors_ScriptTimeoutErrorCI), mem->vftable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_vftable, mem) : nullptr);
     InstTraits* mem2 = static_cast<InstTraits*>(heap->Alloc(0xf0, 0));
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(result.p, mem2 ? Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(mem2, &vm, &Scaleform_GFx_AS3_fl_errors_ScriptTimeoutErrorCI) : nullptr);
-    Ctor* mem3 = static_cast<Ctor*>(heap->Alloc(0x50, 0));
+    Class* mem3 = static_cast<Class*>(heap->Alloc(0x50, 0));
     if (mem3) {
         Scaleform_GFx_AS3_Class_ctor(mem3, result.p);
     }
@@ -309,7 +309,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClassTra
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422d0090)
 
-struct Heap {
+struct MemoryHeap {
     virtual void V0() = 0;
     virtual void V1() = 0;
     virtual void V2() = 0;
@@ -323,9 +323,9 @@ struct Heap {
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
-struct LocalVM {
+struct VM {
     uint64_t f0[6];
-    Heap* MHeap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -333,7 +333,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Ctor {
+struct Class {
     uint8_t data[80];
 };
 
@@ -345,18 +345,18 @@ struct Pickable {
 
 extern "C" void* Scaleform_GFx_AS3_fl_errors_StackOverflowErrorCI;
 extern "C" void* Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_vftable;
-extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, LocalVM* vm, void* ci);
-extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, LocalVM* vm, void* ci);
+extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, VM* vm, void* ci);
+extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, VM* vm, void* ci);
 extern "C" void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* t, InstTraits* it);
-extern "C" void Scaleform_GFx_AS3_Class_ctor(Ctor* c, Traits* t);
+extern "C" void Scaleform_GFx_AS3_Class_ctor(Class* c, Traits* t);
 
-Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClassTraits(LocalVM& vm) {
-    Heap* heap = vm.MHeap;
+Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClassTraits(VM& vm) {
+    MemoryHeap* heap = vm.MHeap;
     Traits* mem = static_cast<Traits*>(heap->Alloc(0xd0, 0));
     Pickable result(mem ? (Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(mem, &vm, &Scaleform_GFx_AS3_fl_errors_StackOverflowErrorCI), mem->vftable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_vftable, mem) : nullptr);
     InstTraits* mem2 = static_cast<InstTraits*>(heap->Alloc(0xf0, 0));
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(result.p, mem2 ? Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(mem2, &vm, &Scaleform_GFx_AS3_fl_errors_StackOverflowErrorCI) : nullptr);
-    Ctor* mem3 = static_cast<Ctor*>(heap->Alloc(0x50, 0));
+    Class* mem3 = static_cast<Class*>(heap->Alloc(0x50, 0));
     if (mem3) {
         Scaleform_GFx_AS3_Class_ctor(mem3, result.p);
     }
@@ -368,7 +368,7 @@ Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClassTra
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits {
 // src: PC_PDB_2019 0x1422143c0 (twin 0x1422d0170)
 
-struct Heap {
+struct MemoryHeap {
     virtual void V0() = 0;
     virtual void V1() = 0;
     virtual void V2() = 0;
@@ -382,9 +382,9 @@ struct Heap {
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
-struct LocalVM {
+struct VM {
     uint64_t f0[6];
-    Heap* MHeap;
+    MemoryHeap* MHeap;
 };
 
 struct Traits {
@@ -392,7 +392,7 @@ struct Traits {
     uint8_t data[200];
 };
 
-struct Ctor {
+struct Class {
     uint8_t data[80];
 };
 
@@ -404,18 +404,18 @@ struct Pickable {
 
 extern "C" void* Scaleform_GFx_AS3_fl_errors_InvalidSWFErrorCI;
 extern "C" void* Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_vftable;
-extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, LocalVM* vm, void* ci);
-extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, LocalVM* vm, void* ci);
+extern "C" void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(Traits* t, VM* vm, void* ci);
+extern "C" InstTraits* Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(InstTraits* t, VM* vm, void* ci);
 extern "C" void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(Traits* t, InstTraits* it);
-extern "C" void Scaleform_GFx_AS3_Class_ctor(Ctor* c, Traits* t);
+extern "C" void Scaleform_GFx_AS3_Class_ctor(Class* c, Traits* t);
 
-Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits(LocalVM& vm) {
-    Heap* heap = vm.MHeap;
+Pickable Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTraits(VM& vm) {
+    MemoryHeap* heap = vm.MHeap;
     Traits* mem = static_cast<Traits*>(heap->Alloc(0xd0, 0));
     Pickable result(mem ? (Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(mem, &vm, &Scaleform_GFx_AS3_fl_errors_InvalidSWFErrorCI), mem->vftable = &Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_vftable, mem) : nullptr);
     InstTraits* mem2 = static_cast<InstTraits*>(heap->Alloc(0xf0, 0));
     Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(result.p, mem2 ? Scaleform_GFx_AS3_InstanceTraits_fl_Error_ctor(mem2, &vm, &Scaleform_GFx_AS3_fl_errors_InvalidSWFErrorCI) : nullptr);
-    Ctor* mem3 = static_cast<Ctor*>(heap->Alloc(0x50, 0));
+    Class* mem3 = static_cast<Class*>(heap->Alloc(0x50, 0));
     if (mem3) {
         Scaleform_GFx_AS3_Class_ctor(mem3, result.p);
     }
@@ -439,9 +439,9 @@ ConstructedObject* Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_ctor(Constru
 
 // @f4 0x1422d0280
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor {
-struct Object;
+struct IOError;
 
-struct Object
+struct IOError
 {
     void* m0; // +0x0
 };
@@ -449,7 +449,7 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_vftable[];
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(void*);
 
-void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor(IOError* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_vftable;
@@ -459,9 +459,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_ctor(Object* apArg1)
 
 // @f4 0x1422d02b0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_ctor {
-struct Object;
+struct IllegalOperationError;
 
-struct Object
+struct IllegalOperationError
 {
     void* m0; // +0x0
 };
@@ -469,7 +469,7 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_vftable[];
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(void*);
 
-void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_ctor(IllegalOperationError* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_vftable;
@@ -479,9 +479,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_ctor(Object*
 
 // @f4 0x1422d02e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_ctor {
-struct Object;
+struct InvalidSWFError;
 
-struct Object
+struct InvalidSWFError
 {
     void* m0; // +0x0
 };
@@ -489,7 +489,7 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_vftable[];
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(void*);
 
-void* Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_ctor(InvalidSWFError* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_vftable;
@@ -499,9 +499,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_ctor(Object* apArg
 
 // @f4 0x1422d0310
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_ctor {
-struct Object;
+struct MemoryError;
 
-struct Object
+struct MemoryError
 {
     void* m0; // +0x0
 };
@@ -509,7 +509,7 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_vftable[];
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(void*);
 
-void* Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_ctor(MemoryError* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_vftable;
@@ -519,9 +519,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_ctor(Object* apArg1)
 
 // @f4 0x1422d0340
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_ctor {
-struct Object;
+struct ScriptTimeoutError;
 
-struct Object
+struct ScriptTimeoutError
 {
     void* m0; // +0x0
 };
@@ -529,7 +529,7 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_vftable[];
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(void*);
 
-void* Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_ctor(ScriptTimeoutError* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_vftable;
@@ -539,9 +539,9 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_ctor(Object* ap
 
 // @f4 0x1422d0370
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_ctor {
-struct Object;
+struct StackOverflowError;
 
-struct Object
+struct StackOverflowError
 {
     void* m0; // +0x0
 };
@@ -549,7 +549,7 @@ struct Object
 extern unsigned char Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_vftable[];
 void Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(void*);
 
-void* Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_ctor(Object* apArg1)
+void* Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_ctor(StackOverflowError* apArg1)
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Error_ctor(apArg1);
     apArg1->m0 = Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_vftable;

@@ -8,7 +8,7 @@
 // stream's float reader (vtable slot 1); its answer is not used. The class name is from RTTI (its vtable holds this
 // function in slot 8); its fields and the stream are private stand-ins named by offset.
 
-class Stream
+class BSPathingStreamRead
 {
 public:
     virtual bool unknown000();
@@ -18,7 +18,7 @@ public:
 class MovementParametersFixed   // src: RTTI
 {
 public:
-    void Read(Stream& stream);
+    void Read(BSPathingStreamRead& stream);
 
     uint8_t unknown000[0x10];
     float MaxRotationSpeedMult_x;
@@ -30,7 +30,7 @@ public:
     float fAngleAcceleration;
 };
 
-void MovementParametersFixed::Read(Stream& stream)
+void MovementParametersFixed::Read(BSPathingStreamRead& stream)
 {
     stream.unknown008(fMaxSpeed);
     stream.unknown008(fAcceleration);

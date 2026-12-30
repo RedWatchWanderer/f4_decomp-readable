@@ -322,7 +322,7 @@ void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool& value) const
 // @f4 0x141c750d0
 namespace ns_NiPSysModifierActiveCtlr_SetTargetBoolValue {
 // SetTargetBoolValue: NiPSysModifierActiveCtlr, virtual function slot 66.
-class Modifier {
+class NiPSysModifier {
 public:
     virtual void v0();
     virtual void v1();
@@ -370,7 +370,7 @@ public:
     virtual void SetActive(uint8_t active);
 
     char pad08[0x20];
-    uint8_t active;     // 0x28
+    uint8_t m_bActive;     // 0x28
 };
 
 class NiPSysModifierActiveCtlr {
@@ -378,13 +378,13 @@ public:
     void SetTargetBoolValue(uint8_t value);
 
     char pad[0x58];
-    Modifier* target;     // 0x58
+    NiPSysModifier* target;     // 0x58
 };
 
 void NiPSysModifierActiveCtlr::SetTargetBoolValue(uint8_t value)
 {
-    Modifier* t = target;
-    if (t->active != value) {
+    NiPSysModifier* t = target;
+    if (t->m_bActive != value) {
         t->SetActive(value);
     }
 }

@@ -98,19 +98,19 @@ struct BoundingBox
     }
 };
 
-struct BoundsState
+struct DoorTeleportData
 {
-    void* owner;
-    uint32_t allocationContext;
-    BoundingBox box;
+    void* pTransitionCell;
+    uint32_t hLinkedDoor;
+    BoundingBox position;
 };
 
 // Resets the bounds to the unset state: no owner, the current allocation context, both corners at the largest value.
-BoundsState* DoorTeleportData_ctor(BoundsState* bounds)
+DoorTeleportData* DoorTeleportData_ctor(DoorTeleportData* bounds)
 {
-    bounds->owner = 0;
-    bounds->allocationContext = BSUntypedPointerHandle_21_5_hNull;
-    bounds->box.Reset();
+    bounds->pTransitionCell = 0;
+    bounds->hLinkedDoor = BSUntypedPointerHandle_21_5_hNull;
+    bounds->position.Reset();
     return bounds;
 }
 }   // namespace ns_DoorTeleportData_ctor
@@ -142,24 +142,24 @@ struct ReferenceCounter
     }
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     void* formVtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadState;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     ReferenceCounter handle;
 };
 
 struct ReferencePtr
 {
-    ObjectReference* reference;
+    TESObjectREFR* reference;
 
     void CopyFrom(const ReferencePtr& other)
     {
-        ObjectReference* previous = reference;
+        TESObjectREFR* previous = reference;
         if (previous != other.reference)
         {
             if (other.reference)
@@ -177,15 +177,15 @@ struct ReferencePtr
     }
 };
 
-struct HandleRecord
+struct DoorTeleportData
 {
-    void* vtable;
+    void* pTransitionCell;
     ReferenceHandle handle;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, ReferencePtr* reference);
 
-void DoorTeleportData_GetLinkedDoorPtr(const HandleRecord* record, ReferencePtr* result)
+void DoorTeleportData_GetLinkedDoorPtr(const DoorTeleportData* record, ReferencePtr* result)
 {
     ReferenceHandle handle = record->handle;
     ReferencePtr reference = { 0 };
@@ -197,27 +197,27 @@ void DoorTeleportData_GetLinkedDoorPtr(const HandleRecord* record, ReferencePtr*
 
 // @f4 0x1400dff90
 namespace ns_DoorTeleportData_GetTeleportPosition {
-struct UnkObject {
-    uint64_t unk00;
-    uint32_t unk08;
+struct DoorTeleportData {
+    uint64_t pTransitionCell;
+    uint32_t hLinkedDoor;
     uint8_t unk0C;
 };
 
-void* DoorTeleportData_GetTeleportPosition(UnkObject* self) {
+void* DoorTeleportData_GetTeleportPosition(DoorTeleportData* self) {
     return &self->unk0C;
 }
 }   // namespace ns_DoorTeleportData_GetTeleportPosition
 
 // @f4 0x1400dffa0
 namespace ns_DoorTeleportData_GetTeleportRotation {
-struct UnkObject {
-    uint64_t unk00;
+struct DoorTeleportData {
+    uint64_t pTransitionCell;
     uint64_t unk08;
     uint64_t unk10;
     uint8_t unk18;
 };
 
-void* DoorTeleportData_GetTeleportRotation(UnkObject* self) {
+void* DoorTeleportData_GetTeleportRotation(DoorTeleportData* self) {
     return &self->unk18;
 }
 }   // namespace ns_DoorTeleportData_GetTeleportRotation
@@ -226,14 +226,14 @@ void* DoorTeleportData_GetTeleportRotation(UnkObject* self) {
 namespace ns_DoorTeleportData_GetTeleportCell {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* self, void** out);
 
-struct Cls {
+struct DoorTeleportData {
     uint8_t unk00[8];
-    uint32_t unk08;
+    uint32_t hLinkedDoor;
 };
 
-extern "C" void* DoorTeleportData_GetTeleportCell(Cls* self)
+extern "C" void* DoorTeleportData_GetTeleportCell(DoorTeleportData* self)
 {
-    uint32_t key = self->unk08;
+    uint32_t key = self->hLinkedDoor;
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&key, &result);
     void* ptr = result;
@@ -661,15 +661,15 @@ TESForm* DoorTeleportData::GetTeleportSpace()
 
 // @f4 0x1400e0220
 namespace ns_DoorTeleportData_SetTeleportPosition {
-struct Object {
-    uint64_t unk00;  // 00
-    uint32_t unk08;  // 08
+struct DoorTeleportData {
+    uint64_t pTransitionCell;  // 00
+    uint32_t hLinkedDoor;  // 08
     Point3 point;  // 0C
 
     void DoorTeleportData_SetTeleportPosition(const Point3& a_point);
 };
 
-void Object::DoorTeleportData_SetTeleportPosition(const Point3& a_point)
+void DoorTeleportData::DoorTeleportData_SetTeleportPosition(const Point3& a_point)
 {
     point = a_point;
 }
@@ -677,8 +677,8 @@ void Object::DoorTeleportData_SetTeleportPosition(const Point3& a_point)
 
 // @f4 0x1400e0240
 namespace ns_DoorTeleportData_SetTeleportRotation {
-struct Object {
-    uint64_t unk00;  // 00
+struct DoorTeleportData {
+    uint64_t pTransitionCell;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     Point3 point;  // 18
@@ -686,7 +686,7 @@ struct Object {
     void DoorTeleportData_SetTeleportRotation(const Point3& a_point);
 };
 
-void Object::DoorTeleportData_SetTeleportRotation(const Point3& a_point)
+void DoorTeleportData::DoorTeleportData_SetTeleportRotation(const Point3& a_point)
 {
     point = a_point;
 }
@@ -974,7 +974,7 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
 // @f4 0x1400e0620
 namespace ns_DoorTeleportData_Copy {
 struct Arg1;
-struct Object;
+struct DoorTeleportData;
 
 struct Arg1
 {
@@ -989,31 +989,31 @@ struct Arg1
 	unsigned char u24;
 };
 
-struct Object
+struct DoorTeleportData
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 pTransitionCell;
+	unsigned int hLinkedDoor;
+	unsigned int position_x;
+	unsigned int position_y;
+	unsigned int position_z;
+	unsigned int rotation_x;
+	unsigned int rotation_y;
+	unsigned int rotation_z;
+	unsigned char cFlags;
 };
 
-void DoorTeleportData_Copy(Object* apThis, Arg1* apArg1)
+void DoorTeleportData_Copy(DoorTeleportData* apThis, Arg1* apArg1)
 {
-	apThis->u8 = apArg1->u8;
-	apThis->u0 = apArg1->u0;
-	apThis->uc = apArg1->uc;
-	apThis->u10 = apArg1->u10;
-	apThis->u14 = apArg1->u14;
-	apThis->u18 = apArg1->u18;
-	apThis->u1c = apArg1->u1c;
-	apThis->u20 = apArg1->u20;
+	apThis->hLinkedDoor = apArg1->u8;
+	apThis->pTransitionCell = apArg1->u0;
+	apThis->position_x = apArg1->uc;
+	apThis->position_y = apArg1->u10;
+	apThis->position_z = apArg1->u14;
+	apThis->rotation_x = apArg1->u18;
+	apThis->rotation_y = apArg1->u1c;
+	apThis->rotation_z = apArg1->u20;
 	unsigned char u242 = apArg1->u24;
-	apThis->u24 = (unsigned char)u242;
+	apThis->cFlags = (unsigned char)u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
 

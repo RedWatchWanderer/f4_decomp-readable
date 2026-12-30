@@ -418,10 +418,10 @@ struct NiObjectBase_NiKeyBasedInterpolator_ctor
     char pad[0x10];
 };
 
-struct NiRefData
+struct NiTransformData
 {
     void* vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiQuatTransform
@@ -446,21 +446,21 @@ struct NiQuatTransform
 class NiTransformInterpolator : public NiObjectBase_NiKeyBasedInterpolator_ctor
 {
 public:
-    NiTransformInterpolator(NiRefData* d) throw();
+    NiTransformInterpolator(NiTransformData* d) throw();
     virtual void DeleteThis();
 
     NiQuatTransform value;   // 0x18
-    NiRefData* data;         // 0x38
+    NiTransformData* data;         // 0x38
     uint32_t f40;
     uint16_t m_usLastScaleIdx;
     uint8_t bPose;
 };
 
-NiTransformInterpolator::NiTransformInterpolator(NiRefData* d) throw()
+NiTransformInterpolator::NiTransformInterpolator(NiTransformData* d) throw()
 {
     data = d;
     if (d)
-        _InterlockedIncrement(&d->refCount);
+        _InterlockedIncrement(&d->m_uiRefCount);
     value.tx = -3.402823466e+38f;
     *(float*)&value.qx = -3.402823466e+38f;
     f40 = 0;
@@ -472,25 +472,25 @@ NiTransformInterpolator::NiTransformInterpolator(NiRefData* d) throw()
 
 // @f4 0x141c20190
 namespace ns_NiTransformInterpolator_ctor_NiQuatTransform {
-struct Object;
+struct NiTransformInterpolator;
 struct Arg1;
 
-struct Object
+struct NiTransformInterpolator
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned __int64 u38;
+	unsigned int m_kTransformValue_m_kTranslate_x;
+	unsigned int m_kTransformValue_m_kTranslate_y;
+	unsigned int m_kTransformValue_m_kTranslate_z;
+	unsigned int m_kTransformValue_m_kRotate_m_fW;
+	unsigned int m_kTransformValue_m_kRotate_m_fX;
+	unsigned int m_kTransformValue_m_kRotate_m_fY;
+	unsigned int m_kTransformValue_m_kRotate_m_fZ;
+	unsigned int m_kTransformValue_m_fScale;
+	unsigned __int64 m_spData;
 	unsigned int u40;
-	unsigned short u44;
-	unsigned char u46;
+	unsigned short m_usLastScaleIdx;
+	unsigned char bPose;
 };
 
 struct Arg1
@@ -508,23 +508,23 @@ struct Arg1
 extern void* NiTransformInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-Object* NiTransformInterpolator_ctor_NiQuatTransform(Object* apThis, Arg1* apArg1)
+NiTransformInterpolator* NiTransformInterpolator_ctor_NiQuatTransform(NiTransformInterpolator* apThis, Arg1* apArg1)
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiTransformInterpolator_vftable;
-	apThis->u18 = apArg1->u0;
-	apThis->u1c = apArg1->u4;
-	apThis->u20 = apArg1->u8;
-	apThis->u24 = apArg1->uc;
-	apThis->u28 = apArg1->u10;
-	apThis->u2c = apArg1->u14;
-	apThis->u30 = apArg1->u18;
+	apThis->m_kTransformValue_m_kTranslate_x = apArg1->u0;
+	apThis->m_kTransformValue_m_kTranslate_y = apArg1->u4;
+	apThis->m_kTransformValue_m_kTranslate_z = apArg1->u8;
+	apThis->m_kTransformValue_m_kRotate_m_fW = apArg1->uc;
+	apThis->m_kTransformValue_m_kRotate_m_fX = apArg1->u10;
+	apThis->m_kTransformValue_m_kRotate_m_fY = apArg1->u14;
+	apThis->m_kTransformValue_m_kRotate_m_fZ = apArg1->u18;
 	unsigned int u1c2 = apArg1->u1c;
-	apThis->u34 = u1c2;
-	apThis->u38 = 0;
+	apThis->m_kTransformValue_m_fScale = u1c2;
+	apThis->m_spData = 0;
 	apThis->u40 = 0;
-	apThis->u44 = 0;
-	apThis->u46 = 0;
+	apThis->m_usLastScaleIdx = 0;
+	apThis->bPose = 0;
 	return apThis;
 }
 }   // namespace ns_NiTransformInterpolator_ctor_NiQuatTransform
@@ -851,16 +851,16 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct NiTransformInterpolator
 {
 	char pad00[0x38];
-	NiRefObject* p38;
+	NiRefObject* m_spData;
 };
-void NiKeyBasedInterpolator_dtor(Object* apThis);
+void NiKeyBasedInterpolator_dtor(NiTransformInterpolator* apThis);
 
-void NiTransformInterpolator_dtor(Object* apThis)
+void NiTransformInterpolator_dtor(NiTransformInterpolator* apThis)
 {
-	if (NiRefObject* p38 = apThis->p38)
+	if (NiRefObject* p38 = apThis->m_spData)
 	{
 		if (_InterlockedDecrement(&p38->m_uiRefCount) == 0)
 			p38->DeleteThis();
@@ -934,16 +934,16 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct NiTransformInterpolator
 {
 	char pad00[0x38];
-	NiRefObject* p38;
+	NiRefObject* m_spData;
 };
-void NiKeyBasedInterpolator_dtor(Object* apThis);
+void NiKeyBasedInterpolator_dtor(NiTransformInterpolator* apThis);
 
-Object* NiTransformInterpolator_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+NiTransformInterpolator* NiTransformInterpolator_scalar_deleting_dtor(NiTransformInterpolator* apThis, unsigned int auiFlags)
 {
-	if (NiRefObject* p38 = apThis->p38)
+	if (NiRefObject* p38 = apThis->m_spData)
 	{
 		if (_InterlockedDecrement(&p38->m_uiRefCount) == 0)
 			p38->DeleteThis();
@@ -978,21 +978,21 @@ const NiRTTI* NiTransformInterpolator::GetRTTI() const
 
 // @f4 0x141c20f50
 namespace ns_NiTransformData_GetScaleAnim {
-struct Object;
+struct NiTransformData;
 struct Arg1;
 struct Arg2;
 struct Arg3;
 
-struct Object
+struct NiTransformData
 {
 	char pad00[0x14];
-	unsigned short u14;
+	unsigned short m_usNumScaleKeys;
 	char pad16[0xa];
-	unsigned int u20;
+	unsigned int m_eScaleType;
 	char pad24[0x2];
-	unsigned char u26;
+	unsigned char m_ucScaleSize;
 	char pad27[0x11];
-	unsigned __int64 u38;
+	unsigned __int64 m_pkScaleKeys;
 };
 
 struct Arg1
@@ -1010,12 +1010,12 @@ struct Arg3
 	unsigned char u0;
 };
 
-unsigned __int64 NiTransformData_GetScaleAnim(Object* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
+unsigned __int64 NiTransformData_GetScaleAnim(NiTransformData* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
 {
-	apArg1->u0 = apThis->u14;
-	apArg2->u0 = apThis->u20;
-	apArg3->u0 = (unsigned char)apThis->u26;
-	return apThis->u38;
+	apArg1->u0 = apThis->m_usNumScaleKeys;
+	apArg2->u0 = apThis->m_eScaleType;
+	apArg3->u0 = (unsigned char)apThis->m_ucScaleSize;
+	return apThis->m_pkScaleKeys;
 }
 }   // namespace ns_NiTransformData_GetScaleAnim
 
@@ -1044,7 +1044,7 @@ namespace ns_NiPointer_NiTransformData_Release {
 // NiPointer_NiTransformData_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiTransformData {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -1055,10 +1055,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiTransformData_Release(Inner* a_object);
+    void NiPointer_NiTransformData_Release(NiTransformData* a_object);
 };
 
-void Object::NiPointer_NiTransformData_Release(Inner* a_object)
+void Object::NiPointer_NiTransformData_Release(NiTransformData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();

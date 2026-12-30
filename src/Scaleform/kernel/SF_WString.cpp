@@ -34,13 +34,13 @@ struct Vtable {
     void (*unk60)(void* self, void* arg);
 };
 
-struct Object {
+struct WStringBuffer {
     void* field00;
     uint64_t unk08;
     void* field10;
 };
 
-void Scaleform_WStringBuffer_dtor(Object* self)
+void Scaleform_WStringBuffer_dtor(WStringBuffer* self)
 {
     void* value = self->field00;
     if (value == self->field10 || value == 0)

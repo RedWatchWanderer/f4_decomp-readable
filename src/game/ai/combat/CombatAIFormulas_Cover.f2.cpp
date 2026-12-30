@@ -9,48 +9,48 @@ extern const float fCombatCoverActiveRangeMultMin_uValue_str;
 extern const float fCombatCoverActiveRangeOffsetMin_uValue_str;
 extern const float fCombatCoverMinimumActiveRange_uValue_str;
 
-struct LimitData
+struct CombatInventory
 {
     uint8_t unk000[0x1b0];
-    float limit;  // 0x1b0
+    float fMaxRange;  // 0x1b0
 };
 
-struct LimitOwner
+struct CombatController
 {
     uint8_t unk00[0x50];
-    LimitData* data;  // 0x50
+    CombatInventory* pCombatInventory;  // 0x50
 };
 
 // A pair of floats (x, y).
-struct FloatPair
+struct CombatRange
 {
-    float x;
-    float y;
+    float fMinRange;
+    float fMaxRange;
 };
 
-struct RangeSource
+struct Actor
 {
     uint8_t unk000[0x328];
-    LimitOwner* limits;  // 0x328
+    CombatController* pCombatController;  // 0x328
 };
 
-void CombatAIFormulas_CalcActiveOptimalRanges(RangeSource* source, void* context, FloatPair* values);
+void CombatAIFormulas_CalcActiveOptimalRanges(Actor* source, void* context, CombatRange* values);
 
 // Maps the source's two values to a range: the upper end is clamped to [0, limit], the lower end to [minimum, upper].
-void CombatAIFormulas_CalcActiveCoverRanges(RangeSource* source, void* context, FloatPair* range)
+void CombatAIFormulas_CalcActiveCoverRanges(Actor* source, void* context, CombatRange* range)
 {
-    if (source->limits) {
-        FloatPair values = {0.0f, 0.0f};
+    if (source->pCombatController) {
+        CombatRange values = {0.0f, 0.0f};
         CombatAIFormulas_CalcActiveOptimalRanges(source, context, &values);
-        float limit = source->limits->data->limit;
-        float upper = values.y * fCombatCoverActiveRangeMultMax_uValue_str + fCombatCoverActiveRangeOffsetMax_uValue_str;
+        float limit = source->pCombatController->pCombatInventory->fMaxRange;
+        float upper = values.fMaxRange * fCombatCoverActiveRangeMultMax_uValue_str + fCombatCoverActiveRangeOffsetMax_uValue_str;
         upper = upper > 0.0f ? upper : 0.0f;
         upper = upper < limit ? upper : limit;
-        range->y = upper;
-        float lower = values.x * fCombatCoverActiveRangeMultMin_uValue_str + fCombatCoverActiveRangeOffsetMin_uValue_str;
+        range->fMaxRange = upper;
+        float lower = values.fMinRange * fCombatCoverActiveRangeMultMin_uValue_str + fCombatCoverActiveRangeOffsetMin_uValue_str;
         lower = lower > fCombatCoverMinimumActiveRange_uValue_str ? lower : fCombatCoverMinimumActiveRange_uValue_str;
         lower = lower < upper ? lower : upper;
-        range->x = lower;
+        range->fMinRange = lower;
     }
 }
 
@@ -65,21 +65,21 @@ extern float fCombatCoverBlindFireChanceBonusLastAttackedTime_uValue_str;   // r
 extern float fCombatCoverBlindFireChanceBonusMult_uValue_str;   // recent multiplier
 extern float AITimer_fTimer;   // current game time
 
-struct TimeStamp
+struct AITimeStamp
 {
-    float time;
+    float fTimeStamp;
 };
 
-struct TimedRecord
+struct CombatState
 {
     char unk00[0x5c];
-    TimeStamp stamp;      // 5c
+    AITimeStamp fLastAttackedTimeStamp;      // 5c
 };
 
 struct TimedLink
 {
     char unk00[0x48];
-    TimedRecord* record;  // 48
+    CombatState* record;  // 48
 };
 
 float CombatAIFormulas_Interpolate_3(float value, float a, float b, float c);
@@ -97,8 +97,8 @@ float Scored::CombatAIFormulas_CalcCoverBlindFireChance()
 {
     float result = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcDefensiveMultOffset(), fCombatCoverBlindFireChanceMin_uValue_str, fCombatCoverBlindFireChanceMid_uValue_str, fCombatCoverBlindFireChanceMax_uValue_str);
     if (link) {
-        TimeStamp stamp = link->record->stamp;
-        if (AITimer_fTimer - stamp.time < fCombatCoverBlindFireChanceBonusLastAttackedTime_uValue_str)
+        AITimeStamp stamp = link->record->fLastAttackedTimeStamp;
+        if (AITimer_fTimer - stamp.fTimeStamp < fCombatCoverBlindFireChanceBonusLastAttackedTime_uValue_str)
             result *= fCombatCoverBlindFireChanceBonusMult_uValue_str;
     }
     return result;

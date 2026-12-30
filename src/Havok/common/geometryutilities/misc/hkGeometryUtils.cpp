@@ -463,7 +463,7 @@ void* hkGeometryUtils_getGeometryInsideAabb(void* obj, void* arg2, void* arg3, v
 
 // @f4 0x1418343c0
 namespace ns_hkGeometryUtils_computeVolume {
-struct hkGeometryTriangle
+struct Triangle
 {
     int m_a;
     int m_b;
@@ -478,7 +478,7 @@ struct hkGeometry
     hkVector4f* m_vertices;
     int m_vertexCount;
     int m_vertexCapacity;
-    hkGeometryTriangle* m_triangles;
+    Triangle* m_triangles;
     int m_triangleCount;
     int m_triangleCapacity;
 };
@@ -498,7 +498,7 @@ void hkGeometryUtils::computeVolume(const hkGeometry& geometry, hkSimdFloat32& v
     {
         do
         {
-            const hkGeometryTriangle& triangle = geometry.m_triangles[triangleIndex];
+            const Triangle& triangle = geometry.m_triangles[triangleIndex];
             const __int64 c = triangle.m_c;
             const __int64 b = triangle.m_b;
             __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(geometry.m_vertices[c].m_quad, geometry.m_vertices[c].m_quad, 0xC9),
@@ -967,30 +967,30 @@ bool hkGeometryUtils::Node::Edge::hasTriangleIgnoreWinding(const Triangle& trian
 
 // @f4 0x141835140
 namespace ns_hkGeometryUtils_Node_findEdge {
-struct Item {
+struct Edge {
     int32_t key;
     uint8_t unk04[0x34];
 };
 
-struct ItemTable {
+struct Node {
     uint8_t unk00[8];
-    Item* items;
+    Edge* items;
     int32_t count;
 };
 
-Item* hkGeometryUtils_Node_findEdge(ItemTable* table, int32_t key)
+Edge* hkGeometryUtils_Node_findEdge(Node* table, int32_t key)
 {
     int64_t count = table->count;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
-        Item* item = table->items;
+        Edge* item = table->items;
         do {
             if (item->key == key)
                 return &table->items[index];
             ++i;
             ++index;
-            item = (Item*)((uint8_t*)item + 0x38);
+            item = (Edge*)((uint8_t*)item + 0x38);
         } while (i < count);
     }
     return 0;
@@ -999,26 +999,26 @@ Item* hkGeometryUtils_Node_findEdge(ItemTable* table, int32_t key)
 
 // @f4 0x141835180
 namespace ns_hkGeometryUtils_Node_checkForNonManifoldGeometry {
-struct Object
+struct Edge
 {
     char unk00[0x30];
     uint8_t flag;
     char unk31[7];
 };
 
-struct Container
+struct Node
 {
     char unk00[8];
-    Object* entries;
+    Edge* entries;
     int count;
 };
 
-bool hkGeometryUtils_Node_checkForNonManifoldGeometry(Container* container)
+bool hkGeometryUtils_Node_checkForNonManifoldGeometry(Node* container)
 {
     int64_t count = container->count;
     int64_t index = 0;
     if (count > 0) {
-        Object* entry = container->entries;
+        Edge* entry = container->entries;
         do {
             if (entry->flag != 0)
                 return false;
@@ -1266,14 +1266,14 @@ __m128* determinant3x3(__m128* output, const Object* factor, const Object* a, co
 
 // @f4 0x141835670
 namespace ns_hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(Object* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
     void* result = object->unknown018(&scaled);
@@ -1284,14 +1284,14 @@ void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(Object* object, uint32_t& 
 
 // @f4 0x1418356b0
 namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32 {
-struct Allocator {
+struct hkMemoryAllocator {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void* allocate(uint32_t* size);
 };
 
-void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(Allocator* allocator, uint32_t* size)
+void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(hkMemoryAllocator* allocator, uint32_t* size)
 {
     uint32_t bytes = *size << 3;
     void* result = allocator->allocate(&bytes);
@@ -1302,14 +1302,14 @@ void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(Allocator* allocator, ui
 
 // @f4 0x1418356f0
 namespace ns_hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef {
-struct Object {
+struct hkMemoryAllocator {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
     virtual void* unknown018(int* value);
 };
 
-void* hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef(Object* object, uint32_t& value)
+void* hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
     void* result = object->unknown018(&scaled);
@@ -1354,14 +1354,14 @@ hkSphere* hkMemoryAllocator_bufAlloc_triInfo(hkMemoryAllocator& alloc, int& coun
 namespace ns_hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge {
 void hkGeometryUtils_Node_Edge_ctor(void* item, void* arg);
 
-struct Item56
+struct Edge
 {
     uint8_t unk00[0x38];
 };
 
-void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge(Item56* items, int count, void* arg)
+void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge(Edge* items, int count, void* arg)
 {
-    Item56* item = items;
+    Edge* item = items;
     for (int i = 0; i < count; ++i) {
         if (item != 0) {
             hkGeometryUtils_Node_Edge_ctor(item, arg);
@@ -1495,11 +1495,11 @@ struct Object {
     char unk00[0x18];
 };
 
-struct Table {
+struct Node {
     Object entries[1];
 };
 
-void hkArrayUtil_destruct_hkGeometryUtils_Node(Table* table, int count)
+void hkArrayUtil_destruct_hkGeometryUtils_Node(Node* table, int count)
 {
     for (int index = count - 1; index >= 0; --index)
     {
@@ -1653,25 +1653,25 @@ begin:
 namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByIndex {
 // src: PDB 1.10.155
 
-struct TriInfo {
-    uint64_t key;
-    int32_t index;
+struct triInfo {
+    uint64_t m_key;
+    int32_t m_index;
     uint32_t pad;
 };
-struct SortByIndex {
-    __forceinline bool operator()(const TriInfo& a, const TriInfo& b) const {
-        return a.index < b.index;
+struct sortByIndex {
+    __forceinline bool operator()(const triInfo& a, const triInfo& b) const {
+        return a.m_index < b.m_index;
     }
 };
 
 void quickSortRecursive(
-    TriInfo* pArr,
+    triInfo* pArr,
     int d,
     int h,
-    SortByIndex cmpLess)
+    sortByIndex cmpLess)
 {
     int i, j;
-    __declspec(align(16)) TriInfo str;
+    __declspec(align(16)) triInfo str;
 
 begin:
     i = h;
@@ -1684,9 +1684,9 @@ begin:
 
         if (i >= j) {
             if (i != j) {
-                TriInfo& a = pArr[i];
-                TriInfo& b = pArr[j];
-                __declspec(align(16)) TriInfo t = a;
+                triInfo& a = pArr[i];
+                triInfo& b = pArr[j];
+                __declspec(align(16)) triInfo t = a;
                 a = b;
                 b = t;
             }
@@ -1709,25 +1709,25 @@ begin:
 namespace ns_hkAlgorithm_quickSortRecursive_triInfo_sortByKey {
 // src: PDB 1.10.155
 
-struct TriInfo {
-    uint64_t key;
-    int32_t index;
+struct triInfo {
+    uint64_t m_key;
+    int32_t m_index;
     uint32_t pad;
 };
-struct SortByKey {
-    __forceinline bool operator()(const TriInfo& a, const TriInfo& b) const {
-        return (a.key < b.key) || (a.key == b.key && a.index < b.index);
+struct sortByKey {
+    __forceinline bool operator()(const triInfo& a, const triInfo& b) const {
+        return (a.m_key < b.m_key) || (a.m_key == b.m_key && a.m_index < b.m_index);
     }
 };
 
 void quickSortRecursive(
-    TriInfo* pArr,
+    triInfo* pArr,
     int d,
     int h,
-    SortByKey cmpLess)
+    sortByKey cmpLess)
 {
     int i, j;
-    __declspec(align(16)) TriInfo str;
+    __declspec(align(16)) triInfo str;
 
 begin:
     i = h;
@@ -1740,9 +1740,9 @@ begin:
 
         if (i >= j) {
             if (i != j) {
-                TriInfo& a = pArr[i];
-                TriInfo& b = pArr[j];
-                __declspec(align(16)) TriInfo t = a;
+                triInfo& a = pArr[i];
+                triInfo& b = pArr[j];
+                __declspec(align(16)) triInfo t = a;
                 a = b;
                 b = t;
             }
@@ -1778,12 +1778,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
+struct AabbInt {
     char bytes[0x20];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    AabbInt* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -1796,11 +1796,11 @@ Array* hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_ctor(Array* array, 
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    AabbInt* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(AabbInt);
+        data = (AabbInt*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(AabbInt);
     }
     array->m_size = size;
     array->m_data = data;
@@ -1826,12 +1826,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerHeapAllocator_s_alloc;
 }
 
-struct Element {
+struct VertexRef {
     char bytes[0x20];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    VertexRef* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -1844,11 +1844,11 @@ Array* hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_ctor(Arr
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    VertexRef* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(VertexRef);
+        data = (VertexRef*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(VertexRef);
     }
     array->m_size = size;
     array->m_data = data;
@@ -1874,12 +1874,12 @@ inline hkMemoryAllocator& getAllocator()
     return hkContainerTempAllocator_s_alloc;
 }
 
-struct Element {
+struct triInfo {
     char bytes[0x10];
 };
 
 struct Array {
-    Element* m_data;   // 00
+    triInfo* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
 };
@@ -1892,11 +1892,11 @@ Array* hkArray_triInfo_hkContainerTempAllocator_ctor(Array* array, int n)
     array->m_size = 0;
     array->m_capacityAndFlags = 0x80000000;
     int size = n;
-    Element* data = 0;
+    triInfo* data = 0;
     if (n) {
-        int numBytes = n * (int)sizeof(Element);
-        data = (Element*)getAllocator().bufAlloc(numBytes);
-        n = numBytes / (int)sizeof(Element);
+        int numBytes = n * (int)sizeof(triInfo);
+        data = (triInfo*)getAllocator().bufAlloc(numBytes);
+        n = numBytes / (int)sizeof(triInfo);
     }
     array->m_size = size;
     array->m_data = data;
@@ -2732,7 +2732,7 @@ template class hkArrayBase<triInfo>;
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_pushBack {
 struct LocalItemArray;
 
-struct Item
+struct Edge
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2745,20 +2745,20 @@ struct Item
 
 struct ItemArray
 {
-    Item* data;
+    Edge* data;
     int32_t size;
     uint32_t capacityBits;
 };
 void hkArrayUtil_reserveMore(void*,LocalItemArray*,int);
 void hkGeometryUtils_Node_Edge_ctor(void*,void*);
 
-void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(ItemArray* array, void* owner, const Item* source)
+void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(ItemArray* array, void* owner, const Edge* source)
 {
     uint32_t capacity = array->capacityBits & 0x3fffffff;
     if (array->size == (int32_t)capacity)
         hkArrayUtil_reserveMore(owner, (LocalItemArray*)array, 0x38);
 
-    Item* slot = array->data + array->size;
+    Edge* slot = array->data + array->size;
     if (slot != 0)
         hkGeometryUtils_Node_Edge_ctor((void*)slot, (void*)source);
 
@@ -2797,7 +2797,7 @@ void hkArrayBase_hkGeometryUtils_Node_pushBack(Object* apArg1, void* apArg2, voi
 // @f4 0x141836fa0
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack {
 struct Object;
-struct Object2;
+struct Triangle;
 struct Object3;
 
 struct Object
@@ -2807,7 +2807,7 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct Triangle
 {
     int m0; // +0x0
     int m4; // +0x4
@@ -2829,7 +2829,7 @@ struct Object3
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(Object* apArg1, void* apArg2, Object2* apArg3)
+void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(Object* apArg1, void* apArg2, Triangle* apArg3)
 {
     if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
     {
@@ -3476,17 +3476,17 @@ template void hkArray<GTri, hkContainerHeapAllocator>::pushBack(const GTri& e);
 
 // @f4 0x141837cd0
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack {
-struct Item
+struct Triangle
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_a;
+    uint32_t m_b;
+    uint32_t m_c;
+    uint32_t m_material;
 };
 
 struct ItemArray
 {
-    Item* data;
+    Triangle* data;
     int32_t size;
     uint32_t capacity;
 };
@@ -3494,16 +3494,16 @@ struct ItemArray
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, ItemArray*, int);
 
-void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* array, const Item* item)
+void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* array, const Triangle* item)
 {
     if (array->size == (int32_t)(array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
 
-    Item* slot = array->data + array->size;
-    slot->unk00 = item->unk00;
-    slot->unk04 = item->unk04;
-    slot->unk08 = item->unk08;
-    slot->unk0c = item->unk0c;
+    Triangle* slot = array->data + array->size;
+    slot->m_a = item->m_a;
+    slot->m_b = item->m_b;
+    slot->m_c = item->m_c;
+    slot->m_material = item->m_material;
 
     ++array->size;
 }

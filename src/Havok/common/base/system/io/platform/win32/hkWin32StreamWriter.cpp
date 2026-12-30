@@ -94,9 +94,9 @@ void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
 
 // @f4 0x141896f80
 namespace ns_hkWin32StreamWriter_ctor {
-struct Object;
+struct hkWin32StreamWriter;
 
-struct Object
+struct hkWin32StreamWriter
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -106,7 +106,7 @@ struct Object
 
 extern unsigned char hkWin32StreamWriter_vftable[];
 
-Object* hkWin32StreamWriter_ctor(Object* apArg1, void* apArg2)
+hkWin32StreamWriter* hkWin32StreamWriter_ctor(hkWin32StreamWriter* apArg1, void* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m10 = apArg2;
@@ -117,18 +117,18 @@ Object* hkWin32StreamWriter_ctor(Object* apArg1, void* apArg2)
 
 // @f4 0x141896fa0
 namespace ns_hkWin32StreamWriter_dtor {
-struct Object;
+struct hkWin32StreamWriter;
 
-struct Object
+struct hkWin32StreamWriter
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkWin32StreamWriter_vftable[];
-void hkWin32StreamWriter_close(Object*);
+void hkWin32StreamWriter_close(hkWin32StreamWriter*);
 
-void* hkWin32StreamWriter_dtor(Object* apArg1)
+void* hkWin32StreamWriter_dtor(hkWin32StreamWriter* apArg1)
 {
     apArg1->m0 = hkWin32StreamWriter_vftable;
     hkWin32StreamWriter_close(apArg1);
@@ -171,17 +171,17 @@ void hkWin32StreamWriter::close()
 
 // @f4 0x141896ff0
 namespace ns_hkWin32StreamWriter_write {
-struct FileHandle {
+struct hkWin32StreamWriter {
     uint64_t unk00;
     uint64_t unk08;
-    void* handle;
+    void* m_handle;
 };
 
-void hkWin32StreamWriter_close(FileHandle* file);
+void hkWin32StreamWriter_close(hkWin32StreamWriter* file);
 
-int hkWin32StreamWriter_write(FileHandle* file, const void* buffer, int length)
+int hkWin32StreamWriter_write(hkWin32StreamWriter* file, const void* buffer, int length)
 {
-    void* handle = file->handle;
+    void* handle = file->m_handle;
     if (handle == (void*)-1 || length <= 0)
         return 0;
 

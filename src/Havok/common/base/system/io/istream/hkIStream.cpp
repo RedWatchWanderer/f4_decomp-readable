@@ -12,14 +12,14 @@
 
 // @f4 0x1417c9410
 namespace ns_hkIstream_ctor_hkStreamReader {
-struct Object;
+struct hkIstream;
 
-struct Object
+struct hkIstream
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_streamReader; // +0x10
 };
 
 extern unsigned char hkIstream_vftable[];
@@ -39,7 +39,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkIstream_ctor_hkStreamReader(Object* apArg1, void* apArg2)
+void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, void* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkIstream_vftable;
@@ -47,23 +47,23 @@ void* hkIstream_ctor_hkStreamReader(Object* apArg1, void* apArg2)
     {
         HkAddReference(apArg2);
     }
-    apArg1->m10 = apArg2;
+    apArg1->m_streamReader = apArg2;
     return apArg1;
 }
 }   // namespace ns_hkIstream_ctor_hkStreamReader
 
 // @f4 0x1417c9510
 namespace ns_hkIstream_ctor_int {
-struct Object;
+struct hkIstream;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkIstream
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* m_streamReader; // +0x10
 };
 
 struct Object2
@@ -102,11 +102,11 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkIstream_ctor_int(Object* apArg1, void* apArg2, int apArg3)
+hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* apArg2, int apArg3)
 {
     apArg1->m8 = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
-    apArg1->m10 = 0;
+    apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0 + 0x28);
     void* value4 = 0;
@@ -115,27 +115,27 @@ Object* hkIstream_ctor_int(Object* apArg1, void* apArg2, int apArg3)
         void* result3 = hkMemoryStreamReader_ctor(result2, apArg2, apArg3, 0 + 2);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && apArg1->m10 != value4)
+    if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_streamReader);
     }
-    apArg1->m10 = value4;
+    apArg1->m_streamReader = value4;
     return apArg1;
 }
 }   // namespace ns_hkIstream_ctor_int
 
 // @f4 0x1417c95e0
 namespace ns_hkIstream_ctor_hkMemoryTrack {
-struct Object;
+struct hkIstream;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkIstream
 {
     void* m0;
     unsigned int m8;
     uint8_t padc[0x4];
-    void* m10;
+    void* m_streamReader;
 };
 
 struct Object2
@@ -174,11 +174,11 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkIstream_ctor_hkMemoryTrack(Object* apArg1, void* apArg2)
+hkIstream* hkIstream_ctor_hkMemoryTrack(hkIstream* apArg1, void* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
-    apArg1->m10 = 0;
+    apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0x28);
     void* value4 = 0;
@@ -187,20 +187,20 @@ Object* hkIstream_ctor_hkMemoryTrack(Object* apArg1, void* apArg2)
         void* result3 = hkMemoryTrackStreamReader_ctor(result2, apArg2, 2, 0);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && apArg1->m10 != value4)
+    if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_streamReader);
     }
-    apArg1->m10 = value4;
+    apArg1->m_streamReader = value4;
     return apArg1;
 }
 }   // namespace ns_hkIstream_ctor_hkMemoryTrack
 
 // @f4 0x1417c96a0
 namespace ns_hkIstream_dtor {
-struct Object;
+struct hkIstream;
 
-struct Object
+struct hkIstream
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -229,7 +229,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkIstream_dtor(Object* apArg1)
+void* hkIstream_dtor(hkIstream* apArg1)
 {
     apArg1->m0 = hkIstream_vftable;
     if (apArg1->m10 != 0)
@@ -575,16 +575,16 @@ int hkIstream::getline(char* str, int maxsize, char delim)
 
 // @f4 0x1417c9d90
 namespace ns_hkIstream_read {
-struct Object;
-struct Object2;
+struct hkIstream;
+struct hkStreamReader;
 
-struct Object
+struct hkIstream
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamReader* m_streamReader; // +0x10
 };
 
-struct Object2
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
@@ -595,9 +595,9 @@ struct Object2
 };
 
 
-void hkIstream_read(Object* apArg1)
+void hkIstream_read(hkIstream* apArg1)
 {
-    apArg1->m10->vf5();
+    apArg1->m_streamReader->vf5();
 }
 }   // namespace ns_hkIstream_read
 

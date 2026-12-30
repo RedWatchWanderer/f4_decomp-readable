@@ -184,10 +184,10 @@ protected:
     unsigned char nodeState[0x50 - 8];
 };
 
-class hkbGeneratorPartitionInfo_ctor_
+class hkbGeneratorPartitionInfo
 {
 public:
-    hkbGeneratorPartitionInfo_ctor_() throw();
+    hkbGeneratorPartitionInfo() throw();
     unsigned char info[0x38];
 };
 
@@ -198,7 +198,7 @@ public:
     hkbGenerator(hkFinishLoadedObjectFlag flag) throw() : hkbNode_ctor_hkFinishLoadedObjectFlag_(flag) {}
     virtual void Update();
 protected:
-    hkbGeneratorPartitionInfo_ctor_ m_partitionInfo;    // 0x50
+    hkbGeneratorPartitionInfo m_partitionInfo;    // 0x50
 };
 
 // src: RTTI.

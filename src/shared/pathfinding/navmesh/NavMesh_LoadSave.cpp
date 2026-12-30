@@ -50,16 +50,16 @@ extern "C" void* TES_GetNavMeshInfoMap(void* self);
 extern "C" void NavMeshInfoMap_DeleteNavMeshInfo(void* self, uint32_t a);
 extern "C" void* tes_2;
 
-struct Cls {
+struct NavMesh {
     uint8_t unk00[0x10];
-    uint32_t flags;
-    uint32_t unk14;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint8_t unk18[0x10];
 };
 
-extern "C" void NavMesh_SetDelete(Cls* self, uint8_t flag)
+extern "C" void NavMesh_SetDelete(NavMesh* self, uint8_t flag)
 {
-    uint32_t bit = (self->flags >> 5) & 1;
+    uint32_t bit = (self->iFormFlags >> 5) & 1;
     if (flag != (uint8_t)bit) {
         uint8_t sil = 1;
         void* file = TESForm_GetFile(self, 0);
@@ -75,7 +75,7 @@ extern "C" void NavMesh_SetDelete(Cls* self, uint8_t flag)
     if (flag != 0) {
         void* p = BSNavmesh_QNavmeshInfo(&self->unk18[0x10]);
         NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo(p);
-        uint32_t v = self->unk14;
+        uint32_t v = self->iFormID;
         void* q = TES_GetNavMeshInfoMap(tes_2);
         NavMeshInfoMap_DeleteNavMeshInfo(q, v);
     }
@@ -131,23 +131,23 @@ struct Actor {
 };
 
 // The owner whose flags word lives at +0x10.  src: reasoned name
-struct ActorOwner {
+struct NavMesh {
     char pad00[0x10];
-    uint32_t flags;  // +0x10
+    uint32_t iFormFlags;  // +0x10
 };
 
 // Sets the owner's active bit.  src: reasoned name
-extern "C" void TESForm_SetAltered(ActorOwner* self, bool active);
+extern "C" void TESForm_SetAltered(NavMesh* self, bool active);
 
 // Returns the owner's actor, or NULL.  src: reasoned name
-extern "C" Actor* NavMesh_GetParentCell(ActorOwner* self);
+extern "C" Actor* NavMesh_GetParentCell(NavMesh* self);
 
 // Applies the active state to the owner's actor.  src: reasoned name
-void NavMesh_SetAltered(ActorOwner* self, bool active)
+void NavMesh_SetAltered(NavMesh* self, bool active)
 {
     TESForm_SetAltered(self, active);
 
-    uint32_t flags = self->flags;
+    uint32_t flags = self->iFormFlags;
     uint8_t high = (uint8_t)(flags >> 14);
     if ((high & 1) != 0)
         return;
@@ -184,66 +184,66 @@ bool NavMesh_SavesBefore_FORM(const NavMesh*)
 namespace ns_NavMesh_CreateGroupData {
 struct Context;
 
-struct Info
+struct TESObjectCELL
 {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
-struct Result
+struct FORM
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t form;
+    uint32_t length;
+    uint32_t flags;
+    uint32_t iFormID;
+    uint32_t iVersionControl;
 };
 
-struct Input
+struct FORM_GROUP
 {
     uint8_t unk00[8];
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t GroupData_flags;
+    uint32_t GroupData_iFormID;
 };
 
-extern Info* NavMesh_GetParentCell(Context* context);
-extern uint32_t TESObjectCELL_GetGroupSubBlockKey(Info* info);
+extern TESObjectCELL* NavMesh_GetParentCell(Context* context);
+extern uint32_t TESObjectCELL_GetGroupSubBlockKey(TESObjectCELL* info);
 extern uint32_t formEnumString_2_iFormString;
 
-void NavMesh_CreateGroupData(Context* context, Result* result, Input* input)
+void NavMesh_CreateGroupData(Context* context, FORM* result, FORM_GROUP* input)
 {
     if (!result)
         return;
-    result->unk00 = 0;
+    result->form = 0;
     if (!input)
         return;
 
-    Info* first = NavMesh_GetParentCell(context);
-    Info* second = NavMesh_GetParentCell(context);
-    uint32_t type = input->unk0c;
-    uint32_t wanted = second->unk14;
+    TESObjectCELL* first = NavMesh_GetParentCell(context);
+    TESObjectCELL* second = NavMesh_GetParentCell(context);
+    uint32_t type = input->GroupData_iFormID;
+    uint32_t wanted = second->iFormID;
 
     switch (type)
     {
     case 3:
     case 5:
-        if (input->unk08 == TESObjectCELL_GetGroupSubBlockKey(first))
+        if (input->GroupData_flags == TESObjectCELL_GetGroupSubBlockKey(first))
         {
-            result->unk00 = formEnumString_2_iFormString;
-            result->unk0c = 6;
-            result->unk10 = 0;
-            result->unk08 = wanted;
-            result->unk04 = 0;
+            result->form = formEnumString_2_iFormString;
+            result->iFormID = 6;
+            result->iVersionControl = 0;
+            result->flags = wanted;
+            result->length = 0;
         }
         break;
     case 6:
-        if (input->unk08 == wanted)
+        if (input->GroupData_flags == wanted)
         {
-            result->unk00 = formEnumString_2_iFormString;
-            result->unk0c = 9;
-            result->unk08 = NavMesh_GetParentCell(context)->unk14;
-            result->unk10 = 0;
-            result->unk04 = 0;
+            result->form = formEnumString_2_iFormString;
+            result->iFormID = 9;
+            result->flags = NavMesh_GetParentCell(context)->iFormID;
+            result->iVersionControl = 0;
+            result->length = 0;
         }
         break;
     }
@@ -266,14 +266,14 @@ extern "C" void* NavMesh_GetParentCell(void* self);
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" const char str_NavMesh_08X_with_u_Triangles_in_Cell_s[];
 
-struct Cls {
+struct NavMesh {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
     uint8_t unk18[0x48];
-    uint32_t unk60;
+    uint32_t Triangles_iSize;
 };
 
-extern "C" int NavMesh_GetFormDetailedString(Cls* self, char* buffer, uint32_t size)
+extern "C" int NavMesh_GetFormDetailedString(NavMesh* self, char* buffer, uint32_t size)
 {
     char text[0x200];
     void* obj = NavMesh_GetParentCell(self);
@@ -284,7 +284,7 @@ extern "C" int NavMesh_GetFormDetailedString(Cls* self, char* buffer, uint32_t s
         text[0] = 0;
     }
     return BSsprintf_char_uint64(buffer, size, str_NavMesh_08X_with_u_Triangles_in_Cell_s,
-                         self->unk14, self->unk60, text);
+                         self->iFormID, self->Triangles_iSize, text);
 }
 }   // namespace ns_NavMesh_GetFormDetailedString
 
@@ -308,23 +308,23 @@ struct Factory
 
 extern Factory* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-struct Object;
-void TESForm_SetFormID(Object* object, uint32_t id, void* extra);
+struct NavMesh;
+void TESForm_SetFormID(NavMesh* object, uint32_t id, void* extra);
 
-struct Object
+struct NavMesh
 {
     void NavMesh_ForceSetFormID(uint32_t id);
 
     uint8_t unk000[0x210];
-    void*   created; // 0x210
+    void*   pNavmeshInfo; // 0x210
 };
 
-void Object::NavMesh_ForceSetFormID(uint32_t id)
+void NavMesh::NavMesh_ForceSetFormID(uint32_t id)
 {
     TESForm_SetFormID(this, id, NULL);
     if (id)
     {
-        created = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Create(id);
+        pNavmeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Create(id);
     }
 }
 }   // namespace ns_NavMesh_ForceSetFormID
@@ -1176,7 +1176,7 @@ struct BSNavmeshCoverEdge_QVertexIndex_Field
 extern BSNavmeshCoverEdge_QVertexIndex_Field BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[];
 
 // Reasoned: the 16-bit value of a field, 0xffff when its flag (bits at 0x04) is set.
-struct BSNavmeshCoverEdge_QVertexIndex_Values
+struct BSNavmeshCoverEdge
 {
     uint16_t BSNavmeshCoverEdge_QVertexIndex(uint32_t field) const;
 
@@ -1185,15 +1185,15 @@ struct BSNavmeshCoverEdge_QVertexIndex_Values
         uint16_t values[2]; // 0x00
         struct
         {
-            uint32_t unk00;
-            uint32_t flags; // 0x04
+            uint32_t usVertexArray;
+            uint32_t uiData; // 0x04
         };
     };
 };
 
-uint16_t BSNavmeshCoverEdge_QVertexIndex_Values::BSNavmeshCoverEdge_QVertexIndex(uint32_t field) const
+uint16_t BSNavmeshCoverEdge::BSNavmeshCoverEdge_QVertexIndex(uint32_t field) const
 {
-    if (flags & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[field].mask)
+    if (uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[field].mask)
         return 0xffff;
     return values[field];
 }

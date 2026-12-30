@@ -67,13 +67,13 @@ void* BSOcclusionPlane_CreateClone(BSOcclusionPlane* self, void* arg)
 
 // @f4 0x141cc9ab0
 namespace ns_BSOcclusionPlane_CopyMembers {
-struct Object;
+struct BSOcclusionPlane;
 struct Arg1;
 
-struct Object
+struct BSOcclusionPlane
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
+	unsigned __int64 kHalfExtents;
 };
 
 struct Arg1
@@ -86,10 +86,10 @@ struct Arg1
 
 void BSOcclusionShape_CopyMembers();
 
-void BSOcclusionPlane_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSOcclusionPlane_CopyMembers(BSOcclusionPlane* apThis, Arg1* apArg1)
 {
 	BSOcclusionShape_CopyMembers();
-	unsigned __int64 u602 = apThis->u60;
+	unsigned __int64 u602 = apThis->kHalfExtents;
 	apArg1->u54 = 1;
 	apArg1->u60 = u602;
 }
@@ -172,15 +172,15 @@ extern "C" int BSOcclusionPlane_GetVertices(void* self, void* dest)
 
 // @f4 0x141cc9fe0
 namespace ns_BSOcclusionPlane_GetAdjustedVertices {
-struct Point3
+struct NiPoint3
 {
 	float x;
 	float y;
 	float z;
 
-	Point3 operator-(const Point3& other) const
+	NiPoint3 operator-(const NiPoint3& other) const
 	{
-		Point3 result;
+		NiPoint3 result;
 		result.x = x - other.x;
 		result.y = y - other.y;
 		result.z = z - other.z;
@@ -188,17 +188,17 @@ struct Point3
 	}
 };
 
-struct CornerShape
+struct BSOcclusionPlane
 {
 	char pad00[0xd8];
-	Point3 corners[4];	// d8
+	NiPoint3 corners[4];	// d8
 
-	void BSOcclusionPlane_UpdateVertices(Point3* out, const Point3& origin);
-	void BSOcclusionPlane_GetAdjustedVertices(Point3* out, const Point3& origin);
+	void BSOcclusionPlane_UpdateVertices(NiPoint3* out, const NiPoint3& origin);
+	void BSOcclusionPlane_GetAdjustedVertices(NiPoint3* out, const NiPoint3& origin);
 };
 
 // Refreshes the shape, then writes its four corners relative to origin.
-void CornerShape::BSOcclusionPlane_GetAdjustedVertices(Point3* out, const Point3& origin)
+void BSOcclusionPlane::BSOcclusionPlane_GetAdjustedVertices(NiPoint3* out, const NiPoint3& origin)
 {
 	BSOcclusionPlane_UpdateVertices(out, origin);
 	out[0] = corners[0] - origin;
@@ -341,25 +341,25 @@ uint32_t BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(uint64_t self, uint64
 
 // @f4 0x141cca4c0
 namespace ns_BSOcclusionPlane_GetFrustumPlanes {
-struct Object;
+struct BSOcclusionPlane;
 
-struct Member68_Object
+struct NiFrustumPlanes
 {
 	char data[0x8];
 };
 
-struct Object
+struct BSOcclusionPlane
 {
 	char pad00[0x68];
-	Member68_Object k68;
+	NiFrustumPlanes kCachedPlanes;
 };
 
 void BSOcclusionPlane_UpdateFrustumPlanes();
 
-void* BSOcclusionPlane_GetFrustumPlanes(Object* apThis)
+void* BSOcclusionPlane_GetFrustumPlanes(BSOcclusionPlane* apThis)
 {
 	BSOcclusionPlane_UpdateFrustumPlanes();
-	return &apThis->k68;
+	return &apThis->kCachedPlanes;
 }
 }   // namespace ns_BSOcclusionPlane_GetFrustumPlanes
 
@@ -442,44 +442,44 @@ bool BSOcclusionPlane_WithinFrustumFullTest(BSOcclusionPlane *plane, const NiFru
 // @f4 0x141cca8a0
 namespace ns_BSOcclusionPlane_CompletelyWithinFrustum {
 // Plane: unit normal and distance from the origin (NiPlane).
-struct Plane
+struct NiPlane
 {
     Point3 normal;
-    float constant;  // 0x0c
+    float m_fConstant;  // 0x0c
 
-    float DistanceTo(const Point3& point) const { return normal.x * point.x + normal.y * point.y + normal.z * point.z - constant; }
+    float DistanceTo(const Point3& point) const { return normal.x * point.x + normal.y * point.y + normal.z * point.z - m_fConstant; }
     bool IsOnInnerSide(const Point3& point) const { return DistanceTo(point) >= 0.0f; }
 };
 
 // Culling frustum: six planes and the mask of the ones in use.
-struct CullingFrustum
+struct NiFrustumPlanes
 {
-    Plane planes[6];
-    uint32_t activePlanes;  // 0x60
+    NiPlane planes[6];
+    uint32_t m_uiActivePlanes;  // 0x60
 };
 
 // Bounded object whose four corner points are kept up to date on demand.
-struct CornerBounds
+struct BSOcclusionPlane
 {
     uint8_t headerData[0xd8];
     Point3 corners[4];  // 0xd8
 
-    bool BSOcclusionPlane_CompletelyWithinFrustum(const CullingFrustum* frustum);
+    bool BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumPlanes* frustum);
 };
 
-void BSOcclusionPlane_UpdateVertices(CornerBounds* bounds);
+void BSOcclusionPlane_UpdateVertices(BSOcclusionPlane* bounds);
 
 // True when all four corners lie on the inner side of every active plane.
-bool CornerBounds::BSOcclusionPlane_CompletelyWithinFrustum(const CullingFrustum* frustum)
+bool BSOcclusionPlane::BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumPlanes* frustum)
 {
     BSOcclusionPlane_UpdateVertices(this);
     Point3 points[4];
     memcpy_s(points, sizeof(points), corners, sizeof(points));
     for (int i = 0; i < 6; ++i)
     {
-        if (frustum->activePlanes & (1 << i))
+        if (frustum->m_uiActivePlanes & (1 << i))
         {
-            const Plane& plane = frustum->planes[i];
+            const NiPlane& plane = frustum->planes[i];
             for (int j = 0; j < 4; ++j)
             {
                 if (!plane.IsOnInnerSide(points[j]))

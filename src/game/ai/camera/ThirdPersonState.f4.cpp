@@ -807,7 +807,7 @@ struct RefPointer {
 };
 
 // A reference-counted object that deletes itself (BSIntrusiveRefCounted with a virtual delete).  src: modding community
-class CountedObject {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
@@ -820,7 +820,7 @@ struct StatePointer {
     void reset()
     {
         if (object) {
-            CountedObject* old = object;
+            NiAVObject* old = object;
             object = 0;
             uint32_t newRefCount = _InterlockedDecrement(&old->refCount);
             if (newRefCount == 0) {
@@ -829,7 +829,7 @@ struct StatePointer {
         }
     }
 
-    CountedObject* object;  // 00
+    NiAVObject* object;  // 00
 };
 
 struct TESCamera {

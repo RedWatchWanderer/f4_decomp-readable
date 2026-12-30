@@ -308,7 +308,7 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-struct LockedTable {
+struct ExtraDataList {
     uint64_t unk00;
     uint8_t table[0x18];
     uint8_t lock[8];
@@ -317,16 +317,16 @@ struct LockedTable {
 struct TableEntry;
 TableEntry* BaseExtraList_GetExtraData(void* table, bool create);
 
-struct TableOwner {
+struct TESObjectREFR {
     TableEntry* TESObjectREFR_GetExtraData(bool create);
 
     uint8_t unk000[0x100];
-    LockedTable* data;
+    ExtraDataList* spExtraList;
 };
 
 // Looks up the entry under the table's read lock.
-TableEntry* TableOwner::TESObjectREFR_GetExtraData(bool create) {
-    LockedTable* locked = data;
+TableEntry* TESObjectREFR::TESObjectREFR_GetExtraData(bool create) {
+    ExtraDataList* locked = spExtraList;
     BSAutoReadLock guard(reinterpret_cast<BSReadWriteLock*>(locked->lock));
     return BaseExtraList_GetExtraData(locked->table, create);
 }

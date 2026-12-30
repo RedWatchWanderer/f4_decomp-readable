@@ -109,7 +109,7 @@ ImageSpaceEffectNoise::ImageSpaceEffectNoise()
 
 // @f4 0x1428d5270
 namespace ns_ImageSpaceEffectNoise_dtor {
-struct Object;
+struct ImageSpaceEffectNoise;
 struct Type1_30;
 class Type2_0;
 class Type3_8;
@@ -124,7 +124,7 @@ struct Memberd8_Object
 	char data[0x28];
 };
 
-struct Member100_Object
+struct ImageSpaceTexture
 {
 	char data[0x28];
 };
@@ -134,19 +134,19 @@ struct Member128_Object
 	char data[0x8];
 };
 
-struct Object
+struct ImageSpaceEffectNoise
 {
 	void** pVtable;
 	char pad08[0x28];
-	Type1_30* p30;
+	Type1_30* pEffectParamList_m_pBase;
 	char pad38[0x2];
-	unsigned short u3a;
-	unsigned short u3c;
+	unsigned short pEffectParamList_m_usSize;
+	unsigned short pEffectParamList_m_usESize;
 	char pad3e[0x72];
-	Memberb0_Object kb0;
-	Memberd8_Object kd8;
-	Member100_Object k100;
-	Member128_Object k128;
+	Memberb0_Object pNoiseMap;
+	Memberd8_Object pTexBuffer;
+	ImageSpaceTexture pPermutedTex2D;
+	Member128_Object pPermutedGradientTex;
 };
 
 struct Type1_30
@@ -171,49 +171,49 @@ public:
 
 extern void* ImageSpaceEffectNoise_vftable[];
 void ImageSpaceTexture_dtor(void*);
-void ImageSpaceEffect_dtor(Object*);
+void ImageSpaceEffect_dtor(ImageSpaceEffectNoise*);
 
-void ImageSpaceEffectNoise_dtor(Object* apThis)
+void ImageSpaceEffectNoise_dtor(ImageSpaceEffectNoise* apThis)
 {
 	apThis->pVtable = ImageSpaceEffectNoise_vftable;
-	Type2_0* v0 = apThis->p30->p0;
+	Type2_0* v0 = apThis->pEffectParamList_m_pBase->p0;
 	if (v0)
 	{
 	v0->V0(1);
-	if (0 >= apThis->u3a)
+	if (0 >= apThis->pEffectParamList_m_usSize)
 	{
-	apThis->u3a = 1;
+	apThis->pEffectParamList_m_usSize = 1;
 	}
 	else
 	{
-	if (apThis->p30->p0)
+	if (apThis->pEffectParamList_m_pBase->p0)
 	{
-	apThis->u3c = apThis->u3c + 0xffff;
+	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
 	}
 	}
-	apThis->p30->p0 = 0;
+	apThis->pEffectParamList_m_pBase->p0 = 0;
 	}
-	Type3_8* v1 = apThis->p30->p8;
+	Type3_8* v1 = apThis->pEffectParamList_m_pBase->p8;
 	if (v1)
 	{
 	v1->V0(1);
-	if (1 >= apThis->u3a)
+	if (1 >= apThis->pEffectParamList_m_usSize)
 	{
-	apThis->u3a = 2;
+	apThis->pEffectParamList_m_usSize = 2;
 	}
 	else
 	{
-	if (apThis->p30->p8)
+	if (apThis->pEffectParamList_m_pBase->p8)
 	{
-	apThis->u3c = apThis->u3c + 0xffff;
+	apThis->pEffectParamList_m_usESize = apThis->pEffectParamList_m_usESize + 0xffff;
 	}
 	}
-	apThis->p30->p8 = 0;
+	apThis->pEffectParamList_m_pBase->p8 = 0;
 	}
-	ImageSpaceTexture_dtor(&apThis->k128);
-	ImageSpaceTexture_dtor(&apThis->k100);
-	ImageSpaceTexture_dtor(&apThis->kd8);
-	ImageSpaceTexture_dtor(&apThis->kb0);
+	ImageSpaceTexture_dtor(&apThis->pPermutedGradientTex);
+	ImageSpaceTexture_dtor(&apThis->pPermutedTex2D);
+	ImageSpaceTexture_dtor(&apThis->pTexBuffer);
+	ImageSpaceTexture_dtor(&apThis->pNoiseMap);
 	ImageSpaceEffect_dtor(apThis);
 }
 }   // namespace ns_ImageSpaceEffectNoise_dtor
@@ -343,19 +343,19 @@ void ImageSpaceEffectNoise::InitializeUtilityBuffers()
 
 // @f4 0x1428d59b0
 namespace ns_ImageSpaceEffectNoise_UpdateParams {
-struct Object;
+struct ImageSpaceEffectNoise;
 
-struct Object
+struct ImageSpaceEffectNoise
 {
 	char pad00[0x370];
-	unsigned char u370;
+	unsigned char bIsLoaded;
 };
 
 void ImageSpaceEffectNoise_InitializeUtilityBuffers();
 
-unsigned char ImageSpaceEffectNoise_UpdateParams(Object* apThis)
+unsigned char ImageSpaceEffectNoise_UpdateParams(ImageSpaceEffectNoise* apThis)
 {
-	if (!apThis->u370)
+	if (!apThis->bIsLoaded)
 	{
 	ImageSpaceEffectNoise_InitializeUtilityBuffers();
 	}
@@ -629,46 +629,46 @@ bool ImageSpaceEffectNoise_IsActive(const ImageSpaceEffectNoise*)
 namespace ns_ImageSpaceEffectNoise_IsLoaded {
 // ImageSpaceEffectNoise_IsLoaded: returns the byte at +0x370.
 // src: reasoned (name unknown)
-struct Object {
+struct ImageSpaceEffectNoise {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t pEffectList_m_pBase;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t pEffectParamList_m_pBase;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pTextures_m_pBase;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t pVSTextures_m_pBase;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t pEffectInputs_m_pBase;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t pEffectOutput_m_pBase;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
     uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
+    uint64_t pNoiseMap_pTexture;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
+    uint64_t pTexBuffer_pTexture;  // E0
     uint64_t unkE8;  // E8
     uint64_t unkF0;  // F0
     uint64_t unkF8;  // F8
     uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
+    uint64_t pPermutedTex2D_pTexture;  // 108
     uint64_t unk110;  // 110
     uint64_t unk118;  // 118
     uint64_t unk120;  // 120
     uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
+    uint64_t pPermutedGradientTex_pTexture;  // 130
     uint64_t unk138;  // 138
     uint64_t unk140;  // 140
     uint64_t unk148;  // 148
@@ -740,14 +740,14 @@ struct Object {
     uint64_t unk358;  // 358
     uint64_t unk360;  // 360
     uint64_t unk368;  // 368
-    uint8_t  value;  // 370
+    uint8_t  bIsLoaded;  // 370
 
     uint8_t ImageSpaceEffectNoise_IsLoaded();
 };
 
-uint8_t Object::ImageSpaceEffectNoise_IsLoaded()
+uint8_t ImageSpaceEffectNoise::ImageSpaceEffectNoise_IsLoaded()
 {
-    return value;
+    return bIsLoaded;
 }
 }   // namespace ns_ImageSpaceEffectNoise_IsLoaded
 

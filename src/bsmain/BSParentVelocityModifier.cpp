@@ -17,10 +17,10 @@
 
 // @f4 0x141cfbeb0
 namespace ns_BSParentVelocityModifier_CreateClone {
-struct Object;
+struct BSParentVelocityModifier;
 struct Result2;
 
-struct Object
+struct BSParentVelocityModifier
 {
 	char pad00[0x38];
 	unsigned int u38;
@@ -36,9 +36,9 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 Result2* BSParentVelocityModifier_ctor(unsigned __int64);
-void NiPSysModifier_CopyMembers(Object*, Result2*, unsigned __int64);
+void NiPSysModifier_CopyMembers(BSParentVelocityModifier*, Result2*, unsigned __int64);
 
-Result2* BSParentVelocityModifier_CreateClone(Object* apThis, unsigned __int64 auiArg1)
+Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, unsigned __int64 auiArg1)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -63,13 +63,13 @@ Result2* BSParentVelocityModifier_CreateClone(Object* apThis, unsigned __int64 a
 
 // @f4 0x141cfbf40
 namespace ns_BSParentVelocityModifier_CopyMembers {
-struct Object;
+struct BSParentVelocityModifier;
 struct Arg1;
 
-struct Object
+struct BSParentVelocityModifier
 {
 	char pad00[0x38];
-	unsigned int u38;
+	unsigned int fDamping;
 };
 
 struct Arg1
@@ -80,10 +80,10 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void BSParentVelocityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSParentVelocityModifier_CopyMembers(BSParentVelocityModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned int u382 = apThis->u38;
+	unsigned int u382 = apThis->fDamping;
 	apArg1->u38 = u382;
 }
 }   // namespace ns_BSParentVelocityModifier_CopyMembers
@@ -91,38 +91,38 @@ void BSParentVelocityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141cfbf70
 namespace ns_BSParentVelocityModifier_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 4-byte field at +0x38.  src: reasoned name
-struct Record {
+struct BSParentVelocityModifier {
     char unknown000[0x38];
-    uint32_t value;
+    uint32_t fDamping;
 
-    void BSParentVelocityModifier_LoadBinary(File* file);
+    void BSParentVelocityModifier_LoadBinary(NiStream* file);
 };
 
-void NiPSysModifier_LoadBinary(Record* record, File* file);
+void NiPSysModifier_LoadBinary(BSParentVelocityModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSParentVelocityModifier_LoadBinary(File* file)
+void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream* file)
 {
     NiPSysModifier_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_LoadBinary
 
@@ -147,7 +147,7 @@ void BSParentVelocityModifier_RegisterStreamables(void)
 // @f4 0x141cfbfe0
 namespace ns_BSParentVelocityModifier_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -155,31 +155,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x38.  src: reasoned name
-struct Record {
+struct BSParentVelocityModifier {
     char unknown000[0x38];
-    uint32_t value;
+    uint32_t fDamping;
 
-    void BSParentVelocityModifier_SaveBinary(File* file);
+    void BSParentVelocityModifier_SaveBinary(NiStream* file);
 };
 
-void NiPSysModifier_SaveBinary(Record* record, File* file);
+void NiPSysModifier_SaveBinary(BSParentVelocityModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::BSParentVelocityModifier_SaveBinary(File* file)
+void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream* file)
 {
     NiPSysModifier_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_SaveBinary
 

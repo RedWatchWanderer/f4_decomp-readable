@@ -1202,7 +1202,7 @@ struct MappedSubresource
     unsigned int DepthPitch;
 };
 
-struct DeviceContext
+struct ID3D11DeviceContext
 {
     virtual void QueryInterface() = 0;
     virtual void AddRef() = 0;
@@ -1243,7 +1243,7 @@ static size_t ScanlineCount(int format, size_t height)
 }
 
 // DirectX::_Capture  // src: PDB 1.10.155
-extern "C" long DirectX_Capture(DeviceContext* pContext, void* pSource, const TexMetadata& metadata, const ScratchImage& result)
+extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, void* pSource, const TexMetadata& metadata, const ScratchImage& result)
 {
     if (!pContext || !pSource || !result.memory)
         return (long)0x80004003;

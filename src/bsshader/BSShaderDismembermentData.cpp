@@ -12,16 +12,16 @@
 
 // @f4 0x14283a430
 namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_Blade {
-struct Object;
+struct BSShaderDismembermentExtraData;
 struct Object2;
 
-struct Object
+struct BSShaderDismembermentExtraData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0x17];
-    unsigned char m30; // +0x30
+    unsigned char bSeveredLimb; // +0x30
 };
 
 struct Object2
@@ -48,7 +48,7 @@ void* NiExtraData_ctor(void*, void*);
 void* NiExtraData_SetName(void*, void*);
 void* BSTArray_ConstructItems_Blade(Object2*, int, int, void*);
 
-void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(Object* apArg1, void* apArg2)
+void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermentExtraData* apArg1, void* apArg2)
 {
     StackObj20 tmp;
     NiExtraData_ctor(apArg1, apArg2);
@@ -56,7 +56,7 @@ void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(Object* apArg1, void
     BSTArrayHeapAllocator_ctor(&apArg1->m18);
     Object2* sub = (Object2*)&apArg1->m18;
     BSTArrayBase_ctor(&sub->m10);
-    apArg1->m30 = 0;
+    apArg1->bSeveredLimb = 0;
     NiExtraData_SetName(apArg1, BSDismember_BSShaderDismembermentExtraData_sTag);
     int value6 = sub->m8;
     tmp.m8 = sub;
@@ -118,14 +118,14 @@ struct ExtraData
     const char* name;
 };
 
-struct ShaderDismembermentExtraData : ExtraData
+struct BSShaderDismembermentExtraData : ExtraData
 {
     PartitionArray partitions;
 
     void BSDismember_BSShaderDismembermentExtraData_dtor();
 };
 
-void ShaderDismembermentExtraData::BSDismember_BSShaderDismembermentExtraData_dtor()
+void BSShaderDismembermentExtraData::BSDismember_BSShaderDismembermentExtraData_dtor()
 {
     dispatch = BSDismember_BSShaderDismembermentExtraData_vftable;
     partitions.Clear();
@@ -153,14 +153,14 @@ struct BladeArray
 void BSTArray_ConstructItems_Blade(BladeArray* array, uint32_t index, uint32_t count, const Blade* items);
 
 // BSDismember::BSShaderDismembermentExtraData  // src: PDB 1.10.155
-struct ShaderDismembermentExtraData
+struct BSShaderDismembermentExtraData
 {
     char reserved[0x18];  // 0x00
     BladeArray kHitData;  // 0x18
 };
 
 // BSDismember::BSShaderDismembermentExtraData::AddHitData  // src: PDB 1.10.155
-void BSDismember_BSShaderDismembermentExtraData_AddHitData(ShaderDismembermentExtraData* self, const Blade* arHitData)
+void BSDismember_BSShaderDismembermentExtraData_AddHitData(BSShaderDismembermentExtraData* self, const Blade* arHitData)
 {
     BladeArray* pArray = &self->kHitData;
     uint32_t capacity = pArray->allocator.capacity;
@@ -178,15 +178,15 @@ struct Entry {
     void* value;  // C0
     char padc8[0x18];
 };
-struct Object {
+struct BSShaderDismembermentExtraData {
     char pad00[0x18];
-    Entry* entries;  // 18
+    Entry* kHitData_pBuffer;  // 18
 };
 
 // Stores the value in entry index (0xe0 bytes each) at +0xc0.
-void BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(Object* object, uint32_t index, void* value)
+void BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(BSShaderDismembermentExtraData* object, uint32_t index, void* value)
 {
-    object->entries[index].value = value;
+    object->kHitData_pBuffer[index].value = value;
 }
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone
 

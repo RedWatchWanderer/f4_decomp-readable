@@ -18,21 +18,21 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class NiCloningProcess;
 
 // src: RTTI (.?AVBSSkyShaderProperty@@); the fields this function copies
-struct BSSkyShaderPropertyCloneView {
+struct BSSkyShaderProperty {
     uint8_t unk00[8];
 };
 
-BSSkyShaderPropertyCloneView* BSSkyShaderProperty_ctor(void* memory);   // the constructor; returns the object
-void BSSkyShaderProperty_CopyMembers(BSSkyShaderPropertyCloneView* object, BSSkyShaderPropertyCloneView* clone, NiCloningProcess& process);  // copies the members
+BSSkyShaderProperty* BSSkyShaderProperty_ctor(void* memory);   // the constructor; returns the object
+void BSSkyShaderProperty_CopyMembers(BSSkyShaderProperty* object, BSSkyShaderProperty* clone, NiCloningProcess& process);  // copies the members
 
 // src: RTTI (slot 26 of BSSkyShaderProperty's vtable) and Gamebryo (CreateClone): a new BSSkyShaderProperty on the engine heap (0xb0 bytes) with the base members copied.
-BSSkyShaderPropertyCloneView* CreateClone(BSSkyShaderPropertyCloneView* object, NiCloningProcess& process)
+BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& process)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    BSSkyShaderPropertyCloneView* clone = memory ? BSSkyShaderProperty_ctor(memory) : 0;
+    BSSkyShaderProperty* clone = memory ? BSSkyShaderProperty_ctor(memory) : 0;
     BSSkyShaderProperty_CopyMembers(object, clone, process);
     return clone;
 }
@@ -84,26 +84,26 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 obj2)
 // @f4 0x14287bfe0
 namespace ns_BSSkyShaderProperty_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
-class SkyShaderBinaryStream {
+class NiBinaryStream {
 public:
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
     virtual size_t Read(void* buffer, size_t bytes);   // slot 5
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398)
-struct SkyShaderStream {
+struct NiStream {
     uint8_t unk000[0x398];
-    SkyShaderBinaryStream* input;   // 398
+    NiBinaryStream* m_pkIstr;   // 398
 };
 
 // src: modding community (NiStreamLoadBinary, inlined)
 template <class T>
-inline void SkyShaderLoadBinary(SkyShaderStream& stream, T& value)
+inline void SkyShaderLoadBinary(NiStream& stream, T& value)
 {
-    SkyShaderBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    NiBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 // src: reasoned layout from this function: the load-time scratch data (built by BSShaderMaterial_ctor, destroyed by
@@ -113,33 +113,33 @@ struct SkyShaderLoadData {
 };
 
 // src: RTTI (.?AVBSSkyShaderProperty@@, a BSShaderProperty); the fields this function loads
-struct BSSkyShaderPropertyView {
+struct BSSkyShaderProperty {
     uint8_t unk00[0x98];
     uint8_t name[8];        // 98 (a BSFixedString)
     uint8_t unkA0[4];
-    uint16_t cloudIndex;    // A4
+    uint16_t usCloudLayer;    // A4
     uint8_t unkA6[2];
-    uint32_t skyType;       // A8 (3: clouds, numbered as they load)
+    uint32_t SkyObjectType;       // A8 (3: clouds, numbered as they load)
 };
 
 extern uint32_t BSSkyShaderProperty_uiCurrentCloudLayer;   // the next cloud number
 void BSShaderMaterial_ctor(SkyShaderLoadData* data) throw();                                                 // builds the scratch data
 void BSShaderMaterial_dtor(SkyShaderLoadData* data) throw();                                                 // destroys it
-void BSShaderProperty_LoadBinary_BSShaderMaterial(BSSkyShaderPropertyView* property, SkyShaderStream& stream, SkyShaderLoadData* data) throw();  // BSShaderProperty's load
-void NiStream_LoadCStringAsFixedString(SkyShaderStream& stream, void* name) throw();                                     // loads a fixed string
-void BSShaderProperty_SetMaterial(BSSkyShaderPropertyView* property, SkyShaderLoadData* data, uint32_t flags) throw();  // finishes the load
+void BSShaderProperty_LoadBinary_BSShaderMaterial(BSSkyShaderProperty* property, NiStream& stream, SkyShaderLoadData* data) throw();  // BSShaderProperty's load
+void NiStream_LoadCStringAsFixedString(NiStream& stream, void* name) throw();                                     // loads a fixed string
+void BSShaderProperty_SetMaterial(BSSkyShaderProperty* property, SkyShaderLoadData* data, uint32_t flags) throw();  // finishes the load
 
 // src: RTTI (slot 27 of BSSkyShaderProperty's vtable) and Gamebryo (LoadBinary): the base property, the texture
 // name and the sky type; clouds get the next cloud number.
-void LoadBinary(BSSkyShaderPropertyView* property, SkyShaderStream& stream)
+void LoadBinary(BSSkyShaderProperty* property, NiStream& stream)
 {
     SkyShaderLoadData data;
     BSShaderMaterial_ctor(&data);
     BSShaderProperty_LoadBinary_BSShaderMaterial(property, stream, &data);
     NiStream_LoadCStringAsFixedString(stream, property->name);
-    SkyShaderLoadBinary(stream, property->skyType);
-    if (property->skyType == 3) {
-        property->cloudIndex = static_cast<uint16_t>(BSSkyShaderProperty_uiCurrentCloudLayer++);
+    SkyShaderLoadBinary(stream, property->SkyObjectType);
+    if (property->SkyObjectType == 3) {
+        property->usCloudLayer = static_cast<uint16_t>(BSSkyShaderProperty_uiCurrentCloudLayer++);
     }
     BSShaderProperty_SetMaterial(property, &data, 0);
     BSShaderMaterial_dtor(&data);
@@ -166,7 +166,7 @@ void BSSkyShaderProperty_RegisterStreamables(void)
 
 // @f4 0x14287c0b0
 namespace ns_BSSkyShaderProperty_SaveBinary {
-struct BinaryStream {
+struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
@@ -175,12 +175,12 @@ struct BinaryStream {
     virtual void Slot5();
     virtual size_t Write(const void* data, uint32_t size);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
-struct SkyPropertyStream {
+struct NiStream {
     char unknown[0x3a0];
-    BinaryStream* binary;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct BSSkyShaderProperty {
@@ -189,19 +189,19 @@ struct BSSkyShaderProperty {
     char unknown1[8];
     uint32_t propertyValue;
 
-    void SaveBinary(SkyPropertyStream* stream);
+    void SaveBinary(NiStream* stream);
 };
 
-void BSShaderProperty_SaveBinary(BSSkyShaderProperty* property, SkyPropertyStream* stream);
+void BSShaderProperty_SaveBinary(BSSkyShaderProperty* property, NiStream* stream);
 const char* BSFixedString_QString(const char* const* name);
-void NiStream_SaveCString(SkyPropertyStream* stream, const char* name);
+void NiStream_SaveCString(NiStream* stream, const char* name);
 
-void BSSkyShaderProperty::SaveBinary(SkyPropertyStream* stream)
+void BSSkyShaderProperty::SaveBinary(NiStream* stream)
 {
     BSShaderProperty_SaveBinary(this, stream);
     NiStream_SaveCString(stream, BSFixedString_QString(&name));
-    BinaryStream* output = stream->binary;
-    output->position += output->Write(&propertyValue, sizeof(propertyValue));
+    NiBinaryStream* output = stream->m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&propertyValue, sizeof(propertyValue));
 }
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 
@@ -339,13 +339,13 @@ BSSkyShaderProperty::BSSkyShaderProperty()  // src: PC_PDB_2019 0x14287c260
 
 // @f4 0x14287c330
 namespace ns_BSSkyShaderProperty_dtor {
-struct Object;
+struct BSSkyShaderProperty;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct BSSkyShaderProperty
 {
     void* m0;
     uint8_t pad8[0x78];
@@ -353,10 +353,10 @@ struct Object
     uint8_t pad81[0x17];
     unsigned char m98;
     uint8_t pad99[0x7];
-    int ma0;
-    unsigned short ma4;
+    int fBlendValue;
+    unsigned short usCloudLayer;
     uint8_t pada6[0x2];
-    int ma8;
+    int SkyObjectType;
 };
 
 struct Object2
@@ -385,15 +385,15 @@ struct Object5
 
 extern unsigned char BSSkyShaderProperty_vftable[];
 void BSFixedString_dtor(void*);
-void BSShaderProperty_dtor(Object*);
+void BSShaderProperty_dtor(BSSkyShaderProperty*);
 
-void BSSkyShaderProperty_dtor(Object* apArg1)
+void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
 {
     int zero = 0;
-    apArg1->ma8 = 8;
+    apArg1->SkyObjectType = 8;
     apArg1->m0 = BSSkyShaderProperty_vftable;
-    apArg1->ma0 = zero;
-    apArg1->ma4 = (unsigned short)zero;
+    apArg1->fBlendValue = zero;
+    apArg1->usCloudLayer = (unsigned short)zero;
     Object2* cur = (Object2*)((uint8_t*)apArg1 + 0x80);
     uintptr_t count = (uintptr_t)zero + 3;
     do
@@ -498,12 +498,12 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14287c6f0
 namespace ns_BSSkyShaderProperty_GetBaseTexture {
-struct Object {
+struct BSSkyShaderProperty {
     uint8_t pad0[0x80];
     void* field;
 };
 
-void* BSSkyShaderProperty_GetBaseTexture(Object* obj)
+void* BSSkyShaderProperty_GetBaseTexture(BSSkyShaderProperty* obj)
 {
     return obj->field;
 }
@@ -524,15 +524,15 @@ const NiRTTI* BSSkyShaderProperty_GetRTTI(const BSSkyShaderProperty*)
 
 // @f4 0x14287c710
 namespace ns_BSSkyShaderProperty_GetVCOnly {
-struct Object {
+struct BSSkyShaderProperty {
     char pad00[0xa8];
-    uint32_t state;  // A8
+    uint32_t SkyObjectType;  // A8
 };
 
 // True when the state at +0xa8 is 2 or 4.
-bool BSSkyShaderProperty_GetVCOnly(Object* object)
+bool BSSkyShaderProperty_GetVCOnly(BSSkyShaderProperty* object)
 {
-    return ((object->state - 2) & ~2u) == 0;
+    return ((object->SkyObjectType - 2) & ~2u) == 0;
 }
 }   // namespace ns_BSSkyShaderProperty_GetVCOnly
 

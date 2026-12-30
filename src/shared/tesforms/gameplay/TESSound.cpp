@@ -316,27 +316,27 @@ bool TESSound::CalcBeamData(const TESObjectREFR& arRef, NiPoint3A& arBeamLoc, Ni
 
 // @f4 0x140559ae0
 namespace ns_TESSound_ctor {
-struct Object
+struct TESSound
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x4d];
-	unsigned __int64 u68;
+	unsigned __int64 pDescriptor;
 	unsigned __int64 u70;
-	unsigned char u78;
+	unsigned char RepeatData_Stackable;
 };
 extern void* TESSound_vftable[];
-void TESBoundAnimObject_ctor(Object* apThis);
+void TESBoundAnimObject_ctor(TESSound* apThis);
 
-Object* TESSound_ctor(Object* apThis)
+TESSound* TESSound_ctor(TESSound* apThis)
 {
 	TESBoundAnimObject_ctor(apThis);
 	apThis->pVtable = TESSound_vftable;
-	apThis->u1a = 0x12;
-	apThis->u68 = 0;
+	apThis->cFormType = 0x12;
+	apThis->pDescriptor = 0;
 	apThis->u70 = 0;
-	apThis->u78 = 0;
+	apThis->RepeatData_Stackable = 0;
 	return apThis;
 }
 }   // namespace ns_TESSound_ctor

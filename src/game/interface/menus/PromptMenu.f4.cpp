@@ -896,7 +896,7 @@ struct BSAutoLock
 bool UI_GetMenuOpen_BSTArray(void* manager, void* key);
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-class Owner
+class PromptMenu
 {
 public:
     void IMenu_SetMenuCanBeVisible(bool idle);
@@ -912,35 +912,35 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MenuObj_pObjectInterface;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t MenuObj_mValue;
+    uint64_t MenuObj_DataAux;
+    uint64_t pUIMovie;
+    uint64_t CustomRendererName;
+    uint64_t MenuName;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pFilterHolder;
+    uint64_t pButtonHintBar_mc;
+    uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
+    uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t CachedQuadsLock;
+    uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkD8;
     uint64_t unkE0;
-    uint64_t keyE8;
+    uint64_t OverridingMenusA_pBuffer;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t spRequestObj;
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
@@ -948,9 +948,9 @@ public:
     BSSpinLock lock;
 };
 
-void Owner::PromptMenu_UpdateVisibility()
+void PromptMenu::PromptMenu_UpdateVisibility()
 {
-    const bool idle = !UI_GetMenuOpen_BSTArray(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, &keyE8) && !GetRequestState().request.engaged;
+    const bool idle = !UI_GetMenuOpen_BSTArray(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, &OverridingMenusA_pBuffer) && !GetRequestState().request.engaged;
     IMenu_SetMenuCanBeVisible(idle);
 }
 }   // namespace ns_PromptMenu_UpdateVisibility

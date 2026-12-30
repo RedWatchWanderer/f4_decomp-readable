@@ -7,7 +7,7 @@
 
 // @f4 0x1428d9170
 namespace ns_BSImagespaceComputeShader_ctor {
-struct Object
+struct BSImagespaceComputeShader
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -15,18 +15,18 @@ struct Object
 	char pad18[0x100];
 	void** pVtable118;
 	char pad120[0x98];
-	unsigned char u1b8;
+	unsigned char bIsComputeShader;
 };
 extern void* BSImagespaceComputeShader_vftable_NiRefObject[];
-void BSImagespaceShader_ctor(Object* apThis);
+void BSImagespaceShader_ctor(BSImagespaceComputeShader* apThis);
 extern void* BSImagespaceComputeShader_vftable_BSReloadShaderI[];
 extern void* BSImagespaceComputeShader_vftable[];
 
-Object* BSImagespaceComputeShader_ctor(Object* apThis)
+BSImagespaceComputeShader* BSImagespaceComputeShader_ctor(BSImagespaceComputeShader* apThis)
 {
 	BSImagespaceShader_ctor(apThis);
 	apThis->pVtable = BSImagespaceComputeShader_vftable_NiRefObject;
-	apThis->u1b8 = 1;
+	apThis->bIsComputeShader = 1;
 	apThis->pVtable10 = BSImagespaceComputeShader_vftable_BSReloadShaderI;
 	apThis->pVtable118 = BSImagespaceComputeShader_vftable;
 	return apThis;
@@ -35,7 +35,7 @@ Object* BSImagespaceComputeShader_ctor(Object* apThis)
 
 // @f4 0x1428d91c0
 namespace ns_BSImagespaceComputeShader_dtor {
-struct Object
+struct BSImagespaceComputeShader
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -46,9 +46,9 @@ struct Object
 extern void* BSImagespaceComputeShader_vftable_NiRefObject[];
 extern void* BSImagespaceComputeShader_vftable_BSReloadShaderI[];
 extern void* BSImagespaceComputeShader_vftable[];
-void BSImagespaceShader_dtor(Object* apThis);
+void BSImagespaceShader_dtor(BSImagespaceComputeShader* apThis);
 
-void BSImagespaceComputeShader_dtor(Object* apThis)
+void BSImagespaceComputeShader_dtor(BSImagespaceComputeShader* apThis)
 {
 	apThis->pVtable = BSImagespaceComputeShader_vftable_NiRefObject;
 	apThis->pVtable10 = BSImagespaceComputeShader_vftable_BSReloadShaderI;

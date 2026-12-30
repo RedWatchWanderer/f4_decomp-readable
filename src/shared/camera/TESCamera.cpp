@@ -269,30 +269,30 @@ void TESCamera::SetCameraState(TESCameraState* state)
 
 // @f4 0x14082ea60
 namespace ns_TESCamera_scalar_deleting_dtor {
-struct Object;
-struct Object2;
-struct Object3;
+struct TESCamera;
+struct TESCameraState;
+struct NiNode;
 
-struct Object
+struct TESCamera
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    Object3* m20; // +0x20
-    Object2* m28; // +0x28
+    NiNode* spCameraRoot; // +0x20
+    TESCameraState* spCurrentState; // +0x28
 };
 
-struct Object2
+struct TESCameraState
 {
     virtual void* vf0(int);
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int uiRefCount; // +0x10
 };
 
-struct Object3
+struct NiNode
 {
     virtual void vf0();
     virtual void* vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -302,22 +302,22 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* TESCamera_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
 {
     apArg1->m0 = TESCamera_vftable;
-    if (apArg1->m28 != 0)
+    if (apArg1->spCurrentState != 0)
     {
-        Object2* value = apArg1->m28;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m28->m10);
+        TESCameraState* value = apArg1->spCurrentState;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spCurrentState->uiRefCount);
         if (count0 == 0)
         {
             value->vf0(1);
         }
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->spCameraRoot != 0)
     {
-        Object3* value3 = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        NiNode* value3 = apArg1->spCameraRoot;
+        if (_InterlockedDecrement((long*)&apArg1->spCameraRoot->m_uiRefCount) == 0)
         {
             value3->vf1();
         }
@@ -340,7 +340,7 @@ extern "C" long _InterlockedIncrement(volatile long*);
 extern "C" long _InterlockedDecrement(volatile long*);
 
 // Ref-counted object with attach/detach hooks in its vtable.  src: vtable layout
-struct RC {
+struct TESCameraState {
     virtual void Release(int) = 0;
     virtual void hook01() = 0;
     virtual void hook02() = 0;
@@ -357,21 +357,21 @@ struct RC {
     volatile long refCount;
 };
 
-struct Holder {
+struct TESCamera {
     void* reserved[5];
-    RC* ptr;
+    TESCameraState* spCurrentState;
 };
 
-void TESCamera_SetState_BSTSmartPointer(Holder* self, RC** pending) {
-    RC* incoming = *pending;
-    if (self->ptr) self->ptr->OnDetach();
-    if (incoming != self->ptr) {
-        RC* old = self->ptr;
+void TESCamera_SetState_BSTSmartPointer(TESCamera* self, TESCameraState** pending) {
+    TESCameraState* incoming = *pending;
+    if (self->spCurrentState) self->spCurrentState->OnDetach();
+    if (incoming != self->spCurrentState) {
+        TESCameraState* old = self->spCurrentState;
         if (incoming) _InterlockedIncrement(&incoming->refCount);
-        self->ptr = incoming;
+        self->spCurrentState = incoming;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             old->Release(1);
     }
-    if (self->ptr) self->ptr->OnAttach();
+    if (self->spCurrentState) self->spCurrentState->OnAttach();
 }
 }   // namespace ns_TESCamera_SetState_BSTSmartPointer

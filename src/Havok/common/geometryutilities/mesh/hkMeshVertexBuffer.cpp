@@ -125,17 +125,17 @@ extern "C" bool hkVertexFormat_isCanonicalOrder(void* self);
 extern "C" void hkVertexFormat_orderComponents(void);
 extern "C" void hkAlgorithm_quickSortRecursive_hkVertexFormat(void* self, int index, int count, void* fn);
 
-struct Obj {
+struct hkVertexFormat {
     uint8_t unk00[0x100];
-    int32_t count;
+    int32_t m_numElements;
 };
 
-extern "C" void hkVertexFormat_makeCanonicalOrder(Obj* self)
+extern "C" void hkVertexFormat_makeCanonicalOrder(hkVertexFormat* self)
 {
     if (hkVertexFormat_isCanonicalOrder(self)) {
         return;
     }
-    int32_t n = self->count;
+    int32_t n = self->m_numElements;
     if (n <= 1) {
         return;
     }
@@ -186,14 +186,14 @@ bool hkVertexFormat::isCanonicalOrder() const {
 
 // @f4 0x141ac7ba0
 namespace ns_hkVertexFormat_findElementIndex {
-struct hkVertexFormat_findElementIndex_Struct {
+struct hkVertexFormat {
     uint8_t unk00[0x100];
-    int32_t count;
+    int32_t m_numElements;
 };
 
-extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat_findElementIndex_Struct* self, uint8_t key, uint32_t value)
+extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat* self, uint8_t key, uint32_t value)
 {
-    int64_t count = self->count;
+    int64_t count = self->m_numElements;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
@@ -286,21 +286,21 @@ void hkVertexFormat::addElement(ComponentUsage usage, ComponentType type, int nu
 namespace ns_hkVertexFormat_addElement_Element {
 extern "C" int hkVertexFormat_findElementIndex(void* self, uint32_t a, uint32_t b);
 
-struct Cls {
+struct hkVertexFormat {
     uint8_t unk00[0x100];
-    int32_t count;
+    int32_t m_numElements;
 };
 
-extern "C" void hkVertexFormat_addElement(Cls* self, uint8_t* data)
+extern "C" void hkVertexFormat_addElement(hkVertexFormat* self, uint8_t* data)
 {
-    if (self->count < 0x20) {
+    if (self->m_numElements < 0x20) {
         uint32_t b = data[3];
         uint32_t a = data[2];
         if (hkVertexFormat_findElementIndex(self, a, b) < 0) {
-            int64_t idx = self->count;
+            int64_t idx = self->m_numElements;
             uint64_t value = *reinterpret_cast<uint64_t*>(data);
             *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + idx * 8) = value;
-            self->count++;
+            self->m_numElements++;
         }
     }
 }
@@ -331,14 +331,14 @@ extern "C" int32_t hkVertexFormat_calculateSharingType(uint8_t* self)
 
 // @f4 0x141ac7d30
 namespace ns_hkMeshVertexBuffer_LockedVertices_findBufferIndex {
-struct Cls {
+struct LockedVertices {
     uint8_t unk00[0x300];
-    int32_t count;
+    int32_t m_numBuffers;
 };
 
-extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(Cls* self, uint8_t key, uint32_t value)
+extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVertices* self, uint8_t key, uint32_t value)
 {
-    int64_t n = self->count;
+    int64_t n = self->m_numBuffers;
     uint32_t idx = 0;
     int64_t i = 0;
     if (n > 0) {
@@ -359,16 +359,16 @@ extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(Cls* self, 
 // @f4 0x141ac7d70
 namespace ns_hkVertexFormat_orderComponents {
 // src: reasoned; a key compared by its bytes at +2, then +3
-struct Key {
+struct Element {
     unsigned char unk00[2];
-    unsigned char major;  // 02
-    unsigned char minor;  // 03
+    unsigned char m_usage;  // 02
+    unsigned char m_subUsage;  // 03
 };
 
 // src: reasoned; true when a orders before b (major byte, then minor byte). Name unknown.
-bool hkVertexFormat_orderComponents(const Key* a, const Key* b)
+bool hkVertexFormat_orderComponents(const Element* a, const Element* b)
 {
-    return a->major < b->major || (a->major == b->major && a->minor < b->minor);
+    return a->m_usage < b->m_usage || (a->m_usage == b->m_usage && a->m_subUsage < b->m_subUsage);
 }
 }   // namespace ns_hkVertexFormat_orderComponents
 

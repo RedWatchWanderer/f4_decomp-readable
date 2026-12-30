@@ -33,13 +33,13 @@
 
 // @f4 0x14108a530
 namespace ns_CombatObjectBase_dtor {
-struct Obj {
+struct CombatObjectBase {
     void* m_vt;
 };
 extern "C" char NiRefObject_vftable;
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" long __cdecl _InterlockedDecrement(long volatile*);
-void CombatObjectBase_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+void CombatObjectBase_dtor(CombatObjectBase* self) { self->m_vt = &NiRefObject_vftable; _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
 }   // namespace ns_CombatObjectBase_dtor
 
 // @f4 0x14108a550
@@ -2699,18 +2699,18 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 
 // @f4 0x14108c210
 namespace ns_CombatObjectSaveLoadManager_SetObject {
-struct Object;
-struct Object2;
+struct CombatObjectBase;
+struct CombatObjectSaveLoadManager;
 struct Object3;
 
-struct Object
+struct CombatObjectBase
 {
     virtual void vf0() throw();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
-struct Object2
+struct CombatObjectSaveLoadManager
 {
     uint8_t pad0[0x8];
     unsigned char m8;
@@ -2726,7 +2726,7 @@ unsigned char BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_NoOp
 void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(Object3*);
 void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
-void CombatObjectSaveLoadManager_SetObject(Object2* apArg1, void* apArg2, Object* apArg3)
+void CombatObjectSaveLoadManager_SetObject(CombatObjectSaveLoadManager* apArg1, void* apArg2, CombatObjectBase* apArg3)
 {
     void* tmp;
     int tmp2;
@@ -2734,7 +2734,7 @@ void CombatObjectSaveLoadManager_SetObject(Object2* apArg1, void* apArg2, Object
     tmp = apArg3;
     if (0 != apArg3)
     {
-        _InterlockedIncrement((long*)&apArg3->m8);
+        _InterlockedIncrement((long*)&apArg3->m_uiRefCount);
     }
     Object3* sub = (Object3*)&apArg1->m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, apArg2, 0);
@@ -2748,7 +2748,7 @@ void CombatObjectSaveLoadManager_SetObject(Object2* apArg1, void* apArg2, Object
     }
     if (0 != apArg3)
     {
-        if (_InterlockedDecrement((long*)&apArg3->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg3->m_uiRefCount) == 0)
         {
             apArg3->vf1();
         }

@@ -827,42 +827,42 @@ FaderData::FaderData()
 
 // @f4 0x1412bb530
 namespace ns_LoadingMenuData_ctor {
-struct Member18
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct LoadingMenuData
 {
 	void** pVtable;
 	char pad08[0x10];
-	Member18 k18;
+	BSFixedString strAction;
 };
-void UIMessage_ctor(Object* apThis);
+void UIMessage_ctor(LoadingMenuData* apThis);
 extern void* LoadingMenuData_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* LoadingMenuData_ctor(Object* apThis)
+LoadingMenuData* LoadingMenuData_ctor(LoadingMenuData* apThis)
 {
 	UIMessage_ctor(apThis);
 	apThis->pVtable = LoadingMenuData_vftable;
-	BSFixedString_ctor(&apThis->k18);
+	BSFixedString_ctor(&apThis->strAction);
 	return apThis;
 }
 }   // namespace ns_LoadingMenuData_ctor
 
 // @f4 0x1412bb560
 namespace ns_RefHandleUIData_ctor {
-struct Object
+struct RefHandleUIData
 {
 	void** pVtable;
 	char pad08[0x10];
 	volatile unsigned int uiValue;
 };
 extern void* RefHandleUIData_vftable[];
-void UIMessage_ctor(Object* apThis);
+void UIMessage_ctor(RefHandleUIData* apThis);
 
-Object* RefHandleUIData_ctor(Object* apThis)
+RefHandleUIData* RefHandleUIData_ctor(RefHandleUIData* apThis)
 {
 	UIMessage_ctor(apThis);
 	apThis->pVtable = RefHandleUIData_vftable;
@@ -899,18 +899,18 @@ public:
     char pad[0x18];
 };
 void UIMessage_dtor(IUIMessageData*);
-class NameMessage : public IUIMessageData {
+class DialogueMessageData : public IUIMessageData {
 public:
-    void* buffer; char pad2[8]; BSFixedString name;
+    void* strInfoText_pString; char pad2[8]; BSFixedString name;
     void DialogueMenuUtils_DialogueMessageData_dtor();
 };
-void NameMessage::DialogueMenuUtils_DialogueMessageData_dtor() {
+void DialogueMessageData::DialogueMenuUtils_DialogueMessageData_dtor() {
     name.~BSFixedString();
-    void* p = buffer;
+    void* p = strInfoText_pString;
     if (p) {
         if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(p, false);
-        buffer = 0;
+        strInfoText_pString = 0;
     }
     this->IUIMessageData::~IUIMessageData();
     UIMessage_dtor(this);
@@ -979,20 +979,20 @@ void* DialogueMenuUtils_DialogueMessageData_scalar_deleting_dtor(void* apArg1, i
 
 // @f4 0x1412bb970
 namespace ns_FaderData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct FaderData;
+struct IFadeDoneCallback;
 
-struct Object
+struct FaderData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* m18; // +0x18
+    IFadeDoneCallback* spCallback; // +0x18
 };
 
-struct Object2
+struct IFadeDoneCallback
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -1003,12 +1003,12 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* UIMessage_dtor(void*);
 
-void* FaderData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* FaderData_scalar_deleting_dtor(FaderData* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->spCallback != 0)
     {
-        Object2* value = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        IFadeDoneCallback* value = apArg1->spCallback;
+        if (_InterlockedDecrement((long*)&apArg1->spCallback->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -1131,7 +1131,7 @@ void* IUIMessageData::TESFormUIData_scalar_deleting_dtor(unsigned int flags)
 // @f4 0x1412bbb20
 namespace ns_FaderData_Init {
 // src: reasoned (a reference-counted object, deleting destructor in slot 0)
-struct Object
+struct IFadeDoneCallback
 {
     virtual void DeleteThis(uint32_t free); // slot 0
 
@@ -1139,40 +1139,40 @@ struct Object
 };
 
 // src: reasoned
-struct Settings
+struct FaderData
 {
     void FaderData_Init();
 
     uint8_t           unk00[0x18];
-    Object* object; // 0x18
+    IFadeDoneCallback* spCallback; // 0x18
     void*             unk20;  // 0x20
-    float             scale;  // 0x28
-    uint8_t           mode;   // 0x2C
-    bool              flag2D; // 0x2D
-    bool              flag2E; // 0x2E
-    bool              flag2F; // 0x2F
-    bool              flag30; // 0x30
-    bool              flag31; // 0x31
+    float             fFadeDurationSecs;  // 0x28
+    uint8_t           ucFaderDepth;   // 0x2C
+    bool              bFadeOut; // 0x2D
+    bool              bBlackFade; // 0x2E
+    bool              bRemainVisible; // 0x2F
+    bool              bFreezeFrame; // 0x30
+    bool              bBlockPlayerInput; // 0x31
 };
 
 // Resets the settings to their defaults and drops the object.
-void Settings::FaderData_Init()
+void FaderData::FaderData_Init()
 {
-    Object* old = object;
+    IFadeDoneCallback* old = spCallback;
     if (old)
     {
-        object = NULL;
+        spCallback = NULL;
         if (_InterlockedDecrement(&old->refCount) == 0)
             old->DeleteThis(1);
     }
     unk20 = NULL;
-    scale = 1.0f;
-    mode = 6;
-    flag2D = true;
-    flag2E = true;
-    flag2F = false;
-    flag30 = false;
-    flag31 = true;
+    fFadeDurationSecs = 1.0f;
+    ucFaderDepth = 6;
+    bFadeOut = true;
+    bBlackFade = true;
+    bRemainVisible = false;
+    bFreezeFrame = false;
+    bBlockPlayerInput = true;
 }
 }   // namespace ns_FaderData_Init
 

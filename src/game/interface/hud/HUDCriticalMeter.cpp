@@ -253,7 +253,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (HUDCriticalMeter), seen only as the member destroyed at +0x330.
-struct HUDCriticalMeterView {
+struct HUDCriticalMeter {
     char unk000[0x330];
     char member[8];  // 330
 };
@@ -263,7 +263,7 @@ void HUDMeterBase_dtor(void* object);  // the base part (destructor of the base 
 
 // src: RTTI (slot 0 of HUDCriticalMeter's vtable: its scalar deleting destructor, written out). Destroys the member at
 // +0x330 and the base part (destructor of the base class), then returns the memory to the engine heap when bit 0 of flags is set.
-void* HUDCriticalMeter_scalar_deleting_dtor(HUDCriticalMeterView* object, unsigned int flags)
+void* HUDCriticalMeter_scalar_deleting_dtor(HUDCriticalMeter* object, unsigned int flags)
 {
     BSGFxShaderFXTarget_dtor(object->member);
     HUDMeterBase_dtor(object);

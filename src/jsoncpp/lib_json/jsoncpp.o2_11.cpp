@@ -10,41 +10,41 @@ struct Sub28 {
     void* data;
 };
 
-struct Target {
+struct BuiltStyledStreamWriter {
     void* field0;
-    void* field8;
-    void* field10;
-    void* field18;
-    void* field20;
-    Sub28 sub28;
+    void* sout_;
+    void* childValues___Myfirst;
+    void* childValues___Mylast;
+    void* childValues___Myend;
+    Sub28 indentString_;
     void* field30;
-    void* field38;
-    void* field40;
+    void* indentString___Mysize;
+    void* indentString___Myres;
     void* field48;
-    void* field50;
+    void* indentation___Bx__Ptr;
     void* field58;
-    void* field60;
+    void* indentation___Mysize;
 };
 
 extern "C" void* std_operator_cast_std_char_traits_char_jsoncpp(void* p, char c);
 extern "C" void std_operator_cast_char_std_char_traits_char_std_allocator_char(void* p, void* sub);
 
 // Runs the second-stage handler on the embedded subobject when the object is active.
-void Json_BuiltStyledStreamWriter_writeIndent(Target* self)
+void Json_BuiltStyledStreamWriter_writeIndent(BuiltStyledStreamWriter* self)
 {
-    if (self->field60)
-        std_operator_cast_char_std_char_traits_char_std_allocator_char(std_operator_cast_std_char_traits_char_jsoncpp(self->field8, 10), &self->sub28);
+    if (self->indentation___Mysize)
+        std_operator_cast_char_std_char_traits_char_std_allocator_char(std_operator_cast_std_char_traits_char_jsoncpp(self->sout_, 10), &self->indentString_);
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_writeIndent
 
 // @f4 0x1414a3ca0
 namespace ns_Json_StyledStreamWriter_writeIndent {
 // The object this call forwards from; the destination slot sits at +0x20.
-struct Self
+struct StyledStreamWriter
 {
     unsigned char pad18[0x18];
-    void* field18;            // 0x18
-    void* field20;            // 0x20
+    void* document_;            // 0x18
+    void* indentString___Bx__Ptr;            // 0x20
 };
 
 extern "C" void* std_operator_cast_std_char_traits_char_jsoncpp(void* source, uint8_t kind);
@@ -52,9 +52,9 @@ extern "C" void std_operator_cast_char_std_char_traits_char_std_allocator_char(v
 
 // Looks the source value up, then hands it to the builder together with the
 // destination slot.
-extern "C" void Json_StyledStreamWriter_writeIndent(Self* self)
+extern "C" void Json_StyledStreamWriter_writeIndent(StyledStreamWriter* self)
 {
-    std_operator_cast_char_std_char_traits_char_std_allocator_char(std_operator_cast_std_char_traits_char_jsoncpp(self->field18, 0xa), &self->field20);
+    std_operator_cast_char_std_char_traits_char_std_allocator_char(std_operator_cast_std_char_traits_char_jsoncpp(self->document_, 0xa), &self->indentString___Bx__Ptr);
 }
 }   // namespace ns_Json_StyledStreamWriter_writeIndent
 

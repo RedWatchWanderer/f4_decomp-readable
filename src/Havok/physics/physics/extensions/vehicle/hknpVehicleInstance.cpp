@@ -440,16 +440,16 @@ void hknpVehicleInstance_onActionAdded(hknpVehicleInstance* object, hknpActionMa
 
 // @f4 0x141f97b90
 namespace ns_hknpVehicleInstance_onActionRemoved {
-struct Object;
-struct Object2;
+struct hknpVehicleInstance;
+struct hknpVehicleWheelCollide;
 
-struct Object
+struct hknpVehicleInstance
 {
     uint8_t pad0[0x68];
-    Object2* m68; // +0x68
+    hknpVehicleWheelCollide* m_wheelCollide; // +0x68
 };
 
-struct Object2
+struct hknpVehicleWheelCollide
 {
     virtual void vf0();
     virtual void vf1();
@@ -463,9 +463,9 @@ struct Object2
 };
 
 
-void hknpVehicleInstance_onActionRemoved(Object* apArg1)
+void hknpVehicleInstance_onActionRemoved(hknpVehicleInstance* apArg1)
 {
-    apArg1->m68->vf8();
+    apArg1->m_wheelCollide->vf8();
 }
 }   // namespace ns_hknpVehicleInstance_onActionRemoved
 
@@ -954,18 +954,18 @@ void hknpVehicleInstance::calcCurrentPositionAndRotation(const hkTransformf &cha
 
 // @f4 0x141f98340
 namespace ns_hknpVehicleInstance_calcRPM {
-struct Object;
+struct hknpVehicleInstance;
 
-struct Object
+struct hknpVehicleInstance
 {
     uint8_t pad0[0xfc];
-    float mfc; // +0xfc
+    float m_rpm; // +0xfc
 };
 
 
-float hknpVehicleInstance_calcRPM(Object* apArg1)
+float hknpVehicleInstance_calcRPM(hknpVehicleInstance* apArg1)
 {
-    return apArg1->mfc;
+    return apArg1->m_rpm;
 }
 }   // namespace ns_hknpVehicleInstance_calcRPM
 
@@ -1134,32 +1134,32 @@ struct __declspec(align(16)) hkpVelocityAccumulator
     uint8_t data[0x80];
 };
 
-struct __declspec(align(16)) hkpVehicleFrictionAxleParams
+struct __declspec(align(16)) hkpVehicleFrictionSolverAxleParams
 {
     hkVector4f vectors[3];
-    uint64_t field30;
-    uint64_t field38;
+    uint64_t m_groundObject;
+    uint64_t m_groundObjectAtLastIntegration;
     uint64_t field40;
     uint64_t field48;
     uint64_t field50;
-    uint8_t field58;
+    uint8_t m_wheelFixed;
     uint8_t padding[7];
 };
 
 struct __declspec(align(16)) hkpVehicleFrictionSolverParams
 {
-    hkpVehicleFrictionAxleParams axles[2];
+    hkpVehicleFrictionSolverAxleParams axles[2];
     uint64_t fieldC0[2];
     hkpVelocityAccumulator chassisAccum;
     uint64_t field150[16];
 };
 
-struct ThreadSafetyWorld
+struct hknpWorld
 {
     uint8_t padding0[0x20];
-    uint8_t* bodies;
+    uint8_t* m_bodyManager_m_bodies_m_data;
     uint8_t padding28[0xe0 - 0x28];
-    uint8_t* motions;
+    uint8_t* m_motionManager_m_motions_m_data;
 };
 
 class hknpVehicleVelocityDamper;
@@ -1169,7 +1169,7 @@ struct hknpVehicleInstance
 
     uint8_t padding0[0x18];
     int32_t m_bodyId;
-    ThreadSafetyWorld* m_world;
+    hknpWorld* m_world;
     uint8_t padding28[0x78 - 0x28];
     const hknpVehicleVelocityDamper* m_velocityDamper;
 
@@ -1223,7 +1223,7 @@ extern "C" void hknpVehicleInstance_calcChassisVelocities(
     hknpVehicleInstance::StepResults&);
 extern "C" void hknpVehicleInstance_calcGroundBodyVelocities(
     const hknpVehicleInstance*, float,
-    const hkpVehicleFrictionAxleParams*, hknpBodyId*,
+    const hkpVehicleFrictionSolverAxleParams*, hknpBodyId*,
     hknpVehicleInstance::StepResults&, hkVector4f*, hkVector4f*);
 extern "C" void hknpVehicleInstance_applyResultsToWheelInfo(
     const hknpVehicleInstance*, float, hknpBodyId*,
@@ -1236,7 +1236,7 @@ void hknpVehicleInstance::simulateVehicle(
     const hkArray<float, hkContainerHeapAllocator>& totalLinearForceAtWheel,
     StepResults& vehicleResults)
 {
-    ThreadSafetyWorld* world;
+    hknpWorld* world;
     void* monitor = TlsGetValue(static_cast<unsigned long>(hkMonitorStream_m_instance));
     uint8_t* position = *(uint8_t**)((uint8_t*)monitor + 8);
     if (position < *(uint8_t**)((uint8_t*)monitor + 0x18))
@@ -1255,7 +1255,7 @@ void hknpVehicleInstance::simulateVehicle(
 
     __m128 zeroVector = _mm_setzero_ps();
     uint64_t zeroValue = 0;
-    hkpVehicleFrictionAxleParams* axle = frictionParams.axles;
+    hkpVehicleFrictionSolverAxleParams* axle = frictionParams.axles;
     for (int64_t axleIndex = 0; axleIndex < 2; ++axleIndex, ++axle)
     {
         _mm_store_ps((float*)&axle->vectors[0], zeroVector);
@@ -1264,9 +1264,9 @@ void hknpVehicleInstance::simulateVehicle(
         axle->field40 = zeroValue;
         axle->field48 = zeroValue;
         axle->field50 = zeroValue;
-        axle->field58 = 0;
-        axle->field30 = zeroValue;
-        axle->field38 = zeroValue;
+        axle->m_wheelFixed = 0;
+        axle->m_groundObject = zeroValue;
+        axle->m_groundObjectAtLastIntegration = zeroValue;
     }
 
     hknpBodyId groundBody[2];
@@ -1295,13 +1295,13 @@ void hknpVehicleInstance::simulateVehicle(
     world = m_world;
     bodyIndex = (int64_t)m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess((uint8_t*)m_world + 0x690);
-    groundHolder.value = (uint8_t*)world->bodies + bodyIndex * 144;
+    groundHolder.value = (uint8_t*)world->m_bodyManager_m_bodies_m_data + bodyIndex * 144;
     hknpThreadSafetyCheck_releaseReadAccess((uint8_t*)world + 0x690);
 
     world = m_world;
     groundHolder.value = (uint8_t*)(int64_t)*(const int32_t*)(groundHolder.value + 0x68);
     hknpThreadSafetyCheck_acquireReadAccess((uint8_t*)world + 0x690);
-    groundHolder.value = (uint8_t*)world->motions + (int64_t)groundHolder.value * 128;
+    groundHolder.value = (uint8_t*)world->m_motionManager_m_motions_m_data + (int64_t)groundHolder.value * 128;
     hknpThreadSafetyCheck_releaseReadAccess((uint8_t*)world + 0x690);
 
     hknpVehicleInstance_applyDampingToChassisAccumulator(this, deltaTime, frictionParams.chassisAccum, *(const hknpMotion*)groundHolder.value);
@@ -5574,25 +5574,25 @@ public:
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-struct ValueBuffer {
+struct SteeringAnglesOutput {
     void* unk00;
-    void* data;
-    uint32_t unk10;
-    int32_t count;
+    void* m_wheelsSteeringAngle_m_data;
+    uint32_t m_wheelsSteeringAngle_m_size;
+    int32_t m_wheelsSteeringAngle_m_capacityAndFlags;
 };
 
-void hknpVehicleSteering_SteeringAnglesOutput_dtor(ValueBuffer* buffer)
+void hknpVehicleSteering_SteeringAnglesOutput_dtor(SteeringAnglesOutput* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk10 = 0;
+    int32_t count = buffer->m_wheelsSteeringAngle_m_capacityAndFlags;
+    buffer->m_wheelsSteeringAngle_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->Deallocate(buffer->data, bytes);
+        allocator->Deallocate(buffer->m_wheelsSteeringAngle_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_wheelsSteeringAngle_m_data = 0;
+    buffer->m_wheelsSteeringAngle_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hknpVehicleSteering_SteeringAnglesOutput_dtor
 

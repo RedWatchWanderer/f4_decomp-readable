@@ -43,22 +43,22 @@ extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
 
-struct Object2 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct Reference {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* source;
+struct VATSCameraContext {
+    uint64_t pForceCameraPath;
+    uint64_t pCameraPath;
+    uint64_t pCameraList;
+    void* pCamera;
 };
 
-struct Effect {
+struct Actor {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -69,68 +69,68 @@ struct Effect {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    uint64_t unkb8;
+    uint64_t pParentCell;
     uint64_t unkc0;
     uint64_t unkc8;
     __m128 offset;
 };
 
-struct Object {
+struct VATS {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t CommandsA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    Reference* reference;
+    VATSCameraContext* rCameraContext;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t spFirstProjectile;
+    uint64_t spLastProjectile;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t pMeleeAttack;
+    uint64_t spVATSLight;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
-    Effect* effect;
+    uint64_t spVATSTarget;
+    Actor* spVATSAttacker;
 };
 
-Object2* BGSCameraShot_GetTargetPos(void* source, Object2* temp);
-extern "C" float Actor_GetEyeLevel(Effect* effect);
+NiPoint3* BGSCameraShot_GetTargetPos(void* source, NiPoint3* temp);
+extern "C" float Actor_GetEyeLevel(Actor* effect);
 
-void VATS_GetTargetPos(Object* object, Object2* out)
+void VATS_GetTargetPos(VATS* object, NiPoint3* out)
 {
-    Reference* reference = object->reference;
+    VATSCameraContext* reference = object->rCameraContext;
     out->x = NiPoint3_INFINITY_POINT3;
     out->y = NiPoint3_INFINITY_POINT3_y;
     out->z = NiPoint3_INFINITY_POINT3_z;
 
-    if (reference->source != 0) {
-        Object2 temp;
-        Object2* result = BGSCameraShot_GetTargetPos(reference->source, &temp);
+    if (reference->pCamera != 0) {
+        NiPoint3 temp;
+        NiPoint3* result = BGSCameraShot_GetTargetPos(reference->pCamera, &temp);
         *out = *result;
     }
 
     if (NiPoint3_INFINITY_POINT3 != out->x || NiPoint3_INFINITY_POINT3_y != out->y || NiPoint3_INFINITY_POINT3_z != out->z)
         return;
 
-    if (object->effect != 0) {
-        float offsetDelta = Actor_GetEyeLevel(object->effect);
-        Effect* effect = object->effect;
+    if (object->spVATSAttacker != 0) {
+        float offsetDelta = Actor_GetEyeLevel(object->spVATSAttacker);
+        Actor* effect = object->spVATSAttacker;
         __m128 addend;
         addend.m128_f32[0] = 0.0f;
         addend.m128_f32[1] = 0.0f;
@@ -1021,30 +1021,30 @@ void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
 
 // @f4 0x140fe7990
 namespace ns_SpendCriticalCharge {
-struct GameState
+struct PlayerCharacter
 {
     uint8_t unk00[0xd48];
-    float unkD48;
-    uint32_t unkD4C;
-    uint32_t unkD50;
+    float fVATSCriticalCharge;
+    uint32_t uiVATSCriticalCount;
+    uint32_t uiMaxVATSCriticalCount;
 };
 
 extern float fVATSCriticalChargeLimit_uValue_str;
-extern GameState* pPlayer_2;
+extern PlayerCharacter* pPlayer_2;
 
-void PlayerCharacter_SetVATSCriticalCharge(GameState* state, float value);
-void PlayerCharacter_SetVATSCriticalCount(GameState* state, uint32_t index);
-void BGSEntryPoint_HandleEntryPoint(uint32_t code, GameState* state, float* out);
+void PlayerCharacter_SetVATSCriticalCharge(PlayerCharacter* state, float value);
+void PlayerCharacter_SetVATSCriticalCount(PlayerCharacter* state, uint32_t index);
+void BGSEntryPoint_HandleEntryPoint(uint32_t code, PlayerCharacter* state, float* out);
 float BSRandom_Float0To1();
 
 void SpendCriticalCharge()
 {
-    GameState* state = pPlayer_2;
-    if (state->unkD48 >= fVATSCriticalChargeLimit_uValue_str)
+    PlayerCharacter* state = pPlayer_2;
+    if (state->fVATSCriticalCharge >= fVATSCriticalChargeLimit_uValue_str)
         PlayerCharacter_SetVATSCriticalCharge(pPlayer_2, 0.0f);
     else
     {
-        uint32_t index = pPlayer_2->unkD4C;
+        uint32_t index = pPlayer_2->uiVATSCriticalCount;
         if (index != 0)
             PlayerCharacter_SetVATSCriticalCount(pPlayer_2, index - 1);
     }
@@ -1055,11 +1055,11 @@ void SpendCriticalCharge()
     if (BSRandom_Float0To1() > value)
         return;
 
-    float acc = fVATSCriticalChargeLimit_uValue_str + pPlayer_2->unkD48;
+    float acc = fVATSCriticalChargeLimit_uValue_str + pPlayer_2->fVATSCriticalCharge;
     if (acc >= fVATSCriticalChargeLimit_uValue_str)
     {
-        uint32_t index = pPlayer_2->unkD4C;
-        uint32_t limit = pPlayer_2->unkD50;
+        uint32_t index = pPlayer_2->uiVATSCriticalCount;
+        uint32_t limit = pPlayer_2->uiMaxVATSCriticalCount;
         if (limit != 0 && index < limit)
         {
             while (acc > fVATSCriticalChargeLimit_uValue_str)

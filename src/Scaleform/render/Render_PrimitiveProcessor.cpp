@@ -7,7 +7,7 @@
 // @f4 0x14243ac40
 namespace ns_Scaleform_HashSetBase_GetAlt_MeshCacheItem {
 struct Object;
-struct Arg1;
+struct MeshContent;
 struct Type2_0;
 struct Arg2;
 
@@ -16,7 +16,7 @@ struct Object
 	Type2_0* p0;
 };
 
-struct Arg1
+struct MeshContent
 {
 	char pad00[0x18];
 	unsigned int u18;
@@ -35,9 +35,9 @@ struct Arg2
 	unsigned __int64 u0;
 };
 
-unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Object*, Arg1*, unsigned __int64);
+unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Object*, MeshContent*, unsigned __int64);
 
-unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, MeshContent* apArg1, Arg2* apArg2)
 {
 	Type2_0* v0 = apThis->p0;
 	if (v0)
@@ -60,7 +60,7 @@ unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, Arg1* a
 // @f4 0x14243acc0
 namespace ns_Scaleform_HashSetBase_findIndexCore_MeshCacheItem {
 // Strided view of a list of pointers used as the lookup key.
-struct KeyList
+struct MeshContent
 {
     void* const* At(uint32_t i) const { return (void* const*)((const char*)data + i * stride); }
 
@@ -76,7 +76,7 @@ struct Object
     void** items;           // 0x38
 };
 
-inline bool operator==(Object* const& value, const KeyList& key)
+inline bool operator==(Object* const& value, const MeshContent& key)
 {
     if (value->count != key.count)
         return false;
@@ -110,12 +110,12 @@ struct HashSet
 {
     const Entry& E(uint64_t index) const { return pTable->entries[index]; }
 
-    int64_t Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const KeyList& key, uint64_t hashValue) const;
+    int64_t Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const MeshContent& key, uint64_t hashValue) const;
 
     TableType* pTable;
 };
 
-int64_t HashSet::Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const KeyList& key, uint64_t hashValue) const
+int64_t HashSet::Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const MeshContent& key, uint64_t hashValue) const
 {
     uint64_t index = hashValue;
     const Entry* e = &E(index);
@@ -1295,23 +1295,23 @@ bool PrimitivePrepareBuffer::batchConvertBegin()
 
 // @f4 0x14243b430
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive {
-struct Info
+struct PrimitiveFill
 {
     char pad00[0x10];
-    uint32_t id;                    // 0x10
+    uint32_t Data_Type;                    // 0x10
     char pad14[0x1c];
     void* data;                     // 0x30
 };
 
-struct Source
+struct Primitive
 {
     char pad00[0x20];
-    Info* info;           // 0x20
+    PrimitiveFill* info;           // 0x20
     char pad28[8];
     void* cursor;                   // 0x30
 };
 
-class Reader
+class HAL
 {
 public:
     virtual void v00();
@@ -1381,16 +1381,16 @@ public:
     virtual void v40();
     virtual void v41();
     virtual void Read(uint32_t id, void* data, void** a, void** b, void** c, int flag);     // 0x210
-    virtual int Count(Source* source);                                  // 0x218
+    virtual int Count(Primitive* source);                                  // 0x218
 };
 
-struct Scanner
+struct PrimitivePrepareBuffer
 {
     void* f00;                      // 0x00
     void* f08;                      // 0x08
-    Reader* reader;       // 0x10
+    HAL* reader;       // 0x10
     void* f18;                      // 0x18
-    Source* source;       // 0x20
+    Primitive* source;       // 0x20
     int count;                      // 0x28
     void* data;                     // 0x30
     void* a;                        // 0x38
@@ -1402,10 +1402,10 @@ struct Scanner
     void* cur2;                     // 0x68
     uint8_t f70;                    // 0x70
 
-    void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* p0, Source* src, void* p1, Reader* rd, void* p3);
+    void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* p0, Primitive* src, void* p1, HAL* rd, void* p3);
 };
 
-void Scanner::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* self, Source* src, void* p, Reader* rd, void* hal)
+void PrimitivePrepareBuffer::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* self, Primitive* src, void* p, HAL* rd, void* hal)
 {
     f00 = self;
     f08 = p;
@@ -1416,7 +1416,7 @@ void Scanner::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* self,
     data = src->info->data;
     if (data)
     {
-        rd->Read(src->info->id, data, &a, &b, &c, 0);
+        rd->Read(src->info->Data_Type, data, &a, &b, &c, 0);
         count = reader->Count(src);
     }
     else
@@ -1618,28 +1618,28 @@ namespace Scaleform
 namespace ns_Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin {
 extern "C" void Scaleform_Render_Primitive_updateMeshIndicies_Impl(void* self);
 
-struct Inner {
+struct Primitive {
     uint8_t unk00[0x48];
     uint32_t unk48;
     uint8_t unk4c[0x0c];
     uint32_t unk58;
 };
 
-struct Mid {
+struct PrimitiveBatch {
     uint8_t unk00[0x40];
-    Inner* unk40;
+    Primitive* unk40;
     uint32_t unk48;
 };
 
-struct Outer {
+struct PrimitivePrepareBuffer {
     uint8_t unk00[0x68];
-    Mid* unk68;
+    PrimitiveBatch* unk68;
     uint8_t unk70;
 };
 
-extern "C" bool Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin(Outer* self)
+extern "C" bool Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin(PrimitivePrepareBuffer* self)
 {
-    Inner* inner = self->unk68->unk40;
+    Primitive* inner = self->unk68->unk40;
     if (inner->unk58 < inner->unk48) {
         Scaleform_Render_Primitive_updateMeshIndicies_Impl(inner);
     }
@@ -2010,43 +2010,43 @@ void PrimitivePrepareBuffer::batchConvertStep()
 
 // @f4 0x14243bb10
 namespace ns_Scaleform_Render_Primitive_emitToHAL {
-struct Arg3;
-struct Object;
-struct Arg2;
-struct Type3_28;
-class Arg4;
+struct PrimitiveEmitBuffer;
+struct Primitive;
+struct PrimitivePrepareBuffer;
+struct PrimitiveBatch;
+class HAL;
 
-struct Arg3
+struct PrimitiveEmitBuffer
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pItem;
+	unsigned __int64 pDraw;
 };
 
-struct Object
+struct Primitive
 {
 	char pad00[0x28];
-	Type3_28* p28;
-	unsigned __int64 u30;
+	PrimitiveBatch* Batches_Root_pPrev;
+	unsigned __int64 Batches_Root_pNext;
 	char pad38[0x10];
 	unsigned int u48;
 	char pad4c[0xc];
-	unsigned int u58;
+	unsigned int ModifyIndex;
 };
 
-struct Arg2
+struct PrimitivePrepareBuffer
 {
-	unsigned __int64 u0;
+	unsigned __int64 pItem;
 	char pad08[0x50];
-	unsigned __int64 u58;
+	unsigned __int64 pPrepare;
 };
 
-struct Type3_28
+struct PrimitiveBatch
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pNext;
 };
 
-class Arg4
+class HAL
 {
 
 public:
@@ -2084,37 +2084,37 @@ public:
 	virtual void V31();
 	virtual void V32();
 	virtual void V33();
-	virtual void V34(Object*, unsigned __int64, unsigned __int64);
+	virtual void V34(Primitive*, unsigned __int64, unsigned __int64);
 };
 
 void Scaleform_Render_Primitive_updateMeshIndicies_Impl();
 
-void Scaleform_Render_Primitive_emitToHAL(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, Arg3* apArg3, Arg4* apArg4)
+void Scaleform_Render_Primitive_emitToHAL(Primitive* apThis, unsigned __int64 auiArg1, PrimitivePrepareBuffer* apArg2, PrimitiveEmitBuffer* apArg3, HAL* apArg4)
 {
 	unsigned __int64 v1;
-	if (auiArg1 != apArg3->u0)
+	if (auiArg1 != apArg3->pItem)
 	{
-	unsigned __int64 u302 = apThis->u30;
-	apArg3->u0 = auiArg1;
-	apArg3->u8 = u302;
+	unsigned __int64 u302 = apThis->Batches_Root_pNext;
+	apArg3->pItem = auiArg1;
+	apArg3->pDraw = u302;
 	v1 = u302;
 	}
 	else
 	{
-	v1 = apArg3->u8;
+	v1 = apArg3->pDraw;
 	}
 	unsigned __int64 v3;
-	if (auiArg1 != apArg2->u0)
+	if (auiArg1 != apArg2->pItem)
 	{
-	v3 = apThis->p28->u8;
+	v3 = apThis->Batches_Root_pPrev->pNext;
 	}
 	else
 	{
-	unsigned __int64 u582 = apArg2->u58;
-	apArg3->u8 = u582;
+	unsigned __int64 u582 = apArg2->pPrepare;
+	apArg3->pDraw = u582;
 	v3 = u582;
 	}
-	if (apThis->u58 < apThis->u48)
+	if (apThis->ModifyIndex < apThis->u48)
 	{
 	Scaleform_Render_Primitive_updateMeshIndicies_Impl();
 	}

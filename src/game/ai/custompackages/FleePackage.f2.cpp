@@ -330,20 +330,20 @@ extern void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void *, void
                           const NiPoint3 &, float, void (*)(), Reference *);
 extern void Pathing_FindPointOnNavMesh(void *, void *, void *, const NiPoint3 &, float,
                           NiPoint3 &);
-struct PositionQuery {
+struct FleePackage {
   char packageState[0xe0];
-  NiPoint3 lastPosition;
-  unsigned context;
-  unsigned handle;
-  unsigned state;
-  unsigned char mode;
+  NiPoint3 pFleePoint;
+  unsigned fFleeTimer;
+  unsigned hTeleportDoor;
+  unsigned hRefFleeTo;
+  unsigned char bEvaluatePoint;
   NiPoint3 TESPackage_GetLocationCoord();
   NiPoint3 FleePackage_CalculateFleePointExterior(Reference *, Reference *, bool);
 };
-NiPoint3 PositionQuery::FleePackage_CalculateFleePointExterior(Reference *origin, Reference *other,
+NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *origin, Reference *other,
                                       bool search) {
   NiPoint3 result;
-  if (mode == 1) {
+  if (bEvaluatePoint == 1) {
     pcombatActor_FleePackage = other;
     if (search && origin->TESObjectREFR_GetRefPersists())
       TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, origin->cell, origin->position, 4000.0f,
@@ -355,7 +355,7 @@ NiPoint3 PositionQuery::FleePackage_CalculateFleePointExterior(Reference *origin
         id = BSUntypedPointerHandle_21_5_hNull;
       else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&id, spstaticTeleportDoor_FleePackage);
-      handle = id;
+      hTeleportDoor = id;
       result = spstaticTeleportDoor_FleePackage->TESObjectREFR_GetLinkedDoorTeleportPosition();
       Reference *ref = spstaticTeleportDoor_FleePackage;
       if (ref) {
@@ -388,7 +388,7 @@ NiPoint3 PositionQuery::FleePackage_CalculateFleePointExterior(Reference *origin
   } else {
     result = TESPackage_GetLocationCoord();
   }
-  lastPosition = result;
+  pFleePoint = result;
   return result;
 }
 }   // namespace ns_FleePackage_CalculateFleePointExterior
@@ -407,7 +407,7 @@ struct BSHandleRefObjectY {
     volatile long refCount;
 };
 
-struct TESObjectREFRY {
+struct TESObjectREFR {
     void** vtable;
     char pad08[8];
     unsigned int iFormFlags;
@@ -427,7 +427,7 @@ struct FleeTargetHolderY {
 };
 
 struct FleeContextY {
-    TESObjectREFRY** targetRef;
+    TESObjectREFR** targetRef;
     float* bestDistance;
     unsigned int* bestHandle;
     FleeTargetHolderY* holder;
@@ -436,16 +436,16 @@ struct FleeContextY {
 };
 
 struct SmartPointerY {
-    TESObjectREFRY* m_pObject;
+    TESObjectREFR* m_pObject;
 };
 
 extern "C" {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandleY* handle, SmartPointerY* out);
-float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFRY* source, TESObjectREFRY* target, bool a3, bool a4, bool a5);
+float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* source, TESObjectREFR* target, bool a3, bool a4, bool a5);
 BSPointerHandleY* PackageTarget_GetTargReference(PackageTargetY* target, BSPointerHandleY* out);
 }
 
-typedef bool (__fastcall* IsDeadFn)(TESObjectREFRY*, bool);
+typedef bool (__fastcall* IsDeadFn)(TESObjectREFR*, bool);
 typedef void (__fastcall* DeleteThisFn)(BSHandleRefObjectY*);
 
 extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPointerHandleY* abRemove, unsigned char* outFlag)
@@ -453,14 +453,14 @@ extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, 
     SmartPointerY spref;
     spref.m_pObject = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(abRemove, &spref);
-    TESObjectREFRY* object = spref.m_pObject;
+    TESObjectREFR* object = spref.m_pObject;
     unsigned int flags = object ? object->iFormFlags : 0;
 
     if (object != nullptr
         && (((unsigned char)(flags >> 0xb) & 1) == 0)
         && !((IsDeadFn)object->vtable[0x600 / 8])(object, false))
     {
-        TESObjectREFRY* refTarget = *ctx->targetRef;
+        TESObjectREFR* refTarget = *ctx->targetRef;
         float distance = TESObjectREFR_GetDistanceSqFromReference(object, refTarget, false, false, true);
         if (*ctx->bestDistance > distance)
         {

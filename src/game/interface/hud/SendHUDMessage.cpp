@@ -24,17 +24,17 @@ struct HandleQueueGlobal;
 extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
 
 // src: reasoned name. A 64-bit handle.
-struct QueuedHandle {
-    uint64_t value;  // 00
+struct HUDModeType {
+    uint64_t ModeString;  // 00
 };
 
-const QueuedHandle* HUDMode_QInvalid();  // the empty handle
-void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
+const HUDModeType* HUDMode_QInvalid();  // the empty handle
+void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, HUDModeType* handle);  // queues the request
 
 // src: reasoned name (one instance of a template). Queues an add request for the handle unless it is empty.
-void SendHUDMessage_PushHudMode(QueuedHandle* handle)
+void SendHUDMessage_PushHudMode(HUDModeType* handle)
 {
-    if (handle->value != HUDMode_QInvalid()->value) {
+    if (handle->ModeString != HUDMode_QInvalid()->ModeString) {
         GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, true, handle);
     }
 }
@@ -47,17 +47,17 @@ struct HandleQueueGlobal;
 extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
 
 // src: reasoned name. A 64-bit handle.
-struct QueuedHandle {
-    uint64_t value;  // 00
+struct HUDModeType {
+    uint64_t ModeString;  // 00
 };
 
-const QueuedHandle* HUDMode_QInvalid();  // the empty handle
-void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
+const HUDModeType* HUDMode_QInvalid();  // the empty handle
+void GenerateHUDMessage_SendHUDMessage(HandleQueueGlobal* queue, bool add, HUDModeType* handle);  // queues the request
 
 // src: reasoned name (one instance of a template). Queues a remove request for the handle unless it is empty.
-void SendHUDMessage_PopHudMode(QueuedHandle* handle)
+void SendHUDMessage_PopHudMode(HUDModeType* handle)
 {
-    if (handle->value != HUDMode_QInvalid()->value) {
+    if (handle->ModeString != HUDMode_QInvalid()->ModeString) {
         GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, false, handle);
     }
 }
@@ -196,17 +196,17 @@ struct RequestQueueGlobal;
 extern RequestQueueGlobal HUDCRC32_HDT_FLASH_METER;  // the queue
 
 // src: reasoned name. An object with a 32-bit id at +0x14.
-struct IdHolder14 {
+struct ActorValueInfo {
     char unk00[0x14];
-    uint32_t id;  // 14
+    uint32_t iFormID;  // 14
 };
 
 void GenerateHUDMessage_uint(RequestQueueGlobal* queue, bool add, void* extra, uint32_t id);  // queues the request
 
 // src: reasoned name (a forwarder). Queues an add request for the holder's id.
-void SendHUDMessage_SendFlashMeterMessage(IdHolder14* holder)
+void SendHUDMessage_SendFlashMeterMessage(ActorValueInfo* holder)
 {
-    GenerateHUDMessage_uint(&HUDCRC32_HDT_FLASH_METER, true, 0, holder->id);
+    GenerateHUDMessage_uint(&HUDCRC32_HDT_FLASH_METER, true, 0, holder->iFormID);
 }
 }   // namespace ns_SendHUDMessage_SendFlashMeterMessage
 
@@ -238,14 +238,14 @@ public:
     bool valid;
 };
 
-class SendHUDMessage
+class TESQuest
 {
 public:
     static void DisplayQuestStarted(TESQuest& arQuest);
 };
 
 // src: PC_PDB_2019 0x140ae21f0
-void SendHUDMessage::DisplayQuestStarted(TESQuest& arQuest)
+void TESQuest::DisplayQuestStarted(TESQuest& arQuest)
 {
     HUDNotificationEvent event;
     HUDNotificationEvent* result = HUDNotificationEvent_ctor_BSFixedString_TESQuest(&event, HUDCRC32_HDT_QUEST_ADDED, arQuest);
@@ -671,7 +671,7 @@ extern uint32_t HUDMenuUtils_CameraPort_m_right;
 extern uint32_t HUDMenuUtils_CameraPort_m_top;
 extern uint32_t HUDMenuUtils_CameraPort_m_bottom;
 
-struct LocalS {
+struct NiCamera {
     uint64_t m_o00, m_o08, m_o10, m_o18, m_o20, m_o28, m_o30, m_o38;
     uint64_t m_o40, m_o48, m_o50, m_o58, m_o60, m_o68, m_o70, m_o78;
     uint64_t m_o80, m_o88, m_o90, m_o98, m_oa0, m_oa8, m_ob0, m_ob8;
@@ -679,23 +679,23 @@ struct LocalS {
     uint64_t m_o100, m_o108, m_o110, m_o118;
     char m_o120[0x40];
     uint64_t m_o160, m_o168, m_o170, m_o178;
-    uint32_t m_o180;
-    uint32_t m_o184;
-    uint32_t m_o188;
-    uint32_t m_o18c;
-    uint32_t m_o190;
+    uint32_t m_fMaxFarNearRatio;
+    uint32_t m_kPort_m_left;
+    uint32_t m_kPort_m_right;
+    uint32_t m_kPort_m_top;
+    uint32_t m_kPort_m_bottom;
 };
 
-void HUDMenuUtils_CacheWorldToScreenMatrix(LocalS* apCamera) {
+void HUDMenuUtils_CacheWorldToScreenMatrix(NiCamera* apCamera) {
     if (!apCamera) {
         return;
     }
     HUDMenuUtils_slHUDCameraLock.Lock(0);
     memcpy_s(HUDMenuUtils_CameraWorldToCam, 0x40, apCamera->m_o120, 0x40);
-    HUDMenuUtils_CameraPort = apCamera->m_o184;
-    HUDMenuUtils_CameraPort_m_right = apCamera->m_o188;
-    HUDMenuUtils_CameraPort_m_top = apCamera->m_o18c;
-    HUDMenuUtils_CameraPort_m_bottom = apCamera->m_o190;
+    HUDMenuUtils_CameraPort = apCamera->m_kPort_m_left;
+    HUDMenuUtils_CameraPort_m_right = apCamera->m_kPort_m_right;
+    HUDMenuUtils_CameraPort_m_top = apCamera->m_kPort_m_top;
+    HUDMenuUtils_CameraPort_m_bottom = apCamera->m_kPort_m_bottom;
     HUDMenuUtils_bHaveCameraData = 1;
     HUDMenuUtils_slHUDCameraLock.Unlock();
 }
@@ -767,20 +767,20 @@ char SendHUDMessage_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** 
 
 // @f4 0x140ae29a0
 namespace ns_nsHUDNotifications_IsQuestNotification {
-struct FixedString {
-    const char* text;
+struct BSFixedString {
+    const char* pData;
 };
 
-extern FixedString HUDCRC32_HDT_QUEST_ADDED;
-extern FixedString HUDCRC32_HDT_QUEST_COMPLETED;
-extern FixedString HUDCRC32_HDT_QUEST_FAILED;
+extern BSFixedString HUDCRC32_HDT_QUEST_ADDED;
+extern BSFixedString HUDCRC32_HDT_QUEST_COMPLETED;
+extern BSFixedString HUDCRC32_HDT_QUEST_FAILED;
 
-bool nsHUDNotifications_IsQuestNotification(const FixedString& name)
+bool nsHUDNotifications_IsQuestNotification(const BSFixedString& name)
 {
-    const char* text = name.text;
-    return text == HUDCRC32_HDT_QUEST_ADDED.text ||
-           text == HUDCRC32_HDT_QUEST_COMPLETED.text ||
-           text == HUDCRC32_HDT_QUEST_FAILED.text;
+    const char* text = name.pData;
+    return text == HUDCRC32_HDT_QUEST_ADDED.pData ||
+           text == HUDCRC32_HDT_QUEST_COMPLETED.pData ||
+           text == HUDCRC32_HDT_QUEST_FAILED.pData;
 }
 }   // namespace ns_nsHUDNotifications_IsQuestNotification
 
@@ -907,13 +907,13 @@ extern "C" void SendHUDMessage_ShowRadioMessage(void* self)
 
 // @f4 0x140ae2b70
 namespace ns_SendHUDMessage_ShowPerkVaultBoyOnHUD {
-struct BSFixedStringRep {
+struct BGSSoundDescriptorForm {
     void* pData;
 };
 
 class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
-    BSFixedStringRep swfName;
+    BGSSoundDescriptorForm swfName;
     void* soundForm;
     uint8_t pad28;
     uint8_t pad28_hi;
@@ -930,12 +930,12 @@ extern "C" void* BSFixedString_operator_assign(void* str, const void* other);
 extern "C" void* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void* owner, void* arg);
 extern "C" void BSTEventSource_HUDPerkVaultBoyData_Notify(void* source, const void* data);
 
-struct SendHUDMessage {
+struct BSFixedString {
     // src: PC_PDB_2019 0x140ae2b70
-    static void ShowPerkVaultBoyOnHUD(const BSFixedStringRep& arPerkVaultBoySwfName, const void* apSoundForm);
+    static void ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const void* apSoundForm);
 };
 
-void SendHUDMessage::ShowPerkVaultBoyOnHUD(const BSFixedStringRep& arPerkVaultBoySwfName, const void* apSoundForm)
+void BSFixedString::ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const void* apSoundForm)
 {
     HUDPerkVaultBoyData perkVBData;
     BSFixedString_ctor(&perkVBData.swfName);
@@ -1026,7 +1026,7 @@ uint32_t SlotSixVisitor::SendHUDMessage_lambda_1ebe2d6e_operator_call(SlotSixObj
 // @f4 0x140ae2d70
 namespace ns_SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl {
 // src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
-class SlotSixObject {
+class BGSBaseAlias {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -1039,7 +1039,7 @@ public:
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
 // object, and asks for the next one.
-uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(SlotSixObject* object)
+uint32_t SendHUDMessage_lambda_1ebe2d6e_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
         object->Slot06();
@@ -1478,20 +1478,20 @@ HUDDataBase::HUDDataBase(int32_t type)
 // @f4 0x140ae3ae0
 namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage {
 // HUDPerkVaultBoyData::HUDPerkVaultBoyData — src: PC_PDB_2019 0x140ae3ae0
-struct S24 {
+struct HUDPerkVaultBoyData {
     void* SwfName;
     void* pSoundForm;
     bool VATSCritAppliedAnim;
     bool VATSCritFilledAnim;
     bool DialogueSpeechChallengeAnim;
 };
-void BSFixedString_ctor(S24* object);
-S24* HUDPerkVaultBoyData_ctor_SendHUDMessage(S24* object) {
+void BSFixedString_ctor(HUDPerkVaultBoyData* object);
+HUDPerkVaultBoyData* HUDPerkVaultBoyData_ctor_SendHUDMessage(HUDPerkVaultBoyData* object) {
     BSFixedString_ctor(object);
     object->pSoundForm = 0;
     object->VATSCritAppliedAnim = false;
     object->VATSCritFilledAnim = false;
-    S24* result = object;
+    HUDPerkVaultBoyData* result = object;
     result->DialogueSpeechChallengeAnim = false;
     return result;
 }
@@ -1537,9 +1537,9 @@ void HUDDataBase_dtor(void* param) {
 
 // @f4 0x140ae3e90
 namespace ns_HUDData_scalar_deleting_dtor {
-struct Object;
+struct HUDData;
 
-struct Object
+struct HUDData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -1560,7 +1560,7 @@ void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 void* UIMessage_dtor(void*);
 
-void* HUDData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* HUDData_scalar_deleting_dtor(HUDData* apArg1, int apArg2)
 {
     apArg1->m0 = HUDData_vftable;
     BSFixedString_dtor(&apArg1->m30);

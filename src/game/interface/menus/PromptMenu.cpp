@@ -101,11 +101,11 @@ void PromptMenu_MapCodeObjectFunctions(void* apArg1)
 
 // @f4 0x140ba9300
 namespace ns_PromptMenu_ShouldHandleEvent {
-struct Object;
+struct PromptMenu;
 class Arg1;
 struct Type2_f0;
 
-struct Object
+struct PromptMenu
 {
 	char pad00[0x51];
 	unsigned char u51;
@@ -129,7 +129,7 @@ struct Type2_f0
 	unsigned __int64 u10;
 };
 
-unsigned char PromptMenu_ShouldHandleEvent(Object* apThis, Arg1* apArg1)
+unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
 {
 	if (apThis->u51)
 	{
@@ -259,14 +259,14 @@ bool PromptMenu_lambda_cb9a9228_helper_func_cdecl(EventSink* sink)
 
 // @f4 0x140ba9930
 namespace ns_BSGFxObject_make_unique_ptr_Value_36 {
-struct Object {
+struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
 struct Holder {
-    Object* object;
+    BSGFxShaderFXTarget* object;
 
-    Holder(Object* value) : object(value) {}
+    Holder(BSGFxShaderFXTarget* value) : object(value) {}
 
     void Replace(const Holder& other)
     {
@@ -287,7 +287,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
+BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_36(Holder* target, void* first, void* second)
@@ -384,9 +384,9 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* ot
 
 // @f4 0x140ba9bd0
 namespace ns_IPromptMenuRequest_scalar_deleting_dtor {
-struct Object;
+struct IPromptMenuRequest;
 
-struct Object
+struct IPromptMenuRequest
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -403,7 +403,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*, int);
 
-void* IPromptMenuRequest_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* IPromptMenuRequest_scalar_deleting_dtor(IPromptMenuRequest* apArg1, int apArg2)
 {
     apArg1->m0 = IPromptMenuRequest_vftable;
     BSFixedStringCS_dtor(&apArg1->m18, apArg2);
@@ -443,20 +443,20 @@ void *ObjectStub::PromptMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140ba9c80
 namespace ns_PromptMenuData_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct PromptMenuData;
+struct IPromptMenuRequest;
 
-struct Object
+struct PromptMenuData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    Object2* m18; // +0x18
+    IPromptMenuRequest* spRequestObj; // +0x18
 };
 
-struct Object2
+struct IPromptMenuRequest
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -467,12 +467,12 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* UIMessage_dtor(void*);
 
-void* PromptMenuData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* PromptMenuData_scalar_deleting_dtor(PromptMenuData* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->spRequestObj != 0)
     {
-        Object2* value = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
+        IPromptMenuRequest* value = apArg1->spRequestObj;
+        if (_InterlockedDecrement((long*)&apArg1->spRequestObj->uiRefCount) == 0)
         {
             value->vf0(1);
         }

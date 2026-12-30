@@ -132,14 +132,14 @@ HUDMeterBase::HUDMeterBase(const GFxValue& parent, void* context, void* options)
 
 // @f4 0x140a4e4f0
 namespace ns_HUDMeterBase_SetMeterPercent {
-struct Object;
+struct HUDMeterBase;
 
 struct Member1b0_Object
 {
 	char data[0x8];
 };
 
-struct Object
+struct HUDMeterBase
 {
 	char pad00[0x1b0];
 	Member1b0_Object k1b0;
@@ -148,7 +148,7 @@ struct Object
 extern char str_Percent[];
 void BSGFxObject_SetMemberFloat(void*, void*, float);
 
-void HUDMeterBase_SetMeterPercent(Object* apThis, float afArg1)
+void HUDMeterBase_SetMeterPercent(HUDMeterBase* apThis, float afArg1)
 {
 	BSGFxObject_SetMemberFloat(&apThis->k1b0, str_Percent, afArg1 * 0.01f);
 }
@@ -159,15 +159,15 @@ namespace ns_HUDMeterBase_SetBackgroundPercent {
 void BSGFxObject_SetMemberFloat(void* target, const char* name, float value);  // sets a named number on the target
 
 // src: reasoned name. An object with an optional display holder at +0x308 (its target at +8).
-struct PercentDisplayOwner {
+struct HUDMeterBase {
     char unk000[0x308];
-    char* display;  // 308
+    char* OptionalBarMC;  // 308
 };
 
 // src: reasoned name. Shows the percentage as a fraction on the display's "Percent" member, if there is a display.
-void HUDMeterBase_SetBackgroundPercent(PercentDisplayOwner* owner, float percent)
+void HUDMeterBase_SetBackgroundPercent(HUDMeterBase* owner, float percent)
 {
-    char* display = owner->display;
+    char* display = owner->OptionalBarMC;
     if (display) {
         BSGFxObject_SetMemberFloat(display + 8, "Percent", percent * 0.01f);
     }
@@ -198,18 +198,18 @@ void HUDMeterBase_SetMeterFlashing(Record* record, bool enable)
 
 // @f4 0x140a4e630
 namespace ns_HUDMeter_ctor {
-struct Object;
+struct HUDMeter;
 
-struct Object
+struct HUDMeter
 {
 	void** pVtable;
 	char pad08[0x48];
 	void** pVtable50;
 	char pad58[0x2c8];
-	unsigned int u320;
-	unsigned int u324;
+	unsigned int fOldPercent;
+	unsigned int uiDisplayTime;
 	char pad328[0x4];
-	unsigned char u32c;
+	unsigned char bForceVisible;
 };
 
 extern unsigned int iHUDElementDisplayTime_uValue_str;
@@ -217,15 +217,15 @@ extern void* HUDMeter_vftable_BSGFxDisplayObject[];
 extern void* HUDMeter_vftable_BSTEventSink[];
 void HUDMeterBase_ctor();
 
-Object* HUDMeter_ctor(Object* apThis)
+HUDMeter* HUDMeter_ctor(HUDMeter* apThis)
 {
 	HUDMeterBase_ctor();
 	apThis->pVtable = HUDMeter_vftable_BSGFxDisplayObject;
-	apThis->u320 = 0x42c80000;
+	apThis->fOldPercent = 0x42c80000;
 	apThis->pVtable50 = HUDMeter_vftable_BSTEventSink;
 	unsigned int v0 = iHUDElementDisplayTime_uValue_str;
-	apThis->u32c = 0;
-	apThis->u324 = v0;
+	apThis->bForceVisible = 0;
+	apThis->uiDisplayTime = v0;
 	return apThis;
 }
 }   // namespace ns_HUDMeter_ctor

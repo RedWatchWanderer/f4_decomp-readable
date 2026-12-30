@@ -26,11 +26,11 @@ extern "C" void Json_Value_dtor(void* self);
 extern "C" void* TYPE_FLOAT_JSON_VALUE;
 extern "C" void* BGSJSONUtil_TYPE_JSON_NAME;
 
-struct Cls {
+struct Value {
     uint8_t unk00[0x20];
 };
 
-extern "C" Cls* BGSJSONUtil_CreateRangedType_JSONMetaData(Cls* self, float f, int i)
+extern "C" Value* BGSJSONUtil_CreateRangedType_JSONMetaData(Value* self, float f, int i)
 {
     uint8_t token[0x30];
     void* t = Json_Value_ctor_char_jsoncpp_2(token, static_cast<const char*>(TYPE_FLOAT_JSON_VALUE));
@@ -211,7 +211,7 @@ struct StringToken {
     uint64_t unk28;
 };
 
-struct StringHolder {
+struct Value {
     uint8_t unk00[0x100];
 };
 
@@ -219,10 +219,10 @@ extern uint64_t FRIENDLY_NAME_JSON_NAME;
 extern uint64_t DESCRIPTION_JSON_NAME;
 
 extern "C" StringToken* Json_Value_ctor_char_jsoncpp_2(StringToken* token, const char* text);
-extern "C" void* Json_Value_operator_index_char_jsoncpp(StringHolder* holder, uint64_t key);
+extern "C" void* Json_Value_operator_index_char_jsoncpp(Value* holder, uint64_t key);
 extern "C" void Json_Value_operator_assign(void* object, StringToken* token);
 
-StringHolder* BGSJSONUtil_AttachHelpData(StringHolder* holder, const char* first, const char* second)
+Value* BGSJSONUtil_AttachHelpData(Value* holder, const char* first, const char* second)
 {
     if (first)
     {
@@ -283,13 +283,13 @@ struct TokenList
 extern const char* TYPE_FLOAT_JSON_VALUE;
 extern const char* BGSJSONUtil_TYPE_JSON_NAME;
 
-struct TokenRegistry
+struct Value
 {
-    TokenRegistry* BGSJSONUtil_CreateFloatType();
+    Value* BGSJSONUtil_CreateFloatType();
     TokenList* Json_Value_operator_index_char_jsoncpp(const char* a_name);
 };
 
-TokenRegistry* TokenRegistry::BGSJSONUtil_CreateFloatType()
+Value* Value::BGSJSONUtil_CreateFloatType()
 {
     StringToken token;
     StringToken* initialised = token.InitFromString(TYPE_FLOAT_JSON_VALUE);
@@ -706,14 +706,14 @@ const char* Json_Value_asCString(const Json::Value* self);
 
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
 
-class BGSJSONUtil
+class Value
 {
 public:
     static bool GetIsTupleArrayType(Json::Value& arHelpData);
 };
 
 // src: PC_PDB_2019 0x14296f8d0
-bool BGSJSONUtil::GetIsTupleArrayType(Json::Value& arHelpData)
+bool Value::GetIsTupleArrayType(Json::Value& arHelpData)
 {
     bool isTuple = false;
     if (Json_Value_isMember_jsoncpp_2(&arHelpData, BGSJSONUtil_TYPE_JSON_NAME))

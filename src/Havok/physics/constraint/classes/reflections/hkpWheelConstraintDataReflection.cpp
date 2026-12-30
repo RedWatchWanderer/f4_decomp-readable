@@ -84,9 +84,9 @@ const void* getVtablehkpWheelConstraintData()
 
 // @f4 0x141dedb70
 namespace ns_hkpWheelConstraintData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpWheelConstraintData;
 
-struct Object
+struct hkpWheelConstraintData
 {
     void* m0; // +0x0
 };
@@ -94,7 +94,7 @@ struct Object
 extern unsigned char hkpWheelConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpWheelConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkpWheelConstraintData_ctor_hkFinishLoadedObjectFlag(hkpWheelConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpWheelConstraintData_vftable;

@@ -94,22 +94,22 @@ ReferenceHolder* BSTSingletonImplicit_ActorValue_QInstance();
 float Actor_GetActorValuePercentage(TESObjectREFR* ref, TESObjectREFR* other);
 
 // Countdown that is stopped while its duration is -FLT_MAX.
-struct CombatTimer
+struct AITimer
 {
-    float startTime;  // 00
-    float duration;   // 04
+    float fStartTime;  // 00
+    float fTargetTime;   // 04
 
-    bool IsStarted() const { return duration > -FLT_MAX; }
-    bool IsExpired() const { return AITimer_fTimer - startTime >= duration; }
+    bool IsStarted() const { return fTargetTime > -FLT_MAX; }
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
     void Start(float now, float length)
     {
-        startTime = now;
-        duration = length;
+        fStartTime = now;
+        fTargetTime = length;
     }
     void Stop()
     {
-        startTime = -FLT_MAX;
-        duration = -FLT_MAX;
+        fStartTime = -FLT_MAX;
+        fTargetTime = -FLT_MAX;
     }
 };
 
@@ -125,7 +125,7 @@ public:
     uint64_t unk08;
     uint64_t spMagicItem_m_pObject;
     uint64_t pMagic;
-    CombatTimer timer;  // 20
+    AITimer timer;  // 20
 };
 
 // Returns true when Actor_GetActorValuePercentage for the target is below the first setting, or when the delay timer has run out
@@ -440,7 +440,7 @@ namespace ns_CombatMagicCasterRestore_NotifyStopCast {
 extern float AITimer_fTimer;  // the current game time, in seconds
 
 // src: reasoned layout: the caster's actor (slot 105 reports its state; 2 is the one restoring applies to)
-class MagicCasterRestoreActor {
+class MagicItem {
 public:
     virtual void Slot000();
     virtual void Slot001();
@@ -551,31 +551,31 @@ public:
 };
 
 // src: reasoned layout from this function: the restore rate at +0x44
-struct MagicCasterRestoreData {
+struct CombatInventoryItemMagic {
     uint8_t unk00[0x44];
-    float rate;  // 44
+    float fMagnitude;  // 44
 };
 
 // src: RTTI (.?AVCombatMagicCasterRestore@@); fields from this function
-struct CombatMagicCasterRestoreView {
+struct CombatMagicCasterRestore {
     void* vtable;
     void* unk08;
-    MagicCasterRestoreData* data;      // 10
-    MagicCasterRestoreActor* actor;    // 18
-    float startTime;                   // 20 (-FLT_MAX when not running)
-    float restored;                    // 24
+    CombatInventoryItemMagic* spMagicItem;      // 10
+    MagicItem* pMagic;    // 18
+    float fCastStartTimeStamp;                   // 20 (-FLT_MAX when not running)
+    float fTotalMagnitude;                    // 24
 };
 
-void CombatMagicCasterRestore_CheckTotalMagnitude(CombatMagicCasterRestoreView* restore, void* target, float amount);  // applies what was restored
+void CombatMagicCasterRestore_CheckTotalMagnitude(CombatMagicCasterRestore* restore, void* target, float amount);  // applies what was restored
 
 // src: RTTI (slot 12 of CombatMagicCasterRestore's vtable); the function's name is not known. When running and the
 // actor is in state 2, adds the time since the start times the rate to the restored amount, applies it, and stops.
-void CombatMagicCasterRestore_NotifyStopCast(CombatMagicCasterRestoreView* restore, void* target)
+void CombatMagicCasterRestore_NotifyStopCast(CombatMagicCasterRestore* restore, void* target)
 {
-    if (restore->startTime != -FLT_MAX && restore->actor->Slot105() == 2) {
-        restore->restored += (AITimer_fTimer - restore->startTime) * restore->data->rate;
+    if (restore->fCastStartTimeStamp != -FLT_MAX && restore->pMagic->Slot105() == 2) {
+        restore->fTotalMagnitude += (AITimer_fTimer - restore->fCastStartTimeStamp) * restore->spMagicItem->fMagnitude;
         CombatMagicCasterRestore_CheckTotalMagnitude(restore, target, 0.0f);
-        restore->startTime = -FLT_MAX;
+        restore->fCastStartTimeStamp = -FLT_MAX;
     }
 }
 }   // namespace ns_CombatMagicCasterRestore_NotifyStopCast
@@ -793,25 +793,25 @@ uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
 namespace ns_CombatMagicCasterScript_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str; // the threshold
 
-struct CombatMagicCasterScript_GetCategory_Data
+struct CombatInventoryItemMagic
 {
     uint8_t unk00[0x40];
     float   value; // 0x40
 };
 
 // Reasoned: 0 when the data's value (0x10) is below the threshold, else 4.
-struct CombatMagicCasterScript_GetCategory_Owner
+struct CombatMagicCasterScript
 {
     int32_t CombatMagicCasterScript_GetCategory() const;
 
     uint8_t             unk00[0x10];
-    CombatMagicCasterScript_GetCategory_Data* data; // 0x10
+    CombatInventoryItemMagic* spMagicItem; // 0x10
 };
 
-int32_t CombatMagicCasterScript_GetCategory_Owner::CombatMagicCasterScript_GetCategory() const
+int32_t CombatMagicCasterScript::CombatMagicCasterScript_GetCategory() const
 {
     int32_t result = 0;
-    if (fCombatMagicTacticalDuration_uValue_str <= data->value)
+    if (fCombatMagicTacticalDuration_uValue_str <= spMagicItem->value)
         result = 4;
     return result;
 }

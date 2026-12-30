@@ -288,7 +288,7 @@ struct Segment
     char pad[8];
 };
 
-struct Agent
+struct MovementAgentPathFollowerFlight
 {
     char pad00[0x10];
     uint32_t state;                     // 0x10
@@ -300,14 +300,14 @@ struct Agent
     char pad34[0x38 - 0x34];
     Segment segment;          // 0x38
     char pad40[0x78 - 0x40];
-    BSReadWriteLock lock;     // 0x78
+    BSReadWriteLock Curve;     // 0x78
 
     bool MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float step, void* extra);
 };
 
-bool Agent::MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float step, void* extra)
+bool MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight_CalculateAnticipatedLocation(float step, void* extra)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Curve);
     bool result = false;
     if (state == 1 && path && path->count > 0)
     {

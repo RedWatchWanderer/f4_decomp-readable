@@ -92,14 +92,14 @@ long long SaveStorageWrapper::Cancel()
 namespace ns_SaveStorageWrapper_GetPosition {
 extern "C" uint32_t BGSSaveLoadFile_GetFilePosition(void* self);
 
-struct Obj {
+struct SaveStorageWrapper {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
-    uint8_t unk18;
+    void* upStreamBuffer;
+    uint8_t UseStreamBuffer;
     uint8_t unk19[7];
-    void* unk20;
-    uint32_t unk28;
+    void* rFile;
+    uint32_t uiStartingFilePosition;
 };
 
 struct Sub {
@@ -108,17 +108,17 @@ struct Sub {
     uint64_t unk10;
 };
 
-extern "C" uint64_t SaveStorageWrapper_GetPosition(Obj* self)
+extern "C" uint64_t SaveStorageWrapper_GetPosition(SaveStorageWrapper* self)
 {
     uint64_t rdi = 0;
-    if (self->unk18 != 0) {
-        Sub* p = static_cast<Sub*>(self->unk10);
+    if (self->UseStreamBuffer != 0) {
+        Sub* p = static_cast<Sub*>(self->upStreamBuffer);
         if (p != nullptr) {
             rdi = p->unk10 - p->unk08;
         }
     }
-    uint32_t v = BGSSaveLoadFile_GetFilePosition(self->unk20);
-    return static_cast<uint64_t>(v - self->unk28) + rdi;
+    uint32_t v = BGSSaveLoadFile_GetFilePosition(self->rFile);
+    return static_cast<uint64_t>(v - self->uiStartingFilePosition) + rdi;
 }
 }   // namespace ns_SaveStorageWrapper_GetPosition
 
@@ -246,21 +246,21 @@ long long LoadStorageWrapper::Cancel()
 
 // @f4 0x140d0a670
 namespace ns_LoadStorageWrapper_GetPosition {
-struct Object;
+struct LoadStorageWrapper;
 
-struct Object
+struct LoadStorageWrapper
 {
 	char pad00[0x20];
-	unsigned __int64 u20;
-	unsigned int u28;
+	unsigned __int64 rFile;
+	unsigned int uiStartingFilePosition;
 };
 
 unsigned int BGSSaveLoadFile_GetFilePosition(unsigned __int64);
 
-unsigned int LoadStorageWrapper_GetPosition(Object* apThis)
+unsigned int LoadStorageWrapper_GetPosition(LoadStorageWrapper* apThis)
 {
-	unsigned int u202 = BGSSaveLoadFile_GetFilePosition(apThis->u20);
-	return (unsigned int)u202 - apThis->u28;
+	unsigned int u202 = BGSSaveLoadFile_GetFilePosition(apThis->rFile);
+	return (unsigned int)u202 - apThis->uiStartingFilePosition;
 }
 }   // namespace ns_LoadStorageWrapper_GetPosition
 

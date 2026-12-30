@@ -3,20 +3,20 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141ac5eb0
-struct HkTrackerTypeTreeNode
+struct hkTrackerTypeTreeNode
 {
     int m_type;                              // 0x00
-    void* m_nameData;                        // 0x08
-    void* m_nameExtra;                       // 0x10
+    void* m_name_m_start;                        // 0x08
+    void* m_name_m_end;                       // 0x10
     int m_dimension;                         // 0x18
     int m_unknown1C;                         // 0x1c
-    const HkTrackerTypeTreeNode* m_contains; // 0x20
+    const hkTrackerTypeTreeNode* m_contains; // 0x20
 };
 
-void hkTrackerLayoutCalculator_getReferencesRecursive(void* apCalc, void* apBlock, const void* apData, const HkTrackerTypeTreeNode* apType, void* apArray);
+void hkTrackerLayoutCalculator_getReferencesRecursive(void* apCalc, void* apBlock, const void* apData, const hkTrackerTypeTreeNode* apType, void* apArray);
 
 // src: PC_PDB_2019 0x141ac5eb0
-void hkTrackerPadSpuLayoutHandler_getReferences(void* apThis, void* apBlock, const void* apData, const HkTrackerTypeTreeNode* apType, void* apCalc, void* apArray)
+void hkTrackerPadSpuLayoutHandler_getReferences(void* apThis, void* apBlock, const void* apData, const hkTrackerTypeTreeNode* apType, void* apCalc, void* apArray)
 {
     hkTrackerLayoutCalculator_getReferencesRecursive(apCalc, apBlock, apData, apType->m_contains, apArray);
 }

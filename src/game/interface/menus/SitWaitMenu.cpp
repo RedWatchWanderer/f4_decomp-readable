@@ -55,10 +55,10 @@ bool SitWaitMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 
 // @f4 0x1412afee0
 namespace ns_SitWaitMenu_dtor {
-struct Object;
+struct SitWaitMenu;
 struct Object2;
 
-struct Object
+struct SitWaitMenu
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -78,13 +78,13 @@ extern int BSUntypedPointerHandle_21_5_hNull;
 extern int SitWaitMenu_hFurnitureRef;
 extern unsigned char SitWaitMenu_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char SitWaitMenu_vftable_BSInputEventUser[];
-void GameMenuBase_dtor(Object*);
+void GameMenuBase_dtor(SitWaitMenu*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
 void* BSTArrayHeapAllocator_dtor(Object2*);
 void* BSFixedString_dtor(void*);
 
-void SitWaitMenu_dtor(Object* apArg1)
+void SitWaitMenu_dtor(SitWaitMenu* apArg1)
 {
     apArg1->m0 = SitWaitMenu_vftable_SWFToCodeFunctionHandler;
     apArg1->m10 = SitWaitMenu_vftable_BSInputEventUser;
@@ -205,7 +205,7 @@ void CallStartWaiting(void* target)
 
 // @f4 0x1412b00a0
 namespace ns_SitWaitMenu_Call {
-struct WaitMenuEvent {
+struct Params {
     char unknown[0x30];
     uint32_t type;
 };
@@ -234,12 +234,12 @@ struct SitWaitMenu {
     char unknown[0x61];
     bool menuReady;
 
-    void Call(const WaitMenuEvent& event);
+    void Call(const Params& event);
 };
 
 void SitWaitMenu_UpdateSitWaitVisibility(SitWaitMenu* menu);
 
-void SitWaitMenu::Call(const WaitMenuEvent& event)
+void SitWaitMenu::Call(const Params& event)
 {
     if (event.type != 0 || SitWaitMenu_hFurnitureRef == BSUntypedPointerHandle_21_5_hNull) {
         return;
@@ -351,21 +351,21 @@ extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void SitWaitMenu_UpdateSitWaitVisibility(void* obj);
 void ControlMap_SetInputContext(void* a, uint32_t b, uint8_t c);
 
-struct Target {
+struct SitWaitMenu {
     uint8_t reserved[0x61];
-    uint8_t flag;
+    uint8_t bMenuCanBeVisible;
     uint8_t pad[6];
-    uint32_t state;
+    uint32_t eInputContext;
 };
 
 // SitWaitMenu_UpdateSitWaitVisibilityAndInputContext - src: reasoned name (flag-change state update at 0x61/0x68)
-void SitWaitMenu_UpdateSitWaitVisibilityAndInputContext(Target* p) {
-    uint8_t oldFlag = p->flag;
+void SitWaitMenu_UpdateSitWaitVisibilityAndInputContext(SitWaitMenu* p) {
+    uint8_t oldFlag = p->bMenuCanBeVisible;
     SitWaitMenu_UpdateSitWaitVisibility(p);
-    uint8_t curFlag = p->flag;
+    uint8_t curFlag = p->bMenuCanBeVisible;
     if (oldFlag != curFlag) {
         ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x12, curFlag);
-        p->state = p->flag ? 0x12 : 0x22;
+        p->eInputContext = p->bMenuCanBeVisible ? 0x12 : 0x22;
     }
 }
 }   // namespace ns_SitWaitMenu_UpdateSitWaitVisibilityAndInputContext
@@ -635,13 +635,13 @@ extern "C" void SitWaitMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct SitWaitMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SitWaitMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::SitWaitMenu_scalar_deleting_dtor(unsigned int flag)
+void *SitWaitMenu::SitWaitMenu_scalar_deleting_dtor(unsigned int flag)
 {
     SitWaitMenu_dtor(this);
 

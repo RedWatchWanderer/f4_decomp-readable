@@ -17,23 +17,23 @@
 
 // @f4 0x14176a8b0
 namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter {
-struct Object
+struct hknpConstraintCollisionFilter
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned char u10;
+	unsigned char m_type;
 	char pad11[0x1f];
-	unsigned __int64 u30;
+	unsigned __int64 m_subscribedWorld;
 };
 extern void* hknpConstraintCollisionFilter_vftable[];
-void hknpPairCollisionFilter_ctor_hknpCollisionFilter(Object* apThis);
+void hknpPairCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis);
 
-Object* hknpConstraintCollisionFilter_ctor_hknpCollisionFilter(Object* apThis)
+hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis)
 {
 	hknpPairCollisionFilter_ctor_hknpCollisionFilter(apThis);
 	apThis->pVtable = hknpConstraintCollisionFilter_vftable;
-	apThis->u10 = 1;
-	apThis->u30 = 0;
+	apThis->m_type = 1;
+	apThis->m_subscribedWorld = 0;
 	return apThis;
 }
 }   // namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter
@@ -179,46 +179,46 @@ void hknpConstraintCollisionFilter::updateFromWorld(hknpWorld* world)
 
 // @f4 0x14176aa40
 namespace ns_hknpConstraintCollisionFilter_subscribeToWorld {
-struct Arg1;
-struct Object;
+struct hknpWorld;
+struct hknpConstraintCollisionFilter;
 
-struct Member560_Arg1
+struct ConstraintEnabledSignal
 {
 	char data[0x8];
 };
 
-struct Member568_Arg1
+struct ConstraintDisabledSignal
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct hknpWorld
 {
 	char pad00[0x560];
-	Member560_Arg1 k560;
-	Member568_Arg1 k568;
+	ConstraintEnabledSignal m_signals_m_constraintEnabled;
+	ConstraintDisabledSignal m_signals_m_constraintDisabled;
 };
 
-struct Object
+struct hknpConstraintCollisionFilter
 {
 	char pad00[0x30];
-	Arg1* p30;
+	hknpWorld* m_subscribedWorld;
 };
 
 extern char str_hknpConstraintCollisionFilter[];
 void hknpConstraintCollisionFilter_unsubscribeFromWorld();
 void hknpConstraintCollisionFilter_onConstraintEnabledSignal();
-unsigned __int64 hkSignal2_subscribe_hknpConstraintCollisionFilter(void*, Object*, void*, void*);
+unsigned __int64 hkSignal2_subscribe_hknpConstraintCollisionFilter(void*, hknpConstraintCollisionFilter*, void*, void*);
 void hknpConstraintCollisionFilter_onConstraintDisabledSignal();
 
-void hknpConstraintCollisionFilter_subscribeToWorld(Object* apThis, Arg1* apArg1)
+void hknpConstraintCollisionFilter_subscribeToWorld(hknpConstraintCollisionFilter* apThis, hknpWorld* apArg1)
 {
 	hknpConstraintCollisionFilter_unsubscribeFromWorld();
-	unsigned __int64 hknpConstraintCollisionFilter = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k560, apThis, hknpConstraintCollisionFilter_onConstraintEnabledSignal, str_hknpConstraintCollisionFilter);
+	unsigned __int64 hknpConstraintCollisionFilter = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->m_signals_m_constraintEnabled, apThis, hknpConstraintCollisionFilter_onConstraintEnabledSignal, str_hknpConstraintCollisionFilter);
 	unsigned __int64 v0 = hknpConstraintCollisionFilter;
-	unsigned __int64 hknpConstraintCollisionFilter2 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k568, apThis, hknpConstraintCollisionFilter_onConstraintDisabledSignal, str_hknpConstraintCollisionFilter);
+	unsigned __int64 hknpConstraintCollisionFilter2 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->m_signals_m_constraintDisabled, apThis, hknpConstraintCollisionFilter_onConstraintDisabledSignal, str_hknpConstraintCollisionFilter);
 	unsigned __int64 v1 = hknpConstraintCollisionFilter2;
-	apThis->p30 = apArg1;
+	apThis->m_subscribedWorld = apArg1;
 }
 }   // namespace ns_hknpConstraintCollisionFilter_subscribeToWorld
 
@@ -408,24 +408,24 @@ void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(HavokMemberArray* arra
 void hkMapBase_dtor_hknpPairCollisionFilter(HavokMemberArray* array);
 
 // A Havok object holding a referenced child and an array.
-class HavokHolder : public hkBaseObject {
+class hknpPairCollisionFilter : public hkBaseObject {
 public:
     void hknpPairCollisionFilter_dtor();
 
     uint64_t unk08;
     uint64_t unk10;
-    HavokMemberArray array;
+    HavokMemberArray m_disabledPairs;
     hkReferencedObject* child;
 };
 
 // Releases the child and the array, then runs the base destructor.
-void HavokHolder::hknpPairCollisionFilter_dtor() {
+void hknpPairCollisionFilter::hknpPairCollisionFilter_dtor() {
     if (child) {
         child->removeReference();
     }
     child = 0;
-    hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(&array, &hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor_hknpPairCollisionFilter(&array);
+    hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(&m_disabledPairs, &hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor_hknpPairCollisionFilter(&m_disabledPairs);
     this->hkBaseObject::~hkBaseObject();
 }
 }   // namespace ns_hknpPairCollisionFilter_dtor

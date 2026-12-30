@@ -181,9 +181,9 @@ BuiltObject::BuiltObject(void* a, int f, void* b)
 
 // @f4 0x142477b10
 namespace ns_Scaleform_Render_TextPrimitiveBundle_ctor {
-struct Object;
+struct TextPrimitiveBundle;
 
-struct Object
+struct TextPrimitiveBundle
 {
     void* m0; // +0x0
     int m8; // +0x8
@@ -204,9 +204,9 @@ struct Object
 extern unsigned char Scaleform_Render_Bundle_vftable[];
 extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_Bundle[];
 extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_RenderQueueItem[];
-void Scaleform_Render_Bundle_UpdateChain(Object*, int);
+void Scaleform_Render_Bundle_UpdateChain(TextPrimitiveBundle*, int);
 
-Object* Scaleform_Render_TextPrimitiveBundle_ctor(Object* apArg1)
+TextPrimitiveBundle* Scaleform_Render_TextPrimitiveBundle_ctor(TextPrimitiveBundle* apArg1)
 {
     apArg1->m8 = 1;
     (&apArg1->m0)[0] = Scaleform_Render_Bundle_vftable;
@@ -277,7 +277,7 @@ void Scaleform_Render_ArrayReserveLH_Mov_dtor(InlineRefHandle* container)
 // @f4 0x142477c30
 namespace ns_Scaleform_Render_TextLayerPrimitive_dtor {
 class Type;
-struct Object;
+struct TextLayerPrimitive;
 
 class Type
 {
@@ -298,16 +298,16 @@ public:
 	virtual void V12(unsigned __int64);
 };
 
-struct Object
+struct TextLayerPrimitive
 {
 	char pad00[0x68];
 	unsigned __int64 u68;
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
-void Scaleform_Render_Primitive_dtor(Object*);
+void Scaleform_Render_Primitive_dtor(TextLayerPrimitive*);
 
-void Scaleform_Render_TextLayerPrimitive_dtor(Object* apThis)
+void Scaleform_Render_TextLayerPrimitive_dtor(TextLayerPrimitive* apThis)
 {
 	unsigned __int64 u682 = apThis->u68;
 	Scaleform_Memory_pGlobalHeap->V12(u682);
@@ -317,10 +317,10 @@ void Scaleform_Render_TextLayerPrimitive_dtor(Object* apThis)
 
 // @f4 0x142477c60
 namespace ns_Scaleform_Render_TextPrimitiveBundle_dtor {
-struct Object;
+struct TextPrimitiveBundle;
 struct Object2;
 
-struct Object
+struct TextPrimitiveBundle
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
@@ -358,7 +358,7 @@ void Scaleform_RefCountNTSImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_ArrayReserveLH_Mov_dtor(void*);
 
-void Scaleform_Render_TextPrimitiveBundle_dtor(Object* apArg1)
+void Scaleform_Render_TextPrimitiveBundle_dtor(TextPrimitiveBundle* apArg1)
 {
     apArg1->m0 = Scaleform_Render_TextPrimitiveBundle_vftable_Bundle;
     apArg1->m38 = Scaleform_Render_TextPrimitiveBundle_vftable_RenderQueueItem;
@@ -441,12 +441,12 @@ void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_SortKeyInterface_vftable;
 
-struct UnkObject {
+struct SKI_TextPrimitive {
     void *vftable;   // 00
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor(UnkObject *object, unsigned char flags)
+SKI_TextPrimitive *Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor(SKI_TextPrimitive *object, unsigned char flags)
 {
     object->vftable = &Scaleform_Render_SortKeyInterface_vftable;
     if (flags & 1)
@@ -696,7 +696,7 @@ void Scaleform_Ptr_Scaleform_Render_MaskPrimitive_Clear(ObjectSlot* slot)
 
 // @f4 0x142478010
 namespace ns_Scaleform_Render_TextPrimitiveBundle_Draw {
-struct Source {
+struct TextPrimitiveBundle {
     char pad[0x38];
     char member;            // 0x38
 };
@@ -707,7 +707,7 @@ struct Pair {
     void* second;
 };
 
-struct Sink {
+struct HAL {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -744,7 +744,7 @@ struct Sink {
     virtual void Accept(Pair* pair);     // slot 33
 };
 
-void Scaleform_Render_TextPrimitiveBundle_Draw(Source* source, Sink* sink) {
+void Scaleform_Render_TextPrimitiveBundle_Draw(TextPrimitiveBundle* source, HAL* sink) {
     Pair pair(source ? &source->member : 0);
     sink->Accept(&pair);
 }
@@ -803,7 +803,7 @@ struct Element
     int32_t kind;
 };
 
-struct Container
+struct TextPrimitiveBundle
 {
     char unk00[0x40];
     uint64_t count;
@@ -812,35 +812,35 @@ struct Container
     void* unk58;
 };
 
-struct Range
+struct TextPrepareBuffer
 {
     void* unk00;
     char unk08[0x20];
     uint64_t position;
     char unk30[0x10];
-    uint64_t unk40;
+    uint64_t PPBuffer_pItem;
 };
 
-struct State
+struct TextEmitBuffer
 {
     void* unk00;
-    Container* container;
+    TextPrimitiveBundle* container;
     uint64_t index;
     int32_t phase;
-    uint64_t unk20;
+    uint64_t PEBuffer_pItem;
 };
 
-struct Object
+struct HAL
 {
     void** vtbl;
 };
 
-typedef void (*CallbackStartMethod)(Object* self, void* context);
-typedef void (*CallbackMethod)(Object* self);
+typedef void (*CallbackStartMethod)(HAL* self, void* context);
+typedef void (*CallbackMethod)(HAL* self);
 
-extern "C" void Scaleform_Render_Primitive_emitToHAL(Element* element, Element* owner, uint64_t* context, uint64_t* result, Object* callback);
+extern "C" void Scaleform_Render_Primitive_emitToHAL(Element* element, Element* owner, uint64_t* context, uint64_t* result, HAL* callback);
 
-void Scaleform_Render_TextEmitBuffer_EmitPrimitive(State* state, Range* range, Object* callback)
+void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPrepareBuffer* range, HAL* callback)
 {
     uint64_t bound;
     bool finished = true;
@@ -856,7 +856,7 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(State* state, Range* range, O
 
     if (state->index < bound) {
         do {
-            Container* container = state->container;
+            TextPrimitiveBundle* container = state->container;
             Element** elements;
             if (container->count > 2)
                 elements = container->data;
@@ -876,7 +876,7 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(State* state, Range* range, O
                     state->phase = 2;
                 }
             }
-            Scaleform_Render_Primitive_emitToHAL(element, element, &range->unk40, &state->unk20, callback);
+            Scaleform_Render_Primitive_emitToHAL(element, element, &range->PPBuffer_pItem, &state->PEBuffer_pItem, callback);
             ++state->index;
         } while (state->index < bound);
     }
@@ -895,7 +895,7 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(State* state, Range* range, O
 
 // @f4 0x1424781d0
 namespace ns_Scaleform_Render_TextPrimitiveBundle_EmitToHAL {
-class Owner;
+class TextPrimitiveBundle;
 
 struct OwnerBase0
 {
@@ -904,48 +904,48 @@ struct OwnerBase0
     uint8_t unk08[0x30];
 };
 
-struct DrawContext;
+struct RenderQueueProcessor;
 
 class OwnerInterface
 {
 public:
     virtual ~OwnerInterface();
-    virtual void Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, DrawContext* context);
+    virtual void Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, RenderQueueProcessor* context);
 };
 
-class Owner : public OwnerBase0, public OwnerInterface
+class TextPrimitiveBundle : public OwnerBase0, public OwnerInterface
 {
 public:
-    virtual void Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, DrawContext* context);
+    virtual void Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, RenderQueueProcessor* context);
 };
 
 // Per-key cache of the owner being drawn.
-struct OwnerCache
+struct TextEmitBuffer
 {
     const void* key;
-    Owner* owner;
+    TextPrimitiveBundle* owner;
     void* unk10;
     uint32_t unk18;
     void* unk20;
 };
 
-struct DrawContext
+struct RenderQueueProcessor
 {
     void* unk00;
     uint8_t unk08[0x28];
     uint32_t skip;
     uint8_t unk34[0x14];
     uint8_t unk48[0xc0];
-    OwnerCache cache;
+    TextEmitBuffer cache;
 };
 
-void Scaleform_Render_TextEmitBuffer_EmitPrimitive(OwnerCache* cache, void* data, void* first);
+void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* cache, void* data, void* first);
 
-void Owner::Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, DrawContext* context)
+void TextPrimitiveBundle::Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, RenderQueueProcessor* context)
 {
     if (context->skip != 0)
         return;
-    OwnerCache& cache = context->cache;
+    TextEmitBuffer& cache = context->cache;
     void* data = context->unk48;
     if (key != cache.key)
     {
@@ -961,11 +961,11 @@ void Owner::Scaleform_Render_TextPrimitiveBundle_EmitToHAL(const void* key, Draw
 
 // @f4 0x142478210
 namespace ns_Scaleform_Render_TextEmitBuffer_EndEmitting {
-struct Obj {
+struct TextEmitBuffer {
     void* m_value;
 };
 
-void Scaleform_Render_TextEmitBuffer_EndEmitting(Obj* self) { self->m_value = 0; }
+void Scaleform_Render_TextEmitBuffer_EndEmitting(TextEmitBuffer* self) { self->m_value = 0; }
 }   // namespace ns_Scaleform_Render_TextEmitBuffer_EndEmitting
 
 // @f4 0x142478220
@@ -987,12 +987,12 @@ uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t self)
 
 // @f4 0x142478240
 namespace ns_Scaleform_Render_TextMeshProvider_GetBundle {
-struct Obj {
+struct TextMeshProvider {
     char m_pad_0x0[0x90];
     void* m_value;
 };
 
-void* Scaleform_Render_TextMeshProvider_GetBundle(Obj* self) { return self->m_value; }
+void* Scaleform_Render_TextMeshProvider_GetBundle(TextMeshProvider* self) { return self->m_value; }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_GetBundle
 
 // @f4 0x142478250
@@ -1694,7 +1694,7 @@ namespace Scaleform
 
 // @f4 0x142478900
 namespace ns_Scaleform_Render_TextPrepareBuffer_StartPrimitive {
-struct Source
+struct HAL
 {
     virtual void unk00(); virtual void unk01(); virtual void unk02(); virtual void unk03(); virtual void unk04();
     virtual void unk05(); virtual void unk06(); virtual void unk07(); virtual void unk08(); virtual void unk09();
@@ -1712,14 +1712,14 @@ struct Source
     virtual void* GetData(); // slot 62
 };
 
-struct Request
+struct TextPrepareBuffer
 {
-    void Scaleform_Render_TextPrepareBuffer_StartPrimitive(void* a, void* c, void* d, void* b, Source* source);
+    void Scaleform_Render_TextPrepareBuffer_StartPrimitive(void* a, void* c, void* d, void* b, HAL* source);
     void Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool start); // starts the request
 
     void*             a;      // 0x00
     void*             b;      // 0x08
-    Source* source; // 0x10
+    HAL* source; // 0x10
     void*             data;   // 0x18
     void*             c;      // 0x20
     uint64_t          unk28;  // 0x28
@@ -1730,7 +1730,7 @@ struct Request
 };
 
 // Sets up the request from the arguments and the source's data, then starts it.
-void Request::Scaleform_Render_TextPrepareBuffer_StartPrimitive(void* a, void* c, void* d, void* b, Source* source)
+void TextPrepareBuffer::Scaleform_Render_TextPrepareBuffer_StartPrimitive(void* a, void* c, void* d, void* b, HAL* source)
 {
     this->a = a;
     this->b = b;
@@ -1794,7 +1794,7 @@ void Scaleform_Render_TextLayerPrimitive_UnpinEntryBatches(TextLayerPrimitive* t
 
 // @f4 0x1424789d0
 namespace ns_Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry {
-struct Target {
+struct BundleEntry {
     uint8_t unk00[0x28];
     void* field28;
 };
@@ -1820,10 +1820,10 @@ struct Manager {
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_Render_TextPrimitiveBundle_ctor(void* object);
-void Scaleform_Render_BundleEntry_SetBundle(Target* target, void* value, uint32_t flags);
+void Scaleform_Render_BundleEntry_SetBundle(BundleEntry* target, void* value, uint32_t flags);
 void Scaleform_RefCountNTSImpl_Release(void* object);
 
-bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* arg, Target* target, void* param)
+bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* arg, BundleEntry* target, void* param)
 {
     if (target->field28 == 0)
     {
@@ -1866,18 +1866,18 @@ struct LinkData
     LinkHandle* handle;  // 0x70
 };
 
-struct LinkItem
+struct BundleEntry
 {
     uint8_t headerData[0x38];
     LinkData* data;  // 0x38
 };
 
-bool Scaleform_Render_Bundle_findEntryIndex(LinkManager* manager, LinkEntry** entry, LinkItem* item);
+bool Scaleform_Render_Bundle_findEntryIndex(LinkManager* manager, LinkEntry** entry, BundleEntry* item);
 LinkState* Scaleform_Render_TreeCacheText_GetMeshProvider(LinkData* data);
 void Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(LinkManager* manager, LinkHandle** handle);
 
 // Releases the item's link if the manager knows the item and the link is still held.
-void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(LinkManager* manager, LinkItem* item)
+void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(LinkManager* manager, BundleEntry* item)
 {
     LinkEntry* entry;
     if (Scaleform_Render_Bundle_findEntryIndex(manager, &entry, item))
@@ -2190,7 +2190,7 @@ struct Group {
 
 Counter* Scaleform_Render_TreeCacheText_GetMeshProvider(void* handle);
 
-struct Owner {
+struct TextPrimitiveBundle {
     uint8_t pad00[0x40];
     uint64_t size;                      // 0x40
     union {
@@ -2201,7 +2201,7 @@ struct Owner {
     void Scaleform_Render_TextPrimitiveBundle_pinLayerBatches();
 };
 
-void Owner::Scaleform_Render_TextPrimitiveBundle_pinLayerBatches()
+void TextPrimitiveBundle::Scaleform_Render_TextPrimitiveBundle_pinLayerBatches()
 {
     for (uint64_t i = 0; i < size; ++i) {
         Group* group = (size > 2 ? heapData : inlineData)[i];
@@ -2387,27 +2387,27 @@ struct ItemGroup {
     uint64_t itemCount;             // 0x70
 };
 
-struct GroupOwner {
+struct TextPrimitiveBundle {
     uint64_t slot00;
     uint64_t slot01;
-    uint64_t slot02;
-    uint64_t slot03;
-    uint64_t slot04;
-    uint64_t slot05;
+    uint64_t Entries_Data_Data;
+    uint64_t Entries_Data_Size;
+    uint64_t Entries_Data_Policy;
+    uint64_t pTop;
     uint64_t slot06;
     uint64_t slot07;
-    uint64_t groupCount;            // 0x40
-    void* groupsOrInline;           // 0x48
+    uint64_t Layers_Size;            // 0x40
+    void* Layers_AD_pData;           // 0x48
 };
 
-void Scaleform_Render_TextPrimitiveBundle_unpinLayerBatches(GroupOwner* self)
+void Scaleform_Render_TextPrimitiveBundle_unpinLayerBatches(TextPrimitiveBundle* self)
 {
-    for (uint64_t i = 0; i < self->groupCount; ++i) {
+    for (uint64_t i = 0; i < self->Layers_Size; ++i) {
         ItemGroup** groups;
-        if (self->groupCount > 2)
-            groups = static_cast<ItemGroup**>(self->groupsOrInline);
+        if (self->Layers_Size > 2)
+            groups = static_cast<ItemGroup**>(self->Layers_AD_pData);
         else
-            groups = reinterpret_cast<ItemGroup**>(&self->groupsOrInline);
+            groups = reinterpret_cast<ItemGroup**>(&self->Layers_AD_pData);
         ItemGroup* group = groups[i];
 
         for (uint64_t j = 0; j < group->itemCount; ++j) {

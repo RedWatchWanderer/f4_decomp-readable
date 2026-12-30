@@ -102,16 +102,16 @@ hkRefPtr_hkbBehaviorGraphStringData_ctor::hkRefPtr_hkbBehaviorGraphStringData_ct
 
 // @f4 0x1419b4030
 namespace ns_hkbBehaviorGraphData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbBehaviorGraphData;
 
-struct Object
+struct hkbBehaviorGraphData
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbBehaviorGraphData_vftable[];
 
-Object* hkbBehaviorGraphData_ctor(Object* apArg1)
+hkbBehaviorGraphData* hkbBehaviorGraphData_ctor(hkbBehaviorGraphData* apArg1)
 {
     apArg1->m0 = hkbBehaviorGraphData_vftable;
     return apArg1;

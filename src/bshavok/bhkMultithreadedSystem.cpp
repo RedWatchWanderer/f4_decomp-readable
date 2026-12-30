@@ -42,13 +42,13 @@ uint64_t bhkMultithreadedSystem_dtor(uint64_t self)
 
 // @f4 0x141db9050
 namespace ns_bhkMultithreadedSystem_AcquireMTResources {
-struct Object;
+struct bhkMultithreadedSystem;
 struct Local8;
 
-struct Object
+struct bhkMultithreadedSystem
 {
 	char pad00[0x20];
-	unsigned int u20;
+	unsigned int uiMTResourceOwner;
 };
 
 struct Local8
@@ -58,14 +58,14 @@ struct Local8
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-void bhkMultithreadedSystem_InitMTSystem(Object*, void*, unsigned int);
+void bhkMultithreadedSystem_InitMTSystem(bhkMultithreadedSystem*, void*, unsigned int);
 
-void bhkMultithreadedSystem_AcquireMTResources(Object* apThis, unsigned char auiArg1)
+void bhkMultithreadedSystem_AcquireMTResources(bhkMultithreadedSystem* apThis, unsigned char auiArg1)
 {
 	Local8 kLocal8;
 	unsigned int r0 = (unsigned int)GetCurrentThreadId();
 	kLocal8.u0 = (unsigned int)r0;
-	if (!apThis->u20)
+	if (!apThis->uiMTResourceOwner)
 	{
 	bhkMultithreadedSystem_InitMTSystem(apThis, &kLocal8, (unsigned char)((unsigned char)auiArg1));
 	}
@@ -77,17 +77,17 @@ int bhkMultithreadedSystem_QMaxNumHavokJobThreads(void* self) { return 6; }
 
 // @f4 0x141db9460
 namespace ns_hkJobQueueCinfo_ctor {
-struct Object
+struct hkJobQueueCinfo
 {
 	char pad00[0x20];
-	unsigned int u20;
+	unsigned int m_maxNumJobTypes;
 };
-void hkJobQueueHwSetup_ctor(Object* apThis);
+void hkJobQueueHwSetup_ctor(hkJobQueueCinfo* apThis);
 
-Object* hkJobQueueCinfo_ctor(Object* apThis)
+hkJobQueueCinfo* hkJobQueueCinfo_ctor(hkJobQueueCinfo* apThis)
 {
 	hkJobQueueHwSetup_ctor(apThis);
-	apThis->u20 = 0xf;
+	apThis->m_maxNumJobTypes = 0xf;
 	return apThis;
 }
 }   // namespace ns_hkJobQueueCinfo_ctor
@@ -209,11 +209,11 @@ void hkThreadPool_operator_delete(void* p, hk_size_t nbytes)
 
 // @f4 0x141db95f0
 namespace ns_bhkThreadPool_scalar_deleting_dtor {
-struct Object;
+struct bhkThreadPool;
 struct Result0;
 class Type2_58;
 
-struct Object
+struct bhkThreadPool
 {
 	void** pVtable;
 	char pad08[0x2];
@@ -232,14 +232,14 @@ class Type2_58
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2(Object*, unsigned int);
+	virtual void V2(bhkThreadPool*, unsigned int);
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 extern void* hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-Object* bhkThreadPool_scalar_deleting_dtor(Object* apThis, unsigned char auiArg1)
+bhkThreadPool* bhkThreadPool_scalar_deleting_dtor(bhkThreadPool* apThis, unsigned char auiArg1)
 {
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)auiArg1 & 1))
@@ -424,26 +424,26 @@ void bhkThreadPool_gcThreadMemoryOnNextCompletion(bhkThreadPool* object)
 
 // @f4 0x141db9750
 namespace ns_bhkThreadPool_getNumThreads {
-struct UnknownRecord
+struct bhkThreadPool
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
+    int TaskQueueArgs_Second;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
-    int unk34;
+    int JobListProtect;
+    int uiNumThreads;
 };
-int bhkThreadPool_getNumThreads(const UnknownRecord* record)
+int bhkThreadPool_getNumThreads(const bhkThreadPool* record)
 {
-    return record->unk34;
+    return record->uiNumThreads;
 }
 }   // namespace ns_bhkThreadPool_getNumThreads
 
@@ -601,26 +601,26 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
 
 // @f4 0x141db9960
 namespace ns_bhkThreadPool_setNumThreads {
-struct UnknownRecord
+struct bhkThreadPool
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_memSizeAndRefCount;
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
+    int TaskQueueArgs_Second;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
-    int unk34;
+    int JobListProtect;
+    int uiNumThreads;
 };
-void bhkThreadPool_setNumThreads(UnknownRecord* record, int value)
+void bhkThreadPool_setNumThreads(bhkThreadPool* record, int value)
 {
-    record->unk34 = value;
+    record->uiNumThreads = value;
 }
 }   // namespace ns_bhkThreadPool_setNumThreads
 

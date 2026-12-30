@@ -2562,18 +2562,18 @@ public:
 };
 
 // A pooled string entry: vtable at +0, intrusive refcount at +8.
-struct BSStringPoolEntry {
+struct Entry {
     virtual void Release(int iFree) = 0;
     long uiRefCount;   // 0x08
 };
 
 class BSFixedString {
 public:
-    BSStringPoolEntry* pData;
+    Entry* pData;
 
     ~BSFixedString()
     {
-        BSStringPoolEntry* const pEntry = pData;
+        Entry* const pEntry = pData;
         if (pEntry) {
             if (_InterlockedDecrement(&pEntry->uiRefCount) == 0)
                 pEntry->Release(1);
@@ -3781,9 +3781,9 @@ struct ElementList {
     Element* begin() { return (capacityFlags & 0x80000000) ? reinterpret_cast<Element*>(&heapData) : heapData; }
 };
 
-struct Container {
+struct BSAnimationGraphManager {
     char field_00[0x40];
-    ElementList list;
+    ElementList spGraphA;
     char field_58[0x70];
     BSSpinLock lock;
 };
@@ -3812,14 +3812,14 @@ struct TagScope {
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor(BSAnimationGraphManager* container, void* context)
 {
     TagScope tag(0x73);
     {
         AutoLock guard(&container->lock);
         uint32_t result = 1;
-        for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(context, &container->list.begin()[index]);
+        for (uint32_t index = 0; index < container->spGraphA.base.size && result == 1; ++index)
+            result = RagdollSystemUtils_GetRagdollPhysicsWorldFunctor_operator_call(context, &container->spGraphA.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_GetRagdollPhysicsWorldFunctor
@@ -3980,7 +3980,7 @@ extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;
 
 bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
-struct LockedTable
+struct CombatEventSource
 {
     bool CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Argument* argument);
 
@@ -3989,7 +3989,7 @@ struct LockedTable
     BSSpinLock lock;
 };
 
-bool LockedTable::CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Argument* argument)
+bool CombatEventSource::CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Argument* argument)
 {
     AutoLock guard(lock);
     bool result = false;
@@ -4004,7 +4004,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(Ar
 // @f4 0x140f72280
 namespace ns_CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent {
 struct Callback;
-struct CallbackTable;
+struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -4012,7 +4012,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(CallbackTable* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(CombatEventSource* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatMotionStateChangeEvent_uiEventID;
 
@@ -4087,22 +4087,22 @@ struct TableLookup {
     bool found;
 };
 
-struct CallbackTable {
+struct CombatEventSource {
     uint8_t field_00[0xc];
-    uint32_t capacity;
+    uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* sentinel;
+    TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* entries;
+    TableEntry* Map_pTable;
     BSSpinLock lock;
-    uint32_t enabledMask;
-    uint32_t stamp;
+    uint32_t uiRegisteredEvents;
+    uint32_t uiModifiedCount;
 
     TableEntry* entryFor(uint32_t key, uint32_t hash)
     {
         TableEntry* result = NULL;
-        if (entries) {
-            TableEntry* entry = &entries[hash & (capacity - 1)];
+        if (Map_pTable) {
+            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
             if (entry && entry->next) {
                 do {
                     if (entry->key == key) {
@@ -4110,7 +4110,7 @@ struct CallbackTable {
                         break;
                     }
                     entry = entry->next;
-                } while (entry && entry != sentinel);
+                } while (entry && entry != Map_pTerminator);
             }
         }
         return result;
@@ -4126,14 +4126,14 @@ struct CallbackTable {
 };
 
 // Calls every callback registered under the current key, under the table's lock.
-bool CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent(CallbackTable* table, void* argument)
+bool CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent(CombatEventSource* table, void* argument)
 {
     bool called = false;
-    if ((table->enabledMask & (1 << CombatEventT_CombatMotionStateChangeEvent_uiEventID)) > 0) {
+    if ((table->uiRegisteredEvents & (1 << CombatEventT_CombatMotionStateChangeEvent_uiEventID)) > 0) {
         ScopedLock guard(&table->lock);
 
         uint32_t key = CombatEventT_CombatMotionStateChangeEvent_uiEventID;
-        uint32_t stamp = table->stamp;
+        uint32_t stamp = table->uiModifiedCount;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
 
@@ -4145,7 +4145,7 @@ bool CombatEventSource_NotifyInternal_CombatMotionStateChangeEvent(CallbackTable
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
-                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(table, callback)) {
+                if (table->uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatMotionStateChangeEvent(table, callback)) {
                     callback->function(callback, argument);
                     called = true;
                 }

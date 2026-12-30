@@ -717,25 +717,25 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices,
 
 // @f4 0x141bd6e60
 namespace ns_NiTriStripsData_ctor {
-struct Object
+struct NiTriStripsData
 {
 	void** pVtable;
 	char pad08[0x78];
-	unsigned short u80;
+	unsigned short m_usStrips;
 	char pad82[0x6];
-	unsigned __int64 u88;
-	unsigned __int64 u90;
+	unsigned __int64 m_pusStripLengths;
+	unsigned __int64 m_pusStripLists;
 };
 extern void* NiTriStripsData_vftable[];
-void NiTriBasedGeomData_ctor(Object* apThis);
+void NiTriBasedGeomData_ctor(NiTriStripsData* apThis);
 
-Object* NiTriStripsData_ctor(Object* apThis)
+NiTriStripsData* NiTriStripsData_ctor(NiTriStripsData* apThis)
 {
 	NiTriBasedGeomData_ctor(apThis);
 	apThis->pVtable = NiTriStripsData_vftable;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
+	apThis->m_usStrips = 0;
+	apThis->m_pusStripLengths = 0;
+	apThis->m_pusStripLists = 0;
 	return apThis;
 }
 }   // namespace ns_NiTriStripsData_ctor
@@ -1058,14 +1058,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct NiObjectGroup {
     uint8_t unk00[0x18];
-    int32_t refCount;
+    int32_t m_uiRefCount;
 };
 
-extern "C" void NiObjectGroup_DecRefCount(Cls* self)
+extern "C" void NiObjectGroup_DecRefCount(NiObjectGroup* self)
 {
-    if (--self->refCount != 0) {
+    if (--self->m_uiRefCount != 0) {
         return;
     }
     NiObjectGroup_dtor(self);
@@ -1095,17 +1095,17 @@ const NiRTTI* NiTriStripsData::GetRTTI() const
 
 // @f4 0x141bd7400
 namespace ns_NiTriStripsData_GetStripLengthSum {
-struct Object {
+struct NiTriStripsData {
     char unk00[0x70];
-    unsigned short base;    // 70
+    unsigned short m_usTriangles;    // 70
     char unk72[0xe];
-    unsigned short pairs;   // 80
+    unsigned short m_usStrips;   // 80
 };
 
 // src: reasoned; the base count plus two per pair. Name unknown.
-int NiTriStripsData_GetStripLengthSum(const Object* object)
+int NiTriStripsData_GetStripLengthSum(const NiTriStripsData* object)
 {
-    return object->base + object->pairs * 2;
+    return object->m_usTriangles + object->m_usStrips * 2;
 }
 }   // namespace ns_NiTriStripsData_GetStripLengthSum
 

@@ -316,10 +316,10 @@ public:
     unsigned char pad688[0x700 - 0x688];
 };
 
-class BSWin32Handle
+class BSEventFlag
 {
 public:
-    ~BSWin32Handle() { CloseHandle(hHandle); }
+    ~BSEventFlag() { CloseHandle(hHandle); }
 
     HANDLE hHandle;
 };
@@ -334,7 +334,7 @@ public:
     ~BGSSaveLoadThread() { bRunning = false; }
 
     bool bRunning;
-    BSWin32Handle kRequestEvent;
+    BSEventFlag kRequestEvent;
     unsigned char pad60[0x80 - 0x60];
     BSTMessageQueue<AsyncRequest> RequestQueue;
 };

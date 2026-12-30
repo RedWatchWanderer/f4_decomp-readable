@@ -92,7 +92,7 @@ struct Arg {
     float f38;
 };
 
-struct Elem {
+struct MovementAvoidBoxOperation {
     uint32_t id;
     uint32_t unk0;
     uint8_t m_08[0x30];
@@ -104,7 +104,7 @@ struct Elem {
 };
 
 struct ElemArray {
-    Elem* data;
+    MovementAvoidBoxOperation* data;
     uint32_t capacity;
     uint32_t unk;
     uint32_t size;
@@ -112,7 +112,7 @@ struct ElemArray {
 
 extern "C" {
     void __fastcall BSPathingLocation_ctor_2(void* dst, Arg* arg);
-    void __fastcall BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add(void* arr, Elem* e);
+    void __fastcall BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add(void* arr, MovementAvoidBoxOperation* e);
     void __fastcall BSPathingLocation_dtor(void* p);
 }
 
@@ -137,7 +137,7 @@ bool Obj::target(uint32_t id, Arg* arg, void* p4) {
     }
     bool add = (idx == -1);
     if (add) {
-        Elem e;
+        MovementAvoidBoxOperation e;
         e.id = id;
         BSPathingLocation_ctor_2(e.m_08, arg);
         e.f38 = arg->f30;
@@ -523,18 +523,18 @@ void ElementArray::ClearElements(bool dealloc) {
 
 // @f4 0x142531b90
 namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_DestructItems {
-struct PathLocation;
-extern void BSPathingLocation_dtor(PathLocation* location);
+struct MovementAvoidBoxQuery;
+extern void BSPathingLocation_dtor(MovementAvoidBoxQuery* location);
 
-struct PathLocation {
+struct MovementAvoidBoxQuery {
     float position[3];
     unsigned char locationData[36];
-    ~PathLocation() { BSPathingLocation_dtor(this); }
+    ~MovementAvoidBoxQuery() { BSPathingLocation_dtor(this); }
 };
 
 class MovementAvoidBoxOperation {
     unsigned char operationData[8];
-    PathLocation location;
+    MovementAvoidBoxQuery location;
     unsigned char boxData[24];
 };
 

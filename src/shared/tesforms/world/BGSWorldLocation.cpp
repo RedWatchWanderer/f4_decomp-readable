@@ -65,7 +65,7 @@ inline int FastFloor(float afValue)
     return static_cast<int>(fWhole);
 }
 
-class LocalBGSWorldLocation
+class BGSWorldLocation
 {
 public:
     NiPoint3 Point;   // +0x00
@@ -74,7 +74,7 @@ public:
     TESObjectCELL* BGSWorldLocation_GetCell() const;
 };
 
-TESObjectCELL* LocalBGSWorldLocation::BGSWorldLocation_GetCell() const
+TESObjectCELL* BGSWorldLocation::BGSWorldLocation_GetCell() const
 {
     if (pSpace != nullptr)
     {

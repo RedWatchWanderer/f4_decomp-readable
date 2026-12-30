@@ -296,20 +296,20 @@ namespace ns_hkArrayUtil_construct_hknpMotionCinfo {
 extern "C" void hknpMotionCinfo_ctor(void* aRecord);
 
 // The record, 0x70 bytes.  src: reasoned name
-struct Record
+struct hknpMotionCinfo
 {
     char m_auData[0x70];
 };
 
 // Resets a run of records.
 // src: reasoned name
-void hkArrayUtil_construct_hknpMotionCinfo(Record* record, int count)
+void hkArrayUtil_construct_hknpMotionCinfo(hknpMotionCinfo* record, int count)
 {
     for (int i = 0; i < count; ++i)
     {
         if (record != NULL)
             hknpMotionCinfo_ctor(record);
-        record = (Record*)((char*)record + 0x70);
+        record = (hknpMotionCinfo*)((char*)record + 0x70);
     }
 }
 }   // namespace ns_hkArrayUtil_construct_hknpMotionCinfo
@@ -575,11 +575,11 @@ namespace ns_AIPerkData_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 
-struct Cls {
+struct AIPerkData {
     uint8_t unk00[0x18];
 };
 
-extern "C" Cls* AIPerkData_ctor(Cls* self)
+extern "C" AIPerkData* AIPerkData_ctor(AIPerkData* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     int32_t i = 0x9D;
@@ -695,25 +695,25 @@ EditorDeadClothCacheExtraData::EditorDeadClothCacheExtraData() : NiExtraData(Edi
 
 // @f4 0x140e8b9a0
 namespace ns_SitSleepUtilData_ctor {
-struct Object;
+struct SitSleepUtilData;
 
-struct Object
+struct SitSleepUtilData
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 ResultsA_pScrapHeap;
+	unsigned __int64 ResultsA_pBuffer;
+	unsigned int ResultsA_uiAllocSize;
 	char pad1c[0x4];
 	Member20_Object k20;
 };
 
 void BSTArrayBase_ctor(void*);
 
-Object* SitSleepUtilData_ctor(Object* apThis)
+SitSleepUtilData* SitSleepUtilData_ctor(SitSleepUtilData* apThis)
 {
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->ResultsA_pScrapHeap = 0;
+	apThis->ResultsA_pBuffer = 0;
+	apThis->ResultsA_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k20);
 	return apThis;
 }
@@ -1205,7 +1205,7 @@ public:
 	T* m_object;
 };
 // Two reference-counted pointers at +8 and +0x10; DeferredHideLimb_dtor releases them last to first.
-struct PointersAt08
+struct DeferredHideLimb
 {
 	void*                  unk00;     // 00
 	NiPointer<NiRefObject> m_first;   // 08
@@ -1214,7 +1214,7 @@ struct PointersAt08
 	void DeferredHideLimb_dtor();
 };
 
-void PointersAt08::DeferredHideLimb_dtor()
+void DeferredHideLimb::DeferredHideLimb_dtor()
 {
 	m_second.Release();
 	m_first.Release();
@@ -1245,17 +1245,17 @@ struct HeapArray {
 };
 
 // An object whose array sits at +0x18.  src: reasoned name
-struct ArrayOwner {
+struct EditorDeadClothCacheExtraData {
     char unknown000[0x18];
     HeapArray array;
 
     void EditorDeadClothCacheExtraData_dtor();
 };
 
-void NiExtraData_dtor(ArrayOwner* owner);
+void NiExtraData_dtor(EditorDeadClothCacheExtraData* owner);
 
 // Tears the array down, then runs the base teardown.
-void ArrayOwner::EditorDeadClothCacheExtraData_dtor()
+void EditorDeadClothCacheExtraData::EditorDeadClothCacheExtraData_dtor()
 {
     array.Destroy();
     NiExtraData_dtor(this);
@@ -1269,19 +1269,19 @@ extern "C" {
     void BSTArrayBase_dtor(void* param);
 }
 
-struct TargetObject {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint32_t field_18;
+struct SitSleepUtilData {
+    uint64_t pActor;
+    uint64_t ResultsA_pScrapHeap;
+    uint64_t ResultsA_pBuffer;
+    uint32_t ResultsA_uiAllocSize;
 };
 
-void SitSleepUtilData_dtor(TargetObject* self) {
-    TargetObject* sub_obj = reinterpret_cast<TargetObject*>(reinterpret_cast<uint8_t*>(self) + 8);
+void SitSleepUtilData_dtor(SitSleepUtilData* self) {
+    SitSleepUtilData* sub_obj = reinterpret_cast<SitSleepUtilData*>(reinterpret_cast<uint8_t*>(self) + 8);
 
-    if (self->field_10 != 0) {
+    if (self->ResultsA_pBuffer != 0) {
         BSScrapArrayAllocator_Deallocate(sub_obj);
-        sub_obj->field_18 = 0;
+        sub_obj->ResultsA_uiAllocSize = 0;
     }
 
     BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
@@ -1706,7 +1706,7 @@ struct ItemArray : BSTArrayHeapAllocator {
     }
 };
 
-struct Object {
+struct AIPerkData {
     ItemArray arrays[158];
 };
 
@@ -1715,7 +1715,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-void* AIPerkData_scalar_deleting_dtor(Object* object, uint32_t flags)
+void* AIPerkData_scalar_deleting_dtor(AIPerkData* object, uint32_t flags)
 {
     ItemArray* array = object->arrays + 158;
     for (int i = 157; i >= 0; --i) {
@@ -1757,18 +1757,18 @@ void* AimModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140e8cab0
 namespace ns_DeferredHideLimb_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct DeferredHideLimb;
+struct NiNode;
 struct Object3;
 
-struct Object
+struct DeferredHideLimb
 {
     uint8_t pad0[0x8];
     Object3* m8; // +0x8
-    Object2* m10; // +0x10
+    NiNode* m10; // +0x10
 };
 
-struct Object2
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1(int);
@@ -1788,11 +1788,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* DeferredHideLimb_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2)
 {
     if (apArg1->m10 != 0)
     {
-        Object2* value = apArg1->m10;
+        NiNode* value = apArg1->m10;
         long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
         if (count0 == 0)
         {
@@ -1821,34 +1821,34 @@ void* DeferredHideLimb_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x140e8cb40
 namespace ns_EditorDeadClothCacheExtraData_scalar_deleting_dtor {
-struct Object;
+struct EditorDeadClothCacheExtraData;
 
-struct Object
+struct EditorDeadClothCacheExtraData
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* ClothCache_pBuffer; // +0x18
     uint8_t pad20[0x8];
-    int m28; // +0x28
+    int ClothCache_iSize; // +0x28
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, EditorDeadClothCacheExtraData*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
-void* NiExtraData_dtor(Object*);
+void* NiExtraData_dtor(EditorDeadClothCacheExtraData*);
 
-Object* EditorDeadClothCacheExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+EditorDeadClothCacheExtraData* EditorDeadClothCacheExtraData_scalar_deleting_dtor(EditorDeadClothCacheExtraData* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->ClothCache_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m18, apArg2);
-        apArg1->m28 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->ClothCache_pBuffer, apArg2);
+        apArg1->ClothCache_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m28);
-    BSTArrayHeapAllocator_dtor(&apArg1->m18);
+    BSTArrayBase_dtor(&apArg1->ClothCache_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->ClothCache_pBuffer);
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -1872,14 +1872,14 @@ extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
 extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class EquippedItemData {
 public:
     void* vtbl;         // +0x00
 
-    Cls* EquippedItemData_scalar_deleting_dtor(int flags);
+    EquippedItemData* EquippedItemData_scalar_deleting_dtor(int flags);
 };
 
-Cls* Cls::EquippedItemData_scalar_deleting_dtor(int flags)
+EquippedItemData* EquippedItemData::EquippedItemData_scalar_deleting_dtor(int flags)
 {
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
@@ -1921,16 +1921,16 @@ void* ScalarDeletingDestructor(EquippedWeaponData* object, unsigned int flags)
 
 // @f4 0x140e8cc90
 namespace ns_QueuedItem_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct QueuedItem;
+struct QueuedFile;
 
-struct Object
+struct QueuedItem
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    QueuedFile* m30; // +0x30
 };
 
-struct Object2
+struct QueuedFile
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
@@ -1943,11 +1943,11 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* QueuedItem_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
 {
     if (apArg1->m30 != 0)
     {
-        Object2* value = apArg1->m30;
+        QueuedFile* value = apArg1->m30;
         if (_InterlockedDecrement((long*)&apArg1->m30->m30) == 0)
         {
             value->vf0(1);
@@ -2037,7 +2037,7 @@ uint32_t BSTArray_BSClothExtraData_BSTArrayHeapAllocator_Add(PointerArray* array
 // @f4 0x140e8ce40
 namespace ns_BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add {
 struct Object;
-struct Arg1;
+struct CommandedActorData;
 struct Elem2_0;
 
 struct Object
@@ -2046,7 +2046,7 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct CommandedActorData
 {
 	unsigned int u0;
 	char pad04[0x4];
@@ -2060,7 +2060,7 @@ struct Elem2_0
 	unsigned __int64 u8;
 };
 
-unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThis, CommandedActorData* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
@@ -3595,9 +3595,9 @@ namespace ns_hkArrayBase_hknpMotionCinfo_expandOne {
 struct Allocator;
 
 // A 0x70-byte element.
-struct Item
+struct hknpMotionCinfo
 {
-    Item() { hknpMotionCinfo_ctor(); }
+    hknpMotionCinfo() { hknpMotionCinfo_ctor(); }
     void hknpMotionCinfo_ctor() throw(); // constructor
 
     uint8_t unk00[0x70];
@@ -3606,9 +3606,9 @@ struct Item
 // A Havok-style array: capacityAndFlags is negative when the storage is not owned.
 struct Array
 {
-    Item& hkArrayBase_hknpMotionCinfo_expandOne(Allocator* allocator);
+    hknpMotionCinfo& hkArrayBase_hknpMotionCinfo_expandOne(Allocator* allocator);
 
-    Item* data;             // 0x00
+    hknpMotionCinfo* data;             // 0x00
     int32_t         size;             // 0x08
     int32_t         capacityAndFlags; // 0x0C
 };
@@ -3616,13 +3616,13 @@ struct Array
 void hkArrayUtil_reserveMore(Allocator* allocator, Array* array, int32_t itemSize); // grows the array
 
 // Appends a default-constructed item and returns it.
-Item& Array::hkArrayBase_hknpMotionCinfo_expandOne(Allocator* allocator)
+hknpMotionCinfo& Array::hkArrayBase_hknpMotionCinfo_expandOne(Allocator* allocator)
 {
     if (size == (capacityAndFlags & 0x3FFFFFFF))
     {
-        hkArrayUtil_reserveMore(allocator, this, sizeof(Item));
+        hkArrayUtil_reserveMore(allocator, this, sizeof(hknpMotionCinfo));
     }
-    new (&data[size]) Item();
+    new (&data[size]) hknpMotionCinfo();
     return data[size++];
 }
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_expandOne

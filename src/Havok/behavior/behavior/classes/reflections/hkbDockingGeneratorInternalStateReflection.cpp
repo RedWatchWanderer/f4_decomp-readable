@@ -48,16 +48,16 @@ void* getVtablehkbDockingGeneratorInternalState()
 
 // @f4 0x141de1c40
 namespace ns_hkbDockingGeneratorInternalState_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkbDockingGeneratorInternalState;
 
-struct Object
+struct hkbDockingGeneratorInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkbDockingGeneratorInternalState_vftable[];
 
-Object* hkbDockingGeneratorInternalState_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hkbDockingGeneratorInternalState* hkbDockingGeneratorInternalState_ctor_hkFinishLoadedObjectFlag(hkbDockingGeneratorInternalState* apArg1)
 {
     apArg1->m0 = hkbDockingGeneratorInternalState_vftable;
     return apArg1;
@@ -66,16 +66,16 @@ Object* hkbDockingGeneratorInternalState_ctor_hkFinishLoadedObjectFlag(Object* a
 
 // @f4 0x141de1c50
 namespace ns_hkbDockingGeneratorInternalState_dtor {
-struct Object;
+struct hkbDockingGeneratorInternalState;
 
-struct Object
+struct hkbDockingGeneratorInternalState
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbDockingGeneratorInternalState_dtor(Object* apArg1)
+void* hkbDockingGeneratorInternalState_dtor(hkbDockingGeneratorInternalState* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

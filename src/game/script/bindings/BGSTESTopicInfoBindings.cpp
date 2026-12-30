@@ -278,7 +278,7 @@ extern __declspec(thread) int32_t etMemContextS;
 NativeTopicPredicate* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeTopicPredicate* function, const char* name,
                                    const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
-struct ScriptType
+struct TypeInfo
 {
     enum PrimitiveKind { kBoolean = 5 };
 
@@ -294,7 +294,7 @@ struct ScriptType
         Primitive primitive;
     };
 
-    explicit ScriptType(PrimitiveKind kind)
+    explicit TypeInfo(PrimitiveKind kind)
         : encoding(0)
     {
         primitive.kind = kind;
@@ -316,7 +316,7 @@ struct NativeTopicPredicate
     const char* name;
     const char* scriptClass;
     const char* stateName;
-    ScriptType returnType;
+    TypeInfo returnType;
     void* parameters;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
@@ -337,7 +337,7 @@ NativeTopicPredicate* NativeTopicPredicate::BSScript_NativeFunction0_TESTopicInf
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = ScriptType(ScriptType::kBoolean);
+    returnType = TypeInfo(TypeInfo::kBoolean);
     scope.Leave();
     return this;
 }
@@ -703,9 +703,9 @@ template bool NativeFunction0<TESTopicInfo, bool>::MarshallAndDispatch(
 // @f4 0x14144f860
 namespace ns_BSScript_TypeTraits_TESTopicInfo_TypeMatches {
 // BSScript::TypeTraits<TESTopicInfo *>::TypeMatches  // src: PDB 1.10.155
-struct BSScriptVariable
+struct Variable
 {
-    unsigned __int64 typeInfo;
+    unsigned __int64 VarType;
 };
 
 struct BSScriptObject
@@ -723,7 +723,7 @@ extern unsigned __int64 BSScript_Object_pHandlePolicy;
 extern int BSScript_TypeInfo_GetRawType(const void* aTypeInfo);
 
 // BSScript::Variable::AsObjectReference  // src: PDB 1.10.155
-extern ObjectReference* BSScript_Variable_AsObjectReference(BSScriptVariable* aVar);
+extern ObjectReference* BSScript_Variable_AsObjectReference(Variable* aVar);
 
 // BSScript::Object::GetHandle  // src: PDB 1.10.155
 extern unsigned __int64 BSScript_Object_GetHandle(BSScriptObject* aObject);
@@ -735,10 +735,10 @@ struct IObjectHandlePolicyVtbl
     bool (*HandleIsType)(void* aPolicy, unsigned int aType, unsigned __int64 aHandle);  // +0x08
 };
 
-bool BSScript_TypeTraits_TESTopicInfo_TypeMatches(BSScriptVariable* akVar, void* arVM)
+bool BSScript_TypeTraits_TESTopicInfo_TypeMatches(Variable* akVar, void* arVM)
 {
     bool result = false;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;

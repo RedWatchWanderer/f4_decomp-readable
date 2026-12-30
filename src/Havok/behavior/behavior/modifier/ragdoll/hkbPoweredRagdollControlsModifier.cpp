@@ -155,15 +155,15 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier() :
 
 // @f4 0x141ef1c90
 namespace ns_hkbPoweredRagdollControlsModifier_dtor {
-struct Object;
+struct hkbPoweredRagdollControlsModifier;
 
-struct Object
+struct hkbPoweredRagdollControlsModifier
 {
     void* m0;
     uint8_t pad8[0x78];
-    void* m80;
+    void* m_bones;
     uint8_t pad88[0x8];
-    void* m90;
+    void* m_boneWeights;
 };
 
 extern unsigned char hkbPoweredRagdollControlsModifier_vftable[];
@@ -188,114 +188,114 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbPoweredRagdollControlsModifier_dtor(Object* apArg1)
+void hkbPoweredRagdollControlsModifier_dtor(hkbPoweredRagdollControlsModifier* apArg1)
 {
     apArg1->m0 = hkbPoweredRagdollControlsModifier_vftable;
-    void* p90 = (&apArg1->m90)[0];
+    void* p90 = (&apArg1->m_boneWeights)[0];
     if (p90 != 0)
     {
         HkRemoveReference(p90);
     }
-    apArg1->m90 = 0;
-    void* p80 = (&apArg1->m80)[0];
+    apArg1->m_boneWeights = 0;
+    void* p80 = (&apArg1->m_bones)[0];
     if (p80 != 0)
     {
         HkRemoveReference(p80);
     }
-    apArg1->m80 = 0;
+    apArg1->m_bones = 0;
     hkbNode_dtor(apArg1);
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_dtor
 
 // @f4 0x141ef1d60
 namespace ns_hkbPoweredRagdollControlsModifier_collectBindables {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct hkbBindableCollector;
+struct hkbPoweredRagdollControlsModifier;
+struct hkbBoneWeightArray;
+struct hkbBoneIndexArray;
 
-struct Object
+struct hkbBindableCollector
 {
     virtual void vf0(void*);
 };
 
-struct Object2
+struct hkbPoweredRagdollControlsModifier
 {
     uint8_t pad0[0x80];
-    Object4* m80; // +0x80
+    hkbBoneIndexArray* m_bones; // +0x80
     uint8_t pad88[0x8];
-    Object3* m90; // +0x90
+    hkbBoneWeightArray* m_boneWeights; // +0x90
 };
 
-struct Object3
+struct hkbBoneWeightArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
-struct Object4
+struct hkbBoneIndexArray
 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(Object*);
+    virtual void vf4(hkbBindableCollector*);
 };
 
 
-void hkbPoweredRagdollControlsModifier_collectBindables(Object2* apArg1, Object* apArg2)
+void hkbPoweredRagdollControlsModifier_collectBindables(hkbPoweredRagdollControlsModifier* apArg1, hkbBindableCollector* apArg2)
 {
     apArg2->vf0(apArg1);
-    if (apArg1->m90 != 0)
+    if (apArg1->m_boneWeights != 0)
     {
-        apArg1->m90->vf4(apArg2);
+        apArg1->m_boneWeights->vf4(apArg2);
     }
-    if (apArg1->m80 != 0)
+    if (apArg1->m_bones != 0)
     {
-        apArg1->m80->vf4(apArg2);
+        apArg1->m_bones->vf4(apArg2);
     }
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_collectBindables
 
 // @f4 0x141ef1dc0
 namespace ns_hkbPoweredRagdollControlsModifier_isValid {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbPoweredRagdollControlsModifier;
+struct hkbBoneIndexArray;
+struct hkbBoneWeightArray;
 
-struct Object
+struct hkbPoweredRagdollControlsModifier
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_variableBindingSet; // +0x10
     uint8_t pad18[0x68];
-    Object2* m80; // +0x80
-    short m88; // +0x88
-    short m8a; // +0x8a
-    short m8c; // +0x8c
-    unsigned char m8e; // +0x8e
+    hkbBoneIndexArray* m_bones; // +0x80
+    short m_worldFromModelModeData_m_poseMatchingBone0; // +0x88
+    short m_worldFromModelModeData_m_poseMatchingBone1; // +0x8a
+    short m_worldFromModelModeData_m_poseMatchingBone2; // +0x8c
+    unsigned char m_worldFromModelModeData_m_mode; // +0x8e
     uint8_t pad8f[0x1];
-    Object3* m90; // +0x90
+    hkbBoneWeightArray* m_boneWeights; // +0x90
 };
 
-struct Object2
+struct hkbBoneIndexArray
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int m_boneIndices_m_size; // +0x38
 };
 
-struct Object3
+struct hkbBoneWeightArray
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int m_boneWeights_m_size; // +0x38
 };
 
 void hkStringPtr_operator_assign_char(void*, const char*);
 void* hkbVariableBindingSet_findBindingByMemberPath(void*, const char*);
 
-unsigned char hkbPoweredRagdollControlsModifier_isValid(Object* apArg1, void* apArg2, void* apArg3)
+unsigned char hkbPoweredRagdollControlsModifier_isValid(hkbPoweredRagdollControlsModifier* apArg1, void* apArg2, void* apArg3)
 {
     void* value2;
     void* value7;
@@ -303,14 +303,14 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(Object* apArg1, void* ap
     unsigned char value9;
     void* value;
     unsigned char value11;
-    if (apArg1->m8e == 2)
+    if (apArg1->m_worldFromModelModeData_m_mode == 2)
     {
         unsigned char value3;
         void* value4;
-        if (apArg1->m88 < 0)
+        if (apArg1->m_worldFromModelModeData_m_poseMatchingBone0 < 0)
         {
-            value = apArg1->m10;
-            if (!(apArg1->m10 == 0 || (hkbVariableBindingSet_findBindingByMemberPath(apArg1->m10, "worldFromModelModeData/poseMatchingBone0")) == 0))
+            value = apArg1->m_variableBindingSet;
+            if (!(apArg1->m_variableBindingSet == 0 || (hkbVariableBindingSet_findBindingByMemberPath(apArg1->m_variableBindingSet, "worldFromModelModeData/poseMatchingBone0")) == 0))
             {
                 value2 = value;
                 goto L_58;
@@ -320,13 +320,13 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(Object* apArg1, void* ap
         }
         else
         {
-            value2 = apArg1->m10;
+            value2 = apArg1->m_variableBindingSet;
             L_58: ;
             value3 = 1;
             value4 = value2;
         }
         unsigned char value5;
-        if (apArg1->m8a < 0)
+        if (apArg1->m_worldFromModelModeData_m_poseMatchingBone1 < 0)
         {
             if (!(value4 == 0 || (hkbVariableBindingSet_findBindingByMemberPath(value4, "worldFromModelModeData/poseMatchingBone1")) == 0))
             {
@@ -340,7 +340,7 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(Object* apArg1, void* ap
             value5 = 1;
         }
         unsigned char value6;
-        if (apArg1->m8c < 0)
+        if (apArg1->m_worldFromModelModeData_m_poseMatchingBone2 < 0)
         {
             if (!(value4 == 0 || (hkbVariableBindingSet_findBindingByMemberPath(value4, "worldFromModelModeData/poseMatchingBone2")) == 0))
             {
@@ -358,11 +358,11 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(Object* apArg1, void* ap
             hkStringPtr_operator_assign_char(apArg3, "You must specify all three pose matching bones.");
             return false;
         }
-        if (apArg1->m88 == -1 || apArg1->m88 != apArg1->m8a)
+        if (apArg1->m_worldFromModelModeData_m_poseMatchingBone0 == -1 || apArg1->m_worldFromModelModeData_m_poseMatchingBone0 != apArg1->m_worldFromModelModeData_m_poseMatchingBone1)
         {
-            if (apArg1->m8a == -1 || apArg1->m8a != apArg1->m8c)
+            if (apArg1->m_worldFromModelModeData_m_poseMatchingBone1 == -1 || apArg1->m_worldFromModelModeData_m_poseMatchingBone1 != apArg1->m_worldFromModelModeData_m_poseMatchingBone2)
             {
-                if (!(apArg1->m8c != -1 && apArg1->m8c == apArg1->m88))
+                if (!(apArg1->m_worldFromModelModeData_m_poseMatchingBone2 != -1 && apArg1->m_worldFromModelModeData_m_poseMatchingBone2 == apArg1->m_worldFromModelModeData_m_poseMatchingBone0))
                 {
                     value7 = value4;
                     goto L_132;
@@ -374,9 +374,9 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(Object* apArg1, void* ap
     }
     else
     {
-        value7 = apArg1->m10;
+        value7 = apArg1->m_variableBindingSet;
         L_132: ;
-        if (apArg1->m80 == 0 || apArg1->m80->m38 <= 0)
+        if (apArg1->m_bones == 0 || apArg1->m_bones->m_boneIndices_m_size <= 0)
         {
             if (!(value7 != 0 && (hkbVariableBindingSet_findBindingByMemberPath(value7, "bones")) != 0))
             {
@@ -388,7 +388,7 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(Object* apArg1, void* ap
         L_162: ;
         value8 = 0;
         L_165: ;
-        if (apArg1->m90 == 0 || apArg1->m90->m38 <= 0)
+        if (apArg1->m_boneWeights == 0 || apArg1->m_boneWeights->m_boneWeights_m_size <= 0)
         {
             if (!(value7 != 0 && (hkbVariableBindingSet_findBindingByMemberPath(value7, "boneWeights")) != 0))
             {

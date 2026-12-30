@@ -85,14 +85,14 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 Info* BGSAudio_QDeathMusic();
 void BSMusicEvent_ProcessEvent(Request* req);
 
-struct Sink
+struct BGSPlayerMusicChanger
 {
     virtual void Slot0();
     virtual int BGSPlayerMusicChanger_ProcessEvent(void* event);
     Ref* actor;       // 0x08
 };
 
-int Sink::BGSPlayerMusicChanger_ProcessEvent(void* event)
+int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* event)
 {
     Ref* ref = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(event, &ref);
@@ -149,22 +149,22 @@ struct ReleaseArgs
 void BSMusicEvent_ProcessEvent(ReleaseArgs* args);
 
 // Object whose owned pointer is cleared by this function.
-struct Owner
+struct BGSPlayerMusicChanger
 {
     char reserved[0x18];
-    void* owned;    // +0x18
+    void* pLastCellMusic;    // +0x18
 };
 
-void BGSPlayerMusicChanger_Revert(Owner* owner)
+void BGSPlayerMusicChanger_Revert(BGSPlayerMusicChanger* owner)
 {
-    void* target = owner->owned;
+    void* target = owner->pLastCellMusic;
     if (target) {
         ReleaseArgs args;
         args.object = (char*)target + 0x20;
         args.reason = 2;
         args.info = str_empty;
         BSMusicEvent_ProcessEvent(&args);
-        owner->owned = 0;
+        owner->pLastCellMusic = 0;
     }
 }
 }   // namespace ns_BGSPlayerMusicChanger_Revert
@@ -195,23 +195,23 @@ extern "C" uint8_t str_empty;
 extern "C" uint8_t BGSMusicType_RTTI_Type_Descriptor;
 extern "C" uint8_t TESForm_RTTI_Type_Descriptor;
 
-struct Cls {
+struct BGSPlayerMusicChanger {
     uint8_t unk00[0x18];
-    void* unk18;
+    void* pLastCellMusic;
 };
 
 struct Ref {
     uint8_t unk00[0x20];
 };
 
-extern "C" void BGSPlayerMusicChanger_LoadGame(Cls* self, void* arg)
+extern "C" void BGSPlayerMusicChanger_LoadGame(BGSPlayerMusicChanger* self, void* arg)
 {
     uint32_t handle = 0;
     BGSLoadGameBuffer_LoadFormID(arg, &handle);
     void* obj = TESForm_GetFormByNumericID(handle);
     void* cast = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSMusicType_RTTI_Type_Descriptor, 0);
     void* rbx = cast;
-    void* old = self->unk18;
+    void* old = self->pLastCellMusic;
     if (old != rbx) {
         void* a;
         if (old != nullptr) {
@@ -235,7 +235,7 @@ extern "C" void BGSPlayerMusicChanger_LoadGame(Cls* self, void* arg)
         *reinterpret_cast<uint32_t*>(buf + 8) = 0;
         *reinterpret_cast<void**>(buf + 0x10) = rbp;
         BSMusicEvent_ProcessEvent(buf);
-        self->unk18 = rbx;
+        self->pLastCellMusic = rbx;
     }
 }
 }   // namespace ns_BGSPlayerMusicChanger_LoadGame

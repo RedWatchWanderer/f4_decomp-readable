@@ -157,7 +157,7 @@ void LoadedObject::BSPSysHavokUpdateModifier_LinkObject(LoadSource* a_source)
 namespace ns_BSPSysHavokUpdateModifier_RegisterStreamables {
 struct Event;
 
-struct Listener
+struct NiPSysRotationModifier
 {
     virtual void unk00();
     virtual void unk01();
@@ -191,17 +191,17 @@ struct Listener
     virtual void Handle(Event* event); // slot 29
 };
 
-struct Object
+struct BSPSysHavokUpdateModifier
 {
     bool BSPSysHavokUpdateModifier_RegisterStreamables(Event* event);
     bool NiPSysMeshUpdateModifier_RegisterStreamables(Event* event); // the base class handler
 
     uint8_t             unk00[0x50];
-    Listener* listener; // 0x50
+    NiPSysRotationModifier* listener; // 0x50
 };
 
 // Runs the base handler and, when it accepts, passes the event to the listener.
-bool Object::BSPSysHavokUpdateModifier_RegisterStreamables(Event* event)
+bool BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_RegisterStreamables(Event* event)
 {
     bool handled = NiPSysMeshUpdateModifier_RegisterStreamables(event);
     if (handled && listener)
@@ -327,28 +327,28 @@ bool BSPSysHavokUpdateModifier::IsEqual(NiObject* apObject)
 
 // @f4 0x141c608c0
 namespace ns_BSPSysHavokUpdateModifier_ctor {
-struct Object;
+struct BSPSysHavokUpdateModifier;
 
-struct Object
+struct BSPSysHavokUpdateModifier
 {
 	void** pVtable;
 	char pad08[0x40];
-	unsigned __int64 u48;
-	unsigned __int64 u50;
+	unsigned __int64 pCollisionObjectHandler;
+	unsigned __int64 spRotationModifier;
 };
 
 extern char BSPSysHavokUpdateModifier_HavokUpdateModTagS[];
 extern void* BSPSysHavokUpdateModifier_vftable[];
 unsigned __int64 BSFixedString_QString(void*);
-void NiPSysMeshUpdateModifier_ctor(Object*, unsigned __int64);
+void NiPSysMeshUpdateModifier_ctor(BSPSysHavokUpdateModifier*, unsigned __int64);
 
-Object* BSPSysHavokUpdateModifier_ctor(Object* apThis)
+BSPSysHavokUpdateModifier* BSPSysHavokUpdateModifier_ctor(BSPSysHavokUpdateModifier* apThis)
 {
 	unsigned __int64 string = BSFixedString_QString(BSPSysHavokUpdateModifier_HavokUpdateModTagS);
 	NiPSysMeshUpdateModifier_ctor(apThis, string);
 	apThis->pVtable = BSPSysHavokUpdateModifier_vftable;
-	apThis->u48 = 0;
-	apThis->u50 = 0;
+	apThis->pCollisionObjectHandler = 0;
+	apThis->spRotationModifier = 0;
 	return apThis;
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_ctor
@@ -831,7 +831,7 @@ void BSPSysHavokUpdateModifier::Initialize(NiPSysData* apData, unsigned short au
 namespace ns_BSPSysHavokUpdateModifier_PostLinkObject {
 struct Target;
 
-struct Listener
+struct NiPSysRotationModifier
 {
     virtual void unk00(); virtual void unk01(); virtual void unk02(); virtual void unk03();
     virtual void unk04(); virtual void unk05(); virtual void unk06(); virtual void unk07();
@@ -847,7 +847,7 @@ struct Listener
     virtual void Notify(Target* target); // slot 44
 };
 
-struct Object
+struct BSPSysHavokUpdateModifier
 {
     void BSPSysHavokUpdateModifier_PostLinkObject();
     void NiPSysMeshUpdateModifier_PostLinkObject(); // the base class update
@@ -855,11 +855,11 @@ struct Object
     uint8_t             unk00[0x20];
     Target*   target;   // 0x20
     uint8_t             unk28[0x28];
-    Listener* listener; // 0x50
+    NiPSysRotationModifier* listener; // 0x50
 };
 
 // Runs the base update, then notifies the listener about the target.
-void Object::BSPSysHavokUpdateModifier_PostLinkObject()
+void BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_PostLinkObject()
 {
     NiPSysMeshUpdateModifier_PostLinkObject();
     if (listener)
@@ -1068,23 +1068,23 @@ void CreateNS_BSPSysHavokUpdateModifier_Create(void)
 
 // @f4 0x141c60ea0
 namespace ns_NiPSysMeshUpdateModifier_dtor {
-struct Object;
+struct NiPSysMeshUpdateModifier;
 
-struct Object
+struct NiPSysMeshUpdateModifier
 {
 	char pad00[0x30];
 	void** pVtable30;
-	unsigned __int64 u38;
+	unsigned __int64 m_kMeshes_m_pBase;
 };
 
 extern void* NiTArray_vftable_NiAVObject_NiTNewInterface[];
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(unsigned __int64);
-void NiPSysModifier_dtor(Object*);
+void NiPSysModifier_dtor(NiPSysMeshUpdateModifier*);
 
-void NiPSysMeshUpdateModifier_dtor(Object* apThis)
+void NiPSysMeshUpdateModifier_dtor(NiPSysMeshUpdateModifier* apThis)
 {
 	apThis->pVtable30 = NiTArray_vftable_NiAVObject_NiTNewInterface;
-	NiTNewInterface_NiPointer_NiAVObject_Deallocate(apThis->u38);
+	NiTNewInterface_NiPointer_NiAVObject_Deallocate(apThis->m_kMeshes_m_pBase);
 	NiPSysModifier_dtor(apThis);
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_dtor
@@ -1150,17 +1150,17 @@ extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
-struct DeletingMember
+struct ICollisionObjectHandler
 {
-    virtual ~DeletingMember();
+    virtual ~ICollisionObjectHandler();
 };
 
-struct RefCountedHandle
+struct NiPSysRotationModifier
 {
     virtual void unk00();
     virtual void DeleteThis();
 
-    long refCount;      // 0x08
+    long m_uiRefCount;      // 0x08
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
@@ -1175,8 +1175,8 @@ public:
     const void* const* unk30;
     void* m_kMeshes_m_pBase;
     uint64_t unk40;
-    DeletingMember* pCollisionObjectHandler;
-    RefCountedHandle* spRotationModifier_m_pObject;
+    ICollisionObjectHandler* pCollisionObjectHandler;
+    NiPSysRotationModifier* spRotationModifier_m_pObject;
 
     void* BSPSysHavokUpdateModifier_scalar_deleting_dtor(uint32_t flags);
 };
@@ -1193,8 +1193,8 @@ void* BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier_scalar_deleting_dtor(
         pCollisionObjectHandler = 0;
     }
 
-    RefCountedHandle* handle = spRotationModifier_m_pObject;
-    if (handle && _InterlockedDecrement(&handle->refCount) == 0)
+    NiPSysRotationModifier* handle = spRotationModifier_m_pObject;
+    if (handle && _InterlockedDecrement(&handle->m_uiRefCount) == 0)
         handle->DeleteThis();
 
     unk30 = NiTArray_vftable_NiAVObject_NiTNewInterface;
@@ -1250,28 +1250,28 @@ void* NiParticlesData_GetRotationAxes(C* self)
 
 // @f4 0x141c610a0
 namespace ns_NiPSysData_GetRotationSpeeds {
-struct Object {
+struct NiPSysData {
     uint8_t pad0[0x98];
-    void* field;
+    void* m_pfRotationSpeeds;
 };
 
-void* NiPSysData_GetRotationSpeeds(Object* obj)
+void* NiPSysData_GetRotationSpeeds(NiPSysData* obj)
 {
-    return obj->field;
+    return obj->m_pfRotationSpeeds;
 }
 }   // namespace ns_NiPSysData_GetRotationSpeeds
 
 // @f4 0x141c610b0
 namespace ns_NiParticleInfo_QAge {
-struct Self {
+struct NiParticleInfo {
     void* f000; int f008;
-    float value;
+    float m_fAge;
 };
 
 // src: reasoned - float accessor at offset 0xc
-float NiParticleInfo_QAge(Self* self)
+float NiParticleInfo_QAge(NiParticleInfo* self)
 {
-    return self->value;
+    return self->m_fAge;
 }
 }   // namespace ns_NiParticleInfo_QAge
 
@@ -1286,7 +1286,7 @@ namespace ns_NiPointer_NiPSysRotationModifier_Release {
 // NiPointer_NiPSysRotationModifier_Release: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
 // src: reasoned (name unknown)
 
-class Inner {
+class NiPSysRotationModifier {
 public:
     virtual void Unk00();
     virtual void Unk01();  // 08
@@ -1297,10 +1297,10 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiPointer_NiPSysRotationModifier_Release(Inner* a_object);
+    void NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* a_object);
 };
 
-void Object::NiPointer_NiPSysRotationModifier_Release(Inner* a_object)
+void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
         a_object->Unk01();
@@ -1310,15 +1310,15 @@ void Object::NiPointer_NiPSysRotationModifier_Release(Inner* a_object)
 
 // @f4 0x141c610f0
 namespace ns_NiParticleInfo_SetLastUpdate {
-struct Self {
+struct NiParticleInfo {
     void* f000; void* f008; int f010;
-    float value;
+    float m_fLastUpdate;
 };
 
 // src: reasoned - float accessor at offset 0x14
-void NiParticleInfo_SetLastUpdate(Self* self, float value)
+void NiParticleInfo_SetLastUpdate(NiParticleInfo* self, float value)
 {
-    self->value = value;
+    self->m_fLastUpdate = value;
 }
 }   // namespace ns_NiParticleInfo_SetLastUpdate
 

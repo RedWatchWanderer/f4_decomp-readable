@@ -7,23 +7,23 @@
 
 // @f4 0x141ebbc40
 namespace ns_hclMeshBoneDeformOperator_ctor_hclMeshBoneDeformOperatorCpu {
-struct Object;
+struct hclMeshBoneDeformOperator;
 
-struct Object
+struct hclMeshBoneDeformOperator
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int m_type; // +0x18
     uint8_t pad1c[0xc];
-    void* m28; // +0x28
-    int m30; // +0x30
-    unsigned int m34; // +0x34
-    void* m38; // +0x38
-    int m40; // +0x40
-    unsigned int m44; // +0x44
+    void* m_triangleBonePairs_m_data; // +0x28
+    int m_triangleBonePairs_m_size; // +0x30
+    unsigned int m_triangleBonePairs_m_capacityAndFlags; // +0x34
+    void* m_triangleBoneStartForBone_m_data; // +0x38
+    int m_triangleBoneStartForBone_m_size; // +0x40
+    unsigned int m_triangleBoneStartForBone_m_capacityAndFlags; // +0x44
 };
 
 extern unsigned char hclOperator_vftable[];
@@ -31,19 +31,19 @@ extern unsigned char hclMeshBoneDeformOperator_vftable[];
 void hkStringPtr_ctor_char(void*, int);
 void hkStringPtr_operator_assign_char(void*, const char*);
 
-void* hclMeshBoneDeformOperator_ctor(Object* apArg1)
+void* hclMeshBoneDeformOperator_ctor(hclMeshBoneDeformOperator* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
     hkStringPtr_ctor_char(&apArg1->m10, 0);
-    (&apArg1->m18)[0] = 0x10;
+    (&apArg1->m_type)[0] = 0x10;
     apArg1->m0 = hclMeshBoneDeformOperator_vftable;
-    apArg1->m34 = 0x80000000;
-    apArg1->m28 = 0;
-    (&apArg1->m30)[0] = 0;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m44 = 0x80000000;
+    apArg1->m_triangleBonePairs_m_capacityAndFlags = 0x80000000;
+    apArg1->m_triangleBonePairs_m_data = 0;
+    (&apArg1->m_triangleBonePairs_m_size)[0] = 0;
+    apArg1->m_triangleBoneStartForBone_m_data = 0;
+    apArg1->m_triangleBoneStartForBone_m_size = 0;
+    apArg1->m_triangleBoneStartForBone_m_capacityAndFlags = 0x80000000;
     hkStringPtr_operator_assign_char(&apArg1->m10, "Mesh Bone Deform");
     return apArg1;
 }
@@ -94,21 +94,21 @@ Bool LocalHclMeshBoneDeformOperator::hclMeshBoneDeformOperator_spuSupported(cons
 
 // @f4 0x141ebbd10
 namespace ns_hclMeshBoneDeformOperator_getBufferUsage {
-struct Object;
+struct hclMeshBoneDeformOperator;
 
-struct Object
+struct hclMeshBoneDeformOperator
 {
 	char pad00[0x20];
-	unsigned int u20;
+	unsigned int m_inputBufferIdx;
 };
 
 void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
 void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, unsigned int);
 
-void hclMeshBoneDeformOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
+void hclMeshBoneDeformOperator_getBufferUsage(hclMeshBoneDeformOperator* apThis, unsigned __int64 auiArg1)
 {
-	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
+	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
+	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, 0);
 }
 }   // namespace ns_hclMeshBoneDeformOperator_getBufferUsage
 

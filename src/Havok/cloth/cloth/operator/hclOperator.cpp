@@ -13,13 +13,13 @@ struct Result
     uint8_t value;
 };
 
-struct Object
+struct hclOperator
 {
     Result hclOperator_spuSupported();
 };
 
 // Always returns 0.
-Result Object::hclOperator_spuSupported()
+Result hclOperator::hclOperator_spuSupported()
 {
     return Result(0);
 }

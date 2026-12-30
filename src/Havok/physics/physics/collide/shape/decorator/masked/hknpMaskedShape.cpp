@@ -127,12 +127,12 @@ hknpMaskedShape::hknpMaskedShape(hkFinishLoadedObjectFlag f)
 
 // @f4 0x141e144b0
 namespace ns_hknpMaskedShape_resetMask {
-struct Object
+struct hknpShapeKeyMask
 {
     virtual void unk00(int flag);
 };
 
-struct ProviderObject
+struct hknpShape
 {
     virtual void unk00();
     virtual void unk08();
@@ -153,10 +153,10 @@ struct ProviderObject
     virtual void unk80();
     virtual void unk88();
     virtual void unk90();
-    virtual Object* unk98();
+    virtual hknpShapeKeyMask* unk98();
 };
 
-struct MainObject
+struct hknpMaskedShape
 {
     virtual void unk00();
     virtual void unk08();
@@ -195,25 +195,25 @@ struct MainObject
     uint16_t condition;
     uint32_t data0c;
     uint64_t data10;
-    uint64_t data18;
-    uint64_t data20;
+    uint64_t m_userData;
+    uint64_t m_properties;
     uint64_t data28;
-    ProviderObject* provider;
+    hknpShape* m_coreShape;
     uint64_t data38;
-    Object* ptr;
+    hknpShapeKeyMask* m_mask;
 };
 
-void hknpMaskedShape_resetMask(MainObject* object)
+void hknpMaskedShape_resetMask(hknpMaskedShape* object)
 {
-    Object* current = object->ptr;
+    hknpShapeKeyMask* current = object->m_mask;
     if (current != 0 && object->condition != 0)
     {
         current->unk00(1);
-        object->ptr = 0;
+        object->m_mask = 0;
     }
 
-    ProviderObject* provider = object->provider;
-    object->ptr = provider->unk98();
+    hknpShape* provider = object->m_coreShape;
+    object->m_mask = provider->unk98();
     object->unkf8();
 }
 }   // namespace ns_hknpMaskedShape_resetMask
@@ -329,16 +329,16 @@ int hknpMaskedShape::getShapeKeys(unsigned int* shapeKeysOut, int capacity, unsi
 
 // @f4 0x141e145d0
 namespace ns_hknpMaskedShape_getLeafShapes {
-struct Object;
-struct Object2;
+struct hknpMaskedShape;
+struct hknpShape;
 
-struct Object
+struct hknpMaskedShape
 {
     uint8_t pad0[0x30];
-    Object2* m30; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
-struct Object2
+struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -365,9 +365,9 @@ struct Object2
 };
 
 
-void hknpMaskedShape_getLeafShapes(Object* apArg1)
+void hknpMaskedShape_getLeafShapes(hknpMaskedShape* apArg1)
 {
-    apArg1->m30->vf21();
+    apArg1->m_coreShape->vf21();
 }
 }   // namespace ns_hknpMaskedShape_getLeafShapes
 
@@ -886,16 +886,16 @@ hkResult hknpMaskedShape_buildSurfaceGeometry(const hknpMaskedShape* object, con
 
 // @f4 0x141e14870
 namespace ns_hknpMaskedShape_MaskWrapper_ctor {
-struct Object;
+struct MaskWrapper;
 
-struct Object
+struct MaskWrapper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpMaskedShape_MaskWrapper_vftable[];
 
-Object* hknpMaskedShape_MaskWrapper_ctor(Object* apArg1)
+MaskWrapper* hknpMaskedShape_MaskWrapper_ctor(MaskWrapper* apArg1)
 {
     apArg1->m0 = hknpMaskedShape_MaskWrapper_vftable;
     return apArg1;
@@ -904,16 +904,16 @@ Object* hknpMaskedShape_MaskWrapper_ctor(Object* apArg1)
 
 // @f4 0x141e14890
 namespace ns_hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct MaskWrapper;
 
-struct Object
+struct MaskWrapper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpMaskedShape_MaskWrapper_vftable[];
 
-Object* hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+MaskWrapper* hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag(MaskWrapper* apArg1)
 {
     apArg1->m0 = hknpMaskedShape_MaskWrapper_vftable;
     return apArg1;
@@ -922,23 +922,23 @@ Object* hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag(Object* apArg1
 
 // @f4 0x141e148b0
 namespace ns_hknpMaskedShape_MaskWrapper_setShapeKeyEnabled {
-struct Object;
-struct Object2;
-struct Object3;
+struct MaskWrapper;
+struct hknpMaskedShape;
+struct hknpShapeKeyMask;
 
-struct Object
+struct MaskWrapper
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    hknpMaskedShape* m_maskedShape; // +0x8
 };
 
-struct Object2
+struct hknpMaskedShape
 {
     uint8_t pad0[0x40];
-    Object3* m40; // +0x40
+    hknpShapeKeyMask* m_mask; // +0x40
 };
 
-struct Object3
+struct hknpShapeKeyMask
 {
     virtual void vf0();
     virtual void vf1();
@@ -946,24 +946,24 @@ struct Object3
 };
 
 
-void hknpMaskedShape_MaskWrapper_setShapeKeyEnabled(Object* apArg1)
+void hknpMaskedShape_MaskWrapper_setShapeKeyEnabled(MaskWrapper* apArg1)
 {
-    apArg1->m8->m40->vf2();
+    apArg1->m_maskedShape->m_mask->vf2();
 }
 }   // namespace ns_hknpMaskedShape_MaskWrapper_setShapeKeyEnabled
 
 // @f4 0x141e148d0
 namespace ns_hknpMaskedShape_MaskWrapper_commitChanges {
-struct Object;
-struct Object2;
+struct MaskWrapper;
+struct hknpMaskedShape;
 
-struct Object
+struct MaskWrapper
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    hknpMaskedShape* m_maskedShape; // +0x8
 };
 
-struct Object2
+struct hknpMaskedShape
 {
     virtual void vf0();
     virtual void vf1();
@@ -1000,31 +1000,31 @@ struct Object2
 };
 
 
-void hknpMaskedShape_MaskWrapper_commitChanges(Object* apArg1)
+void hknpMaskedShape_MaskWrapper_commitChanges(MaskWrapper* apArg1)
 {
-    apArg1->m8->vf31();
+    apArg1->m_maskedShape->vf31();
 }
 }   // namespace ns_hknpMaskedShape_MaskWrapper_commitChanges
 
 // @f4 0x141e148f0
 namespace ns_hknpMaskedShape_MaskWrapper_isShapeKeyEnabled {
-struct Object;
-struct Object2;
-struct Object3;
+struct MaskWrapper;
+struct hknpMaskedShape;
+struct hknpShapeKeyMask;
 
-struct Object
+struct MaskWrapper
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
+    hknpMaskedShape* m8; // +0x8
 };
 
-struct Object2
+struct hknpMaskedShape
 {
     uint8_t pad0[0x40];
-    Object3* m40; // +0x40
+    hknpShapeKeyMask* m_mask; // +0x40
 };
 
-struct Object3
+struct hknpShapeKeyMask
 {
     virtual void vf0();
     virtual void vf1();
@@ -1034,9 +1034,9 @@ struct Object3
 };
 
 
-void hknpMaskedShape_MaskWrapper_isShapeKeyEnabled(Object* apArg1)
+void hknpMaskedShape_MaskWrapper_isShapeKeyEnabled(MaskWrapper* apArg1)
 {
-    apArg1->m8->m40->vf4();
+    apArg1->m8->m_mask->vf4();
 }
 }   // namespace ns_hknpMaskedShape_MaskWrapper_isShapeKeyEnabled
 
@@ -1049,16 +1049,16 @@ int hknpMaskedShape::MaskWrapper::calcSize() const { return 16; }
 
 // @f4 0x141e14920
 namespace ns_hknpMaskedShape_MaskWrapper_dtor {
-struct Object;
+struct MaskWrapper;
 
-struct Object
+struct MaskWrapper
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hknpMaskedShape_MaskWrapper_dtor(Object* apArg1)
+void* hknpMaskedShape_MaskWrapper_dtor(MaskWrapper* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

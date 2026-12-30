@@ -3,23 +3,23 @@
 #include <math.h>
 
 // @f4 0x1401e2570
-struct Offset2 {
+struct NiPoint2 {
     float x, y;
 };
-struct AnimatedOffsets {
-    Offset2 offset;
+struct OldScreenEffectControl {
+    NiPoint2 UVOffset;
     float impulseOutput, scale, phase, phaseRate, waveAmplitude, waveFrequency;
     float shortMin, shortMax, longMin, longMax, extraFrequency, extraBias;
     float intervalMin, intervalMax, reserved, impulse, decay, waveTime;
     float interval, toggleTime, delay, amplitude, duration, delayRate, elapsed;
-    bool alternate;
+    bool bFlickering;
 };
 extern float appTimer_fRealTimeDelta;
 extern float BSRandom_Float(float minimum, float maximum);
 extern float BSRandom_Float0To1();
 extern float BSNoise1D_Noise(float angle);
 
-void OldScreenEffectControl_Update(AnimatedOffsets *state) {
+void OldScreenEffectControl_Update(OldScreenEffectControl *state) {
     const float dt = appTimer_fRealTimeDelta;
     state->elapsed += dt;
     if (state->impulse > 0.0f)
@@ -39,10 +39,10 @@ void OldScreenEffectControl_Update(AnimatedOffsets *state) {
     }
     state->toggleTime -= dt;
     if (state->toggleTime <= 0.0f) {
-        state->alternate = !state->alternate;
-        state->toggleTime = state->alternate ? BSRandom_Float(state->longMin, state->longMax)
+        state->bFlickering = !state->bFlickering;
+        state->toggleTime = state->bFlickering ? BSRandom_Float(state->longMin, state->longMax)
                                               : BSRandom_Float(state->shortMin, state->shortMax);
-        if (!state->alternate && BSRandom_Float0To1() < 0.15f) {
+        if (!state->bFlickering && BSRandom_Float0To1() < 0.15f) {
             state->impulse = 0.25f;
             state->decay = 2.0f;
         }
@@ -64,9 +64,9 @@ void OldScreenEffectControl_Update(AnimatedOffsets *state) {
     float y = fmodf(state->delay, 1.0f);
     if (state->waveTime >= 0.0f)
         y -= sinf(state->waveTime) * (state->duration - state->waveTime) / state->duration * state->amplitude;
-    Offset2 offset = {0.0f, y};
-    state->offset = offset;
+    NiPoint2 offset = {0.0f, y};
+    state->UVOffset = offset;
     state->scale = 1.0f + BSNoise1D_Noise(state->waveFrequency * state->elapsed) * state->waveAmplitude;
-    if (state->alternate)
+    if (state->bFlickering)
         state->scale += BSNoise1D_Noise(state->extraFrequency * state->elapsed) + state->extraBias;
 }

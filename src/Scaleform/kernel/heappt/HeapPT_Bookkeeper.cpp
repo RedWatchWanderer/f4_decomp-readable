@@ -313,28 +313,28 @@ struct ListNode {
     void* second;     // +0x38
 };
 
-class Visitor {
+class MemVisitor {
 public:
     virtual void V00();
     virtual void VisitNode(ListNode* node, void* first, void* second, int kind);  // +0x08
 };
 
-struct Block {
+struct FreeBin {
     uint8_t unk[0x20];
 };
 
-void Scaleform_HeapPT_FreeBin_VisitMem(Block* block, Visitor* visitor, void* arg, int kind);
+void Scaleform_HeapPT_FreeBin_VisitMem(FreeBin* block, MemVisitor* visitor, void* arg, int kind);
 
 struct Collection {
     uint8_t unk00[0x10];
     Link sentinel;       // +0x10
     void* extra;         // +0x20
     uint8_t unk28[8];
-    Block block;         // +0x30
-    void Accept(Visitor* visitor, uint32_t flags);
+    FreeBin block;         // +0x30
+    void Accept(MemVisitor* visitor, uint32_t flags);
 };
 
-void Collection::Accept(Visitor* visitor, uint32_t flags)
+void Collection::Accept(MemVisitor* visitor, uint32_t flags)
 {
     if (flags & 4) {
         ListNode* it = (ListNode*)sentinel.next;

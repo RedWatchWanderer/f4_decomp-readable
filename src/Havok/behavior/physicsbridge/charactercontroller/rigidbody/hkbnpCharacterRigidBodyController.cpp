@@ -17,22 +17,22 @@
 
 // @f4 0x1419c0410
 namespace ns_hkbnpCharacterRigidBodyController_ctor {
-struct Object;
-struct Object2;
+struct hkbnpCharacterRigidBodyController;
+struct hknpCharacterRigidBodyCinfo;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkbnpCharacterRigidBodyController
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    void* m50; // +0x50
+    void* m_characterRigidBody; // +0x50
 };
 
-struct Object2
+struct hknpCharacterRigidBodyCinfo
 {
     uint8_t pad0[0x64];
-    unsigned char m64; // +0x64
+    unsigned char m_additionMode; // +0x64
 };
 
 struct Object3
@@ -72,12 +72,12 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Object2* apArg3)
+void* hkbnpCharacterRigidBodyController_ctor(hkbnpCharacterRigidBodyController* apArg1, void* apArg2, hknpCharacterRigidBodyCinfo* apArg3)
 {
     hkbnpCharacterController_ctor(apArg1, apArg2, apArg3);
     apArg1->m0 = hkbnpCharacterRigidBodyController_vftable;
-    apArg1->m50 = 0;
-    apArg3->m64 = 1;
+    apArg1->m_characterRigidBody = 0;
+    apArg3->m_additionMode = 1;
     Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x80);
     void* value5 = 0;
@@ -86,11 +86,11 @@ void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Objec
         void* result4 = hknpCharacterRigidBody_ctor(result3, apArg3);
         value5 = result4;
     }
-    if (apArg1->m50 != 0 && apArg1->m50 != value5)
+    if (apArg1->m_characterRigidBody != 0 && apArg1->m_characterRigidBody != value5)
     {
-        HkRemoveReference(apArg1->m50);
+        HkRemoveReference(apArg1->m_characterRigidBody);
     }
-    apArg1->m50 = value5;
+    apArg1->m_characterRigidBody = value5;
     return apArg1;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_ctor
@@ -240,51 +240,51 @@ void hkbnpCharacterRigidBodyController::getPosition(hkVector4f& positionOut) con
 
 // @f4 0x1419c05d0
 namespace ns_hkbnpCharacterRigidBodyController_setPosition {
-struct Object;
+struct hkbnpCharacterRigidBodyController;
 
-struct Object
+struct hkbnpCharacterRigidBodyController
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
+    void* m_characterRigidBody; // +0x50
 };
 
 void hknpCharacterRigidBody_setPosition(void*);
 
-void hkbnpCharacterRigidBodyController_setPosition(Object* apArg1)
+void hkbnpCharacterRigidBodyController_setPosition(hkbnpCharacterRigidBodyController* apArg1)
 {
-    hknpCharacterRigidBody_setPosition(apArg1->m50);
+    hknpCharacterRigidBody_setPosition(apArg1->m_characterRigidBody);
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_setPosition
 
 // @f4 0x1419c05e0
 namespace ns_hkbnpCharacterRigidBodyController_getLinearVelocity {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbnpCharacterRigidBodyController;
+struct hknpCharacterRigidBody;
+struct hknpWorld;
 struct Object4;
 struct Object5;
-struct Object6;
+struct hkVector4f;
 
-struct Object
+struct hkbnpCharacterRigidBodyController
 {
     int8_t pad0[0x50];
-    Object2* m50; // +0x50
+    hknpCharacterRigidBody* m50; // +0x50
 };
 
-struct Object2
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int m_bodyId; // +0x10
     uint8_t pad14[0xc];
-    Object3* m20; // +0x20
+    hknpWorld* m20; // +0x20
 };
 
-struct Object3
+struct hknpWorld
 {
     char pad0[0x20];
     void* __restrict m20; // +0x20
     bool pad28[0xb8];
-    void* me0; // +0xe0
+    void* m_motionManager_m_motions_m_data; // +0xe0
     uint8_t pade8[0x5a8];
     unsigned char m690; // +0x690
 };
@@ -301,7 +301,7 @@ struct Object5
     __m128 m40; // +0x40
 };
 
-struct Object6
+struct hkVector4f
 {
     __m128 m0; // +0x0
 };
@@ -310,13 +310,13 @@ struct Object6
 void hknpThreadSafetyCheck_acquireReadAccess(void*) throw();
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-__m128 hkbnpCharacterRigidBodyController_getLinearVelocity(Object* apArg1, Object6* apArg2)
+__m128 hkbnpCharacterRigidBodyController_getLinearVelocity(hkbnpCharacterRigidBodyController* apArg1, hkVector4f* apArg2)
 {
-    Object3* value2;
+    hknpWorld* value2;
     value2 = apArg1->m50->m20;
-    Object2* value;
+    hknpCharacterRigidBody* value;
     value = (&apArg1->m50)[0];
-    auto t2 = apArg1->m50->m10;
+    auto t2 = apArg1->m50->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m50->m20->m690);
     __int64 value3;
     value3 = (__int64)t2;
@@ -324,10 +324,10 @@ __m128 hkbnpCharacterRigidBodyController_getLinearVelocity(Object* apArg1, Objec
     auto t3 = (uint8_t*)value2->m20;
     value4 = (Object4*)(t3 + (144 * value3));
     hknpThreadSafetyCheck_releaseReadAccess(&value2->m690);
-    Object3* value5 = (&value->m20)[0];
+    hknpWorld* value5 = (&value->m20)[0];
     auto t1 = value4->m68;
     hknpThreadSafetyCheck_acquireReadAccess(&value->m20->m690);
-    Object5* value7 = (Object5*)(((uint8_t*)value5->me0) + (((__int64)t1) << 7));
+    Object5* value7 = (Object5*)(((uint8_t*)value5->m_motionManager_m_motions_m_data) + (((__int64)t1) << 7));
     hknpThreadSafetyCheck_releaseReadAccess(&value5->m690);
     __m128 hoist0 = value7->m40;
     (&apArg2->m0)[0] = hoist0;
@@ -394,25 +394,25 @@ bool hkbnpCharacterRigidBodyController_checkSupport(Context0600* context, uint32
 
 // @f4 0x1419c06f0
 namespace ns_hkbnpCharacterRigidBodyController_getWorld {
-struct Object;
-struct Object2;
+struct hkbnpCharacterRigidBodyController;
+struct hknpCharacterRigidBody;
 
-struct Object
+struct hkbnpCharacterRigidBodyController
 {
     uint8_t pad0[0x50];
-    Object2* m50; // +0x50
+    hknpCharacterRigidBody* m_characterRigidBody; // +0x50
 };
 
-struct Object2
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_world; // +0x20
 };
 
 
-void* hkbnpCharacterRigidBodyController_getWorld(Object* apArg1)
+void* hkbnpCharacterRigidBodyController_getWorld(hkbnpCharacterRigidBodyController* apArg1)
 {
-    return apArg1->m50->m20;
+    return apArg1->m_characterRigidBody->m_world;
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_getWorld
 
@@ -504,12 +504,12 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1419c0780
 namespace ns_hkbnpCharacterRigidBodyController_dtor {
-struct Object;
+struct hkbnpCharacterRigidBodyController;
 
-struct Object
+struct hkbnpCharacterRigidBodyController
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
+    void* m_characterRigidBody; // +0x50
 };
 
 void hkbnpCharacterController_dtor(void*);
@@ -533,13 +533,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbnpCharacterRigidBodyController_dtor(Object* apArg1)
+void hkbnpCharacterRigidBodyController_dtor(hkbnpCharacterRigidBodyController* apArg1)
 {
-    if (apArg1->m50 != 0)
+    if (apArg1->m_characterRigidBody != 0)
     {
-        HkRemoveReference(apArg1->m50);
+        HkRemoveReference(apArg1->m_characterRigidBody);
     }
-    apArg1->m50 = 0;
+    apArg1->m_characterRigidBody = 0;
     hkbnpCharacterController_dtor(apArg1);
 }
 }   // namespace ns_hkbnpCharacterRigidBodyController_dtor
@@ -780,19 +780,19 @@ const hkVector4f& hknpCharacterRigidBody::getLinearVelocity() const
 
 // @f4 0x1419c09d0
 namespace ns_hknpCharacterRigidBody_getPosition {
-struct Object;
-struct Object2;
+struct hknpCharacterRigidBody;
+struct hknpWorld;
 struct Object3;
 
-struct Object
+struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int m_bodyId; // +0x10
     uint8_t pad14[0xc];
-    Object2* m20; // +0x20
+    hknpWorld* m20; // +0x20
 };
 
-struct Object2
+struct hknpWorld
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
@@ -809,10 +809,10 @@ struct Object3
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-void* hknpCharacterRigidBody_getPosition(Object* apArg1)
+void* hknpCharacterRigidBody_getPosition(hknpCharacterRigidBody* apArg1)
 {
-    Object2* value = apArg1->m20;
-    __int64 value2 = (__int64)apArg1->m10;
+    hknpWorld* value = apArg1->m20;
+    __int64 value2 = (__int64)apArg1->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m20->m690);
     Object3* value3 = (Object3*)((uint8_t*)value->m20 + (value2 * 144));
     hknpThreadSafetyCheck_releaseReadAccess(&value->m690);

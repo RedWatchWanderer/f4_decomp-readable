@@ -67,12 +67,12 @@ void NiQuaternion::Slerp(float t, const NiQuaternion& p, const NiQuaternion& q)
 
 // @f4 0x141ba8e90
 namespace ns_NiQuaternion_Log {
-struct Quaternion{float w,x,y,z;Quaternion(){} };
+struct NiQuaternion{float w,x,y,z;NiQuaternion(){} };
 inline float ClampedACos(float x){if(x>-1.0f){if(x<1.0f)return acosf(x);return 0.0f;}return 3.1415927410125732f;}
-Quaternion NiQuaternion_Log(const Quaternion& q){
+NiQuaternion NiQuaternion_Log(const NiQuaternion& q){
  float angle=ClampedACos(q.w);float sine=sinf(angle);float coeff;
  if(fabsf(sine)<0.001f)coeff=1.0f;else coeff=angle/sine;
- Quaternion result;result.w=0.0f;result.x=coeff*q.x;result.y=coeff*q.y;result.z=coeff*q.z;return result;
+ NiQuaternion result;result.w=0.0f;result.x=coeff*q.x;result.y=coeff*q.y;result.z=coeff*q.z;return result;
 }
 }   // namespace ns_NiQuaternion_Log
 
@@ -190,8 +190,8 @@ namespace ns_NiQuaternion_ToAngleAxis {
 // Reference: FNV niquaternion.cpp GetAngleAndAxis; target has native float math and no volatile intermediates.
 extern const float real_3a83126f,real_bf800000,real_40490fdb;
 extern float acosf_2(float);
-struct Quaternion {float w,x,y,z;void NiQuaternion_ToAngleAxis(float* angle,float* axis);};
-void Quaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<real_3a83126f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>real_bf800000){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=real_40490fdb;*angle=half*2.0f;float inverse=1.0f/length;axis[0]=inverse*x;axis[1]=inverse*y;axis[2]=inverse*z;}
+struct NiQuaternion {float w,x,y,z;void NiQuaternion_ToAngleAxis(float* angle,float* axis);};
+void NiQuaternion::NiQuaternion_ToAngleAxis(float* angle,float* axis){float square=x*x+y*y+z*z;float length=(float)sqrt(square);if(length<real_3a83126f){*angle=0;axis[0]=0;axis[1]=0;axis[2]=0;return;}float scalar=w;float half;if(scalar>real_bf800000){if(scalar<1.0f)half=acosf_2(scalar);else half=0;}else half=real_40490fdb;*angle=half*2.0f;float inverse=1.0f/length;axis[0]=inverse*x;axis[1]=inverse*y;axis[2]=inverse*z;}
 }   // namespace ns_NiQuaternion_ToAngleAxis
 
 // @f4 0x141ba94c0

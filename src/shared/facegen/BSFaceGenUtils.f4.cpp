@@ -771,7 +771,7 @@ struct JobTasks
     }
 };
 
-struct Job
+struct FaceGenData
 {
     long refCount;
     JobTasks tasks;
@@ -802,10 +802,10 @@ struct Job
     }
 };
 
-void BSFaceGenUtils_FaceGenData_Reset(Job* job);
-void BSFaceGenUtils_FaceGenData_dtor(Job* job);
-bool BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(void* owner, void* source, Job* job, void* buffer, uint32_t mode, bool immediate);
-void BSFaceGenUtils_RenderFaceCustomizationTextures(Job* job, void* buffer);
+void BSFaceGenUtils_FaceGenData_Reset(FaceGenData* job);
+void BSFaceGenUtils_FaceGenData_dtor(FaceGenData* job);
+bool BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(void* owner, void* source, FaceGenData* job, void* buffer, uint32_t mode, bool immediate);
+void BSFaceGenUtils_RenderFaceCustomizationTextures(FaceGenData* job, void* buffer);
 
 // Back-off used while polling: yield for the first 10000 tries, then sleep.
 struct SpinWait
@@ -824,19 +824,19 @@ struct SpinWait
     }
 };
 
-struct ScrapBuffer
+struct AutoScrapBuffer
 {
-    void* data;
+    void* pPtr;
 };
 
-ScrapBuffer* MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, size_t size, size_t alignment);
-void MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+AutoScrapBuffer* MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, size_t size, size_t alignment);
+void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 
 struct JobPointer
 {
-    Job* object;
+    FaceGenData* object;
 
-    JobPointer(Job* job) : object(job)
+    JobPointer(FaceGenData* job) : object(job)
     {
         if (object)
             _InterlockedIncrement(&object->refCount);
@@ -857,14 +857,14 @@ struct JobPointer
     }
 };
 
-bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* owner, void* source, Job* existing, bool immediate)
+bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* owner, void* source, FaceGenData* existing, bool immediate)
 {
     JobPointer job(existing);
     if (!existing)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        Job* created = static_cast<Job*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(Job), 0, false));
+        FaceGenData* created = static_cast<FaceGenData*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(FaceGenData), 0, false));
         if (created)
         {
             created->refCount = 0;
@@ -876,15 +876,15 @@ bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* owner, void* source, J
             job.object = created;
         }
     }
-    ScrapBuffer buffer;
+    AutoScrapBuffer buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, 0x1400, 8);
-    bool result = BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(owner, source, job.object, buffer.data, 0, immediate);
+    bool result = BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(owner, source, job.object, buffer.pPtr, 0, immediate);
     if (result)
     {
         SpinWait wait = {0};
         while (!job.object->IsComplete())
             wait.Wait();
-        BSFaceGenUtils_RenderFaceCustomizationTextures(job.object, buffer.data);
+        BSFaceGenUtils_RenderFaceCustomizationTextures(job.object, buffer.pPtr);
     }
     MemoryManager_AutoScrapBuffer_dtor(&buffer);
     return result;
@@ -3987,14 +3987,14 @@ template <class T> struct NiPointer {
   }
 };
 
-struct SkinInstance {
+struct Instance {
   char skinState[0x48];
-  NiObject *rootParent;
+  NiObject *pRootParent;
 };
 
 struct BSTriShape : NiObject {
   char geometryState[0x130];
-  SkinInstance *skin;
+  Instance *skin;
 };
 
 struct NiNode : NiObject {
@@ -4197,12 +4197,12 @@ void lambda_8fbaf7f885c1949773373430ed7e9b2c::operator()() const {
           BSTriShape *geometry =
               static_cast<BSTriShape *>(child->methods->isTriShape(child));
           if (geometry && geometry->skin) {
-            SkinInstance *skin = geometry->skin;
-            NiObject *oldRoot = skin->rootParent;
-            skin->rootParent = child;
+            Instance *skin = geometry->skin;
+            NiObject *oldRoot = skin->pRootParent;
+            skin->pRootParent = child;
             NiCloningProcess cloneData;
             clone = child->Clone(cloneData);
-            skin->rootParent = oldRoot;
+            skin->pRootParent = oldRoot;
             BSTScatterTableBase_dtor_NiObject_bool_256(&cloneData.copies);
             BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneData.clones);
           }

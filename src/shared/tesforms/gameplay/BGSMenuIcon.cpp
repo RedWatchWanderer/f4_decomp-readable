@@ -37,7 +37,7 @@ extern "C" BGSMenuIcon* BGSMenuIcon_ctor(BGSMenuIcon* self)
 
 // @f4 0x1404b47d0
 namespace ns_BGSMenuIcon_dtor {
-struct Object
+struct BGSMenuIcon
 {
 	void** pVtable;
 	char pad08[0x18];
@@ -45,11 +45,11 @@ struct Object
 };
 extern void* BGSMenuIcon_vftable_TESForm[];
 extern void* BGSMenuIcon_vftable_TESIcon[];
-void TESForm_ClearData(Object* apThis);
+void TESForm_ClearData(BGSMenuIcon* apThis);
 void TESTexture_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSMenuIcon* apThis);
 
-void BGSMenuIcon_dtor(Object* apThis)
+void BGSMenuIcon_dtor(BGSMenuIcon* apThis)
 {
 	apThis->pVtable = BGSMenuIcon_vftable_TESForm;
 	apThis->pVtable20 = BGSMenuIcon_vftable_TESIcon;
@@ -397,9 +397,9 @@ void* DeleteConcreteObjectFormFactoryOfBGSMenuIcon(void* object, uint32_t flags)
 
 // @f4 0x1404b4bc0
 namespace ns_BGSMenuIcon_scalar_deleting_dtor {
-struct Object;
+struct BGSMenuIcon;
 
-struct Object
+struct BGSMenuIcon
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -411,12 +411,12 @@ extern unsigned char BGSMenuIcon_vftable_TESForm[];
 extern unsigned char BGSMenuIcon_vftable_TESIcon[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESForm_dtor(void*);
-void* TESForm_ClearData(Object*, int);
+void* TESForm_ClearData(BGSMenuIcon*, int);
 void* TESTexture_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSMenuIcon_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSMenuIcon_scalar_deleting_dtor(BGSMenuIcon* apArg1, int apArg2)
 {
     apArg1->m0 = BGSMenuIcon_vftable_TESForm;
     apArg1->m20 = BGSMenuIcon_vftable_TESIcon;
@@ -447,24 +447,24 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BGSMenuIcon_vftable_TESForm;
 extern "C" uint8_t BGSMenuIcon_vftable_TESIcon;
 
-struct Cls {
+struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
-extern "C" Cls* ConcreteFormFactory_BGSMenuIcon_10_Create()
+extern "C" TESForm* ConcreteFormFactory_BGSMenuIcon_10_Create()
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Cls* obj = static_cast<Cls*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
+    TESForm* obj = static_cast<TESForm*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
     if (obj != nullptr) {
         TESForm_ctor(obj);
         TESIcon_ctor(reinterpret_cast<uint8_t*>(obj) + 0x20);
         *reinterpret_cast<void**>(obj) = &BGSMenuIcon_vftable_TESForm;
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x20) = &BGSMenuIcon_vftable_TESIcon;
         TESForm_InitializeData(obj);
-        obj->unk1a = 0xa;
+        obj->cFormType = 0xa;
         return obj;
     }
     return nullptr;

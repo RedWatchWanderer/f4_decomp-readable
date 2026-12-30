@@ -205,7 +205,7 @@ public:
 };
 
 // stand-in: what the actor keeps at +0xf8 (refreshed after a level change)
-class ActorLevelCache {
+class BGSInventoryList {
 public:
     void BGSInventoryList_RemoveDefaultLeveledItems();               // recomputes it
 };
@@ -249,7 +249,7 @@ public:
     void InitDefaultWorn(bool a1, bool a2);   // refreshes the 3D after a base change
 
     uint8_t pad08[0xf8 - 0x08];
-    ActorLevelCache* m_levelCache;      // f8
+    BGSInventoryList* m_levelCache;      // f8
 };
 
 // stand-in: Actor
@@ -571,17 +571,17 @@ extern "C" void TESObjectREFR_ResetAnimation(void* self);
 extern "C" bool ExtraDataList_RemoveSavedAnimation(void* extraDataList);
 extern "C" bool ExtraDataList_RemoveSavedHavokData(void* extraDataList);
 
-struct Cls {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    void* extraDataList;
+    void* spExtraList;
 };
 
-extern "C" bool Script_Reset3DStateFunction(void* a, void* b, Cls* self)
+extern "C" bool Script_Reset3DStateFunction(void* a, void* b, TESObjectREFR* self)
 {
     if (self != nullptr) {
         TESObjectREFR_ResetAnimation(self);
-        ExtraDataList_RemoveSavedAnimation(self->extraDataList);
-        ExtraDataList_RemoveSavedHavokData(self->extraDataList);
+        ExtraDataList_RemoveSavedAnimation(self->spExtraList);
+        ExtraDataList_RemoveSavedHavokData(self->spExtraList);
     }
     return true;
 }
@@ -1069,35 +1069,35 @@ public:
 };
 
 // A quest objective: its quest at +0x08 and its index at +0x1C.
-struct ShowQuestObjectivesObjective {
-    void* unk00;       // 00
-    TESQuest* quest;   // 08
+struct BGSQuestObjective {
+    void* strDisplayText;       // 00
+    TESQuest* pOwnerQuest;   // 08
     char unk10[0x0C];  // 10
-    uint16_t index;    // 1C
+    uint16_t usIndex;    // 1C
 };
 
 // One of the player's objective entries (16 bytes).
-struct ShowQuestObjectivesEntry {
-    ShowQuestObjectivesObjective* objective;  // 00
-    uint32_t instance;                        // 08
-    uint32_t state;                           // 0C
+struct BGSInstancedQuestObjective {
+    BGSQuestObjective* pObjective;  // 00
+    uint32_t uiInstanceID;                        // 08
+    uint32_t eInstanceState;                           // 0C
 };
 
 // The player's objective array (at +0x7D8 of the player): its data and, at +0x10, its size.
 struct ShowQuestObjectivesArray {
-    ShowQuestObjectivesEntry* data;  // 00
+    BGSInstancedQuestObjective* data;  // 00
     uint64_t capacity;               // 08
     uint32_t size;                   // 10
 };
 
 // The first entry of the array, or NULL when it is empty.
-inline ShowQuestObjectivesEntry* ObjectivesBegin(ShowQuestObjectivesArray* array)
+inline BGSInstancedQuestObjective* ObjectivesBegin(ShowQuestObjectivesArray* array)
 {
     return array->size == 0 ? 0 : array->data;
 }
 
 // One past the last entry of the array, or NULL when it is empty.
-inline ShowQuestObjectivesEntry* ObjectivesEnd(ShowQuestObjectivesArray* array)
+inline BGSInstancedQuestObjective* ObjectivesEnd(ShowQuestObjectivesArray* array)
 {
     return array->size == 0 ? 0 : array->data + array->size;
 }
@@ -1107,7 +1107,7 @@ struct ShowQuestObjectivesPrinter {
 };
 
 void BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_ForEach_lambda_93f22c74(void* objectives, ShowQuestObjectivesPrinter* printer);                 // prints a quest's objectives
-void BGSInstancedQuestObjective_GetDisplayText(ShowQuestObjectivesEntry* entry, ShowQuestObjectivesString* text);       // an entry's display text
+void BGSInstancedQuestObjective_GetDisplayText(BGSInstancedQuestObjective* entry, ShowQuestObjectivesString* text);       // an entry's display text
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(ShowQuestObjectivesString* text, const char* source, uint32_t unk);    // sets the text
 void BGSQuestInstanceText_ParseString(ShowQuestObjectivesString* text, TESQuest* quest, uint32_t instance);   // fills in alias names
 
@@ -1155,39 +1155,39 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* parameters, const c
         ShowQuestObjectivesArray* objectives =
             reinterpret_cast<ShowQuestObjectivesArray*>(reinterpret_cast<char*>(pPlayer_2) + 0x7D8);
         TESQuest* lastQuest = NULL;
-        for (ShowQuestObjectivesEntry* it = ObjectivesBegin(objectives), *end = ObjectivesEnd(objectives); it != end; ++it) {
+        for (BGSInstancedQuestObjective* it = ObjectivesBegin(objectives), *end = ObjectivesEnd(objectives); it != end; ++it) {
             ShowQuestObjectivesString text;
             text.data = NULL;
             text.sizes = 0;
             BGSInstancedQuestObjective_GetDisplayText(it, &text);
-            if (it->objective->quest != lastQuest || (lastQuest && it->instance != QuestInstanceOf(lastQuest))) {
+            if (it->pObjective->pOwnerQuest != lastQuest || (lastQuest && it->uiInstanceID != QuestInstanceOf(lastQuest))) {
                 if (lastQuest) {
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine(" ");
                 }
-                lastQuest = it->objective->quest;
+                lastQuest = it->pObjective->pOwnerQuest;
                 if (lastQuest) {
                     const char* fullName = QuestObjectivesNameOf(lastQuest)->GetFullName();
                     ShowQuestObjectivesString name;
                     name.data = NULL;
                     name.sizes = 0;
                     BSStringT_char_1_DynamicMemoryManagementPol_Set(&name, fullName, 0);
-                    BGSQuestInstanceText_ParseString(&name, lastQuest, it->instance);
+                    BGSQuestInstanceText_ParseString(&name, lastQuest, it->uiInstanceID);
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("== %s ==", name.data ? name.data : "");
-                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("( Instance: %u )", it->instance);
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("( Instance: %u )", it->uiInstanceID);
                     ShowQuestObjectivesFree(name);
                 }
             }
             const char* state;
-            switch (it->state) {
+            switch (it->eInstanceState) {
             case 2:
             case 3:
                 state = "COMPLETED";
                 break;
             default:
-                state = it->state == 1 || it->state == 5 ? "DISPLAYED" : "DORMANT";
+                state = it->eInstanceState == 1 || it->eInstanceState == 5 ? "DISPLAYED" : "DORMANT";
                 break;
             }
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", it->objective->index, text.data ? text.data : "", state);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", it->pObjective->usIndex, text.data ? text.data : "", state);
             ShowQuestObjectivesFree(text);
         }
     }
@@ -2979,13 +2979,13 @@ struct Handle {
 };
 
 // The larger result block.  src: reasoned name
-struct ResultBlock {
+struct ConditionCheckParams {
     char bytes[0x70];
 };
 
 bool Script_ParseParameters(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, Handle* handle);
-void ConditionCheckParams_ctor_TESObjectREFR(ResultBlock* result, void* source);
-bool Script_WouldBeStealingConditionFunction(ResultBlock* result, void* pointer, uint32_t flags, void* extra);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* result, void* source);
+bool Script_WouldBeStealingConditionFunction(ConditionCheckParams* result, void* pointer, uint32_t flags, void* extra);
 
 // Runs the authenticated request and hands the result to the sink.  src: reasoned name
 bool Script_WouldBeStealingFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
@@ -2994,7 +2994,7 @@ bool Script_WouldBeStealingFunction(void* apParameters, void* apCompiledParams, 
     handle.pointer = NULL;
 
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &handle)) {
-        ResultBlock result;
+        ConditionCheckParams result;
         ConditionCheckParams_ctor_TESObjectREFR(&result, apRefObject);
         return Script_WouldBeStealingConditionFunction(&result, handle.pointer, 0, afReturnValue);
     }
@@ -3180,23 +3180,23 @@ class PlayerCharacter;
 extern PlayerCharacter* pPlayer_2;  // the player
 
 // A position in the world.
-struct PlaceLocationMarkerPoint {
+struct NiPoint3 {
     float x;  // 00
     float y;  // 04
     float z;  // 08
 };
 
 // One of the ten marker kinds the command can place (16 bytes each).
-struct PlaceLocationMarkerKind {
+struct NiColorA {
     void* unk00;  // 00
     void* unk08;  // 08
 };
 
-extern PlaceLocationMarkerKind BSTestObjects_pColorA[];  // the marker kinds, indexed by kind % 10
+extern NiColorA BSTestObjects_pColorA[];  // the marker kinds, indexed by kind % 10
 
 // Places a location marker at a position with an optional name.
-void TESObjectCELL_AddLocationMarker(void* markers, const PlaceLocationMarkerPoint* position, const char* name,
-                   const PlaceLocationMarkerKind* kind);
+void TESObjectCELL_AddLocationMarker(void* markers, const NiPoint3* position, const char* name,
+                   const NiColorA* kind);
 
 // src: STRING "PlaceLocationMarker" in the console command table (its execute slot points here); named the way the
 // modding community names command handlers (Cmd_<command>_Execute).
@@ -3217,7 +3217,7 @@ bool Cmd_PlaceLocationMarker_Execute(const SCRIPT_PARAMETER* parameters, const c
     }
     void* markers = *reinterpret_cast<void**>(reinterpret_cast<char*>(pPlayer_2) + 0xB8);
     if (markers) {
-        PlaceLocationMarkerPoint position;
+        NiPoint3 position;
         position.x = x;
         position.y = y;
         position.z = z;
@@ -4216,19 +4216,19 @@ struct Script;
 struct ScriptLocals;
 struct ObjectReference;
 
-struct ConditionContext
+struct ConditionCheckParams
 {
-    ObjectReference* subject;
+    ObjectReference* pActionRef;
     uintptr_t arguments[11];
-    uint32_t argumentCount;
-    bool hasResult;
+    uint32_t uiExtraFormCount;
+    bool bOutDispFailure;
 };
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
                    uint32_t* offset, ObjectReference* subject, ObjectReference* container,
                    Script* script, ScriptLocals* locals, signed char* axis);
-ConditionContext* ConditionCheckParams_ctor_TESObjectREFR(ConditionContext* context, ObjectReference* subject);
-bool Script_GetVelocityConditionFunction(ConditionContext* context, intptr_t axis, uint32_t flags, float* result);
+ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, ObjectReference* subject);
+bool Script_GetVelocityConditionFunction(ConditionCheckParams* context, intptr_t axis, uint32_t flags, float* result);
 
 bool Script_GetVelocityFunction(const ScriptParameter* parameters, const uint8_t* bytecode,
                    ObjectReference* subject, ObjectReference* container,
@@ -4238,7 +4238,7 @@ bool Script_GetVelocityFunction(const ScriptParameter* parameters, const uint8_t
     if (!Script_ParseParameters(parameters, bytecode, offset, subject, container, script, locals, &axis))
         return false;
 
-    ConditionContext context;
+    ConditionCheckParams context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
     Script_GetVelocityConditionFunction(&context, axis, 0, result);
     return true;
@@ -4310,19 +4310,19 @@ struct Script;
 struct ScriptLocals;
 struct Actor;
 
-struct ObjectReference
+struct TESObjectREFR
 {
     uint8_t formHeader[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const void* bytecode,
-                  uint32_t* opcodeOffset, ObjectReference* subject,
-                  ObjectReference* container, Script* script, ScriptLocals* locals, ...);
+                  uint32_t* opcodeOffset, TESObjectREFR* subject,
+                  TESObjectREFR* container, Script* script, ScriptLocals* locals, ...);
 void Actor_SetPlayerTeammate(Actor* actor, bool enable, bool update, uint32_t flags);
 
 bool Script_SetPlayerTeammateFunction(const ScriptParameter* parameters, const void* bytecode,
-                   ObjectReference* subject, ObjectReference* container,
+                   TESObjectREFR* subject, TESObjectREFR* container,
                    Script* script, ScriptLocals* locals, double* result, uint32_t* opcodeOffset)
 {
     uint32_t enable = 0;
@@ -4333,7 +4333,7 @@ bool Script_SetPlayerTeammateFunction(const ScriptParameter* parameters, const v
 
     if (!subject)
         return true;
-    Actor* actor = subject->formType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
+    Actor* actor = subject->cFormType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
     if (actor)
         Actor_SetPlayerTeammate(actor, enable != 0, true, 0);
     return true;
@@ -4483,14 +4483,14 @@ struct ReferenceCounter
     }
 };
 
-struct ObjectReference
+struct TESObjectREFR
 {
     void* operations;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     uint8_t formState;
     uint32_t changeFlags;
     ReferenceCounter lifetime;
@@ -4508,22 +4508,22 @@ extern PlayerCharacter* pPlayer_2;
 extern ConsoleLogger* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, ObjectReference** reference);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, TESObjectREFR** reference);
 void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 void ConsoleLog_PrintLine(ConsoleLogger* logger, const char* format, ...);
 
-bool Script_GetPlayerGrabbedRefFunction(const ScriptParameters* parameters, const uint8_t* bytecode, ObjectReference* subject,
-    ObjectReference* container, Script* script, ScriptLocals* locals, uint32_t* result)
+bool Script_GetPlayerGrabbedRefFunction(const ScriptParameters* parameters, const uint8_t* bytecode, TESObjectREFR* subject,
+    TESObjectREFR* container, Script* script, ScriptLocals* locals, uint32_t* result)
 {
     *result = 0;
     uint32_t formId = 0;
     ReferenceHandle handle = pPlayer_2->GrabbedReference();
-    ObjectReference* grabbed = 0;
+    TESObjectREFR* grabbed = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &grabbed);
-    ObjectReference* reference = grabbed;
+    TESObjectREFR* reference = grabbed;
     if (reference)
     {
-        formId = reference->formId;
+        formId = reference->iFormID;
         Script_PutNumericIDInFloat(&formId, result);
     }
     if (Script_m_bSystemOutput)
@@ -5044,12 +5044,12 @@ struct LinkTarget {
 };
 
 // The object whose 0x1a byte and 0xe0 link the script inspects.
-struct ActorRecord {
+struct TESObjectREFR {
     uint64_t unk000; // 0x0
-    uint64_t unk008; // 0x8
+    uint64_t SourceFiles; // 0x8
     uint64_t unk010; // 0x10
-    uint16_t unk018; // 0x18
-    uint8_t  marker;  // 0x1a, 'A' marks the expected actor kind
+    uint16_t sInGameFormFlags; // 0x18
+    uint8_t  cFormType;  // 0x1a, 'A' marks the expected actor kind
     uint8_t  unk01B; // 0x1b
     uint32_t unk01C; // 0x1c
     uint64_t unk020; // 0x20
@@ -5060,44 +5060,44 @@ struct ActorRecord {
     uint64_t unk048; // 0x48
     uint64_t unk050; // 0x50
     uint64_t unk058; // 0x58
-    uint64_t unk060; // 0x60
-    uint64_t unk068; // 0x68
+    uint64_t mLock; // 0x60
+    uint64_t pSinksA_pBuffer; // 0x68
     uint64_t unk070; // 0x70
     uint64_t unk078; // 0x78
-    uint64_t unk080; // 0x80
+    uint64_t pPendingRegistersA_pBuffer; // 0x80
     uint64_t unk088; // 0x88
     uint64_t unk090; // 0x90
-    uint64_t unk098; // 0x98
+    uint64_t pPendingUnregistersA_pBuffer; // 0x98
     uint64_t unk0A0; // 0xA0
     uint64_t unk0A8; // 0xA8
     uint64_t unk0B0; // 0xB0
-    uint64_t unk0B8; // 0xB8
+    uint64_t pParentCell; // 0xB8
     uint64_t unk0C0; // 0xC0
     uint64_t unk0C8; // 0xC8
     uint64_t unk0D0; // 0xD0
     uint64_t unk0D8; // 0xD8
-    LinkTarget* link; // 0xe0
+    LinkTarget* data_pObjectReference; // 0xe0
 };
 
-bool Script_ParseParameters(void* context, void* script, void* extra, ActorRecord* actor,
-                   void* arg4, void* arg5, void* arg6, ActorRecord** result);
-void Actor_SwitchRace(ActorRecord* actor, void* target, bool clear, bool notify);
-void Actor_Reset3D(ActorRecord* actor, bool a, bool b, bool c, int d);
+bool Script_ParseParameters(void* context, void* script, void* extra, TESObjectREFR* actor,
+                   void* arg4, void* arg5, void* arg6, TESObjectREFR** result);
+void Actor_SwitchRace(TESObjectREFR* actor, void* target, bool clear, bool notify);
+void Actor_Reset3D(TESObjectREFR* actor, bool a, bool b, bool c, int d);
 
 // Script_MatchRaceFunction: relocate an actor to another link target when a script asks for it.
-bool Script_MatchRaceFunction(void* context, void* script, ActorRecord* actor, void* apContainer,
+bool Script_MatchRaceFunction(void* context, void* script, TESObjectREFR* actor, void* apContainer,
                    void* apScript, void* apScriptLocals, int afReturnValue, void* auiOffset)
 {
-    ActorRecord* target = nullptr;
+    TESObjectREFR* target = nullptr;
     if (!Script_ParseParameters(context, script, auiOffset, actor, apContainer, apScript, apScriptLocals, &target))
         return false;
     if (!target || !actor)
         return true;
-    ActorRecord* checked = (actor->marker == 0x41) ? actor : nullptr;
+    TESObjectREFR* checked = (actor->cFormType == 0x41) ? actor : nullptr;
     if (!checked)
         return true;
-    void* oldTarget = target->link->location;
-    if (oldTarget == actor->link->location)
+    void* oldTarget = target->data_pObjectReference->location;
+    if (oldTarget == actor->data_pObjectReference->location)
         return true;
     Actor_SwitchRace(target, oldTarget, false, true);
     target = actor;
@@ -5203,35 +5203,35 @@ bool Script_SetZoneRespawnsFunction(void* apParameters, void* apCompiledParams, 
 // @f4 0x140508460
 namespace ns_Script_SetVATSTargetFunction {
 // Data block whose byte at 0x05 carries the active bit.
-struct StateData
+struct DestructibleObjectData
 {
     uint8_t header[5];
-    uint8_t flags;  // 0x05
+    uint8_t cFlags;  // 0x05
 };
 
 // Entry looked up by key; its state data sits at 0x08.
-struct StateEntry
+struct BGSDestructibleObjectForm
 {
     void* key;
-    StateData* data;  // 0x08
+    DestructibleObjectData* pData;  // 0x08
 };
 
 // The object being updated: a flag byte at 0x13 and the lookup key at 0xe0.
-struct TrackedObject
+struct TESObjectREFR
 {
     uint8_t header[0x13];
     uint8_t flags13;  // 0x13
     uint8_t pad14[0xcc];
-    void* stateKey;   // 0xe0
+    void* data_pObjectReference;   // 0xe0
 };
 
-bool Script_ParseParameters(void* context, void* source, void* extra, TrackedObject* object, void* arg4, void* arg5, void* arg6, int* result);
-StateEntry* BGSDestructibleObjectForm_GetDestructionForm(void* key);
-void TESForm_SetVATSTargetOverride(TrackedObject* object, bool changed);
+bool Script_ParseParameters(void* context, void* source, void* extra, TESObjectREFR* object, void* arg4, void* arg5, void* arg6, int* result);
+BGSDestructibleObjectForm* BGSDestructibleObjectForm_GetDestructionForm(void* key);
+void TESForm_SetVATSTargetOverride(TESObjectREFR* object, bool changed);
 
 // Runs the update; when it succeeds and the object tracks its state, reports whether the active state
 // differs from the update's result.
-bool Script_SetVATSTargetFunction(void* context, void* source, TrackedObject* object, void* apContainer, void* apScript, void* apScriptLocals, void* unused,
+bool Script_SetVATSTargetFunction(void* context, void* source, TESObjectREFR* object, void* apContainer, void* apScript, void* apScriptLocals, void* unused,
                    void* extra)
 {
     int result = 0;
@@ -5241,11 +5241,11 @@ bool Script_SetVATSTargetFunction(void* context, void* source, TrackedObject* ob
     {
         bool wanted = result != 0;
         bool active = false;
-        StateEntry* entry = BGSDestructibleObjectForm_GetDestructionForm(object->stateKey);
+        BGSDestructibleObjectForm* entry = BGSDestructibleObjectForm_GetDestructionForm(object->data_pObjectReference);
         if (entry)
         {
-            StateData* data = entry->data;
-            active = data && (data->flags & 1) > 0;
+            DestructibleObjectData* data = entry->pData;
+            active = data && (data->cFlags & 1) > 0;
         }
         if (active == wanted)
             TESForm_SetVATSTargetOverride(object, false);
@@ -5459,7 +5459,7 @@ struct TargetVTable {
     void (*invoke)(void* self, int arg);
 };
 
-struct Target {
+struct TESObjectREFR {
     TargetVTable* vtbl;
     unsigned char unk08;
     unsigned char unk09;
@@ -5479,7 +5479,7 @@ struct Target {
     unsigned char unk17;
     unsigned char unk18;
     unsigned char unk19;
-    unsigned char formType;
+    unsigned char cFormType;
     unsigned char unk1b;
     unsigned char unk1c;
     unsigned char unk1d;
@@ -5629,7 +5629,7 @@ struct Target {
     unsigned char unkad;
     unsigned char unkae;
     unsigned char unkaf;
-    unsigned char unkb0;
+    unsigned char cNotifying;
     unsigned char unkb1;
     unsigned char unkb2;
     unsigned char unkb3;
@@ -5637,15 +5637,15 @@ struct Target {
     unsigned char unkb5;
     unsigned char unkb6;
     unsigned char unkb7;
-    void* link;
+    void* pParentCell;
 };
 
-bool Script_ResetInventoryFunction(void* a, void* b, Target* obj, void* d) {
+bool Script_ResetInventoryFunction(void* a, void* b, TESObjectREFR* obj, void* d) {
     if (!obj) return true;
     obj->vtbl->invoke(obj, 0);
-    void* matched = (obj->formType == 0x41) ? obj : nullptr;
+    void* matched = (obj->cFormType == 0x41) ? obj : nullptr;
     if (!matched) return true;
-    if (!TES_IsCellLoaded(tes_2, obj->link, 0)) return true;
+    if (!TES_IsCellLoaded(tes_2, obj->pParentCell, 0)) return true;
     ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, obj, 2, nullptr);
     return true;
 }
@@ -6886,9 +6886,9 @@ uintptr_t Script_GetXPForNextLevelFunction(void*, void*, const void* input, void
 namespace ns_Script_SetMinimalUseFunction {
 // src: F03 script command ABI; target base-form type0x20 flag8 update.
 struct BaseFormView{void* field0;void* field8;void* field10;unsigned short field18;unsigned char formType,field1b;unsigned field1c;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;unsigned char flags;};
-struct ReferenceView{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;BaseFormView* base;};
-extern bool Script_ParseParameters(void*,void*,unsigned*,ReferenceView*,void*,void*,void*,...);extern void* pPlayer_2;void PlayerCharacter_CheckForQuestTargetUpdate(void*,void*);
-bool Script_SetMinimalUseFunction(void* params,void* data,ReferenceView* object,void* containing,void* script,void* events,double* result,unsigned* offset){unsigned value=0;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(object){BaseFormView* form=object->base;if(form && form->formType==0x20){if(value)form->flags|=8;else form->flags&=~8;PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2,pPlayer_2);}}return true;}
+struct TESObjectREFR{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;BaseFormView* base;};
+extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);extern void* pPlayer_2;void PlayerCharacter_CheckForQuestTargetUpdate(void*,void*);
+bool Script_SetMinimalUseFunction(void* params,void* data,TESObjectREFR* object,void* containing,void* script,void* events,double* result,unsigned* offset){unsigned value=0;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(object){BaseFormView* form=object->base;if(form && form->formType==0x20){if(value)form->flags|=8;else form->flags&=~8;PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2,pPlayer_2);}}return true;}
 }   // namespace ns_Script_SetMinimalUseFunction
 
 // @f4 0x140509d80
@@ -8080,17 +8080,17 @@ uintptr_t Script_InDialogueWithPlayerFunction(void*, void*, const void* input, v
 
 // @f4 0x14050b4f0
 namespace ns_Script_IsPlayerInConversationFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsPlayerInConversationConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsPlayerInConversationConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsPlayerInConversationFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsPlayerInConversationConditionFunction(&state, 0, 0, value);
 }
@@ -8098,17 +8098,17 @@ void Script_IsPlayerInConversationFunction(void* owner, void* parent, void* sour
 
 // @f4 0x14050b530
 namespace ns_Script_IsInDialogueCameraFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsInDialogueCameraConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsInDialogueCameraConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsInDialogueCameraFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsInDialogueCameraConditionFunction(&state, 0, 0, value);
 }
@@ -8116,17 +8116,17 @@ void Script_IsInDialogueCameraFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050b570
 namespace ns_Script_UseLeftSideCameraFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_UseLeftSideCameraConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_UseLeftSideCameraConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_UseLeftSideCameraFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_UseLeftSideCameraConditionFunction(&state, 0, 0, value);
 }
@@ -8134,17 +8134,17 @@ void Script_UseLeftSideCameraFunction(void* owner, void* parent, void* source, v
 
 // @f4 0x14050b5b0
 namespace ns_Script_IsTryingEventCameraFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsTryingEventCameraConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsTryingEventCameraConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsTryingEventCameraFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsTryingEventCameraConditionFunction(&state, 0, 0, value);
 }
@@ -8152,17 +8152,17 @@ void Script_IsTryingEventCameraFunction(void* owner, void* parent, void* source,
 
 // @f4 0x14050b5f0
 namespace ns_Script_IsMyDialogueTargetPlayerFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsMyDialogueTargetPlayerConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsMyDialogueTargetPlayerConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsMyDialogueTargetPlayerFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsMyDialogueTargetPlayerConditionFunction(&state, 0, 0, value);
 }
@@ -8170,17 +8170,17 @@ void Script_IsMyDialogueTargetPlayerFunction(void* owner, void* parent, void* so
 
 // @f4 0x14050b630
 namespace ns_Script_IsMyDialogueTargetActorFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsMyDialogueTargetActorConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsMyDialogueTargetActorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsMyDialogueTargetActorFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsMyDialogueTargetActorConditionFunction(&state, 0, 0, value);
 }
@@ -8188,17 +8188,17 @@ void Script_IsMyDialogueTargetActorFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050b670
 namespace ns_Script_GetDialogueTargetDistanceFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetDialogueTargetDistanceConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetDialogueTargetDistanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetDialogueTargetDistanceFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetDialogueTargetDistanceConditionFunction(&state, 0, 0, value);
 }
@@ -8253,17 +8253,17 @@ bool Cmd_FastTravel_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 
 // @f4 0x14050b9a0
 namespace ns_Script_GetIsFlying {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetIsFlyingConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetIsFlyingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetIsFlying(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetIsFlyingConditionFunction(&state, 0, 0, value);
 }
@@ -8271,17 +8271,17 @@ void Script_GetIsFlying(void* owner, void* parent, void* source, void* context, 
 
 // @f4 0x14050b9e0
 namespace ns_Script_GetFlyingState {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetFlyingStateConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetFlyingStateConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetFlyingState(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetFlyingStateConditionFunction(&state, 0, 0, value);
 }
@@ -8289,17 +8289,17 @@ void Script_GetFlyingState(void* owner, void* parent, void* source, void* contex
 
 // @f4 0x14050ba20
 namespace ns_Script_GetIsInjured {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetIsInjuredConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetIsInjuredConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetIsInjured(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetIsInjuredConditionFunction(&state, 0, 0, value);
 }
@@ -8307,17 +8307,17 @@ void Script_GetIsInjured(void* owner, void* parent, void* source, void* context,
 
 // @f4 0x14050ba60
 namespace ns_Script_GetIsCrashLandRequest {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetIsCrashLandRequestConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetIsCrashLandRequestConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetIsCrashLandRequest(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetIsCrashLandRequestConditionFunction(&state, 0, 0, value);
 }
@@ -8325,17 +8325,17 @@ void Script_GetIsCrashLandRequest(void* owner, void* parent, void* source, void*
 
 // @f4 0x14050baa0
 namespace ns_Script_GetIsHastyLandRequest {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetIsHastyLandRequestConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetIsHastyLandRequestConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetIsHastyLandRequest(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetIsHastyLandRequestConditionFunction(&state, 0, 0, value);
 }
@@ -9674,17 +9674,17 @@ bool Cmd_GetPathingCurrentSpeedAngle_Execute(const SCRIPT_PARAMETER* parameters,
 
 // @f4 0x14050c870
 namespace ns_Script_GetPlayerActionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetPlayerActionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetPlayerActionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetPlayerActionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetPlayerActionConditionFunction(&state, 0, 0, value);
 }
@@ -9778,17 +9778,17 @@ bool Cmd_IsDualCasting_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x14050ca10
 namespace ns_Script_EffectWasDualCastFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_EffectWasDualCastConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_EffectWasDualCastConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_EffectWasDualCastFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_EffectWasDualCastConditionFunction(&state, 0, 0, value);
 }
@@ -9796,17 +9796,17 @@ void Script_EffectWasDualCastFunction(void* owner, void* parent, void* source, v
 
 // @f4 0x14050ca50
 namespace ns_Script_GetLastBumpDirectionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetLastBumpDirectionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetLastBumpDirectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetLastBumpDirectionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetLastBumpDirectionConditionFunction(&state, 0, 0, value);
 }
@@ -9974,17 +9974,17 @@ unsigned char Script_GetIsCrimeFactionFunction(unsigned __int64 auiArg0, unsigne
 
 // @f4 0x14050ccf0
 namespace ns_Script_GetDaysInJailFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetDaysInJailConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetDaysInJailConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetDaysInJailFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetDaysInJailConditionFunction(&state, 0, 0, value);
 }
@@ -10019,17 +10019,17 @@ bool Cmd_SetCommandState_Execute(const SCRIPT_PARAMETER* parameters, const char*
 
 // @f4 0x14050cdb0
 namespace ns_Script_IsInFavorStateFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsInFavorStateConditionFunction(LocalState* state, uint64_t value, int mode, uint64_t extra);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsInFavorStateConditionFunction(ConditionCheckParams* state, uint64_t value, int mode, uint64_t extra);
 
 void Script_IsInFavorStateFunction(void* owner, void* parent, void* source, uint64_t context, uint64_t reserved, uint64_t value, uint64_t extra)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsInFavorStateConditionFunction(&state, value, 0, extra);
 }
@@ -10037,17 +10037,17 @@ void Script_IsInFavorStateFunction(void* owner, void* parent, void* source, uint
 
 // @f4 0x14050cdf0
 namespace ns_Script_HasTwoHandedWeaponEquippedFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_HasTwoHandedWeaponEquippedConditionFunction(LocalState* state, uint64_t value, int mode, uint64_t extra);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_HasTwoHandedWeaponEquippedConditionFunction(ConditionCheckParams* state, uint64_t value, int mode, uint64_t extra);
 
 void Script_HasTwoHandedWeaponEquippedFunction(void* owner, void* parent, void* source, uint64_t context, uint64_t reserved, uint64_t value, uint64_t extra)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_HasTwoHandedWeaponEquippedConditionFunction(&state, value, 0, extra);
 }
@@ -10310,17 +10310,17 @@ bool Cmd_GetBribeAmount_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
 
 // @f4 0x14050d2e0
 namespace ns_Script_GetBribeSuccessFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetBribeSuccessConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetBribeSuccessConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetBribeSuccessFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetBribeSuccessConditionFunction(&state, 0, 0, value);
 }
@@ -10328,17 +10328,17 @@ void Script_GetBribeSuccessFunction(void* owner, void* parent, void* source, voi
 
 // @f4 0x14050d320
 namespace ns_Script_GetIntimidateSuccessFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetIntimidateSuccessConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetIntimidateSuccessConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetIntimidateSuccessFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetIntimidateSuccessConditionFunction(&state, 0, 0, value);
 }
@@ -10346,17 +10346,17 @@ void Script_GetIntimidateSuccessFunction(void* owner, void* parent, void* source
 
 // @f4 0x14050d360
 namespace ns_Script_GetArrestedStateFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetArrestedStateConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetArrestedStateConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetArrestedStateFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetArrestedStateConditionFunction(&state, 0, 0, value);
 }
@@ -10364,17 +10364,17 @@ void Script_GetArrestedStateFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x14050d3a0
 namespace ns_Script_GetArrestingActorFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetArrestingActorConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetArrestingActorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetArrestingActorFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetArrestingActorConditionFunction(&state, 0, 0, value);
 }
@@ -11001,30 +11001,30 @@ bool Cmd_SendStealAlarm_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x14050e4b0
 namespace ns_Script_GetActivationHeightFunction {
-struct Script_GetActivationHeightFunction_Form {
+struct TESObjectREFR {
     char unknown0[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
-struct Script_GetActivationHeightFunction_Query {
+struct ConditionCheckParams {
     char data[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(Script_GetActivationHeightFunction_Query* query, Script_GetActivationHeightFunction_Form* reference);
-bool Script_GetActivationHeightConditionFunction(Script_GetActivationHeightFunction_Query* query, int first, int second, float* result);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* query, TESObjectREFR* reference);
+bool Script_GetActivationHeightConditionFunction(ConditionCheckParams* query, int first, int second, float* result);
 void ConsoleLog_PrintLine(void* console, const char* format, ...);
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 // GetActivationHeight: measures the reference's activation height into the result and echoes it when console echo is on.
-bool Script_GetActivationHeightFunction(void* machine, uint32_t stackId, Script_GetActivationHeightFunction_Form* form, void* unused, void* unused2, void* unused3, float* result)
+bool Script_GetActivationHeightFunction(void* machine, uint32_t stackId, TESObjectREFR* form, void* unused, void* unused2, void* unused3, float* result)
 {
     bool found = false;
     if (form) {
-        Script_GetActivationHeightFunction_Form* reference = form->formType == 0x41 ? form : 0;
+        TESObjectREFR* reference = form->cFormType == 0x41 ? form : 0;
         if (reference) {
-            Script_GetActivationHeightFunction_Query query;
+            ConditionCheckParams query;
             ConditionCheckParams_ctor_TESObjectREFR(&query, form);
             found = Script_GetActivationHeightConditionFunction(&query, 0, 0, result);
             if (Script_m_bSystemOutput) {
@@ -11217,20 +11217,20 @@ unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 auiArg0,
 
 // @f4 0x14050e890
 namespace ns_Script_IsCloserToAThanBFunction {
-struct QueryResult {
+struct ConditionCheckParams {
     uint8_t unk00[0x70];
 };
 
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, void** first, void** second);
-void ConditionCheckParams_ctor_TESObjectREFR(QueryResult* result, void* c);
-bool Script_IsCloserToAThanBConditionFunction(QueryResult* result, void* first, void* second, void* g);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* result, void* c);
+bool Script_IsCloserToAThanBConditionFunction(ConditionCheckParams* result, void* first, void* second, void* g);
 
 // Runs the query unless the quick check handles it.
 bool Script_IsCloserToAThanBFunction(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h) {
     void* first;
     void* second;
     if (!Script_ParseParameters(a, b, h, c, d, e, f, &first, &second)) {
-        QueryResult result;
+        ConditionCheckParams result;
         ConditionCheckParams_ctor_TESObjectREFR(&result, c);
         return Script_IsCloserToAThanBConditionFunction(&result, first, second, g);
     }
@@ -11297,17 +11297,17 @@ bool Cmd_IsProtected_Execute(const SCRIPT_PARAMETER* parameters, const char* com
 
 // @f4 0x14050ea40
 namespace ns_Script_IsInFriendStateFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsInFriendStateConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsInFriendStateConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsInFriendStateFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsInFriendStateConditionFunction(&state, 0, 0, value);
 }
@@ -11315,17 +11315,17 @@ void Script_IsInFriendStateFunction(void* owner, void* parent, void* source, voi
 
 // @f4 0x14050ea80
 namespace ns_Script_IsBribedFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsBribedConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsBribedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsBribedFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsBribedConditionFunction(&state, 0, 0, value);
 }
@@ -11333,17 +11333,17 @@ void Script_IsBribedFunction(void* owner, void* parent, void* source, void* cont
 
 // @f4 0x14050eac0
 namespace ns_Script_IsIntimidatedFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsIntimidatedConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsIntimidatedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsIntimidatedFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsIntimidatedConditionFunction(&state, 0, 0, value);
 }
@@ -11356,28 +11356,28 @@ struct Script;
 struct ScriptLocals;
 struct Reference;
 struct Form;
-struct ConditionContext
+struct ConditionCheckParams
 {
-    Reference* subject;
-    Reference* target;
-    Reference* actionReference;
-    Form* quest;
-    Form* package;
-    Form* location;
-    Form* keyword;
+    Reference* pActionRef;
+    Reference* pTargetRef;
+    Reference* pScopeQuest;
+    Form* pScopeEvent;
+    Form* pScopeActor;
+    Form* pRunningPackageData;
+    Form* pObjectTemplateItem;
     Form* eventData;
     Form* alias;
     Form* combatTarget;
     Form* linkedReference;
     Form* item;
-    uint32_t flags;
-    bool swapSubjectAndTarget;
+    uint32_t uiExtraFormCount;
+    bool bOutDispFailure;
 };
 
 bool Script_ParseParameters(const Parameter* parameters, const void* bytecode, uint32_t* offset,
                    Reference* subject, Reference* target, Script* script, ScriptLocals* locals, ...);
-ConditionContext* ConditionCheckParams_ctor_TESObjectREFR(ConditionContext* context, Reference* subject);
-bool Script_IsPlayerInRegionConditionFunction(ConditionContext* context, Form* region, Form* unused, float* result);
+ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, Reference* subject);
+bool Script_IsPlayerInRegionConditionFunction(ConditionCheckParams* context, Form* region, Form* unused, float* result);
 
 bool Script_IsPlayerInRegion(const Parameter* parameters, const void* bytecode, Reference* subject,
                    Reference* target, Script* script, ScriptLocals* locals, float* result, uint32_t* offset)
@@ -11386,7 +11386,7 @@ bool Script_IsPlayerInRegion(const Parameter* parameters, const void* bytecode, 
     if (!Script_ParseParameters(parameters, bytecode, offset, subject, target, script, locals, &region))
         return false;
 
-    ConditionContext context;
+    ConditionCheckParams context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
     return Script_IsPlayerInRegionConditionFunction(&context, region, 0, result);
 }
@@ -11548,17 +11548,17 @@ bool Cmd_DismountActor_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x14050eea0
 namespace ns_Script_CanProduceForWorkshopFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_CanProduceForWorkshopConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_CanProduceForWorkshopConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_CanProduceForWorkshopFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_CanProduceForWorkshopConditionFunction(&state, 0, 0, value);
 }
@@ -11599,17 +11599,17 @@ bool Cmd_GetWorkshopObjectCount_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x14050ef80
 namespace ns_Script_GetActorStanceFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetActorStanceConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetActorStanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetActorStanceFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetActorStanceConditionFunction(&state, 0, 0, value);
 }
@@ -11617,17 +11617,17 @@ void Script_GetActorStanceFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x14050efc0
 namespace ns_Script_GetActorGunStateFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetActorGunStateConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetActorGunStateConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetActorGunStateFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetActorGunStateConditionFunction(&state, 0, 0, value);
 }
@@ -11635,17 +11635,17 @@ void Script_GetActorGunStateFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x14050f000
 namespace ns_Script_GetVoiceLineLengthFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetVoiceLineLengthConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetVoiceLineLengthConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetVoiceLineLengthFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetVoiceLineLengthConditionFunction(&state, 0, 0, value);
 }
@@ -11653,17 +11653,17 @@ void Script_GetVoiceLineLengthFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f040
 namespace ns_Script_GetActorActivatedFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetActorActivatedConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetActorActivatedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetActorActivatedFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetActorActivatedConditionFunction(&state, 0, 0, value);
 }
@@ -11736,17 +11736,17 @@ bool __fastcall Script_GetMovementIdleMatchesFunction(
 
 // @f4 0x14050f130
 namespace ns_Script_GetAngryWithPlayerFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetAngryWithPlayerConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetAngryWithPlayerConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetAngryWithPlayerFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetAngryWithPlayerConditionFunction(&state, 0, 0, value);
 }
@@ -11754,17 +11754,17 @@ void Script_GetAngryWithPlayerFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f170
 namespace ns_Script_GetCommandDistanceFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetCommandDistanceConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetCommandDistanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetCommandDistanceFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetCommandDistanceConditionFunction(&state, 0, 0, value);
 }
@@ -11772,17 +11772,17 @@ void Script_GetCommandDistanceFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f1b0
 namespace ns_Script_GetCommandLocationDistanceFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetCommandLocationDistanceConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetCommandLocationDistanceConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetCommandLocationDistanceFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetCommandLocationDistanceConditionFunction(&state, 0, 0, value);
 }
@@ -11790,17 +11790,17 @@ void Script_GetCommandLocationDistanceFunction(void* owner, void* parent, void* 
 
 // @f4 0x14050f1f0
 namespace ns_Script_GetTypeofCommandPerformFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetTypeofCommandPerformConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetTypeofCommandPerformConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetTypeofCommandPerformFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetTypeofCommandPerformConditionFunction(&state, 0, 0, value);
 }
@@ -11808,17 +11808,17 @@ void Script_GetTypeofCommandPerformFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050f230
 namespace ns_Script_IsPoweredFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsPoweredConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsPoweredConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsPoweredFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsPoweredConditionFunction(&state, 0, 0, value);
 }
@@ -11826,17 +11826,17 @@ void Script_IsPoweredFunction(void* owner, void* parent, void* source, void* con
 
 // @f4 0x14050f270
 namespace ns_Script_GetSpeechChallengeSuccessFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetSpeechChallengeSuccessConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetSpeechChallengeSuccessConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetSpeechChallengeSuccessFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetSpeechChallengeSuccessConditionFunction(&state, 0, 0, value);
 }
@@ -11844,17 +11844,17 @@ void Script_GetSpeechChallengeSuccessFunction(void* owner, void* parent, void* s
 
 // @f4 0x14050f2b0
 namespace ns_Script_GetLoadedAmmoCountFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetLoadedAmmoCountConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetLoadedAmmoCountConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetLoadedAmmoCountFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetLoadedAmmoCountConditionFunction(&state, 0, 0, value);
 }
@@ -11862,17 +11862,17 @@ void Script_GetLoadedAmmoCountFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f2f0
 namespace ns_Script_GetInfoChallengeSuccessFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetInfoChallengeSuccessConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetInfoChallengeSuccessConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetInfoChallengeSuccessFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetInfoChallengeSuccessConditionFunction(&state, 0, 0, value);
 }
@@ -11880,17 +11880,17 @@ void Script_GetInfoChallengeSuccessFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050f330
 namespace ns_Script_HasValidRumorTopicFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_HasValidRumorTopicConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_HasValidRumorTopicConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_HasValidRumorTopicFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_HasValidRumorTopicConditionFunction(&state, 0, 0, value);
 }
@@ -11898,17 +11898,17 @@ void Script_HasValidRumorTopicFunction(void* owner, void* parent, void* source, 
 
 // @f4 0x14050f370
 namespace ns_Script_GetWeaponEquipIndexFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetWeaponEquipIndexConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetWeaponEquipIndexConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetWeaponEquipIndexFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetWeaponEquipIndexConditionFunction(&state, 0, 0, value);
 }
@@ -11950,17 +11950,17 @@ bool Cmd_GetSceneActionPercent_Execute(const SCRIPT_PARAMETER* paramInfo, const 
 
 // @f4 0x14050f470
 namespace ns_Script_IsSeatOccupiedFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsSeatOccupiedConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsSeatOccupiedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsSeatOccupiedFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsSeatOccupiedConditionFunction(&state, 0, 0, value);
 }
@@ -11968,17 +11968,17 @@ void Script_IsSeatOccupiedFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x14050f4b0
 namespace ns_Script_IsPlayerRidingFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsPlayerRidingConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsPlayerRidingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsPlayerRidingFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsPlayerRidingConditionFunction(&state, 0, 0, value);
 }
@@ -11986,17 +11986,17 @@ void Script_IsPlayerRidingFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x14050f4f0
 namespace ns_Script_GetPlayerVisualDetectionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetPlayerVisualDetectionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetPlayerVisualDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetPlayerVisualDetectionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetPlayerVisualDetectionConditionFunction(&state, 0, 0, value);
 }
@@ -12004,17 +12004,17 @@ void Script_GetPlayerVisualDetectionFunction(void* owner, void* parent, void* so
 
 // @f4 0x14050f530
 namespace ns_Script_GetPlayerAudioDetectionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetPlayerAudioDetectionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetPlayerAudioDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetPlayerAudioDetectionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetPlayerAudioDetectionConditionFunction(&state, 0, 0, value);
 }
@@ -12022,17 +12022,17 @@ void Script_GetPlayerAudioDetectionFunction(void* owner, void* parent, void* sou
 
 // @f4 0x14050f570
 namespace ns_Script_GetCombatVisualDetectionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetCombatVisualDetectionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetCombatVisualDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetCombatVisualDetectionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetCombatVisualDetectionConditionFunction(&state, 0, 0, value);
 }
@@ -12040,17 +12040,17 @@ void Script_GetCombatVisualDetectionFunction(void* owner, void* parent, void* so
 
 // @f4 0x14050f5b0
 namespace ns_Script_GetCombatAudioDetectionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetCombatAudioDetectionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetCombatAudioDetectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetCombatAudioDetectionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetCombatAudioDetectionConditionFunction(&state, 0, 0, value);
 }
@@ -12100,19 +12100,19 @@ struct ScriptLocals;
 struct WorldReference;
 struct NoteRecord;
 
-struct ScriptCallContext
+struct ConditionCheckParams
 {
-    WorldReference* subject;
+    WorldReference* pActionRef;
     uintptr_t argumentStorage[11];
-    uint32_t argumentCount;
-    bool hasResult;
+    uint32_t uiExtraFormCount;
+    bool bOutDispFailure;
 };
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const char* bytecode,
                    uint32_t* offset, WorldReference* subject, WorldReference* container,
                    Script* script, ScriptLocals* locals, NoteRecord** note);
-void ConditionCheckParams_ctor_TESObjectREFR(ScriptCallContext* context, WorldReference* subject);
-bool Script_GetNoteTypeConditionFunction(ScriptCallContext* context, NoteRecord* note, void* reserved, float* result);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, WorldReference* subject);
+bool Script_GetNoteTypeConditionFunction(ConditionCheckParams* context, NoteRecord* note, void* reserved, float* result);
 
 bool Script_GetNoteTypeFunction(const ScriptParameter* parameters, const char* bytecode,
                    WorldReference* subject, WorldReference* container,
@@ -12121,7 +12121,7 @@ bool Script_GetNoteTypeFunction(const ScriptParameter* parameters, const char* b
     NoteRecord* note = 0;
     if (Script_ParseParameters(parameters, bytecode, offset, subject, container, script, locals, &note))
     {
-        ScriptCallContext context;
+        ConditionCheckParams context;
         ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
         return Script_GetNoteTypeConditionFunction(&context, note, 0, result);
     }
@@ -12131,17 +12131,17 @@ bool Script_GetNoteTypeFunction(const ScriptParameter* parameters, const char* b
 
 // @f4 0x14050f730
 namespace ns_Script_IsStartingActionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsStartingActionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsStartingActionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsStartingActionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsStartingActionConditionFunction(&state, 0, 0, value);
 }
@@ -12149,17 +12149,17 @@ void Script_IsStartingActionFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x14050f770
 namespace ns_Script_IsMidActionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsMidActionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsMidActionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsMidActionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsMidActionConditionFunction(&state, 0, 0, value);
 }
@@ -12313,8 +12313,8 @@ bool Cmd_HasKeyword_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
 // @f4 0x140510040
 namespace ns_Script_AddKeywordFunction {
 bool Script_ParseParameters(void*,void*,void*,void*,void*,void*,void*,void**);
-struct Local{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void ConditionCheckParams_ctor_TESObjectREFR(void*);};struct Object{void TESObjectREFR_AddKeyword(void*);};
-bool Script_AddKeywordFunction(void* info,void* data,Object* self,void* containing,void* script,void* events,float* result,void* offset){void* form=0;if(!Script_ParseParameters(info,data,offset,self,containing,script,events,&form))return false;Local local;local.ConditionCheckParams_ctor_TESObjectREFR(self);if(self){self->TESObjectREFR_AddKeyword(form);*result=1.0f;}return true;}
+struct Local{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void ConditionCheckParams_ctor_TESObjectREFR(void*);};struct TESObjectREFR{void TESObjectREFR_AddKeyword(void*);};
+bool Script_AddKeywordFunction(void* info,void* data,TESObjectREFR* self,void* containing,void* script,void* events,float* result,void* offset){void* form=0;if(!Script_ParseParameters(info,data,offset,self,containing,script,events,&form))return false;Local local;local.ConditionCheckParams_ctor_TESObjectREFR(self);if(self){self->TESObjectREFR_AddKeyword(form);*result=1.0f;}return true;}
 }   // namespace ns_Script_AddKeywordFunction
 
 // @f4 0x1405100e0
@@ -12352,17 +12352,17 @@ bool Cmd_HasMagicEffectKeyword_Execute(const SCRIPT_PARAMETER* parameters, const
 
 // @f4 0x140510180
 namespace ns_Script_IsCommandedActorFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsCommandedActorConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsCommandedActorConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsCommandedActorFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsCommandedActorConditionFunction(&state, 0, 0, value);
 }
@@ -12534,17 +12534,17 @@ bool Cmd_IsInSameSpace_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x1405104e0
 namespace ns_Script_LocationAllowsResetFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_LocationAllowsResetConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_LocationAllowsResetConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_LocationAllowsResetFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_LocationAllowsResetConditionFunction(&state, 0, 0, value);
 }
@@ -13219,17 +13219,17 @@ bool Cmd_IsFurnitureExitType_Execute(const SCRIPT_PARAMETER* parameters, const c
 
 // @f4 0x140511170
 namespace ns_Script_GetHighestRelationshipRankFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetHighestRelationshipRankConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetHighestRelationshipRankConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetHighestRelationshipRankFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetHighestRelationshipRankConditionFunction(&state, 0, 0, value);
 }
@@ -13237,17 +13237,17 @@ void Script_GetHighestRelationshipRankFunction(void* owner, void* parent, void* 
 
 // @f4 0x1405111b0
 namespace ns_Script_GetLowestRelationshipRankFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetLowestRelationshipRankConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetLowestRelationshipRankConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetLowestRelationshipRankFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetLowestRelationshipRankConditionFunction(&state, 0, 0, value);
 }
@@ -13255,17 +13255,17 @@ void Script_GetLowestRelationshipRankFunction(void* owner, void* parent, void* s
 
 // @f4 0x1405111f0
 namespace ns_Script_HasFamilyRelationshipAnyFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_HasFamilyRelationshipAnyConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_HasFamilyRelationshipAnyConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_HasFamilyRelationshipAnyFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_HasFamilyRelationshipAnyConditionFunction(&state, 0, 0, value);
 }
@@ -13306,17 +13306,17 @@ bool Cmd_HasAssociationTypeAny_Execute(const SCRIPT_PARAMETER* parameters, const
 
 // @f4 0x140511420
 namespace ns_Script_GetEventDataFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetEventDataConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetEventDataConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetEventDataFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetEventDataConditionFunction(&state, 0, 0, value);
 }
@@ -13324,17 +13324,17 @@ void Script_GetEventDataFunction(void* owner, void* parent, void* source, void* 
 
 // @f4 0x140511460
 namespace ns_Script_GetMovementDirectionFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetMovementDirectionConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetMovementDirectionConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetMovementDirectionFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetMovementDirectionConditionFunction(&state, 0, 0, value);
 }
@@ -13385,15 +13385,15 @@ struct QueryTarget;
 struct QueryFilter;
 
 // Description built from the subject and passed on with the query's level.
-struct SubjectDescription
+struct ConditionCheckParams
 {
     uint64_t fields[0xe];
 };
 
 bool Script_ParseParameters(QueryContext* context, QuerySource* source, QueryFilter* filter, QuerySubject* subject,
                    QueryArgA* argA, QueryArgB* argB, QueryArgC* argC, uint8_t* level);
-void ConditionCheckParams_ctor_TESObjectREFR(SubjectDescription* description, QuerySubject* subject);
-bool Script_GetNumericPackageDataConditionFunction(SubjectDescription* description, uint32_t level, int flags, QueryTarget* target);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* description, QuerySubject* subject);
+bool Script_GetNumericPackageDataConditionFunction(ConditionCheckParams* description, uint32_t level, int flags, QueryTarget* target);
 
 // Runs the query and, when it succeeds, reports the subject with the level it found.
 bool Script_GetNumericPackageDataFunction(QueryContext* context, QuerySource* source, QuerySubject* subject, QueryArgA* argA,
@@ -13402,7 +13402,7 @@ bool Script_GetNumericPackageDataFunction(QueryContext* context, QuerySource* so
     uint8_t level = 0xff;
     if (!Script_ParseParameters(context, source, filter, subject, argA, argB, argC, &level))
         return false;
-    SubjectDescription description;
+    ConditionCheckParams description;
     ConditionCheckParams_ctor_TESObjectREFR(&description, subject);
     return Script_GetNumericPackageDataConditionFunction(&description, level, 0, target);
 }
@@ -13984,17 +13984,17 @@ unsigned char Script_GetIsWarningAboutFunction(unsigned __int64 auiArg0, unsigne
 
 // @f4 0x140511c50
 namespace ns_Script_GetIsWeaponOutFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetIsWeaponOutConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetIsWeaponOutConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetIsWeaponOutFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetIsWeaponOutConditionFunction(&state, 0, 0, value);
 }
@@ -14035,17 +14035,17 @@ bool Cmd_HasSpell_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
 
 // @f4 0x140511d30
 namespace ns_Script_IsStaggeredFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsStaggeredConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsStaggeredConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsStaggeredFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsStaggeredConditionFunction(&state, 0, 0, value);
 }
@@ -14053,17 +14053,17 @@ void Script_IsStaggeredFunction(void* owner, void* parent, void* source, void* c
 
 // @f4 0x140511d70
 namespace ns_Script_IsRecoilingFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsRecoilingConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsRecoilingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsRecoilingFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsRecoilingConditionFunction(&state, 0, 0, value);
 }
@@ -14071,17 +14071,17 @@ void Script_IsRecoilingFunction(void* owner, void* parent, void* source, void* c
 
 // @f4 0x140511db0
 namespace ns_Script_IsPathingFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsPathingConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsPathingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsPathingFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsPathingConditionFunction(&state, 0, 0, value);
 }
@@ -14122,17 +14122,17 @@ bool Cmd_HasBoundWeaponEquipped_Execute(const SCRIPT_PARAMETER* parameters, cons
 
 // @f4 0x140511e90
 namespace ns_Script_HasScopeWeaponEquippedFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_HasScopeWeaponEquippedConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_HasScopeWeaponEquippedConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_HasScopeWeaponEquippedFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_HasScopeWeaponEquippedConditionFunction(&state, 0, 0, value);
 }
@@ -14140,17 +14140,17 @@ void Script_HasScopeWeaponEquippedFunction(void* owner, void* parent, void* sour
 
 // @f4 0x140511ed0
 namespace ns_Script_GetAllowWorldInteractions {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetAllowWorldInteractionsConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetAllowWorldInteractionsConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetAllowWorldInteractions(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetAllowWorldInteractionsConditionFunction(&state, 0, 0, value);
 }
@@ -14191,17 +14191,17 @@ bool Cmd_GetCombatTargetHasKeyword_Execute(const SCRIPT_PARAMETER* parameters, c
 
 // @f4 0x140511fb0
 namespace ns_Script_GetCombatGroupMemberCountFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetCombatGroupMemberCountConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetCombatGroupMemberCountConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetCombatGroupMemberCountFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetCombatGroupMemberCountConditionFunction(&state, 0, 0, value);
 }
@@ -14209,17 +14209,17 @@ void Script_GetCombatGroupMemberCountFunction(void* owner, void* parent, void* s
 
 // @f4 0x140511ff0
 namespace ns_Script_IsIgnoringCombatFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_IsIgnoringCombatConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_IsIgnoringCombatConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_IsIgnoringCombatFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_IsIgnoringCombatConditionFunction(&state, 0, 0, value);
 }
@@ -14227,17 +14227,17 @@ void Script_IsIgnoringCombatFunction(void* owner, void* parent, void* source, vo
 
 // @f4 0x140512030
 namespace ns_Script_GetLightLevelFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetLightLevelConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetLightLevelConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetLightLevelFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetLightLevelConditionFunction(&state, 0, 0, value);
 }
@@ -14271,17 +14271,17 @@ bool Script_SavePCFaceFunction(const SCRIPT_PARAMETER* parameters, const char* c
 
 // @f4 0x1405120d0
 namespace ns_Script_GetReanimatingFunction {
-struct LocalState
+struct ConditionCheckParams
 {
     uint8_t unknown000[0x70];
 };
 
-void ConditionCheckParams_ctor_TESObjectREFR(LocalState* state, void* source);
-void Script_GetReanimatingConditionFunction(LocalState* state, int mode, int options, uint64_t value);
+void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* state, void* source);
+void Script_GetReanimatingConditionFunction(ConditionCheckParams* state, int mode, int options, uint64_t value);
 
 void Script_GetReanimatingFunction(void* owner, void* parent, void* source, void* context, void* category, void* settings, uint64_t value)
 {
-    LocalState state;
+    ConditionCheckParams state;
     ConditionCheckParams_ctor_TESObjectREFR(&state, source);
     Script_GetReanimatingConditionFunction(&state, 0, 0, value);
 }

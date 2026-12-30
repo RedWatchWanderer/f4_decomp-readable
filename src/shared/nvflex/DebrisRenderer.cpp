@@ -520,7 +520,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-class SharedObject {
+class DebrisNode {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
@@ -529,11 +529,11 @@ public:
 
 struct Entry {
     void* key;
-    SharedObject* shared;
+    DebrisNode* shared;
     void* data;
 };
 
-typedef void (*EntryCallback)(Entry*, SharedObject**);
+typedef void (*EntryCallback)(Entry*, DebrisNode**);
 
 class EntryTable {
 public:
@@ -557,7 +557,7 @@ void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCal
                 --i;
                 if (e->data != 0) {
                     callback(e, &e->shared);
-                    SharedObject* s = e->shared;
+                    DebrisNode* s = e->shared;
                     e->data = 0;
                     if (s && AtomicDecrement(&s->refCount) == 0)
                         s->DeleteThis();
@@ -826,10 +826,10 @@ namespace ns_BSTScatterTableBase_dtor_DebrisNode {
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-class RefObj
+class DebrisNode
 {
 public:
-    virtual ~RefObj();
+    virtual ~DebrisNode();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -838,7 +838,7 @@ public:
 struct Entry
 {
     void* key;
-    RefObj* value;
+    DebrisNode* value;
     Entry* pNext;
 };
 
@@ -856,7 +856,7 @@ struct Table
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_DebrisNode(Entry* apEntry, RefObj** apValue);
+void BSTScatterTableKernel_NoOpFunctor_DebrisNode(Entry* apEntry, DebrisNode** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
@@ -872,7 +872,7 @@ void BSTScatterTableBase_dtor_DebrisNode(Table* apThis)
             if (pEntry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_DebrisNode(pEntry, &pEntry->value);
-                RefObj* pObj = pEntry->value;
+                DebrisNode* pObj = pEntry->value;
                 pEntry->pNext = 0;
                 if (pObj)
                 {

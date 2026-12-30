@@ -51,16 +51,16 @@ void* getVtablehknpVehicleDefaultSteering()
 
 // @f4 0x141e08940
 namespace ns_hknpVehicleDefaultSteering_ctor {
-struct Object;
+struct hknpVehicleDefaultSteering;
 
-struct Object
+struct hknpVehicleDefaultSteering
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleDefaultSteering_vftable[];
 
-Object* hknpVehicleDefaultSteering_ctor(Object* apArg1)
+hknpVehicleDefaultSteering* hknpVehicleDefaultSteering_ctor(hknpVehicleDefaultSteering* apArg1)
 {
     apArg1->m0 = hknpVehicleDefaultSteering_vftable;
     return apArg1;
@@ -69,16 +69,16 @@ Object* hknpVehicleDefaultSteering_ctor(Object* apArg1)
 
 // @f4 0x141e08950
 namespace ns_hknpVehicleSteering_ctor {
-struct Object;
+struct hknpVehicleSteering;
 
-struct Object
+struct hknpVehicleSteering
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpVehicleSteering_vftable[];
 
-Object* hknpVehicleSteering_ctor(Object* apArg1)
+hknpVehicleSteering* hknpVehicleSteering_ctor(hknpVehicleSteering* apArg1)
 {
     apArg1->m0 = hknpVehicleSteering_vftable;
     return apArg1;
@@ -87,16 +87,16 @@ Object* hknpVehicleSteering_ctor(Object* apArg1)
 
 // @f4 0x141e08960
 namespace ns_hknpVehicleDefaultSteering_dtor {
-struct Object;
+struct hknpVehicleDefaultSteering;
 struct Object2;
 
-struct Object
+struct hknpVehicleDefaultSteering
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    void* m_doesWheelSteer_m_data; // +0x18
+    int m_doesWheelSteer_m_size; // +0x20
+    int m_doesWheelSteer_m_capacityAndFlags; // +0x24
 };
 
 struct Object2
@@ -111,16 +111,16 @@ struct Object2
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void* hknpVehicleDefaultSteering_dtor(Object* apArg1)
+void* hknpVehicleDefaultSteering_dtor(hknpVehicleDefaultSteering* apArg1)
 {
-    int value = apArg1->m24;
-    apArg1->m20 = 0;
+    int value = apArg1->m_doesWheelSteer_m_capacityAndFlags;
+    apArg1->m_doesWheelSteer_m_size = 0;
     if (value >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m18, value & 0x3fffffff);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_doesWheelSteer_m_data, value & 0x3fffffff);
     }
-    apArg1->m18 = 0;
-    apArg1->m24 = 0x80000000;
+    apArg1->m_doesWheelSteer_m_data = 0;
+    apArg1->m_doesWheelSteer_m_capacityAndFlags = 0x80000000;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

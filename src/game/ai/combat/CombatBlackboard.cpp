@@ -61,33 +61,33 @@ extern "C" volatile BSSpinLock* BSReadWriteLock_ctor(BSSpinLock* a1);
 
 // The object.  src: reasoned name
 #pragma pack(push, 4)
-struct Self
+struct CombatBlackboard
 {
     char pad000[0x0c];
     void* m_qC;           // 0x0c
-    int m_i14;            // 0x14
-    void* m_pVtable18;    // 0x18
+    int Map_uiLastFree;            // 0x14
+    void* Map_pTerminator;    // 0x18
     char pad020[8];
-    void* m_q28;          // 0x28
-    void* m_q30;          // 0x30
+    void* Map_pTable;          // 0x28
+    void* Stack_pBuffer;          // 0x30
     void* m_q38;          // 0x38
     BSSpinLock m_lock40;  // 0x40
-    int m_i48;            // 0x48
+    int uiFlags;            // 0x48
 };
 #pragma pack(pop)
 
 // Constructs the object.
 // src: reasoned name
-Self* CombatBlackboard_ctor(Self* self)
+CombatBlackboard* CombatBlackboard_ctor(CombatBlackboard* self)
 {
-    self->m_pVtable18 = BSTScatterTableKernel_deadbeef_CombatBlackboardMemberBase_uint;
+    self->Map_pTerminator = BSTScatterTableKernel_deadbeef_CombatBlackboardMemberBase_uint;
     self->m_qC = NULL;
-    self->m_i14 = 0;
-    self->m_q28 = NULL;
-    self->m_q30 = NULL;
+    self->Map_uiLastFree = 0;
+    self->Map_pTable = NULL;
+    self->Stack_pBuffer = NULL;
     self->m_q38 = NULL;
     *BSReadWriteLock_ctor(&self->m_lock40);
-    self->m_i48 = 0;
+    self->uiFlags = 0;
     return self;
 }
 }   // namespace ns_CombatBlackboard_ctor
@@ -324,18 +324,18 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 
 // @f4 0x141001b70
 namespace ns_CombatBlackboardManager_AddMember {
-struct Object;
-struct Object2;
+struct CombatBlackboardMemberBase;
+struct CombatBlackboardManager;
 struct Object3;
 struct Object4;
 
-struct Object
+struct CombatBlackboardMemberBase
 {
     uint8_t pad0[0x8];
-    uint64_t m8;
+    uint64_t Name;
 };
 
-struct Object2
+struct CombatBlackboardManager
 {
     uint8_t pad0[0x8];
     uint64_t m8;
@@ -356,11 +356,11 @@ unsigned char BSTScatterTableKernel_SetAt_BSFixedString_CombatBlackboardMemberBa
 void BSTScatterTableBase_Rehash_BSFixedString_CombatBlackboardMemberBase(Object4*);
 void BSCRC32_GenerateCRC_uint64(void*, uint64_t, int);
 
-void CombatBlackboardManager_AddMember(Object2* apArg1, Object* apArg2)
+void CombatBlackboardManager_AddMember(CombatBlackboardManager* apArg1, CombatBlackboardMemberBase* apArg2)
 {
     int tmp;
     char tmp2;
-    Object3* sub = (Object3*)&apArg2->m8;
+    Object3* sub = (Object3*)&apArg2->Name;
     Object4* sub2 = (Object4*)&apArg1->m8;
     BSCRC32_GenerateCRC_uint64(&tmp, sub->m0, 0);
     int value3 = tmp;
@@ -1521,19 +1521,19 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* head;
+struct CombatBehaviorStack {
+    void* pBuffer;
     void* unk08;
 };
 
-extern "C" void CombatBehaviorStack_Clear(Cls* self)
+extern "C" void CombatBehaviorStack_Clear(CombatBehaviorStack* self)
 {
-    void* node = self->head;
+    void* node = self->pBuffer;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
-    self->head = nullptr;
+    self->pBuffer = nullptr;
     self->unk08 = nullptr;
 }
 }   // namespace ns_CombatBehaviorStack_Clear

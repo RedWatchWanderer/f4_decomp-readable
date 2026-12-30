@@ -78,9 +78,9 @@ const void* getVtablehkpFixedConstraintData()
 
 // @f4 0x141df20d0
 namespace ns_hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpFixedConstraintData;
 
-struct Object
+struct hkpFixedConstraintData
 {
     void* m0; // +0x0
 };
@@ -88,7 +88,7 @@ struct Object
 extern unsigned char hkpFixedConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkpFixedConstraintData_ctor_hkFinishLoadedObjectFlag(hkpFixedConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpFixedConstraintData_vftable;

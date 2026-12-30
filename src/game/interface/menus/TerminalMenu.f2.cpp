@@ -124,21 +124,21 @@ extern float fTerminalHoldButtonClose_uValue_str;
 void BSFixedString_ctor_char(void* target, const char* text);
 void atexit_atonexit(void* object);
 
-struct ActionState
+struct ButtonEvent
 {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* unk18;
+    void* pNext;
     void* unk20;
-    void* actionName;
-    float unk30;
+    void* strUserEvent;
+    float iIDCode;
     float unk34;
-    float unk38;
-    float unk3c;
+    float fValue;
+    float fHeldDownSecs;
 };
 
-bool TerminalMenuUtils_IsCloseMenuButtonEvent(ActionState* state)
+bool TerminalMenuUtils_IsCloseMenuButtonEvent(ButtonEvent* state)
 {
     if ((UserEvents_QCancel_local_static_guard & 1) == 0)
     {
@@ -147,11 +147,11 @@ bool TerminalMenuUtils_IsCloseMenuButtonEvent(ActionState* state)
         atexit_atonexit(&atexit_UserEvents_QCancel_CancelStr);
     }
 
-    if (state->actionName == UserEvents_QCancel_CancelStr)
+    if (state->strUserEvent == UserEvents_QCancel_CancelStr)
     {
-        if (state->unk38 != 0.0f)
+        if (state->fValue != 0.0f)
         {
-            if (fTerminalHoldButtonClose_uValue_str <= state->unk3c)
+            if (fTerminalHoldButtonClose_uValue_str <= state->fHeldDownSecs)
                 return true;
         }
     }

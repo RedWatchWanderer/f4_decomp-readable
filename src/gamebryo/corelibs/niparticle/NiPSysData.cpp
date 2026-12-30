@@ -218,27 +218,27 @@ void NiPSysData_dtor(uint64_t *self)
 
 // @f4 0x141c64320
 namespace ns_NiPSysData_Replace {
-struct Object;
+struct NiPSysData;
 
-struct Object
+struct NiPSysData
 {
 	char pad00[0x90];
-	unsigned __int64 u90;
+	unsigned __int64 m_pkParticleInfo;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiPSysData_Replace(Object* apThis, unsigned __int64 auiArg1)
+void NiPSysData_Replace(NiPSysData* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u902 = apThis->u90;
+	unsigned __int64 u902 = apThis->m_pkParticleInfo;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u902, false);
-	apThis->u90 = auiArg1;
+	apThis->m_pkParticleInfo = auiArg1;
 }
 }   // namespace ns_NiPSysData_Replace
 
@@ -441,23 +441,23 @@ void NiPSysData::ResolveAddedParticles() {
 
 // @f4 0x141c645a0
 namespace ns_NiPSysData_ctor {
-struct Object
+struct NiPSysData
 {
 	void** pVtable;
 	char pad08[0x88];
-	unsigned __int64 u90;
-	unsigned __int64 u98;
+	unsigned __int64 m_pkParticleInfo;
+	unsigned __int64 m_pfRotationSpeeds;
 	unsigned int ua0;
 };
 extern void* NiPSysData_vftable[];
-void NiParticlesData_ctor(Object* apThis);
+void NiParticlesData_ctor(NiPSysData* apThis);
 
-Object* NiPSysData_ctor(Object* apThis)
+NiPSysData* NiPSysData_ctor(NiPSysData* apThis)
 {
 	NiParticlesData_ctor(apThis);
 	apThis->pVtable = NiPSysData_vftable;
-	apThis->u90 = 0;
-	apThis->u98 = 0;
+	apThis->m_pkParticleInfo = 0;
+	apThis->m_pfRotationSpeeds = 0;
 	apThis->ua0 = 0;
 	return apThis;
 }
@@ -556,52 +556,52 @@ const NiRTTI* NiPSysData::GetRTTI() const
 
 // @f4 0x141c64710
 namespace ns_NiParticlesData_QInitialRotationFromVelocity {
-struct Object;
+struct NiParticlesData;
 
-struct Object
+struct NiParticlesData
 {
 	char pad00[0x8c];
-	unsigned short u8c;
+	unsigned short usFlags;
 };
 
-unsigned int NiParticlesData_QInitialRotationFromVelocity(Object* apThis)
+unsigned int NiParticlesData_QInitialRotationFromVelocity(NiParticlesData* apThis)
 {
 
-	return (apThis->u8c >> 1) & 1;
+	return (apThis->usFlags >> 1) & 1;
 }
 }   // namespace ns_NiParticlesData_QInitialRotationFromVelocity
 
 // @f4 0x141c64720
 namespace ns_NiParticlesData_QSpeedToAspectEnabled {
-struct Object;
+struct NiParticlesData;
 
-struct Object
+struct NiParticlesData
 {
 	char pad00[0x8c];
-	unsigned short u8c;
+	unsigned short usFlags;
 };
 
-unsigned int NiParticlesData_QSpeedToAspectEnabled(Object* apThis)
+unsigned int NiParticlesData_QSpeedToAspectEnabled(NiParticlesData* apThis)
 {
 
-	return (apThis->u8c >> 8) & 1;
+	return (apThis->usFlags >> 8) & 1;
 }
 }   // namespace ns_NiParticlesData_QSpeedToAspectEnabled
 
 // @f4 0x141c64730
 namespace ns_NiParticlesData_QVelocityOrientation {
-struct Object;
+struct NiParticlesData;
 
-struct Object
+struct NiParticlesData
 {
 	char pad00[0x8c];
-	unsigned short u8c;
+	unsigned short usFlags;
 };
 
-unsigned int NiParticlesData_QVelocityOrientation(Object* apThis)
+unsigned int NiParticlesData_QVelocityOrientation(NiParticlesData* apThis)
 {
 
-	return apThis->u8c & 1;
+	return apThis->usFlags & 1;
 }
 }   // namespace ns_NiParticlesData_QVelocityOrientation
 

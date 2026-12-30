@@ -13,17 +13,17 @@
 
 // @f4 0x1418df940
 namespace ns_hkaDefaultAnimationControl_dtor {
-struct Object;
+struct hkaDefaultAnimationControl;
 struct Object2;
 
-struct Object
+struct hkaDefaultAnimationControl
 {
     void* m0; // +0x0
     uint8_t pad8[0xa0];
-    void* ma8; // +0xa8
-    int mb0; // +0xb0
-    int mb4; // +0xb4
-    void* mb8; // +0xb8
+    void* m_defaultListeners_m_data; // +0xa8
+    int m_defaultListeners_m_size; // +0xb0
+    int m_defaultListeners_m_capacityAndFlags; // +0xb4
+    void* m_mapper; // +0xb8
 };
 
 struct Object2
@@ -37,7 +37,7 @@ struct Object2
 
 extern unsigned char hkaDefaultAnimationControl_vftable[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkaAnimationControl_dtor(Object*);
+void hkaAnimationControl_dtor(hkaDefaultAnimationControl*);
 
 static inline void HkRemoveReference(void* p)
 {
@@ -58,22 +58,22 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkaDefaultAnimationControl_dtor(Object* apArg1)
+void hkaDefaultAnimationControl_dtor(hkaDefaultAnimationControl* apArg1)
 {
-    void* value = apArg1->mb8;
+    void* value = apArg1->m_mapper;
     apArg1->m0 = hkaDefaultAnimationControl_vftable;
     if (value != 0)
     {
         HkRemoveReference(value);
     }
-    int value2 = apArg1->mb4;
-    apArg1->mb0 = 0;
+    int value2 = apArg1->m_defaultListeners_m_capacityAndFlags;
+    apArg1->m_defaultListeners_m_size = 0;
     if (value2 >= 0)
     {
-        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->ma8, (value2 & 0x3fffffff) * 8);
+        ((Object2*)hkContainerHeapAllocator_s_alloc)->vf4(apArg1->m_defaultListeners_m_data, (value2 & 0x3fffffff) * 8);
     }
-    apArg1->ma8 = 0;
-    apArg1->mb4 = 0x80000000;
+    apArg1->m_defaultListeners_m_data = 0;
+    apArg1->m_defaultListeners_m_capacityAndFlags = 0x80000000;
     hkaAnimationControl_dtor(apArg1);
 }
 }   // namespace ns_hkaDefaultAnimationControl_dtor
@@ -99,150 +99,150 @@ void* hkaDefaultAnimationControl_getSkeletonMapper(Node* node)
 
 // @f4 0x1418dffc0
 namespace ns_hkaDefaultAnimationControl_getNumberOfTransformTracks {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct hkaDefaultAnimationControl;
+struct hkaAnimationBinding;
+struct hkaAnimation;
+struct hkaDefaultAnimationControlMapperData;
 
-struct Object
+struct hkaDefaultAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m38; // +0x38
     uint8_t pad40[0x78];
-    Object4* mb8; // +0xb8
+    hkaDefaultAnimationControlMapperData* m_mapper; // +0xb8
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    hkaAnimation* m_animation; // +0x18
 };
 
-struct Object3
+struct hkaAnimation
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int m_numberOfTransformTracks; // +0x18
 };
 
-struct Object4
+struct hkaDefaultAnimationControlMapperData
 {
     uint8_t pad0[0x40];
-    int m40; // +0x40
+    int m_dstTrackToBoneIndices_m_size; // +0x40
 };
 
 
-int hkaDefaultAnimationControl_getNumberOfTransformTracks(Object* apArg1)
+int hkaDefaultAnimationControl_getNumberOfTransformTracks(hkaDefaultAnimationControl* apArg1)
 {
-    if (apArg1->mb8 == 0)
+    if (apArg1->m_mapper == 0)
     {
-        return apArg1->m38->m18->m18;
+        return apArg1->m38->m_animation->m_numberOfTransformTracks;
     }
-    return apArg1->mb8->m40;
+    return apArg1->m_mapper->m_dstTrackToBoneIndices_m_size;
 }
 }   // namespace ns_hkaDefaultAnimationControl_getNumberOfTransformTracks
 
 // @f4 0x1418dfff0
 namespace ns_hkaDefaultAnimationControl_getNumberOfFloatTracks {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkaDefaultAnimationControl;
+struct hkaAnimationBinding;
+struct hkaAnimation;
 
-struct Object
+struct hkaDefaultAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
-    Object3* m18; // +0x18
+    hkaAnimation* m_animation; // +0x18
 };
 
-struct Object3
+struct hkaAnimation
 {
     uint8_t pad0[0x1c];
-    int m1c; // +0x1c
+    int m_numberOfFloatTracks; // +0x1c
 };
 
 
-int hkaDefaultAnimationControl_getNumberOfFloatTracks(Object* apArg1)
+int hkaDefaultAnimationControl_getNumberOfFloatTracks(hkaDefaultAnimationControl* apArg1)
 {
-    return apArg1->m38->m18->m1c;
+    return apArg1->m_binding->m_animation->m_numberOfFloatTracks;
 }
 }   // namespace ns_hkaDefaultAnimationControl_getNumberOfFloatTracks
 
 // @f4 0x1418e0010
 namespace ns_hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkaDefaultAnimationControl;
+struct hkaAnimationBinding;
+struct hkaDefaultAnimationControlMapperData;
 
-struct Object
+struct hkaDefaultAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
     uint8_t pad40[0x78];
-    Object3* mb8; // +0xb8
+    hkaDefaultAnimationControlMapperData* m_mapper; // +0xb8
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int m_transformTrackToBoneIndices_m_size; // +0x28
 };
 
-struct Object3
+struct hkaDefaultAnimationControlMapperData
 {
     uint8_t pad0[0x40];
-    int m40; // +0x40
+    int m_dstTrackToBoneIndices_m_size; // +0x40
 };
 
 
-int hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices(Object* apArg1)
+int hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices(hkaDefaultAnimationControl* apArg1)
 {
-    if (apArg1->mb8 == 0)
+    if (apArg1->m_mapper == 0)
     {
-        return apArg1->m38->m28;
+        return apArg1->m_binding->m_transformTrackToBoneIndices_m_size;
     }
-    return apArg1->mb8->m40;
+    return apArg1->m_mapper->m_dstTrackToBoneIndices_m_size;
 }
 }   // namespace ns_hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices
 
 // @f4 0x1418e0030
 namespace ns_hkaDefaultAnimationControl_getTransformTrackToBoneIndices {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkaDefaultAnimationControl;
+struct hkaAnimationBinding;
+struct hkaDefaultAnimationControlMapperData;
 
-struct Object
+struct hkaDefaultAnimationControl
 {
     uint8_t pad0[0x38];
-    Object2* m38; // +0x38
+    hkaAnimationBinding* m_binding; // +0x38
     uint8_t pad40[0x78];
-    Object3* mb8; // +0xb8
+    hkaDefaultAnimationControlMapperData* m_mapper; // +0xb8
 };
 
-struct Object2
+struct hkaAnimationBinding
 {
     uint8_t pad0[0x20];
     void* m20; // +0x20
 };
 
-struct Object3
+struct hkaDefaultAnimationControlMapperData
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* m_dstTrackToBoneIndices_m_data; // +0x38
 };
 
 
-void* hkaDefaultAnimationControl_getTransformTrackToBoneIndices(Object* apArg1)
+void* hkaDefaultAnimationControl_getTransformTrackToBoneIndices(hkaDefaultAnimationControl* apArg1)
 {
-    if (apArg1->mb8 == 0)
+    if (apArg1->m_mapper == 0)
     {
-        return apArg1->m38->m20;
+        return apArg1->m_binding->m20;
     }
-    return apArg1->mb8->m38;
+    return apArg1->m_mapper->m_dstTrackToBoneIndices_m_data;
 }
 }   // namespace ns_hkaDefaultAnimationControl_getTransformTrackToBoneIndices
 
@@ -252,7 +252,7 @@ namespace ns_hkaDefaultAnimationControl_samplePartialTracks {
 
 struct hkQsTransformf;
 
-struct TrackDispatcher {
+struct hkaAnimation {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
@@ -261,21 +261,21 @@ struct TrackDispatcher {
     virtual void unknown028(float reference, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights);
 };
 
-struct AnimationTarget {
+struct hkaAnimationBinding {
     uint8_t unknown000[0x18];
-    TrackDispatcher* unknown018;
+    hkaAnimation* m_animation;
 };
 
 struct hkaDefaultAnimationControl {
     uint8_t unknown000[0x10];
     float m_localTime;
     uint8_t unknown014[0x24];
-    AnimationTarget* m_binding_m_pntr;
+    hkaAnimationBinding* m_binding_m_pntr;
 };
 
 void hkaDefaultAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
 {
-    TrackDispatcher* dispatcher = object->m_binding_m_pntr->unknown018;
+    hkaAnimation* dispatcher = object->m_binding_m_pntr->m_animation;
     dispatcher->unknown028(object->m_localTime, trackCount, transforms, count, weights);
 }
 }   // namespace ns_hkaDefaultAnimationControl_samplePartialTracks
@@ -793,7 +793,7 @@ namespace ns_hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -802,7 +802,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkaDefaultAnimationControlListener_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;

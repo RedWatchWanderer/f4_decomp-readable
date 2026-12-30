@@ -496,9 +496,9 @@ struct Value {
     void* auxiliary;
 };
 
-struct Menu {
+struct StartMenuBase {
     char pad00[0x20];
-    Value root;
+    Value MenuObj;
 
     void StartMenuBase_UpdateModManager();
 };
@@ -514,13 +514,13 @@ void ModManager_HandleAsyncCallbackResults() throw();
 void ModManager_HandleQueuedActions(Value* value) throw();
 void ModManager_ReturnToLoginAfterFailure(uint32_t a, uint32_t b) throw();
 
-void Menu::StartMenuBase_UpdateModManager()
+void StartMenuBase::StartMenuBase_UpdateModManager()
 {
     if ((ModManager_ManagerObj_Type & 0x8f) != 10)
         return;
     ModManager_HandleAsyncCallbackResults();
     {
-        Value copy(root);
+        Value copy(MenuObj);
         ModManager_HandleQueuedActions(&copy);
     }
     if (!ModManager_IsDownloadingEULA)
@@ -2659,17 +2659,17 @@ uint8_t* stbi_do_png_MainMenu_ModManager(stbi__png* p, int* x, int* y, int* n, i
 
 // @f4 0x140b64460
 namespace ns_ModManagerPluginUtility_GetManifestFilepath {
-struct GFxValue;
+struct Value;
 
-struct GFxObjectInterface
+struct ObjectInterface
 {
-    bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* object, const char* name, GFxValue* value, bool isDisplayObject) const throw();
-    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxValue* value, void* object) throw();
+    bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* object, const char* name, Value* value, bool isDisplayObject) const throw();
+    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* object) throw();
 };
 
-struct GFxValue
+struct Value
 {
-    GFxObjectInterface* objectInterface;
+    ObjectInterface* objectInterface;
     uint32_t type;
     union
     {
@@ -2680,11 +2680,11 @@ struct GFxValue
     };
     uint64_t dataAux;
 
-    GFxValue() : objectInterface(0), type(0)
+    Value() : objectInterface(0), type(0)
     {
     }
 
-    ~GFxValue()
+    ~Value()
     {
         if (IsManaged())
         {
@@ -2719,7 +2719,7 @@ struct GFxValue
         return IsManaged() ? *managedString : string;
     }
 
-    bool GetMember(const char* name, GFxValue* value) const
+    bool GetMember(const char* name, Value* value) const
     {
         return objectInterface->Scaleform_GFx_Value_ObjectInterface_GetMember(object, name, value, IsDisplayObject());
     }
@@ -2727,8 +2727,8 @@ struct GFxValue
 
 struct ManifestMembers
 {
-    GFxValue contentId;
-    GFxValue version;
+    Value contentId;
+    Value version;
 };
 
 struct BSFixedString
@@ -2905,7 +2905,7 @@ BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance() throw();
 extern const char* sModsDownloadDirectory_uValue_str;
 
 // Builds the manifest path of a Creation Club entry from its contentId and version members.
-void ModManagerPluginUtility_GetManifestFilepath(const GFxValue* entry, BSFixedString* manifestPath)
+void ModManagerPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString* manifestPath)
 {
     ManifestPathString path;
     ManifestMembers members;
@@ -3047,24 +3047,24 @@ bool CanInstallPlugin(TESFile* apPluginFile) {
 
 // @f4 0x140b64dc0
 namespace ns_ModManager_StartInitModManager {
-class Unknown_Value;
+class Value;
 
 // The interface a managed value calls to hold or release its data.
-class Unknown_ObjectInterface {
+class ObjectInterface {
 public:
-    void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Unknown_Value* value, void* data);
-    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Unknown_Value* value, void* data);
+    void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Value* value, void* data);
+    void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* data);
 };
 
 // A user-interface value: an interface, a type whose bit 6 marks managed data, the data and one more field.
-class Unknown_Value {
+class Value {
 public:
     bool IsManaged() const
     {
         return ((type >> 6) & 1) != 0;
     }
 
-    Unknown_Value& operator=(const Unknown_Value& other)
+    Value& operator=(const Value& other)
     {
         if (this != &other) {
             if (IsManaged()) {
@@ -3082,32 +3082,32 @@ public:
         return *this;
     }
 
-    Unknown_ObjectInterface* objectInterface;
+    ObjectInterface* objectInterface;
     uint32_t type;
     void* data;
     uint64_t unk18;
 };
 
-struct Unknown {
+struct BSBethesdaPlatform {
     uint64_t unk00;
     uint16_t unk08;
     bool unk0A;
 };
 
-extern Unknown* BSTSingletonSDMBase_pinstanceS_BSPlatform;
-void BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(Unknown* object, uint32_t mode);
-void BSPlatform_BSBethesdaPlatform_Initialize(Unknown* object, void* unknown1, void* unknown2);
+extern BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
+void BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSBethesdaPlatform* object, uint32_t mode);
+void BSPlatform_BSBethesdaPlatform_Initialize(BSBethesdaPlatform* object, void* unknown1, void* unknown2);
 
-extern Unknown_Value ModManager_ManagerObj;
-extern Unknown_Value ModManager_LoginObj;
-extern Unknown_Value ModManager_LibraryPluginArray;
+extern Value ModManager_ManagerObj;
+extern Value ModManager_LoginObj;
+extern Value ModManager_LibraryPluginArray;
 extern uint32_t ModManager_ModDataInitState;
 extern uint32_t ModManager_QueuedActions;
 
 void ModManager_ShowSpinnerText(const char* text);
 
 // Stores the three values, clears the counter and starts with the initializing text.
-void ModManager_StartInitModManager(const Unknown_Value& first, const Unknown_Value& second, const Unknown_Value& third)
+void ModManager_StartInitModManager(const Value& first, const Value& second, const Value& third)
 {
     BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(BSTSingletonSDMBase_pinstanceS_BSPlatform, 2);
     if (!BSTSingletonSDMBase_pinstanceS_BSPlatform->unk0A) {
@@ -3477,62 +3477,62 @@ void ModManager_AddDataEntries(EntryList* list, Value* array)
 // @f4 0x140b687d0
 namespace ns_ModManager_AddModDataToPluginArray {
 // Generic value record: object handle, type word with flags, and a data word.
-struct GenericValue {
+struct Value {
     void* obj;              // +0x00
-    unsigned int type;      // +0x08 (low 5 bits: kind, bit 6: refcounted)
+    unsigned int Type;      // +0x08 (low 5 bits: kind, bit 6: refcounted)
     unsigned int pad;       // +0x0c
     void* data;             // +0x10
     char tail[8];           // +0x18
 };
 
-extern GenericValue ModManager_LibraryPluginArray;
+extern Value ModManager_LibraryPluginArray;
 
 static inline bool IsObjectKind(unsigned int t) { return (t & 0x8f) == 0xa; }
 static inline bool IsRefcounted(unsigned int t) { return ((t >> 6) & 1) != 0; }
 
 unsigned int Scaleform_GFx_Value_ObjectInterface_GetArraySize(void* obj, void* data);
-void Scaleform_GFx_Value_ObjectInterface_GetElement(void* obj, void* data, unsigned int index, GenericValue* out);
-void Scaleform_GFx_Value_ObjectInterface_GetMember(void* obj, void* data, const char* name, GenericValue* out, bool isObject);
-void Scaleform_GFx_Value_ObjectInterface_SetMember(void* obj, void* data, const char* name, GenericValue* in, bool isObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, GenericValue* value, void* data);
+void Scaleform_GFx_Value_ObjectInterface_GetElement(void* obj, void* data, unsigned int index, Value* out);
+void Scaleform_GFx_Value_ObjectInterface_GetMember(void* obj, void* data, const char* name, Value* out, bool isObject);
+void Scaleform_GFx_Value_ObjectInterface_SetMember(void* obj, void* data, const char* name, Value* in, bool isObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* obj, Value* value, void* data);
 
 // Walks a generic array; for each element whose filename matches, stores the source value into its dataObj member.
-void ModManager_AddModDataToPluginArray(const char* name, GenericValue* source)
+void ModManager_AddModDataToPluginArray(const char* name, Value* source)
 {
     unsigned int count;
-    if ((ModManager_LibraryPluginArray.type & 0x8f) == 9)
+    if ((ModManager_LibraryPluginArray.Type & 0x8f) == 9)
         count = Scaleform_GFx_Value_ObjectInterface_GetArraySize(ModManager_LibraryPluginArray.obj, ModManager_LibraryPluginArray.data);
     else
         count = 0;
 
     for (unsigned int i = 0; i < count; ++i) {
-        GenericValue elem;
-        GenericValue field;
-        GenericValue member;
-        elem.obj = nullptr; elem.type = 0;
-        field.obj = nullptr; field.type = 0;
-        member.obj = nullptr; member.type = 0;
+        Value elem;
+        Value field;
+        Value member;
+        elem.obj = nullptr; elem.Type = 0;
+        field.obj = nullptr; field.Type = 0;
+        member.obj = nullptr; member.Type = 0;
 
         Scaleform_GFx_Value_ObjectInterface_GetElement(ModManager_LibraryPluginArray.obj, ModManager_LibraryPluginArray.data, i, &elem);
-        Scaleform_GFx_Value_ObjectInterface_GetMember(elem.obj, elem.data, "filename", &field, IsObjectKind(elem.type));
-        void* fieldData = IsRefcounted(field.type) ? *static_cast<void**>(field.data) : field.data;
+        Scaleform_GFx_Value_ObjectInterface_GetMember(elem.obj, elem.data, "filename", &field, IsObjectKind(elem.Type));
+        void* fieldData = IsRefcounted(field.Type) ? *static_cast<void**>(field.data) : field.data;
         if (_stricmp(name, static_cast<const char*>(fieldData)) == 0) {
-            Scaleform_GFx_Value_ObjectInterface_GetMember(source->obj, source->data, "text", &member, IsObjectKind(source->type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "text", &member, IsObjectKind(elem.type));
-            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "dataObj", source, IsObjectKind(elem.type));
+            Scaleform_GFx_Value_ObjectInterface_GetMember(source->obj, source->data, "text", &member, IsObjectKind(source->Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "text", &member, IsObjectKind(elem.Type));
+            Scaleform_GFx_Value_ObjectInterface_SetMember(elem.obj, elem.data, "dataObj", source, IsObjectKind(elem.Type));
         }
-        if (IsRefcounted(member.type)) {
+        if (IsRefcounted(member.Type)) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(member.obj, &member, member.data);
             member.obj = nullptr;
         }
-        bool fieldRef = IsRefcounted(field.type);
-        member.type = 0;
+        bool fieldRef = IsRefcounted(field.Type);
+        member.Type = 0;
         if (fieldRef) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(field.obj, &field, field.data);
             field.obj = nullptr;
         }
-        bool elemRef = IsRefcounted(elem.type);
-        field.type = 0;
+        bool elemRef = IsRefcounted(elem.Type);
+        field.Type = 0;
         if (elemRef) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(elem.obj, &elem, elem.data);
             elem.obj = nullptr;
@@ -3593,7 +3593,7 @@ struct LoadedValue {
 };
 
 // The object whose loaded state is being refreshed.  src: reasoned name
-struct Holder {
+struct Value {
     void* resource;   // +0x00
     uint32_t flags;   // +0x08
     char pad0c[4];    // +0x0c
@@ -3618,7 +3618,7 @@ extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, 
 
 // Loads the named value for the holder, clears the matching table entry and
 // releases the temporary value.  src: reasoned name
-extern "C" void ModManager_UninstallMod_NonBNet(Holder* self)
+extern "C" void ModManager_UninstallMod_NonBNet(Value* self)
 {
     LoadedValue value;
     value.object = NULL;
@@ -3841,12 +3841,12 @@ namespace ns_ModManager_DoDeleteModFromLibrary {
 // order is refreshed.
 
 struct Movie;
-struct MovieValue;
+struct Value;
 struct ObjectInterface { void* methods; Movie* movie; };
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, MovieValue*, void*);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 
-struct MovieValue {
+struct Value {
     ObjectInterface* objectInterface;
     enum ValueType { Undefined, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
@@ -3857,10 +3857,10 @@ struct MovieValue {
     } data;
     void* movieState;
 
-    MovieValue() : objectInterface(0), type(Undefined) {}
+    Value() : objectInterface(0), type(Undefined) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     const char* String() const { return IsManaged() ? *data.managedString : data.string; }
-    bool Get(const char* member, MovieValue& result) const {
+    bool Get(const char* member, Value& result) const {
         return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, member, &result, (type & Mask) == DisplayObject);
     }
     void Clear() {
@@ -3908,7 +3908,7 @@ void BSSystemDir_dtor(FileFinder*);
 struct SearchContext {
     char* pluginName;
     bool* found;
-    MovieValue* filename;
+    Value* filename;
     FixedStringBuffer260* folder;
 };
 int MainMenu_ModManager_lambda_9caea990_operator_call(SearchContext*, const char*);
@@ -3938,29 +3938,29 @@ extern ModService* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 bool BSPlatform_BSBethesdaPlatform_IsLoggedIn(ModService*, bool);
 
 extern bool ModManager_ChangedPluginOrder;
-extern MovieValue ModManager_ModsDataMap;
-extern MovieValue ModManager_BlacklistedMods;
+extern Value ModManager_ModsDataMap;
+extern Value ModManager_BlacklistedMods;
 extern const char* sModsDownloadDirectory_uValue_str;
 extern const char* const TESDataHandler_pMainArchiveSuffixC[2];
 
-void ModManager_DoDeleteMod(MovieValue*);
+void ModManager_DoDeleteMod(Value*);
 void ModManagerPluginUtility_DeleteFilesUsingManifest(const char*);
 void BSSystemFile_DeleteFileA(const char*);
 void FilePathUtilities_SplitExt(const char*, FixedStringBuffer260*, FixedStringBuffer260*);
 void ModManager_FixModDependencies();
 void ModManager_SetLoadedPlugins(bool);
 
-void ModManager_DoDeleteModFromLibrary(MovieValue* args) {
+void ModManager_DoDeleteModFromLibrary(Value* args) {
     ModManager_ChangedPluginOrder = true;
-    MovieValue dataObj;
-    MovieValue contentId;
-    MovieValue entry;
+    Value dataObj;
+    Value contentId;
+    Value entry;
     if (args->Get("dataObj", dataObj) && dataObj.Get("contentId", contentId) &&
         (ModManager_ModsDataMap.Get(contentId.String(), entry) || ModManager_BlacklistedMods.Get(contentId.String(), entry)) &&
         BSPlatform_BSBethesdaPlatform_IsLoggedIn(BSTSingletonSDMBase_pinstanceS_BSPlatform, true)) {
         ModManager_DoDeleteMod(&entry);
     } else {
-        MovieValue filename;
+        Value filename;
         FixedStringBuffer260 folder;
         bool found = false;
         char pluginName[260];
@@ -4145,17 +4145,17 @@ struct MovieValue {
     } data;
 };
 
-struct MenuState {
+struct Value {
     void* movie;
     uint32_t flags;
     uint32_t unk0c;
     void* root;
 };
 
-struct TextureEntry {
+struct DownloadedTextureData {
     uint8_t unk00[0x18];
-    uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t _Usage;
+    uint32_t _UserCount;
     uint32_t id;
 };
 
@@ -4163,9 +4163,9 @@ extern int ModManager_DownloadedTextureData_AgeCounter_S;
 
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* movie, void* root, const char* name, MovieValue* value, bool isDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
-TextureEntry* ModManager_GetDownloadedTexture(const char* name);
+DownloadedTextureData* ModManager_GetDownloadedTexture(const char* name);
 
-void ModManager_OnDisplayImage(MenuState* menu)
+void ModManager_OnDisplayImage(Value* menu)
 {
     MovieValue value;
     value.objectInterface = 0;
@@ -4180,10 +4180,10 @@ void ModManager_OnDisplayImage(MenuState* menu)
         else
             name = value.data.string;
 
-        TextureEntry* entry = ModManager_GetDownloadedTexture(name);
+        DownloadedTextureData* entry = ModManager_GetDownloadedTexture(name);
         if (entry != 0)
         {
-            entry->unk18 = 0;
+            entry->_Usage = 0;
             entry->id = ModManager_DownloadedTextureData_AgeCounter_S;
             ++ModManager_DownloadedTextureData_AgeCounter_S;
         }
@@ -4196,7 +4196,7 @@ void ModManager_OnDisplayImage(MenuState* menu)
 
 // @f4 0x140b6d9b0
 namespace ns_ModManager_GetFreeDownloadedTexture {
-struct Slot
+struct DownloadedTextureData
 {
     char pad00[0x18];
     int state;              // 0x18
@@ -4205,15 +4205,15 @@ struct Slot
     uint32_t pad24;
 };
 
-extern Slot* ModManager_DownloadedTexturesA;
+extern DownloadedTextureData* ModManager_DownloadedTexturesA;
 
-Slot* ModManager_DownloadedTextureData_GetBestDataToUse(Slot* previous, Slot* candidate);
-void ModManager_DownloadedTextureData_FreeTexture(Slot* slot);
+DownloadedTextureData* ModManager_DownloadedTextureData_GetBestDataToUse(DownloadedTextureData* previous, DownloadedTextureData* candidate);
+void ModManager_DownloadedTextureData_FreeTexture(DownloadedTextureData* slot);
 
-Slot* ModManager_GetFreeDownloadedTexture()
+DownloadedTextureData* ModManager_GetFreeDownloadedTexture()
 {
-    Slot* slots = ModManager_DownloadedTexturesA;
-    Slot* found = 0;
+    DownloadedTextureData* slots = ModManager_DownloadedTexturesA;
+    DownloadedTextureData* found = 0;
     uint32_t best = 0;
     for (uint32_t i = 0; i < 0x7d; ++i)
     {
@@ -4233,12 +4233,12 @@ Slot* ModManager_GetFreeDownloadedTexture()
 
 // @f4 0x140b6da70
 namespace ns_ModManager_GetDownloadedTexture {
-struct Entry {
+struct DownloadedTextureData {
     uint8_t data[0x28];
 };
 
-extern Entry* ModManager_DownloadedTexturesA;
-const char* BSScaleformExternalTexture_GetTextureName(Entry* entry);
+extern DownloadedTextureData* ModManager_DownloadedTexturesA;
+const char* BSScaleformExternalTexture_GetTextureName(DownloadedTextureData* entry);
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char* str1, const char* str2);
 
 static inline bool IsEmpty(const char* s)
@@ -4246,11 +4246,11 @@ static inline bool IsEmpty(const char* s)
     return !s || !*s;
 }
 
-Entry* ModManager_GetDownloadedTexture(const char* str)
+DownloadedTextureData* ModManager_GetDownloadedTexture(const char* str)
 {
-    Entry* result = nullptr;
+    DownloadedTextureData* result = nullptr;
     for (uint32_t i = 0; !result && i < 0x7d; ++i) {
-        Entry* entry = &ModManager_DownloadedTexturesA[i];
+        DownloadedTextureData* entry = &ModManager_DownloadedTexturesA[i];
         if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), str) == 0) ||
             (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!str || !*str)))
         {
@@ -4590,7 +4590,7 @@ struct TextureRenderer;
 struct RendererTexture;
 
 // src: reasoned name from the renderer texture stored in this object.
-struct LoadedTexture {
+struct NiTexture {
     const void* vtable;
     uintptr_t reservedTextureHeader1;
     uintptr_t reservedTextureHeader2;
@@ -4598,7 +4598,7 @@ struct LoadedTexture {
     uintptr_t reservedTextureHeader4;
     uintptr_t reservedTextureHeader5;
     uintptr_t reservedTextureHeader6;
-    RendererTexture* rendererTexture;
+    RendererTexture* pRendererTexture;
 };
 
 // src: reasoned names from the decoder's memory stream and PNG work buffers.
@@ -4655,10 +4655,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 FixedStringStorage* BSFixedString_ctor_char(FixedStringStorage* name, const char* text);
 void BSFixedString_dtor(FixedStringStorage* name);
-LoadedTexture* NiTexture_CreateEmpty(const FixedStringStorage* name, void* source, bool dynamic);
+NiTexture* NiTexture_CreateEmpty(const FixedStringStorage* name, void* source, bool dynamic);
 RendererTexture* BSGraphics_Renderer_CreateTextureFromBuffer(TextureRenderer* renderer, int width, int height, const void* pixels,
                               bool generateMipmaps, bool renderTarget, int mipLevels, int format, bool dynamic);
-void BSScaleformExternalTexture_SetTexture(ImageReceiver* receiver, LoadedTexture* texture);
+void BSScaleformExternalTexture_SetTexture(ImageReceiver* receiver, NiTexture* texture);
 void BSScaleformExternalTexture_QGamebryoTexture(ImageReceiver* receiver);
 
 // src: reasoned name from the decoder's row count and pixel component count.
@@ -4748,7 +4748,7 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* rece
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pixels, false);
 
-    LoadedTexture* texture;
+    NiTexture* texture;
     {
         FixedStringStorage name;
         const char* textureName = request->name ? request->name : str_empty;
@@ -4759,7 +4759,7 @@ void LoadDownloadedPngTexture(ImageDownloadRequest* request, ImageReceiver* rece
     const int rgbaComponents = 4;
     const int rgba8UnormFormat = 28;
     if (components == rgbaComponents) {
-        texture->rendererTexture =
+        texture->pRendererTexture =
             BSGraphics_Renderer_CreateTextureFromBuffer(&BSGraphics_gRenderer, width, height, buffer, false, false, 0, rgba8UnormFormat, false);
     }
 
@@ -7246,7 +7246,7 @@ extern void* ModManager_DeleteMod_ConfirmCallback_vftable[];
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* first, void* second, void* third);
 
-struct Handle
+struct Value
 {
     void* unk00;
     uint32_t flags;
@@ -7255,19 +7255,19 @@ struct Handle
     void* unk18;
 };
 
-struct Object
+struct DeleteMod_ConfirmCallback
 {
     void* vptr;
     uint32_t unk08;
     uint32_t unk0C;
-    Handle handle;
+    Value handle;
 };
 
-Object* ModManager_DeleteMod_ConfirmCallback_ctor(Object* self, Handle* source)
+DeleteMod_ConfirmCallback* ModManager_DeleteMod_ConfirmCallback_ctor(DeleteMod_ConfirmCallback* self, Value* source)
 {
     self->unk08 = 0;
     (&self->vptr)[0] = ModManager_DeleteMod_ConfirmCallback_vftable;
-    Handle* handle = &self->handle;
+    Value* handle = &self->handle;
     handle->unk00 = 0;
     handle->flags = source->flags;
     (&handle->unk10)[0] = source->unk10;
@@ -7313,27 +7313,27 @@ ModManager::DownloadedTextureData::DownloadedTextureData() : _Usage(kFreed), _Us
 
 // @f4 0x140b77180
 namespace ns_ModManager_GetDependencyRequest_ctor {
-struct Object;
+struct GetDependencyRequest;
 
 struct Member20_Object
 {
 	char data[0x160];
 };
 
-struct Member180_Object
+struct BSUserContent
 {
 	char data[0x8];
 };
 
-struct Object
+struct GetDependencyRequest
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned __int64 u18;
-	Member20_Object k20;
-	Member180_Object k180;
+	unsigned __int64 _ID;
+	unsigned int _Type;
+	unsigned int _Result;
+	unsigned __int64 _AffectedContentID;
+	Member20_Object _ContentUGC;
+	BSUserContent _DependentMod;
 };
 
 extern void* ModManager_GetDetailsRequest_vftable[];
@@ -7342,16 +7342,16 @@ void BSPlatform_BSUserContent_ctor(void*);
 void BSPlatform_BSUserContent_ctor_MainMenu_ModManager(void*, unsigned __int64);
 void BSPlatform_BSUserContent_dtor(unsigned __int64);
 
-Object* ModManager_GetDependencyRequest_ctor(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	apThis->u8 = auiArg2;
-	apThis->u18 = auiArg4;
-	apThis->u10 = (unsigned int)auiArg1;
-	apThis->u14 = 0x145;
+	apThis->_ID = auiArg2;
+	apThis->_AffectedContentID = auiArg4;
+	apThis->_Type = (unsigned int)auiArg1;
+	apThis->_Result = 0x145;
 	apThis->pVtable = ModManager_GetDetailsRequest_vftable;
-	BSPlatform_BSUserContent_ctor(&apThis->k20);
+	BSPlatform_BSUserContent_ctor(&apThis->_ContentUGC);
 	apThis->pVtable = ModManager_GetDependencyRequest_vftable;
-	BSPlatform_BSUserContent_ctor_MainMenu_ModManager(&apThis->k180, auiArg3);
+	BSPlatform_BSUserContent_ctor_MainMenu_ModManager(&apThis->_DependentMod, auiArg3);
 	BSPlatform_BSUserContent_dtor(auiArg3);
 	return apThis;
 }
@@ -7385,12 +7385,12 @@ struct Src {
     uint32_t unk50;
 };
 
-struct Dst {
+struct ReleaseNote {
     uint8_t unk00[0x50];
-    uint32_t unk50;
+    uint32_t iVersion;
 };
 
-extern "C" Dst* BSPlatform_BSUserContent_ReleaseNote_ctor(Dst* self, Src* src)
+extern "C" ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_ctor(ReleaseNote* self, Src* src)
 {
     const char* empty = &str_empty;
 
@@ -7423,7 +7423,7 @@ extern "C" Dst* BSPlatform_BSUserContent_ReleaseNote_ctor(Dst* self, Src* src)
     const char* s4 = *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(src) + 0x40);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(p40, s4 != nullptr ? s4 : empty, 0);
 
-    self->unk50 = src->unk50;
+    self->iVersion = src->unk50;
     return self;
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_ctor_MainMenu_ModManager
@@ -8040,18 +8040,18 @@ namespace ns_ModManager_DeleteLibraryMod_ConfirmCallback_dtor {
 // IMessageBoxCallback's vtable. src: RTTI (??_7IMessageBoxCallback@@6B@ at IMessageBoxCallback_vftable)
 extern const void* IMessageBoxCallback_vftable;
 
-struct MessageBoxValue;
+struct Value;
 
 // Scaleform-style object interface: releases a managed value's payload.
-struct MessageBoxObjectInterface
+struct ObjectInterface
 {
-	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MessageBoxValue* a_value, void* a_data);
+	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* a_value, void* a_data);
 };
 
 // Scaleform-style value: object interface, type tag (bit 6 = managed), payload.
-struct MessageBoxValue
+struct Value
 {
-	MessageBoxObjectInterface* m_objectInterface;  // 00
+	ObjectInterface* m_objectInterface;  // 00
 	unsigned int               m_type;             // 08
 	unsigned int               m_pad0C;            // 0C
 	void*                      m_data;             // 10
@@ -8070,17 +8070,17 @@ struct MessageBoxValue
 };
 
 // A message box callback holding one value at +0x10.
-struct MessageBoxValueCallback
+struct DeleteLibraryMod_ConfirmCallback
 {
 	const void*     m_vtable;  // 00
 	void*           m_unk08;   // 08
-	MessageBoxValue m_value;   // 10
+	Value m_value;   // 10
 
 	void ModManager_DeleteLibraryMod_ConfirmCallback_dtor();
 };
 
 // Destructor body: release the value if it is managed, clear its type, then the base class's vtable.
-void MessageBoxValueCallback::ModManager_DeleteLibraryMod_ConfirmCallback_dtor()
+void DeleteLibraryMod_ConfirmCallback::ModManager_DeleteLibraryMod_ConfirmCallback_dtor()
 {
 	m_value.Clear();
 	m_vtable = &IMessageBoxCallback_vftable;
@@ -8092,18 +8092,18 @@ namespace ns_ModManager_DeleteMod_ConfirmCallback_dtor {
 // IMessageBoxCallback's vtable. src: RTTI (??_7IMessageBoxCallback@@6B@ at IMessageBoxCallback_vftable)
 extern const void* IMessageBoxCallback_vftable;
 
-struct MessageBoxValue;
+struct Value;
 
 // Scaleform-style object interface: releases a managed value's payload.
-struct MessageBoxObjectInterface
+struct ObjectInterface
 {
-	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MessageBoxValue* a_value, void* a_data);
+	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* a_value, void* a_data);
 };
 
 // Scaleform-style value: object interface, type tag (bit 6 = managed), payload.
-struct MessageBoxValue
+struct Value
 {
-	MessageBoxObjectInterface* m_objectInterface;  // 00
+	ObjectInterface* m_objectInterface;  // 00
 	unsigned int               m_type;             // 08
 	unsigned int               m_pad0C;            // 0C
 	void*                      m_data;             // 10
@@ -8122,17 +8122,17 @@ struct MessageBoxValue
 };
 
 // A message box callback holding one value at +0x10.
-struct MessageBoxValueCallback77c20
+struct DeleteMod_ConfirmCallback
 {
 	const void*     m_vtable;  // 00
 	void*           m_unk08;   // 08
-	MessageBoxValue m_value;   // 10
+	Value m_value;   // 10
 
 	void ModManager_DeleteMod_ConfirmCallback_dtor();
 };
 
 // Destructor body: release the value if it is managed, clear its type, then the base class's vtable.
-void MessageBoxValueCallback77c20::ModManager_DeleteMod_ConfirmCallback_dtor()
+void DeleteMod_ConfirmCallback::ModManager_DeleteMod_ConfirmCallback_dtor()
 {
 	m_value.Clear();
 	m_vtable = &IMessageBoxCallback_vftable;
@@ -8297,18 +8297,18 @@ namespace ns_ModManager_ReportMod_CategoryCallback_dtor {
 // IMessageBoxCallback's vtable. src: RTTI (??_7IMessageBoxCallback@@6B@ at IMessageBoxCallback_vftable)
 extern const void* IMessageBoxCallback_vftable;
 
-struct MessageBoxValue;
+struct Value;
 
 // Scaleform-style object interface: releases a managed value's payload.
-struct MessageBoxObjectInterface
+struct ObjectInterface
 {
-	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MessageBoxValue* a_value, void* a_data);
+	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* a_value, void* a_data);
 };
 
 // Scaleform-style value: object interface, type tag (bit 6 = managed), payload.
-struct MessageBoxValue
+struct Value
 {
-	MessageBoxObjectInterface* m_objectInterface;  // 00
+	ObjectInterface* m_objectInterface;  // 00
 	unsigned int               m_type;             // 08
 	unsigned int               m_pad0C;            // 0C
 	void*                      m_data;             // 10
@@ -8327,17 +8327,17 @@ struct MessageBoxValue
 };
 
 // A message box callback holding one value at +0x10.
-struct MessageBoxValueCallback77f70
+struct ReportMod_CategoryCallback
 {
 	const void*     m_vtable;  // 00
 	void*           m_unk08;   // 08
-	MessageBoxValue m_value;   // 10
+	Value m_value;   // 10
 
 	void ModManager_ReportMod_CategoryCallback_dtor();
 };
 
 // Destructor body: release the value if it is managed, clear its type, then the base class's vtable.
-void MessageBoxValueCallback77f70::ModManager_ReportMod_CategoryCallback_dtor()
+void ReportMod_CategoryCallback::ModManager_ReportMod_CategoryCallback_dtor()
 {
 	m_value.Clear();
 	m_vtable = &IMessageBoxCallback_vftable;
@@ -8349,18 +8349,18 @@ namespace ns_ModManager_ReportMod_ConfirmCallback_dtor {
 // IMessageBoxCallback's vtable. src: RTTI (??_7IMessageBoxCallback@@6B@ at IMessageBoxCallback_vftable)
 extern const void* IMessageBoxCallback_vftable;
 
-struct MessageBoxValue;
+struct Value;
 
 // Scaleform-style object interface: releases a managed value's payload.
-struct MessageBoxObjectInterface
+struct ObjectInterface
 {
-	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MessageBoxValue* a_value, void* a_data);
+	void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* a_value, void* a_data);
 };
 
 // Scaleform-style value: object interface, type tag (bit 6 = managed), payload.
-struct MessageBoxValue
+struct Value
 {
-	MessageBoxObjectInterface* m_objectInterface;  // 00
+	ObjectInterface* m_objectInterface;  // 00
 	unsigned int               m_type;             // 08
 	unsigned int               m_pad0C;            // 0C
 	void*                      m_data;             // 10
@@ -8379,17 +8379,17 @@ struct MessageBoxValue
 };
 
 // A message box callback holding one value at +0x10.
-struct MessageBoxValueCallback77fc0
+struct ReportMod_ConfirmCallback
 {
 	const void*     m_vtable;  // 00
 	void*           m_unk08;   // 08
-	MessageBoxValue m_value;   // 10
+	Value m_value;   // 10
 
 	void ModManager_ReportMod_ConfirmCallback_dtor();
 };
 
 // Destructor body: release the value if it is managed, clear its type, then the base class's vtable.
-void MessageBoxValueCallback77fc0::ModManager_ReportMod_ConfirmCallback_dtor()
+void ReportMod_ConfirmCallback::ModManager_ReportMod_ConfirmCallback_dtor()
 {
 	m_value.Clear();
 	m_vtable = &IMessageBoxCallback_vftable;
@@ -8791,20 +8791,20 @@ struct Member28
 	char data[0x8];
 };
 
-struct Object
+struct CategorySearchRequest
 {
 	void** pVtable;
 	char pad08[0x20];
-	Member28 k28;
+	Member28 _ReturnedContentList;
 };
 extern void* ModManager_CategorySearchRequest_vftable[];
 void BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_dtor(void* apThis);
 extern void* ModManager_AsyncModRequest_vftable[];
 
-Object* ModManager_CategorySearchRequest_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+CategorySearchRequest* ModManager_CategorySearchRequest_scalar_deleting_dtor(CategorySearchRequest* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = ModManager_CategorySearchRequest_vftable;
-	BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_dtor(&apThis->k28);
+	BSTArray_BSPlatform_BSUserContent_BSTArrayHeapAllocator_dtor(&apThis->_ReturnedContentList);
 	apThis->pVtable = ModManager_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
@@ -9123,29 +9123,29 @@ struct Member20
 	char data[0x160];
 };
 
-struct Member180
+struct BSUserContent
 {
 	char data[0x8];
 };
 
-struct Object
+struct GetDependencyRequest
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
-	Member180 k180;
+	Member20 _ContentUGC;
+	BSUserContent _DependentMod;
 };
 extern void* ModManager_GetDependencyRequest_vftable[];
 void BSPlatform_BSUserContent_dtor(void* apThis);
 extern void* ModManager_GetDetailsRequest_vftable[];
 extern void* ModManager_AsyncModRequest_vftable[];
 
-Object* ModManager_GetDependencyRequest_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+GetDependencyRequest* ModManager_GetDependencyRequest_scalar_deleting_dtor(GetDependencyRequest* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = ModManager_GetDependencyRequest_vftable;
-	BSPlatform_BSUserContent_dtor(&apThis->k180);
+	BSPlatform_BSUserContent_dtor(&apThis->_DependentMod);
 	apThis->pVtable = ModManager_GetDetailsRequest_vftable;
-	BSPlatform_BSUserContent_dtor(&apThis->k20);
+	BSPlatform_BSUserContent_dtor(&apThis->_ContentUGC);
 	apThis->pVtable = ModManager_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
@@ -9163,25 +9163,25 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member20
+struct BSUserContent
 {
 	char data[0x8];
 };
 
-struct Object
+struct GetDetailsRequest
 {
 	void** pVtable;
 	char pad08[0x18];
-	Member20 k20;
+	BSUserContent _ContentUGC;
 };
 extern void* ModManager_GetDetailsRequest_vftable[];
 void BSPlatform_BSUserContent_dtor(void* apThis);
 extern void* ModManager_AsyncModRequest_vftable[];
 
-Object* ModManager_GetDetailsRequest_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+GetDetailsRequest* ModManager_GetDetailsRequest_scalar_deleting_dtor(GetDetailsRequest* apThis, unsigned int auiFlags)
 {
 	apThis->pVtable = ModManager_GetDetailsRequest_vftable;
-	BSPlatform_BSUserContent_dtor(&apThis->k20);
+	BSPlatform_BSUserContent_dtor(&apThis->_ContentUGC);
 	apThis->pVtable = ModManager_AsyncModRequest_vftable;
 	if (auiFlags & 1)
 	{
@@ -10163,19 +10163,19 @@ int64_t BSTArray_ModManager_AsyncModRequest_BSTArrayHeapAllocator_GetIndex(uintp
 // @f4 0x140b79a10
 namespace ns_ModManager_DownloadedTextureData_GetUsage {
 // The 32-bit value the object keeps at +0x18.
-struct UnkObject {
+struct DownloadedTextureData {
     int32_t unk00;  // +0x00
     int32_t unk04;  // +0x04
-    int32_t unk08;  // +0x08
+    int32_t _SFTexture_uiRenderTarget;  // +0x08
     int32_t unk0c;  // +0x0c
     int32_t unk10;  // +0x10
     int32_t unk14;  // +0x14
-    int32_t unk18;  // +0x18
+    int32_t _Usage;  // +0x18
 };
 
-int32_t ModManager_DownloadedTextureData_GetUsage(UnkObject *object)
+int32_t ModManager_DownloadedTextureData_GetUsage(DownloadedTextureData *object)
 {
-    return object->unk18;
+    return object->_Usage;
 }
 }   // namespace ns_ModManager_DownloadedTextureData_GetUsage
 

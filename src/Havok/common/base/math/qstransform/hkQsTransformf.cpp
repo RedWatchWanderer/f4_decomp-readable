@@ -11,14 +11,14 @@ extern __m128 g_vectorfConstants_3_m128_f32_0;
 
 void hkQuaternionf_set(void* target);
 
-struct Owner {
+struct hkQsTransformf {
     __m128 unk00;
     uint64_t unk10;
     uint64_t unk18;
     __m128 unk20;
 };
 
-struct Source {
+struct hkTransformf {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -28,7 +28,7 @@ struct Source {
     __m128 unk30;
 };
 
-void hkQsTransformf_setFromTransformNoScale(Owner* self, const Source* source)
+void hkQsTransformf_setFromTransformNoScale(hkQsTransformf* self, const hkTransformf* source)
 {
     hkQuaternionf_set(&self->unk10);
     self->unk00 = source->unk30;
@@ -104,7 +104,7 @@ void hkQsTransformf_copyToTransform(void)
 
 // @f4 0x141871340
 namespace ns_hkQsTransformf_set4x4ColumnMajor {
-struct DataBlock
+struct hkQsTransformf
 {
     __m128 unk00;
     __m128 unk10;
@@ -113,7 +113,7 @@ struct DataBlock
 
 struct ParseResult
 {
-    DataBlock data;
+    hkQsTransformf data;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -142,7 +142,7 @@ struct ParseResult
 
 void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(void* source, ParseResult* result);
 
-bool hkQsTransformf_set4x4ColumnMajor(DataBlock* output, void* source)
+bool hkQsTransformf_set4x4ColumnMajor(hkQsTransformf* output, void* source)
 {
     ParseResult result;
     hkMatrixDecompositionImpl_float_decompose4x4ColTransform(source, &result);
@@ -153,7 +153,7 @@ bool hkQsTransformf_set4x4ColumnMajor(DataBlock* output, void* source)
 
 // @f4 0x1418713a0
 namespace ns_hkQsTransformf_set {
-struct DataBlock
+struct hkQsTransformf
 {
     __m128 unk00;
     __m128 unk10;
@@ -162,7 +162,7 @@ struct DataBlock
 
 struct ParseResult
 {
-    DataBlock data;
+    hkQsTransformf data;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -191,7 +191,7 @@ struct ParseResult
 
 void hkMatrixDecompositionImpl_float_decomposeMatrix(void* source, ParseResult* result);
 
-bool hkQsTransformf_set(DataBlock* output, void* source)
+bool hkQsTransformf_set(hkQsTransformf* output, void* source)
 {
     ParseResult result;
     hkMatrixDecompositionImpl_float_decomposeMatrix(source, &result);

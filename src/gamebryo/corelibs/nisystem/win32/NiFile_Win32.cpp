@@ -38,52 +38,52 @@ extern "C" void NiFile_dtor(NiFile* self)
 // @f4 0x141b3e940
 namespace ns_NiFile_Seek_int {
 // src: RTTI (.?AVNiFile@@, a NiBinaryStream); fields from this function, names from the modding community (Gamebryo NiFile)
-struct NiFileSeekView {
+struct NiFile {
     void* vtable;                // 00
-    int64_t absolutePosition;    // 08
-    void* unk10;
-    int64_t bufferAllocSize;     // 18 bytes held in the buffer
-    int64_t bufferPos;           // 20
-    int64_t bufferStart;         // 28 file offset of the buffer
-    void* unk30;
+    int64_t m_uiAbsoluteCurrentPos;    // 08
+    void* m_uiBufferAllocSize;
+    int64_t m_uiBufferReadSize;     // 18 bytes held in the buffer
+    int64_t m_uiPos;           // 20
+    int64_t m_uiCurrentFilePos;         // 28 file offset of the buffer
+    void* m_pBuffer;
     struct SystemFile {
         uint32_t status;         // low 31 bits: last system error; top bit kept
         uint32_t pad04;
     } system;                    // 38
-    void* unk40;
-    int32_t mode;                // 48 0 = read
-    bool good;                   // 4C
+    void* m_kSystemFile_hFile;
+    int32_t m_eMode;                // 48 0 = read
+    bool m_bGood;                   // 4C
 };
 
-void NiFile_Flush(NiFileSeekView* file);  // NiFile::Flush (modding-community name): writes or drops the buffer
-uint32_t BSSystemFile_DoSeek(NiFileSeekView::SystemFile* system, int64_t offset, int whence, int64_t* newPosition);  // system seek; 0 on success
+void NiFile_Flush(NiFile* file);  // NiFile::Flush (modding-community name): writes or drops the buffer
+uint32_t BSSystemFile_DoSeek(NiFile::SystemFile* system, int64_t offset, int whence, int64_t* newPosition);  // system seek; 0 on success
 
 // src: modding community (NiFile::Seek(offset, whence), slot 7) and RTTI. Seeks within the buffer when it can,
 // otherwise flushes and seeks the underlying file.
-void Seek(NiFileSeekView* file, int64_t offset, int whence)
+void Seek(NiFile* file, int64_t offset, int whence)
 {
-    if (!file->good) {
+    if (!file->m_bGood) {
         return;
     }
     if (whence == 1) {
-        int64_t inBuffer = file->bufferPos + offset;
-        if (inBuffer >= 0 && inBuffer < file->bufferAllocSize) {
-            file->bufferPos = inBuffer;
-            file->absolutePosition += offset;
+        int64_t inBuffer = file->m_uiPos + offset;
+        if (inBuffer >= 0 && inBuffer < file->m_uiBufferReadSize) {
+            file->m_uiPos = inBuffer;
+            file->m_uiAbsoluteCurrentPos += offset;
             return;
         }
-        if (file->mode == 0) {
-            offset += file->bufferPos - file->bufferAllocSize;
+        if (file->m_eMode == 0) {
+            offset += file->m_uiPos - file->m_uiBufferReadSize;
         }
     }
     NiFile_Flush(file);
     int64_t newPosition;
     uint32_t error = BSSystemFile_DoSeek(&file->system, offset, whence, &newPosition);
     file->system.status = (file->system.status & 0x80000000) | error;
-    file->good = error == 0;
-    if (file->good) {
-        file->bufferStart = newPosition;
-        file->absolutePosition = newPosition;
+    file->m_bGood = error == 0;
+    if (file->m_bGood) {
+        file->m_uiCurrentFilePos = newPosition;
+        file->m_uiAbsoluteCurrentPos = newPosition;
     }
 }
 }   // namespace ns_NiFile_Seek_int
@@ -248,43 +248,43 @@ extern "C" uint64_t NiFile_GetActualFilePosition(void* self)
 
 // @f4 0x141b3eca0
 namespace ns_NiFile_ctor_NiFile_Win32 {
-struct Object;
+struct NiFile;
 
-struct Member38_Object
+struct BSSystemFile
 {
 	char data[0x10];
 };
 
-struct Object
+struct NiFile
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	Member38_Object k38;
-	unsigned int u48;
-	unsigned char u4c;
+	unsigned __int64 m_uiBufferAllocSize;
+	unsigned __int64 m_uiBufferReadSize;
+	unsigned __int64 m_uiPos;
+	unsigned __int64 m_uiCurrentFilePos;
+	unsigned __int64 m_pBuffer;
+	BSSystemFile m_kSystemFile;
+	unsigned int m_eMode;
+	unsigned char m_bGood;
 };
 
 extern void* NiFile_vftable[];
 void NiBinaryStream_ctor();
 void BSSystemFile_ctor_BSSystemFile_Win32(void*);
 
-Object* NiFile_ctor_NiFile_Win32(Object* apThis)
+NiFile* NiFile_ctor_NiFile_Win32(NiFile* apThis)
 {
 	NiBinaryStream_ctor();
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->m_uiBufferAllocSize = 0;
+	apThis->m_uiBufferReadSize = 0;
+	apThis->m_uiPos = 0;
+	apThis->m_uiCurrentFilePos = 0;
 	apThis->pVtable = NiFile_vftable;
-	apThis->u30 = 0;
-	BSSystemFile_ctor_BSSystemFile_Win32(&apThis->k38);
-	apThis->u48 = 0;
-	apThis->u4c = 0;
+	apThis->m_pBuffer = 0;
+	BSSystemFile_ctor_BSSystemFile_Win32(&apThis->m_kSystemFile);
+	apThis->m_eMode = 0;
+	apThis->m_bGood = 0;
 	return apThis;
 }
 }   // namespace ns_NiFile_ctor_NiFile_Win32
@@ -378,36 +378,36 @@ bool NiFile_DefaultDirectoryExistsFunc(void* path)
 
 // @f4 0x141b3ee20
 namespace ns_NiFile_scalar_deleting_dtor {
-struct Object;
+struct NiFile;
 
-struct Object
+struct NiFile
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
+    void* m_pBuffer; // +0x30
     unsigned char m38; // +0x38
     uint8_t pad39[0x13];
-    unsigned char m4c; // +0x4c
+    unsigned char m_bGood; // +0x4c
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFile_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, NiFile*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
-void* NiFile_Flush(Object*, int);
-void* NiBinaryStream_dtor(Object*);
+void* NiFile_Flush(NiFile*, int);
+void* NiBinaryStream_dtor(NiFile*);
 void* BSSystemFile_dtor(void*);
 
-Object* NiFile_scalar_deleting_dtor(Object* apArg1, int apArg2)
+NiFile* NiFile_scalar_deleting_dtor(NiFile* apArg1, int apArg2)
 {
     apArg1->m0 = NiFile_vftable;
-    if (apArg1->m4c != 0)
+    if (apArg1->m_bGood != 0)
     {
         NiFile_Flush(apArg1, apArg2);
     }
-    NiFree_NiMemoryDefines(apArg1->m30);
+    NiFree_NiMemoryDefines(apArg1->m_pBuffer);
     BSSystemFile_dtor(&apArg1->m38);
     NiBinaryStream_dtor(apArg1);
     if ((apArg2 & 1) != 0)

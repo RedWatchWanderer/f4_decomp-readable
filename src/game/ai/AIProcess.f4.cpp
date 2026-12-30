@@ -1749,20 +1749,20 @@ public:
 };
 
 // The base object of an equipped item; only the form type byte is read here.
-struct EquippedObject
+struct TESForm
 {
     void* pVtable;                  // +0x00
-    void* pSourceFiles;             // +0x08
-    uint32_t uiFormFlags;           // +0x10
-    uint32_t uiFormID;              // +0x14
-    uint16_t usInGameFlags;         // +0x18
-    uint8_t ucFormType;             // +0x1a
+    void* SourceFiles;             // +0x08
+    uint32_t iFormFlags;           // +0x10
+    uint32_t iFormID;              // +0x14
+    uint16_t sInGameFormFlags;         // +0x18
+    uint8_t cFormType;             // +0x1a
 };
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
 {
-    EquippedObject* pObject;                        // +0x00
+    TESForm* pObject;                        // +0x00
     BSTSmartPointer<TBO_InstanceData> spInstance;   // +0x08
     uint64_t uiEquipSlot;                           // +0x10
     uint32_t uiStackID;                             // +0x18
@@ -1865,7 +1865,7 @@ void AIProcess::ClearEquippedItems(Actor* apActor)
     for (BSTArray < EquippedItem, BSTArrayHeapAllocator >::iterator it = rItems.begin(), end = rItems.end(); it != end; ++ it)
     {
         EquippedItem & rItem = * it;
-        const auto ucType = rItem.pObject->ucFormType;
+        const auto ucType = rItem.pObject->cFormType;
         if (kFormType_Weapon == ucType)
         {
             static_cast < EquippedWeaponData * >(rItem.spData.m_pObject)->ReleaseSounds(false);
@@ -2176,7 +2176,7 @@ struct Actor {
     virtual void GetActorHeightOrRefBound();
     virtual Point* GetRotation(Point*);
 };
-struct Package {
+struct TESPackage {
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
     virtual void V08(); virtual void V09(); virtual void V0A(); virtual void V0B(); virtual void V0C(); virtual void V0D(); virtual void V0E(); virtual void V0F();
     virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
@@ -2209,17 +2209,17 @@ struct ReferenceCounter {
 template<class T> static T& Field(void* object, size_t offset) {
     return *reinterpret_cast<T*>(static_cast<char*>(object)+offset);
 }
-struct Process {
-    void* methods;
-    void* middle;
-    void* high;
-    void* runtime;
-    Package* basePackage;
+struct AIProcess {
+    void* pMiddleLow;
+    void* pMiddleHigh;
+    void* pHigh;
+    void* CurrentPackage_PackageLock;
+    TESPackage* CurrentPackage_pPackage;
     char timing[0x10];
-    float startTime;
+    float CurrentPackage_fPackageStartTime;
     char evaluation[0x24];
-    int lastProcedure;
-    PackageNode tasks;
+    int iNumberItemsActivate;
+    PackageNode ObjectList;
 };
 extern Reference* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -2230,13 +2230,13 @@ extern int AIProcess_eCurrentGameMonth, AIProcess_iCurrentGameYear;
 extern char AIProcess_cCurrentGameDay;
 extern const int* Procedure_Action[];
 Owner* ReleaseOwner(Owner*, unsigned);
-extern int AIProcess_GetProcedureIndexRunning(Process*);
-extern bool AIProcess_CheckforNewPackage(Process*,Actor*,bool);
-extern void AIProcess_ClearCurrentDataforProcess(Process*,Actor*);
+extern int AIProcess_GetProcedureIndexRunning(AIProcess*);
+extern bool AIProcess_CheckforNewPackage(AIProcess*,Actor*,bool);
+extern void AIProcess_ClearCurrentDataforProcess(AIProcess*,Actor*);
 extern void Actor_AlertAccompanyToPackageChange(Actor*);
-extern void AIProcess_SetLocationForPackage(Process*,Actor*,int);
-extern void AIProcess_ResetTarget(Process*,Actor*);
-extern bool AIProcess_CanProcessPackage(Process*,Actor*,Package*);
+extern void AIProcess_SetLocationForPackage(AIProcess*,Actor*,int);
+extern void AIProcess_ResetTarget(AIProcess*,Actor*);
+extern bool AIProcess_CanProcessPackage(AIProcess*,Actor*,TESPackage*);
 extern Reference* PackageLocation_GetLocReference(void*);
 extern int PackageLocation_GetLocType(void*);
 extern bool Actor_IsPathing(Actor*);
@@ -2244,58 +2244,58 @@ extern bool Actor_IsWaitingOnPath(Actor*);
 extern void TESForm_GetFormByNumericID(int);
 extern float Calendar_GetHour(void*);
 extern unsigned char Calendar_GetDay(void*);
-extern float TESPackage_GetPackageRadiusActorToLocation(Package*,Actor*,int);
-extern void* TESPackage_GetLocationWorld(Package*,Actor*);
-extern void* TESPackage_GetLocationCell(Package*,Actor*);
-extern Point* TESPackage_GetLocationCoord(Package*,Point*,Actor*);
+extern float TESPackage_GetPackageRadiusActorToLocation(TESPackage*,Actor*,int);
+extern void* TESPackage_GetLocationWorld(TESPackage*,Actor*);
+extern void* TESPackage_GetLocationCell(TESPackage*,Actor*);
+extern Point* TESPackage_GetLocationCoord(TESPackage*,Point*,Actor*);
 extern void Actor_SetPathfindingGoal_NiPoint3(Actor*,Point*,void*,void*,float,void*);
 extern int Actor_GetProcessLevel(Actor*);
 extern void Actor_SetHeading_float(Actor*,float);
-extern void AIProcess_AddToProcedureIndexRunning(Process*,Actor*,int32_t);
-extern void AIProcess_ProcessUseItem_Low_Generic(Process*,Actor*);
+extern void AIProcess_AddToProcedureIndexRunning(AIProcess*,Actor*,int32_t);
+extern void AIProcess_ProcessUseItem_Low_Generic(AIProcess*,Actor*);
 extern void Actor_EndInterruptPackage(Actor*,int);
-extern void* TESPackage_GetPackageSecondLocation(Package*);
-extern void AIProcess_ProcessActivate_Low(Process*,Actor*,bool);
-extern void AIProcess_SetTargetForPackage(Process*,Actor*);
-extern void AIProcess_CreateFollowforEscort(Process*,Actor*,Package*);
-extern void AIProcess_ProcessNotify(Process*,Actor*);
-extern void AIProcess_ProcessFlee(Process*,Actor*);
-extern void AIProcess_ProcessFleeNonCombat_Low(Process*,Actor*);
-extern void AIProcess_ProcessAmbushWait_Low(Process*,Actor*);
-extern void AIProcess_ProcessAcquire_Low(Process*,Actor*);
-extern void AIProcess_ProcessAlarm_Low(Process*,Actor*);
-extern void AIProcess_ProcessPursue_MiddleHigh(Process*,Actor*,unsigned);
-extern void AIProcess_ProcessPursue_Low(Process*,Actor*,unsigned);
-extern void AIProcess_ProcessFollow_Low(Process*,Actor*);
-extern void AIProcess_ProcessMovementBlocked(Process*,Actor*);
+extern void* TESPackage_GetPackageSecondLocation(TESPackage*);
+extern void AIProcess_ProcessActivate_Low(AIProcess*,Actor*,bool);
+extern void AIProcess_SetTargetForPackage(AIProcess*,Actor*);
+extern void AIProcess_CreateFollowforEscort(AIProcess*,Actor*,TESPackage*);
+extern void AIProcess_ProcessNotify(AIProcess*,Actor*);
+extern void AIProcess_ProcessFlee(AIProcess*,Actor*);
+extern void AIProcess_ProcessFleeNonCombat_Low(AIProcess*,Actor*);
+extern void AIProcess_ProcessAmbushWait_Low(AIProcess*,Actor*);
+extern void AIProcess_ProcessAcquire_Low(AIProcess*,Actor*);
+extern void AIProcess_ProcessAlarm_Low(AIProcess*,Actor*);
+extern void AIProcess_ProcessPursue_MiddleHigh(AIProcess*,Actor*,unsigned);
+extern void AIProcess_ProcessPursue_Low(AIProcess*,Actor*,unsigned);
+extern void AIProcess_ProcessFollow_Low(AIProcess*,Actor*);
+extern void AIProcess_ProcessMovementBlocked(AIProcess*,Actor*);
 extern bool PlayerCharacter_IsPlayerFollower(Reference*,Actor*);
 extern int PlayerCharacter_GetNumberOfFollowers(Reference*);
-extern void TESPackage_SetWaiting(Package*,int);
+extern void TESPackage_SetWaiting(TESPackage*,int);
 extern int PackageTarget_GetTargValue(void*);
 extern float TESObjectREFR_GetDistanceSqFromReference(Actor*,Reference*,void*,void*,bool);
-extern void AIProcess_ProcessEscort_Low(Process*,Actor*);
-extern void AIProcess_ProcessGuard(Process*,Actor*);
-extern void AIProcess_ProcessCustom(Process*,Actor*,bool,bool,float);
+extern void AIProcess_ProcessEscort_Low(AIProcess*,Actor*);
+extern void AIProcess_ProcessGuard(AIProcess*,Actor*);
+extern void AIProcess_ProcessCustom(AIProcess*,Actor*,bool,bool,float);
 extern int Actor_GetCurrentProcessType(Actor*);
-extern void AIProcess_PackageDone(Process*,Actor*,Package*);
-extern bool TESPackage_GetOncePerDay(Package*);
-extern bool TESPackage_GetIsCreated(Package*);
-extern void Actor_SetRunOnceExtraPackage(Actor*,Package*,unsigned char);
+extern void AIProcess_PackageDone(AIProcess*,Actor*,TESPackage*);
+extern bool TESPackage_GetOncePerDay(TESPackage*);
+extern bool TESPackage_GetIsCreated(TESPackage*);
+extern void Actor_SetRunOnceExtraPackage(Actor*,TESPackage*,unsigned char);
 extern void BSSimpleList_ObjectstoAcquire_Remove(PackageNode*,void**,void*,void*);
-extern void AIProcess_SetProcedureIndexRunning(Process*,int);
+extern void AIProcess_SetProcedureIndexRunning(AIProcess*,int);
 
-static bool AtDestination(Package* package,Actor* actor) {
+static bool AtDestination(TESPackage* package,Actor* actor) {
     return package->AtDestination(actor,0,-1.0f,false);
 }
 static bool UsesHeading(Reference* target) {
     if (!target) return false;
     return Field<HeadingForm*>(target,0xe0)->UsesHeading();
 }
-static bool HasLocationType3(Package* package) {
+static bool HasLocationType3(TESPackage* package) {
     void* location=Field<void*>(package,0x38);
     return location && PackageLocation_GetLocType(location)==3;
 }
-static int Procedure(Process* process,Package* package) {
+static int Procedure(AIProcess* process,TESPackage* package) {
     int type=Field<int>(package,0xc0);
     return Procedure_Action[type][(AIProcess_GetProcedureIndexRunning(process))];
 }
@@ -2306,7 +2306,7 @@ static void ResetMovement(Actor* actor) {
     Field<unsigned int>(state,0x50)=((AIProcess_iCurrentGameYear<<4|AIProcess_eCurrentGameMonth)<<9)|AIProcess_cCurrentGameDay;
 }
 
-static bool EnsureObject(Process* process,Actor* actor,RefPtr& object) {
+static bool EnsureObject(AIProcess* process,Actor* actor,RefPtr& object) {
     if (!object) {
         AIProcess_SetTargetForPackage(process,actor);
         RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(process,0xbc),object);
@@ -2314,7 +2314,7 @@ static bool EnsureObject(Process* process,Actor* actor,RefPtr& object) {
     return object!=0;
 }
 
-void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
+void AIProcess_UpdateMiddleLow(AIProcess* process,Actor* actor) {
     if (!actor) return;
     if ((Field<uint32_t>(actor,0x130)&0x1e0000)!=0x60000) {
     bool changed=false;
@@ -2324,33 +2324,33 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
         Actor_AlertAccompanyToPackageChange(actor);
         AIProcess_SetLocationForPackage(process,actor,0);
     }
-    Package* package=process->basePackage;
+    TESPackage* package=process->CurrentPackage_pPackage;
     if (package && Field<int>(package,0xc0)!=-1 && !(Field<unsigned char>(package,0x22)&1)) {
         AIProcess_ResetTarget(process,actor);
-        void* location=Field<void*>(process->basePackage,0x38);
+        void* location=Field<void*>(process->CurrentPackage_pPackage,0x38);
         RefPtr object;
         RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(process,0xbc),object);
         RefPtr destination;
         RefHandles::GetSmartPointer(Field<BSPointerHandle<TESObjectREFR> >(process,0xc0),destination);
-        if (AIProcess_CanProcessPackage(process,actor,process->basePackage)) {
-            switch (Procedure(process,process->basePackage)) {
+        if (AIProcess_CanProcessPackage(process,actor,process->CurrentPackage_pPackage)) {
+            switch (Procedure(process,process->CurrentPackage_pPackage)) {
             case 0: {
                 Reference* target=0;
                 Point points[2];
                 if (location) target=PackageLocation_GetLocReference(location);
                 if (!target) target=destination;
-                if (!AtDestination(process->basePackage,actor) && !Actor_IsPathing(actor)) {
+                if (!AtDestination(process->CurrentPackage_pPackage,actor) && !Actor_IsPathing(actor)) {
                     TESForm_GetFormByNumericID(0x3a);
                     Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-                    float range=TESPackage_GetPackageRadiusActorToLocation((&process->basePackage)[0],actor,0);
-                    Package* current=process->basePackage;
+                    float range=TESPackage_GetPackageRadiusActorToLocation((&process->CurrentPackage_pPackage)[0],actor,0);
+                    TESPackage* current=process->CurrentPackage_pPackage;
                     if (Field<unsigned char>(current,0x24)==5) range=0;
                     void* world=TESPackage_GetLocationWorld(current,actor);
                     void* cell=TESPackage_GetLocationCell(current,actor);
                     Actor_SetPathfindingGoal_NiPoint3(actor,TESPackage_GetLocationCoord(current,&points[0],actor),cell,world,range,0);
                 }
-                if (Actor_GetProcessLevel(actor)==2 && AtDestination(process->basePackage,actor)) {
-                    if (UsesHeading(target) || HasLocationType3(process->basePackage)) {
+                if (Actor_GetProcessLevel(actor)==2 && AtDestination(process->CurrentPackage_pPackage,actor)) {
+                    if (UsesHeading(target) || HasLocationType3(process->CurrentPackage_pPackage)) {
                         Actor_SetHeading_float(actor,target ? Field<float>(target,0xc8) : actor->GetRotation(&points[1])->z);
                     }
                     AIProcess_AddToProcedureIndexRunning(process,actor,1);
@@ -2363,7 +2363,7 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
                 if (object) {
                     Reference* form=Field<unsigned char>(object,0x1a)==0x41 ? object.m_pObject : 0;
                     if (form) {
-                        if (TESPackage_GetPackageSecondLocation(process->basePackage) && !process->basePackage->CanUse(form,actor,0,-1.0f,true)) break;
+                        if (TESPackage_GetPackageSecondLocation(process->CurrentPackage_pPackage) && !process->CurrentPackage_pPackage->CanUse(form,actor,0,-1.0f,true)) break;
                         AIProcess_ProcessActivate_Low(process,actor,true);
                     }
                 }
@@ -2382,11 +2382,11 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
             case 3: AIProcess_ProcessAcquire_Low(process,actor); break;
             case 8: AIProcess_ProcessAlarm_Low(process,actor); break;
             case 0xe:
-                if (process->middle) AIProcess_ProcessPursue_MiddleHigh(process,actor,0);
+                if (process->pMiddleHigh) AIProcess_ProcessPursue_MiddleHigh(process,actor,0);
                 else AIProcess_ProcessPursue_Low(process,actor,0);
                 break;
             case 1:
-                if (Field<int>(process->basePackage,0xc0)==0x18) AIProcess_AddToProcedureIndexRunning(process,actor,-1);
+                if (Field<int>(process->CurrentPackage_pPackage,0xc0)==0x18) AIProcess_AddToProcedureIndexRunning(process,actor,-1);
                 break;
             case 6: case 0x1a: AIProcess_ProcessFollow_Low(process,actor); break;
             case 0x32: AIProcess_ProcessMovementBlocked(process,actor); break;
@@ -2408,7 +2408,7 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
                             distance=TESObjectREFR_GetDistanceSqFromReference(actor,object,0,0,true);
                             limit*=limit;
                         } else {
-                            PackageTarget_GetTargValue(Field<void*>((&process->basePackage)[0],0x40));
+                            PackageTarget_GetTargValue(Field<void*>((&process->CurrentPackage_pPackage)[0],0x40));
                             void* extra=Field<void*>(actor,0xb8);
                             limit=(extra && (Field<unsigned char>(extra,0x40)&1)) ? fAIEscortWaitDistanceInterior_uValue_str : fAIEscortWaitDistanceExterior_uValue_str;
                             distance=TESObjectREFR_GetDistanceSqFromReference(actor,object,0,0,true);
@@ -2424,35 +2424,35 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
             case 0x37: AIProcess_ProcessCustom(process,actor,changed,true,appTimer_fDelta); break;
             }
         }
-        if (Actor_GetCurrentProcessType(actor)==2 && process->basePackage && Procedure(process,process->basePackage)==0x37) {
+        if (Actor_GetCurrentProcessType(actor)==2 && process->CurrentPackage_pPackage && Procedure(process,process->CurrentPackage_pPackage)==0x37) {
             if (!(Field<unsigned char>(process,0xde)&0x20)) {
-                AIProcess_PackageDone(process,actor,process->basePackage);
+                AIProcess_PackageDone(process,actor,process->CurrentPackage_pPackage);
                 Field<unsigned char>(process,0xde)|=0x20;
             }
-            Package* current=process->basePackage;
+            TESPackage* current=process->CurrentPackage_pPackage;
             Field<unsigned char>(process,0xde)&=~4;
             if (current && Field<int>(current,0xc0)==0 && !AtDestination(current,actor)) {
                 AIProcess_AddToProcedureIndexRunning(process,actor,-1);
                 return;
             }
-            if (process->basePackage && TESPackage_GetOncePerDay(process->basePackage)) {
-                Package* owned=process->basePackage;
+            if (process->CurrentPackage_pPackage && TESPackage_GetOncePerDay(process->CurrentPackage_pPackage)) {
+                TESPackage* owned=process->CurrentPackage_pPackage;
                 Actor_SetRunOnceExtraPackage(actor,owned,Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             }
-            if (process->basePackage && TESPackage_GetIsCreated(process->basePackage))
+            if (process->CurrentPackage_pPackage && TESPackage_GetIsCreated(process->CurrentPackage_pPackage))
                 Actor_EndInterruptPackage(actor,0);
             Owner*& owner=Field<Owner*>(process,0x88);
             if (owner) ReleaseOwner(owner,1);
             owner=0;
-            while (!process->tasks.IsEmpty()) {
-                void* task=process->tasks.value;
+            while (!process->ObjectList.IsEmpty()) {
+                void* task=process->ObjectList.value;
                 if (task) ReleaseOwner(static_cast<Owner*>(task),1);
-                BSSimpleList_ObjectstoAcquire_Remove(&process->tasks,&task,0,0);
+                BSSimpleList_ObjectstoAcquire_Remove(&process->ObjectList,&task,0,0);
             }
-            Package* previous=process->basePackage;
+            TESPackage* previous=process->CurrentPackage_pPackage;
             if (previous && !Field<int>(previous,0x58)) {
                 AIProcess_CheckforNewPackage(process,actor,true);
-                if (previous!=process->basePackage) AIProcess_SetProcedureIndexRunning(process,0);
+                if (previous!=process->CurrentPackage_pPackage) AIProcess_SetProcedureIndexRunning(process,0);
             }
         }
     }
@@ -3196,21 +3196,21 @@ struct HolderTable
     uint8_t unknown000[0x8];
 };
 
-struct Holder
+struct ExtraInteraction
 {
     uint8_t unknown000[0x18];
-    HolderTable table;
+    HolderTable InteractionsA;
 };
 
-Holder* TESObjectREFR_GetInteractionExtra(void* key);
+ExtraInteraction* TESObjectREFR_GetInteractionExtra(void* key);
 
 void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* value)
 {
-    Holder* holder = TESObjectREFR_GetInteractionExtra(key);
+    ExtraInteraction* holder = TESObjectREFR_GetInteractionExtra(key);
     if (holder)
     {
         AutoLock guard(ExtraInteraction_Lock);
-        holder->table.BSTArray_ForEach_lambda_643ddb6f(value);
+        holder->InteractionsA.BSTArray_ForEach_lambda_643ddb6f(value);
     }
 }
 }   // namespace ns_TESObjectREFR_ForEachInteraction_lambda_643ddb6f
@@ -3218,29 +3218,29 @@ void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* key, void* value)
 // @f4 0x140e33140
 namespace ns_TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_AIProcessPriv(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -3248,8 +3248,8 @@ void TESContainer_ForEachContainerObject_lambda_f9601594(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -3259,11 +3259,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_AIProcessPriv(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_AIProcessPriv(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -3279,29 +3279,29 @@ void TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper(Holder* holder
 // @f4 0x140e331d0
 namespace ns_TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_BuildMultiTargetObjectListFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -3309,8 +3309,8 @@ void TESContainer_ForEachContainerObject_lambda_d139ecb7(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -3320,11 +3320,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_BuildMultiTargetObjectListFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_BuildMultiTargetObjectListFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -3340,29 +3340,29 @@ void TESObjectREFR_ForEachInventoryItem_BuildMultiTargetObjectListFunctor(Holder
 // @f4 0x140e33260
 namespace ns_TESObjectREFR_ForEachInventoryItem_EvaluateInventoryFunctor {
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_EvaluateInventoryFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -3370,8 +3370,8 @@ void TESContainer_ForEachContainerObject_lambda_207bcdb4(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -3381,11 +3381,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_EvaluateInventoryFunctor(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_EvaluateInventoryFunctor(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_EvaluateInventoryFunctor(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_EvaluateInventoryFunctor(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

@@ -8,16 +8,16 @@ struct ValueOwner
     virtual float Unk01(void* info);
 };
 
-struct Subject
+struct Actor
 {
     uint8_t unk00[0x58];
     ValueOwner values;
 };
 
-struct SlotItem
+struct BGSBodyPart
 {
     uint8_t unk000[0x100];
-    void* info;
+    void* Data_pActorValue;
 };
 
 struct ResultList
@@ -28,32 +28,32 @@ struct ResultList
     uint32_t unk18;
 };
 
-void DoUpdate_BSScrapArray(ResultList* list, void* source, SlotItem* item, float value);
+void DoUpdate_BSScrapArray(ResultList* list, void* source, BGSBodyPart* item, float value);
 
 struct SlotVisitor
 {
-    Subject** subject;
+    Actor** subject;
     bool* force;
     ResultList* list;
     void** source;
 };
 
-struct SlotOwner
+struct BGSBodyPartData
 {
     uint8_t unk00[0x58];
-    SlotItem* slots[26];
+    BGSBodyPart* slots[26];
 
     void BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor);
 };
 
-void SlotOwner::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor)
+void BGSBodyPartData::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor)
 {
     for (int i = 0; i < 26; ++i)
     {
-        SlotItem* item = slots[i];
-        if (item && item->info)
+        BGSBodyPart* item = slots[i];
+        if (item && item->Data_pActorValue)
         {
-            float value = (*visitor.subject)->values.Unk01(item->info);
+            float value = (*visitor.subject)->values.Unk01(item->Data_pActorValue);
             if (value < 100.0f || *visitor.force)
             {
                 DoUpdate_BSScrapArray(visitor.list, *visitor.source, item, value);

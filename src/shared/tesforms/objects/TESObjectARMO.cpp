@@ -138,7 +138,7 @@ uint32_t Callback::TESObjectARMO_lambda_8070c6ed_operator_call(void* a_key, Item
 // @f4 0x140330cc0
 namespace ns_GetComponentsARMO {
 // The list of attach points an item offers for modifications.
-class AttachParentArray : public BaseFormComponent
+class BGSAttachParentArray : public BaseFormComponent
 {
 public:
     uint64_t unk08, unk10;
@@ -191,7 +191,7 @@ class TESObjectARMO :
 public:
     uint64_t unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288;
     uint64_t unk290, unk298, unk2A0, unk2A8, unk2B0, unk2B8, unk2C0;
-    AttachParentArray attachParents;   // 0x2c8
+    BGSAttachParentArray attachParents;   // 0x2c8
 };
 
 enum COMPONENT_ID
@@ -597,13 +597,13 @@ struct LocalVT {
     void (*s11)(void* self);
 };
 
-struct Self {
+struct InstanceData {
     LocalVT* vt;
     void* f08; void* f10; void* f18; void* f20; void* f28;
     void* f30; void* f38;
 };
 
-void TESObjectARMO_InstanceData_Clear(Self* self)
+void TESObjectARMO_InstanceData_Clear(InstanceData* self)
 {
     self->vt->s5(self);
     self->vt->s8(self);
@@ -617,15 +617,15 @@ void TESObjectARMO_InstanceData_Clear(Self* self)
 // @f4 0x140331160
 namespace ns_TESObjectARMO_InstanceData_Load {
 // The stream the serialized bytes are read from.  src: reasoned name
-struct Stream
+struct TESFile
 {
     uint8_t  pad000[0x2b0];
-    uint16_t field2b0;   // +0x2b0
+    uint16_t m_currentform_sFormVersion;   // +0x2b0
 };
 
 // The object receiving the eight bytes.  The first four are shared with other
 // threads and are read through volatile accesses.  src: reasoned name
-struct Object
+struct InstanceData
 {
     uint8_t pad000[0x50];
     uint8_t field50;   // +0x50
@@ -646,10 +646,10 @@ struct Reader
     uint16_t field;          // +0x60
 };
 
-extern "C" void TESFile_GetChunkData_uint(Stream* stream, uint8_t* buffer, uint32_t size);
+extern "C" void TESFile_GetChunkData_uint(TESFile* stream, uint8_t* buffer, uint32_t size);
 
 // Reads the serialized bytes into the object.  src: reasoned name
-void TESObjectARMO_InstanceData_Load(Object* self, Stream* stream)
+void TESObjectARMO_InstanceData_Load(InstanceData* self, TESFile* stream)
 {
     Reader reader;
     reader.field = 0;
@@ -661,7 +661,7 @@ void TESObjectARMO_InstanceData_Load(Object* self, Stream* stream)
     self->field56 = *reader.cursor++;
     self->field57 = *reader.cursor++;
 
-    if (stream->field2b0 >= 0x63)
+    if (stream->m_currentform_sFormVersion >= 0x63)
     {
         self->field50 = *reader.cursor++;
         self->field51 = *reader.cursor++;
@@ -673,16 +673,16 @@ void TESObjectARMO_InstanceData_Load(Object* self, Stream* stream)
 
 // @f4 0x140331230
 namespace ns_TESObjectARMO_InstanceData_GetKeywordData {
-struct UnkObject {
+struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pEnchantments;
     uint64_t unk18;
     uint64_t unk20;
     void* unk28;
 };
 
-void* TESObjectARMO_InstanceData_GetKeywordData(UnkObject* self) {
+void* TESObjectARMO_InstanceData_GetKeywordData(InstanceData* self) {
     return self->unk28;
 }
 }   // namespace ns_TESObjectARMO_InstanceData_GetKeywordData
@@ -695,16 +695,16 @@ extern "C" void* BGSKeywordForm_ctor(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct TESObjectARMO_InstanceData_CreateKeywordData_Struct {
+struct InstanceData {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pEnchantments;
     uint64_t unk18;
     uint64_t unk20;
     void* unk28;
 };
 
-extern "C" void TESObjectARMO_InstanceData_CreateKeywordData(TESObjectARMO_InstanceData_CreateKeywordData_Struct* self)
+extern "C" void TESObjectARMO_InstanceData_CreateKeywordData(InstanceData* self)
 {
     void** vtbl = reinterpret_cast<void**>(self->vtable);
     typedef void (*VFunc)(void*);
@@ -746,15 +746,15 @@ void TESObjectARMO_InstanceData_DeleteKeywordData(Container* container) {
 
 // @f4 0x1403312e0
 namespace ns_TESObjectARMO_InstanceData_GetBlockBashData {
-struct UnkObject {
+struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pEnchantments;
     uint64_t unk18;
     void* unk20;
 };
 
-void* TESObjectARMO_InstanceData_GetBlockBashData(UnkObject* self) {
+void* TESObjectARMO_InstanceData_GetBlockBashData(InstanceData* self) {
     return self->unk20;
 }
 }   // namespace ns_TESObjectARMO_InstanceData_GetBlockBashData
@@ -767,16 +767,16 @@ extern "C" void* BGSBlockBashData_ctor(void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct InstanceData {
     void* vtable;
     uint8_t unk08[0x18];
     void* ptr20;
 };
 
-extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(Cls* self)
+extern "C" void TESObjectARMO_InstanceData_CreateBlockBashData(InstanceData* self)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    typedef void (*Fn28)(Cls*);
+    typedef void (*Fn28)(InstanceData*);
     reinterpret_cast<Fn28>(vtbl[5])(self);
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -808,13 +808,13 @@ void ClearArmorInstanceExtra(void *instance) {
 
 // @f4 0x140331390
 namespace ns_TESObjectARMO_InstanceData_GetEnchantmentArray {
-struct UnkObject {
+struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
 };
 
-void* TESObjectARMO_InstanceData_GetEnchantmentArray(UnkObject* self) {
+void* TESObjectARMO_InstanceData_GetEnchantmentArray(InstanceData* self) {
     return self->unk10;
 }
 }   // namespace ns_TESObjectARMO_InstanceData_GetEnchantmentArray
@@ -828,13 +828,13 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct TESObjectARMO_InstanceData_CreateEnchantmentArray_Struct {
+struct InstanceData {
     void* vtable;
     uint64_t unk08;
     void* unk10;
 };
 
-extern "C" void TESObjectARMO_InstanceData_CreateEnchantmentArray(TESObjectARMO_InstanceData_CreateEnchantmentArray_Struct* self)
+extern "C" void TESObjectARMO_InstanceData_CreateEnchantmentArray(InstanceData* self)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     typedef void (*VFunc)(void*);
@@ -866,10 +866,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct TESObjectARMO_InstanceData_DeleteEnchantmentArray_Struct {
+struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pEnchantments;
 };
 
 struct TESObjectARMO_InstanceData_DeleteEnchantmentArray_Alloc {
@@ -879,9 +879,9 @@ struct TESObjectARMO_InstanceData_DeleteEnchantmentArray_Alloc {
     uint32_t unk10;
 };
 
-extern "C" void TESObjectARMO_InstanceData_DeleteEnchantmentArray(TESObjectARMO_InstanceData_DeleteEnchantmentArray_Struct* self)
+extern "C" void TESObjectARMO_InstanceData_DeleteEnchantmentArray(InstanceData* self)
 {
-    TESObjectARMO_InstanceData_DeleteEnchantmentArray_Alloc* alloc = reinterpret_cast<TESObjectARMO_InstanceData_DeleteEnchantmentArray_Alloc*>(self->unk10);
+    TESObjectARMO_InstanceData_DeleteEnchantmentArray_Alloc* alloc = reinterpret_cast<TESObjectARMO_InstanceData_DeleteEnchantmentArray_Alloc*>(self->pEnchantments);
     if (alloc != nullptr) {
         if (alloc->data != nullptr) {
             BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(alloc));
@@ -893,23 +893,23 @@ extern "C" void TESObjectARMO_InstanceData_DeleteEnchantmentArray(TESObjectARMO_
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, alloc, false);
-        self->unk10 = nullptr;
+        self->pEnchantments = nullptr;
     } else {
-        self->unk10 = nullptr;
+        self->pEnchantments = nullptr;
     }
 }
 }   // namespace ns_TESObjectARMO_InstanceData_DeleteEnchantmentArray
 
 // @f4 0x1403314d0
 namespace ns_TESObjectARMO_InstanceData_GetMaterialSwapArray {
-struct UnkObject {
+struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     void* unk18;
 };
 
-void* TESObjectARMO_InstanceData_GetMaterialSwapArray(UnkObject* self) {
+void* TESObjectARMO_InstanceData_GetMaterialSwapArray(InstanceData* self) {
     return self->unk18;
 }
 }   // namespace ns_TESObjectARMO_InstanceData_GetMaterialSwapArray
@@ -923,16 +923,16 @@ extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct InstanceData {
     void* vtable;
     uint8_t unk08[0x10];
     void* ptr18;
 };
 
-extern "C" void TESObjectARMO_InstanceData_CreateMaterialSwapArray(Cls* self)
+extern "C" void TESObjectARMO_InstanceData_CreateMaterialSwapArray(InstanceData* self)
 {
     void** vt = *reinterpret_cast<void***>(self);
-    typedef void (*Fn)(Cls*);
+    typedef void (*Fn)(InstanceData*);
     reinterpret_cast<Fn>(vt[0x58 / 8])(self);
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -961,12 +961,12 @@ class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
 };
 
-struct Holder {
+struct InstanceData {
     uint8_t pad0[0x18];
     BSTPointerArray* array;
 };
 
-void TESObjectARMO_InstanceData_DeleteMaterialSwapArray(Holder* obj)
+void TESObjectARMO_InstanceData_DeleteMaterialSwapArray(InstanceData* obj)
 {
     BSTPointerArray* arr = obj->array;
     if (arr != nullptr)
@@ -995,7 +995,7 @@ void TESObjectARMO_InstanceData_DeleteMaterialSwapArray(Holder* obj)
 // @f4 0x140331610
 namespace ns_TESObjectARMO_InstanceData_GetWeight {
 // Owner of a float at 0x40; the class is not identified yet.
-class Unknown {
+class InstanceData {
 public:
     void* unk00;
     void* unk08;
@@ -1011,7 +1011,7 @@ public:
 };
 
 // Returns the float stored at 0x40.
-float Unknown::TESObjectARMO_InstanceData_GetWeight() const
+float InstanceData::TESObjectARMO_InstanceData_GetWeight() const
 {
     return unk40;
 }
@@ -1020,31 +1020,31 @@ float Unknown::TESObjectARMO_InstanceData_GetWeight() const
 // @f4 0x140331620
 namespace ns_TESObjectARMO_InstanceData_GetValue {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct InstanceData {
     uint8_t unknown0[72];
     int value;
 };
 
 // Reads the value through argument 1.
-int TESObjectARMO_InstanceData_GetValue(Owner* p) { return p->value; }
+int TESObjectARMO_InstanceData_GetValue(InstanceData* p) { return p->value; }
 }   // namespace ns_TESObjectARMO_InstanceData_GetValue
 
 // @f4 0x140331630
 namespace ns_TESObjectARMO_InstanceData_GetHealth {
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct InstanceData {
     uint8_t unknown0[76];
     int value;
 };
 
 // Reads the value through argument 1.
-int TESObjectARMO_InstanceData_GetHealth(Owner* p) { return p->value; }
+int TESObjectARMO_InstanceData_GetHealth(InstanceData* p) { return p->value; }
 }   // namespace ns_TESObjectARMO_InstanceData_GetHealth
 
 // @f4 0x140331640
 namespace ns_TESObjectARMO_InstanceData_GetColorRemappingIndex {
 // Owner of a float at 0x44; the class is not identified yet.
-class Unknown {
+class InstanceData {
 public:
     void* unk00;
     void* unk08;
@@ -1061,7 +1061,7 @@ public:
 };
 
 // Returns the float stored at 0x44.
-float Unknown::TESObjectARMO_InstanceData_GetColorRemappingIndex() const
+float InstanceData::TESObjectARMO_InstanceData_GetColorRemappingIndex() const
 {
     return unk44;
 }
@@ -1189,11 +1189,11 @@ extern const unsigned char TESObjectARMO_vftable_IKeywordFormBase[];  // BGSKeyw
 extern const unsigned char TESObjectARMO_vftable_TESDescription[];  // TESDescription vftable
 extern const unsigned char TESObjectARMO_vftable_BGSInstanceNamingRulesForm[];  // BGSInstanceNamingRulesForm vftable
 
-struct VftHolder {
+struct BGSAttachParentArray {
     void* vftable;
 };
 
-struct BSFixedStringData {
+struct BGSLocalizedString {
     void* data;
 };
 
@@ -1206,38 +1206,38 @@ struct InstanceData {
 };
 
 struct TESObjectARMO {
-    VftHolder boundObject;            // 0x000
+    BGSAttachParentArray boundObject;            // 0x000
     char pad008[0x60];                // 0x008
-    VftHolder fullName;               // 0x068
-    BSFixedStringData fullNameString; // 0x070
-    VftHolder raceForm;               // 0x078
+    BGSAttachParentArray fullName;               // 0x068
+    BGSLocalizedString fullNameString; // 0x070
+    BGSAttachParentArray raceForm;               // 0x078
     char pad080[0x8];                 // 0x080
-    VftHolder enchantableForm;        // 0x088
+    BGSAttachParentArray enchantableForm;        // 0x088
     char pad090[0x10];                // 0x090
-    VftHolder destructibleForm;       // 0x0a0
+    BGSAttachParentArray destructibleForm;       // 0x0a0
     char pad0a8[0x8];                 // 0x0a8
-    VftHolder pickupPutdown;          // 0x0b0
+    BGSAttachParentArray pickupPutdown;          // 0x0b0
     char pad0b8[0x10];                // 0x0b8
-    VftHolder bipedModel;             // 0x0c8
+    BGSAttachParentArray bipedModel;             // 0x0c8
     char pad0d0[0x100];               // 0x0d0
-    VftHolder equipType;              // 0x1d0
+    BGSAttachParentArray equipType;              // 0x1d0
     char pad1d8[0x8];                 // 0x1d8
-    VftHolder bipedObject;            // 0x1e0
+    BGSAttachParentArray bipedObject;            // 0x1e0
     char pad1e8[0x8];                 // 0x1e8
-    VftHolder blockBash;              // 0x1f0
+    BGSAttachParentArray blockBash;              // 0x1f0
     char pad1f8[0x10];                // 0x1f8
-    VftHolder keywordForm;            // 0x208
-    VftHolder keywordBase;            // 0x210
+    BGSAttachParentArray keywordForm;            // 0x208
+    BGSAttachParentArray keywordBase;            // 0x210
     char pad218[0x10];                // 0x218
-    VftHolder description;            // 0x228
+    BGSAttachParentArray description;            // 0x228
     char pad230[0x10];                // 0x230
-    VftHolder instanceNaming;         // 0x240
+    BGSAttachParentArray instanceNaming;         // 0x240
     char pad248[0x8];                 // 0x248
     InstanceData instanceData;        // 0x250
     BSTArrayHeapAllocator modelArray; // 0x2a8
     BSTArrayBase modelArrayBase;      // 0x2b8
     char pad2c0[0x8];                 // 0x2c0
-    VftHolder attachParents;          // 0x2c8
+    BGSAttachParentArray attachParents;          // 0x2c8
 };
 
 void TESObjectARMO_dtor(TESObjectARMO* self)
@@ -1369,13 +1369,13 @@ void Owner::TESObjectARMO_InitializeData()
 namespace ns_TESObjectARMO_ClearData {
 extern "C" void BGSTypedFormValuePair_Clear(void* self);
 
-struct Cls {
+struct TESObjectARMO {
     uint8_t unk00[0x250];
     void* vtable;
-    long refCount;
+    long data_uiRefCount;
 };
 
-extern "C" void TESObjectARMO_ClearData(Cls* self)
+extern "C" void TESObjectARMO_ClearData(TESObjectARMO* self)
 {
     void** obj = &self->vtable;
     void** vtbl = reinterpret_cast<void**>(*obj);
@@ -1388,8 +1388,8 @@ extern "C" void TESObjectARMO_ClearData(Cls* self)
     reinterpret_cast<void(*)(void*)>(vtbl[2])(obj);
     BGSTypedFormValuePair_Clear(reinterpret_cast<uint8_t*>(obj) + 0x30);
     BGSTypedFormValuePair_Clear(reinterpret_cast<uint8_t*>(obj) + 0x38);
-    if (self->refCount != 0) {
-        _InterlockedDecrement(&self->refCount);
+    if (self->data_uiRefCount != 0) {
+        _InterlockedDecrement(&self->data_uiRefCount);
     }
 }
 }   // namespace ns_TESObjectARMO_ClearData
@@ -2152,20 +2152,20 @@ struct ChildEntry {
     void* item;
 };
 
-struct ChildList {
+struct TESObjectARMO {
     uint8_t unk00[0x2a8];
-    ChildEntry* entries;
+    ChildEntry* ModelArray_pBuffer;
     uint8_t unk2b0[0x8];
-    uint32_t count;
+    uint32_t ModelArray_iSize;
 };
 
 bool TESObjectARMA_UseModel(void* item, void* arg);
 
-bool TESObjectARMO_UseArmor(ChildList* list, void* arg)
+bool TESObjectARMO_UseArmor(TESObjectARMO* list, void* arg)
 {
     bool found = false;
-    for (uint32_t i = 0; i < list->count && !found; ++i) {
-        void* item = list->entries[i].item;
+    for (uint32_t i = 0; i < list->ModelArray_iSize && !found; ++i) {
+        void* item = list->ModelArray_pBuffer[i].item;
         if (item != 0 && TESObjectARMA_UseModel(item, arg)) {
             found = true;
         } else {
@@ -2205,12 +2205,12 @@ struct Base {
     virtual void a6();
     virtual void target();
 };
-struct Obj {
+struct TESObjectARMO {
     char m_pad_0[0x1e0];
     Base m_base;
 };
 
-void TESObjectARMO_GetShield(Obj* self) { self->m_base.target(); }
+void TESObjectARMO_GetShield(TESObjectARMO* self) { self->m_base.target(); }
 }   // namespace ns_TESObjectARMO_GetShield
 
 // @f4 0x140332e80
@@ -2799,12 +2799,12 @@ void ModBlockBashMaterial(void)
 namespace ns_ModfWeight {
 extern "C" float BGSMod_Property_Mod_StepValue_float(void* a, float b, float c, uint8_t d);
 
-struct Cls {
+struct InstanceData {
     uint8_t unk00[0x40];
     float unk40;
 };
 
-extern "C" void ModfWeight(Cls* self, void* a, void* b, uint8_t c)
+extern "C" void ModfWeight(InstanceData* self, void* a, void* b, uint8_t c)
 {
     float xmm2;
     if (b != nullptr) {
@@ -2963,34 +2963,34 @@ void UpdateLinkedHandle(LinkedHandleOwner* owner, void* table, LinkedHandleSourc
 
 // @f4 0x140333220
 namespace ns_GetuiValue {
-struct GetuiValue_Result
+struct Value
 {
-    uint32_t kind;  // 0x00
+    uint32_t eOP;  // 0x00
     uint32_t unk04;
-    uint32_t value; // 0x08
+    uint32_t uValue_f; // 0x08
 };
 
 // Reasoned: reports the value at 0x48 as a kind-1 result.
 struct GetuiValue_Object
 {
-    bool GetuiValue(GetuiValue_Result* result) const;
+    bool GetuiValue(Value* result) const;
 
     uint8_t  unk00[0x48];
     uint32_t value; // 0x48
 };
 
-bool GetuiValue_Object::GetuiValue(GetuiValue_Result* result) const
+bool GetuiValue_Object::GetuiValue(Value* result) const
 {
     uint32_t v = value;
-    result->kind = 1;
-    result->value = v;
+    result->eOP = 1;
+    result->uValue_f = v;
     return true;
 }
 }   // namespace ns_GetuiValue
 
 // @f4 0x140333240
 namespace ns_ModuiHealth {
-struct ValueData
+struct InstanceData
 {
     uint64_t unknown00;
     uint64_t unknown08;
@@ -3005,19 +3005,19 @@ struct ValueData
     int32_t value;
 };
 
-struct ValueSource
+struct TESBoundObject
 {
-    typedef ValueData* (*GetData)(ValueSource*);
+    typedef InstanceData* (*GetData)(TESBoundObject*);
     GetData* virtualFunctions;
 
-    ValueData* GetValueData() { return virtualFunctions[87](this); }
+    InstanceData* GetValueData() { return virtualFunctions[87](this); }
 };
 
 struct ValueModifier;
 int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
     uint8_t rank);
 
-void ModuiHealth(ValueData* target, const ValueModifier* modifier, ValueSource* source,
+void ModuiHealth(InstanceData* target, const ValueModifier* modifier, TESBoundObject* source,
     uint8_t rank)
 {
     int32_t sourceValue = source && source->GetValueData() ? source->GetValueData()->value : 0;
@@ -3058,7 +3058,7 @@ struct Data
     uint16_t value;                 // 0x54
 };
 
-class Source
+class TESBoundObject
 {
 public:
     virtual void Unk000();
@@ -3158,10 +3158,10 @@ struct Holder
     char pad00[0x54];
     uint16_t value;                 // 0x54
 
-    void ModusRating(void* a, Source* source, uint8_t flag);
+    void ModusRating(void* a, TESBoundObject* source, uint8_t flag);
 };
 
-void Holder::ModusRating(void* a, Source* source, uint8_t flag)
+void Holder::ModusRating(void* a, TESBoundObject* source, uint8_t flag)
 {
     uint16_t other;
     if (source && source->GetData())
@@ -3174,25 +3174,25 @@ void Holder::ModusRating(void* a, Source* source, uint8_t flag)
 
 // @f4 0x140333360
 namespace ns_GetusRating {
-struct TargetStruct
+struct Value
 {
-    uint32_t unk00;
+    uint32_t eOP;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t uValue_f;
 };
 
-struct SourceStruct
+struct InstanceData
 {
     uint8_t unk00[0x54];
     uint16_t unk54;
 };
 
-extern "C" uint8_t GetusRating(SourceStruct* self, TargetStruct* out)
+extern "C" uint8_t GetusRating(InstanceData* self, Value* out)
 {
     uint16_t val = self->unk54;
 
-    out->unk00 = 1;
-    out->unk08 = val;
+    out->eOP = 1;
+    out->uValue_f = val;
 
     return 1;
 }
@@ -3259,7 +3259,7 @@ struct LoadedData {
 };
 
 // Virtual interface of the render source: only the getter at vtable offset 0x2b8 is used here.
-struct RenderSource {
+struct TESBoundObject {
     virtual void unk000();
     virtual void unk008();
     virtual void unk010();
@@ -3354,12 +3354,12 @@ struct AlphaTarget {
     char unk00[0x44];
     float alpha;               // 0x44
 
-    void ModfColorRemappingIndex_TESObjectARMO(void* target, RenderSource* source, bool clamp);
+    void ModfColorRemappingIndex_TESObjectARMO(void* target, TESBoundObject* source, bool clamp);
 };
 
 float BGSMod_Property_Mod_StepValue_float(void* target, float current, float limit, bool clamp);
 
-void AlphaTarget::ModfColorRemappingIndex_TESObjectARMO(void* target, RenderSource* source, bool clamp)
+void AlphaTarget::ModfColorRemappingIndex_TESObjectARMO(void* target, TESBoundObject* source, bool clamp)
 {
     this->alpha = BGSMod_Property_Mod_StepValue_float(target, this->alpha,
                                 (source != 0 && source->getData() != 0) ? source->getData()->alpha : 0.0f,
@@ -3369,27 +3369,27 @@ void AlphaTarget::ModfColorRemappingIndex_TESObjectARMO(void* target, RenderSour
 
 // @f4 0x1403334a0
 namespace ns_GetfColorRemappingIndex_TESObjectARMO {
-struct GetfColorRemappingIndex_TESObjectARMO_Result
+struct Value
 {
-    uint32_t kind;  // 0x00
+    uint32_t eOP;  // 0x00
     uint32_t unk04;
-    float    value; // 0x08
+    float    uValue_f; // 0x08
 };
 
 // Reasoned: reports the float at 0x44 as a kind-0 result.
 struct GetfColorRemappingIndex_TESObjectARMO_Object
 {
-    bool GetfColorRemappingIndex_TESObjectARMO(GetfColorRemappingIndex_TESObjectARMO_Result* result) const;
+    bool GetfColorRemappingIndex_TESObjectARMO(Value* result) const;
 
     uint8_t unk00[0x44];
     float   value; // 0x44
 };
 
-bool GetfColorRemappingIndex_TESObjectARMO_Object::GetfColorRemappingIndex_TESObjectARMO(GetfColorRemappingIndex_TESObjectARMO_Result* result) const
+bool GetfColorRemappingIndex_TESObjectARMO_Object::GetfColorRemappingIndex_TESObjectARMO(Value* result) const
 {
     float v = value;
-    result->kind = 0;
-    result->value = v;
+    result->eOP = 0;
+    result->uValue_f = v;
     return true;
 }
 }   // namespace ns_GetfColorRemappingIndex_TESObjectARMO
@@ -4376,24 +4376,24 @@ struct FormFilter
     void* result;
 };
 
-struct FormData
+struct BGSObjectInstanceExtra
 {
     void* owner;
-    void* storage;
+    void* pNext;
     void* metadata;
-    FormBlock* block;
+    FormBlock* pValues;
 };
 
 TESForm* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
 uint32_t TESObjectARMO_lambda_60d6435b_operator_call(void* result, TESForm* form, uint8_t kind);
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const FormData* data, FormFilter* const* filter)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd(const BGSObjectInstanceExtra* data, FormFilter* const* filter)
 {
-    if (data->block)
+    if (data->pValues)
     {
         const SerializedForm* forms;
         uint32_t count;
-        data->block->GetForms(forms, count);
+        data->pValues->GetForms(forms, count);
         for (uint32_t index = 0; index < count; ++index)
         {
             const SerializedForm& entry = forms[index];
@@ -5043,10 +5043,10 @@ uint32_t TESObjectARMO_ArmorAddonArray::Add(TESObjectARMO_ArmorAddon&& item)
 // @f4 0x1403352a0
 namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2 {
 // One element of the array: two words.  src: reasoned name
-struct PairEntry
+struct ArmorAddon
 {
     void* first;
-    void* second;
+    void* pArmorAddon;
 };
 
 // BSTArray<PairEntry, BSTArrayHeapAllocator>
@@ -5055,12 +5055,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add(PairEntryArray* array, const PairEntry& value)
+uint32_t BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add(PairEntryArray* array, const ArmorAddon& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
     if (index != uint32_t(-1))
-        ::new (static_cast<PairEntry*>(array->data) + index) PairEntry(value);
+        ::new (static_cast<ArmorAddon*>(array->data) + index) ArmorAddon(value);
     return index;
 }
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2
@@ -5284,8 +5284,8 @@ TESObjectARMO* ConcreteFormFactory<TESObjectARMO, static_cast<ENUM_FORM_ID>(29)>
 
 // @f4 0x140335570
 namespace ns_TESObjectARMO_GetBaseInstanceData {
-struct Obj { char m_pad[1]; };
-Obj* TESObjectARMO_GetBaseInstanceData(Obj* self) { return (Obj*)(self + 0x250); }
+struct TESObjectARMO { char m_pad[1]; };
+TESObjectARMO* TESObjectARMO_GetBaseInstanceData(TESObjectARMO* self) { return (TESObjectARMO*)(self + 0x250); }
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580

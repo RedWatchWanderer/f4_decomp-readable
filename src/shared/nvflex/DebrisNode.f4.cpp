@@ -16,8 +16,8 @@
 
 // @f4 0x140265bd0
 namespace ns_NVFlex_DebrisNode_ctor {
-struct Object;
-struct Type;
+struct DebrisNode;
+struct DebrisInstanceManager;
 
 class BSFixedString
 {
@@ -28,30 +28,30 @@ public:
 	void* data;
 };
 
-struct Object
+struct DebrisNode
 {
 	void** pVtable;
 	char pad08[0x138];
-	Type* p140;
+	DebrisInstanceManager* p140;
 };
 
-struct Type
+struct DebrisInstanceManager
 {
 	char pad00[0x8];
 	volatile long u8;
 };
 
-extern Type* BSTSingletonSDMBase_pinstanceS_NVFlex;
+extern DebrisInstanceManager* BSTSingletonSDMBase_pinstanceS_NVFlex;
 extern char str_FLEX[];
 extern void* NVFlex_DebrisNode_vftable[];
 void BSNiNode_ctor();
-void NiObjectNET_SetName_2(Object*, const BSFixedString&);
+void NiObjectNET_SetName_2(DebrisNode*, const BSFixedString&);
 
-Object* NVFlex_DebrisNode_ctor(Object* apThis)
+DebrisNode* NVFlex_DebrisNode_ctor(DebrisNode* apThis)
 {
 	BSNiNode_ctor();
 	apThis->pVtable = NVFlex_DebrisNode_vftable;
-	Type* v0 = BSTSingletonSDMBase_pinstanceS_NVFlex;
+	DebrisInstanceManager* v0 = BSTSingletonSDMBase_pinstanceS_NVFlex;
 	apThis->p140 = v0;
 	if (v0)
 	{

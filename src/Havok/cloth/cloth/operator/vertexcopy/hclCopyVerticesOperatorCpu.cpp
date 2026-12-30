@@ -85,9 +85,9 @@ void hclCopyVerticesOperator_getTransformSetUsage(hclCopyVerticesOperator* objec
 
 // @f4 0x141e274a0
 namespace ns_hclCopyVerticesOperator_execute_simd_P {
-struct hclBufferChannel
+struct hclVectorBuffer
 {
-    char* m_data;
+    char* m_bufferStart;
     hkUint32 m_numVertices;
     hkUint8 m_stride;
     hkUint8 m_formatMetadata[3];
@@ -97,11 +97,11 @@ struct hclBufferChannel
 class hclBuffer : public hkReferencedObject
 {
 public:
-    hclBufferChannel m_positions;
+    hclVectorBuffer m_positions;
     hkUint8 m_triangleData[0x10];
-    hclBufferChannel m_normals;
-    hclBufferChannel m_tangents;
-    hclBufferChannel m_bitangents;
+    hclVectorBuffer m_normals;
+    hclVectorBuffer m_tangents;
+    hclVectorBuffer m_bitangents;
     hkMatrix4f m_bufferToWorld;
     hkMatrix4f m_worldToBuffer;
 };
@@ -125,9 +125,9 @@ private:
 hkResult hclCopyVerticesOperator::_execute_simd_P(const hclBuffer& input, const hclBuffer& output) const
 {
     const hkUint32 inputStride = input.m_positions.m_stride;
-    const char* inputVertex = input.m_positions.m_data + m_startVertexIn * inputStride;
+    const char* inputVertex = input.m_positions.m_bufferStart + m_startVertexIn * inputStride;
     const hkUint32 outputStride = output.m_positions.m_stride;
-    char* outputVertex = output.m_positions.m_data + m_startVertexOut * outputStride;
+    char* outputVertex = output.m_positions.m_bufferStart + m_startVertexOut * outputStride;
     const int numVertices = static_cast<int>(m_numberOfVertices);
     hkMatrix4f transform;
     transform.setMulAffine(output.m_worldToBuffer, input.m_bufferToWorld);

@@ -342,15 +342,15 @@ struct Sub {
     BSSpinLock lock;
 };
 
-struct Obj {
+struct HUDRolloverModel {
     uint8_t unk00[0x4f8];
-    Sub sub;
+    Sub InHUDCommandMode;
 };
 
 extern "C" void BSTValueEventSource_HUDCommmandModeEvent_BroadcastEvent(Sub* sub);
 
-uint32_t HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent(Obj* self) {
-    Sub* sub = &self->sub;
+uint32_t HUDRolloverModel_ProcessEvent_TESCommandModeEnterEvent(HUDRolloverModel* self) {
+    Sub* sub = &self->InHUDCommandMode;
     LockGuard guard(&sub->lock);
     if (sub->flag9) {
         sub->flag8 = 1;
@@ -384,12 +384,12 @@ struct LockedState {
     BSSpinLock lock;
 };
 
-struct Owner {
+struct HUDRolloverModel {
     uint8_t unk000[0x4f0];
     LockedState state;
 };
 
-int HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent(Owner* owner)
+int HUDRolloverModel_ProcessEvent_TESCommandModeExitEvent(HUDRolloverModel* owner)
 {
     LockedState* state = &owner->state;
     BSSpinLock* lock = &state->lock;
@@ -6181,12 +6181,12 @@ extern "C" bool HUDRolloverModel_lambda_2d8a3232_operator_call(const Holder* sel
 // @f4 0x140abcb50
 namespace ns_HUDRolloverModel_lambda_ea7887a4_operator_call {
 struct Sub { char pad[8]; };
-struct Item { char pad[8]; };
+struct TESObjectREFR { char pad[8]; };
 
 bool HUDRolloverModel_lambda_2d8a3232_operator_call(void* sub);
 bool HUDRolloverModel_lambda_6153a362_operator_call(void* sub);
-Item** BSTCachedCalculation_lambda_074410dc_operator_call(void* owner);
-bool TESObjectREFR_IsCrimeToActivate(Item* item);
+TESObjectREFR** BSTCachedCalculation_lambda_074410dc_operator_call(void* owner);
+bool TESObjectREFR_IsCrimeToActivate(TESObjectREFR* item);
 
 struct Lazy {
     bool value;
@@ -9622,7 +9622,7 @@ struct Array {
 };
 
 // The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock {
+struct BSSpinLock {
     union {
         struct {
             volatile uint32_t owningThread;  // 00
@@ -9635,7 +9635,7 @@ struct Lock {
 struct Object {
     Object* BSTEventSource_BSTValueRequestEvent_InventoryUpdateEvent_ctor();
 
-    Lock  lock;    // 00
+    BSSpinLock  lock;    // 00
     Array first;   // 08
     Array second;  // 20
     Array third;   // 38
@@ -10815,20 +10815,20 @@ TargetObject* HUDRolloverStateEvent_ctor(TargetObject* self) {
 // @f4 0x140ac37a0
 namespace ns_ShowRolloverParameters_ctor_HUDRolloverModel {
 // src: reasoned name. A record of three parts.
-struct ThreePartRecord_0_8_10 {
-    void* part0;  // 0
-    void* part8;  // 8
-    void* part10;  // 10
+struct ShowRolloverParameters {
+    void* RolloverNoun;  // 0
+    void* ActivateButtonText;  // 8
+    void* ActivateButtonTextSecondary;  // 10
 };
 
 void BSFixedString_ctor(void* part);  // constructs one part
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Constructs the three parts and returns the record.
-ThreePartRecord_0_8_10* ShowRolloverParameters_ctor_HUDRolloverModel(ThreePartRecord_0_8_10* record)
+ShowRolloverParameters* ShowRolloverParameters_ctor_HUDRolloverModel(ShowRolloverParameters* record)
 {
-    BSFixedString_ctor(&record->part0);
-    BSFixedString_ctor(&record->part8);
-    BSFixedString_ctor(&record->part10);
+    BSFixedString_ctor(&record->RolloverNoun);
+    BSFixedString_ctor(&record->ActivateButtonText);
+    BSFixedString_ctor(&record->ActivateButtonTextSecondary);
     return record;
 }
 }   // namespace ns_ShowRolloverParameters_ctor_HUDRolloverModel
@@ -13067,23 +13067,23 @@ namespace ns_HUDRolloverStateEvent_dtor {
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
 // src: reasoned name. An optional value of three BSFixedStrings with its flag at +0x28.
-struct OptionalThreeStringsF28 {
-    void* first;    // 00
+struct HUDRolloverStateEvent {
+    void* OptionalValue_AlignedBuffer__Val;    // 00
     void* second;   // 08
     void* third;    // 10
     char unk18[0x10];
-    bool present;   // 28
+    bool OptionalValue_hasValue;   // 28
 };
 
 // src: reasoned name (one instance of an optional reset template). Releases the strings last to first and clears
 // the flag.
-void HUDRolloverStateEvent_dtor(OptionalThreeStringsF28* optional)
+void HUDRolloverStateEvent_dtor(HUDRolloverStateEvent* optional)
 {
-    if (optional->present) {
+    if (optional->OptionalValue_hasValue) {
         BSFixedString_dtor(&optional->third);
         BSFixedString_dtor(&optional->second);
-        BSFixedString_dtor(&optional->first);
-        optional->present = false;
+        BSFixedString_dtor(&optional->OptionalValue_AlignedBuffer__Val);
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_HUDRolloverStateEvent_dtor

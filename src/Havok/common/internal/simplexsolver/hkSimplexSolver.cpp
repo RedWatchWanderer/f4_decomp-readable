@@ -468,16 +468,16 @@ struct hkSurfaceConstraintInfo
 };
 
 // Names reasoned from the function name.
-struct hkSupportPlane
+struct hkSimplexSolverActivePlanes
 {
     void* pUnknown00;       // meaning unknown
     hkSurfaceConstraintInfo* m_constraint;
-    void* pUnknown10;       // meaning unknown
+    void* m_interaction;       // meaning unknown
 };
 
 struct hkSimplexSolverInfo
 {
-    hkSupportPlane m_supportPlanes[4];
+    hkSimplexSolverActivePlanes m_supportPlanes[4];
     int m_numSupportPlanes;
 };
 
@@ -488,14 +488,14 @@ void hkSimplexSolverSortInfo(hkSimplexSolverInfo& info)
     {
         for (int j = i + 1; j < info.m_numSupportPlanes; j++)
         {
-            hkSupportPlane& a = info.m_supportPlanes[i];
-            hkSupportPlane& b = info.m_supportPlanes[j];
+            hkSimplexSolverActivePlanes& a = info.m_supportPlanes[i];
+            hkSimplexSolverActivePlanes& b = info.m_supportPlanes[j];
             if (a.m_constraint->m_priority < b.m_constraint->m_priority)
                 continue;
             if (a.m_constraint->m_priority == b.m_constraint->m_priority
                 && a.m_constraint->m_velocity.lengthSquared3().isLess(b.m_constraint->m_velocity.lengthSquared3()))
                 continue;
-            hkSupportPlane t = a;
+            hkSimplexSolverActivePlanes t = a;
             a = b;
             b = t;
         }
@@ -642,7 +642,7 @@ struct hkSimplexSolverOutput // src: reasoned; offsets from this function, other
     hkSurfaceConstraintInteraction* m_planeInteractions;
 };
 
-struct hkSupportPlane // src: reasoned; offsets from this function, other field names guessed
+struct hkSimplexSolverActivePlanes // src: reasoned; offsets from this function, other field names guessed
 {
     int m_index;
     const hkSurfaceConstraintInfo* m_constraint;
@@ -651,7 +651,7 @@ struct hkSupportPlane // src: reasoned; offsets from this function, other field 
 
 struct hkSimplexSolverInfo // src: reasoned; offsets from this function, other field names guessed
 {
-    hkSupportPlane m_supportPlanes[4];
+    hkSimplexSolverActivePlanes m_supportPlanes[4];
     int m_numSupportPlanes;
     hkVector4f m_currentVelocity;
     hkSimplexSolverInput* m_input;

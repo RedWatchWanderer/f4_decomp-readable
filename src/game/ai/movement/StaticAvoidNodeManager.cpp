@@ -446,27 +446,27 @@ struct TableGuard {
     }
   }
 };
-struct Point {
+struct NiPoint3 {
   float x, y, z;
 };
 struct Sphere {
-  Point center;
+  NiPoint3 center;
   float radius;
   unsigned flags;
-  bool contains(const Point &point) const {
+  bool contains(const NiPoint3 &point) const {
     float x = center.x - point.x, y = center.y - point.y,
           z = center.z - point.z;
     return x * x + y * y + z * z <= radius * radius;
   }
 };
-struct Spheres {
-  Sphere *items;
+struct StaticAvoidNodeArray {
+  Sphere *AvoidNodes_pBuffer;
   unsigned long long allocation;
-  unsigned count;
+  unsigned AvoidNodes_iSize;
 };
 struct Entry {
   void *key;
-  Spheres *spheres;
+  StaticAvoidNodeArray *spheres;
   Entry *next;
   bool occupied() const { return next != 0; }
 };
@@ -514,17 +514,17 @@ inline Iterator::Iterator(const StaticAvoidNodeManager &t, Position position)
   }
 }
 
-bool StaticAvoidNodeManager_IsLocationInAvoidNode(StaticAvoidNodeManager *table, const Point &point) {
+bool StaticAvoidNodeManager_IsLocationInAvoidNode(StaticAvoidNodeManager *table, const NiPoint3 &point) {
   bool found = false;
   if (table->capacity - table->freeCount) {
     TableGuard guard(table->lock);
     for (Iterator it(*table, Iterator::First);
          it != Iterator(*table, Iterator::End) && !found; ++it) {
-      Spheres *set = 0;
+      StaticAvoidNodeArray *set = 0;
       if (it.operator->())
         set = it->spheres;
-      for (unsigned i = 0; i < set->count && !found; ++i)
-        found = set->items[i].contains(point);
+      for (unsigned i = 0; i < set->AvoidNodes_iSize && !found; ++i)
+        found = set->AvoidNodes_pBuffer[i].contains(point);
     }
   }
   return found;
@@ -674,9 +674,9 @@ void BSTArray_ConstructItems_StaticAvoidNode(Element20Array* array, uint32_t sta
 
 // @f4 0x140f4e310
 namespace ns_BSTArray_CopyTo_StaticAvoidNode {
-struct NavPoint
+struct NiPoint3
 {
-    NavPoint& operator=(const NavPoint& arOther)
+    NiPoint3& operator=(const NiPoint3& arOther)
     {
         x = arOther.x;
         y = arOther.y;
@@ -691,7 +691,7 @@ struct NavPoint
 
 struct StaticAvoidNode
 {
-    NavPoint kPoint;
+    NiPoint3 kPoint;
     uint32_t fRadius;
     uint32_t uiFlags;
 };
@@ -946,18 +946,18 @@ Obj* BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_StaticAvoidNodeArray_ctor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
-struct Obj {
+struct StaticAvoidNodeArray {
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
     uint8_t unknown14[4];
-    void* f18;
+    void* rNavmeshInfo;
 };
 // Constructs the array and stores the associated pointer.
-Obj* StaticAvoidNodeArray_ctor(Obj* self, void* a)
+StaticAvoidNodeArray* StaticAvoidNodeArray_ctor(StaticAvoidNodeArray* self, void* a)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
-    self->f18 = a;
+    self->rNavmeshInfo = a;
     return self;
 }
 }   // namespace ns_StaticAvoidNodeArray_ctor
@@ -1034,11 +1034,11 @@ void BSTScatterTableBase_dtor_StaticAvoidNodeArray(Collection* object)
 
 // @f4 0x140f4eeb0
 namespace ns_StaticAvoidNodeArray_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+struct StaticAvoidNodeArray : BSTArrayHeapAllocator { BSTArrayBase base; };
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
+void BSTArrayHeapAllocator_dtor(StaticAvoidNodeArray* self);
 // Frees the array's block, zeroes its size, and runs the base destructors.
-void StaticAvoidNodeArray_dtor(Arr* self)
+void StaticAvoidNodeArray_dtor(StaticAvoidNodeArray* self)
 {
     if (self->data) {
         self->Deallocate();
@@ -1146,20 +1146,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct StaticAvoidNodeArray {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t AvoidNodes_iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* StaticAvoidNodeArray_scalar_deleting_dtor(ArrayObject* object, uint32_t flags)
+void* StaticAvoidNodeArray_scalar_deleting_dtor(StaticAvoidNodeArray* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->AvoidNodes_iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->AvoidNodes_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

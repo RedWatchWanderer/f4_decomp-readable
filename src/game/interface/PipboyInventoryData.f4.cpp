@@ -297,7 +297,7 @@ struct PendingAdd
     PipboyInventoryData* const* data;
 };
 
-struct Handle
+struct BGSInventoryItem
 {
     void* unk[2];
 };
@@ -325,9 +325,9 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_54ba5e51(voi
 void* TESObjectREFR_HasContainer(InventorySources* sources);
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_3689ff35(void* manager, PendingAdd* add);
-void BGSInventoryItem_ctor_ExtraDataList(Handle* handle, void* source, int unk, int flag);
-void PipboyInventoryData_AddItemToData(PipboyInventoryData* data, Handle* handle, int unk1, int unk2);
-void BGSInventoryItem_dtor(Handle* handle);
+void BGSInventoryItem_ctor_ExtraDataList(BGSInventoryItem* handle, void* source, int unk, int flag);
+void PipboyInventoryData_AddItemToData(PipboyInventoryData* data, BGSInventoryItem* handle, int unk1, int unk2);
+void BGSInventoryItem_dtor(BGSInventoryItem* handle);
 void PipboyInventoryData_PopulateComparisonInfoForSection(PipboyInventoryData* data, uint32_t kind);
 void FavoritesManager_PreloadFavoritesGeometry(void* manager);
 
@@ -492,7 +492,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
 
     if (UnarmedPlayerWeapon_DO_pForm)
     {
-        Handle handle;
+        BGSInventoryItem handle;
         BGSInventoryItem_ctor_ExtraDataList(&handle, UnarmedPlayerWeapon_DO_pForm, 0, 1);
         PipboyInventoryData_AddItemToData(data, &handle, 0, 0);
         BGSInventoryItem_dtor(&handle);
@@ -703,7 +703,7 @@ struct KeywordForm
     virtual bool HasKeyword(const Keyword* keyword, const InstanceData* data);
 };
 
-struct Form
+struct TESForm
 {
     virtual void V00();
     virtual void V01();
@@ -794,24 +794,24 @@ struct Form
     virtual void V56();
     virtual InstanceData* GetBaseInstanceData();
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
-struct ArmorForm : Form { char pad[0x210 - sizeof(Form)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
-struct WeaponForm : Form { char pad[0x158 - sizeof(Form)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword, const InstanceData* data) { return keywords.HasKeyword(keyword, data); } };
-struct AlchemyForm : Form { char pad[0x80 - sizeof(Form)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
-struct MiscForm : Form { char pad[0x130 - sizeof(Form)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
+struct ArmorForm : TESForm { char pad[0x210 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
+struct WeaponForm : TESForm { char pad[0x158 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword, const InstanceData* data) { return keywords.HasKeyword(keyword, data); } };
+struct AlchemyForm : TESForm { char pad[0x80 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
+struct MiscForm : TESForm { char pad[0x130 - sizeof(TESForm)]; KeywordForm keywords; bool HasKeyword(const Keyword* keyword) { return keywords.HasKeyword(keyword, 0); } };
 
 struct ObjectInstance
 {
-    Form* object;
+    TESForm* object;
     InstancePtr data;
 };
 
-struct ExtraHolder
+struct Stack
 {
     char pad[0x18];
-    void* extra;
+    void* spExtra;
 };
 
 struct DefaultObjects
@@ -831,16 +831,16 @@ struct DefaultObjects
 
 DefaultObjects* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 InstanceData* ExtraDataList_GetInstanceData(void*);
-ObjectInstance BGSObjectInstance_ctor_TESForm(Form*, InstanceData*);
+ObjectInstance BGSObjectInstance_ctor_TESForm(TESForm*, InstanceData*);
 
 extern Keyword* HardcoreSleepEffectKeyword_DO_pForm;
 extern Keyword* HardcoreHungerEffectKeyword_DO_pForm;
 extern Keyword* HardcoreThirstEffectKeyword_DO_pForm;
 extern Keyword* HardcoreDiseaseEffectKeyword_DO_pForm;
 extern Keyword* HardcoreAdrenalineEffectKeyword_DO_pForm;
-extern Form* StimpakObject_pForm;
-extern Form* SuperStimpakObject_pForm;
-extern Form* StealthBoyObject_pForm;
+extern TESForm* StimpakObject_pForm;
+extern TESForm* SuperStimpakObject_pForm;
+extern TESForm* StealthBoyObject_pForm;
 extern Keyword* KeywordBasicPistol_DO_pForm;
 extern Keyword* KeywordLaserType_DO_pForm;
 extern Keyword* KeywordPlasmaType_DO_pForm;
@@ -877,14 +877,14 @@ extern Keyword* KeywordPlasmaMine_DO_pForm;
 extern Keyword* KeywordMolotovCocktail_DO_pForm;
 extern Keyword* KeywordNukaGrenade_DO_pForm;
 
-int PipboyInventoryData_GetItemIconID(Form* form, ExtraHolder* holder)
+int PipboyInventoryData_GetItemIconID(TESForm* form, Stack* holder)
 {
     int result = 0x3b;
     if (form) {
-        switch (form->formType) {
+        switch (form->cFormType) {
         case 0x2b: {
-            WeaponForm* weapon = form->formType == 0x2b ? static_cast<WeaponForm*>(form) : 0;
-            ObjectInstance generic = BGSObjectInstance_ctor_TESForm(weapon, holder ? ExtraDataList_GetInstanceData(holder->extra) : 0);
+            WeaponForm* weapon = form->cFormType == 0x2b ? static_cast<WeaponForm*>(form) : 0;
+            ObjectInstance generic = BGSObjectInstance_ctor_TESForm(weapon, holder ? ExtraDataList_GetInstanceData(holder->spExtra) : 0);
             ObjectInstance inst = BGSObjectInstance_ctor_TESForm(generic.object, generic.data.ptr);
             InstanceData* data = inst.data.ptr;
             if (!data)
@@ -966,7 +966,7 @@ int PipboyInventoryData_GetItemIconID(Form* form, ExtraHolder* holder)
             break;
         }
         case 0x1d: {
-            ArmorForm* armor = form->formType == 0x1d ? static_cast<ArmorForm*>(form) : 0;
+            ArmorForm* armor = form->cFormType == 0x1d ? static_cast<ArmorForm*>(form) : 0;
             if (armor->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC58))
                 result = 0x2c;
             else if (armor->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC60))
@@ -979,7 +979,7 @@ int PipboyInventoryData_GetItemIconID(Form* form, ExtraHolder* holder)
             result = 0x1e;
             break;
         case 0x30: {
-            AlchemyForm* alch = form->formType == 0x30 ? static_cast<AlchemyForm*>(form) : 0;
+            AlchemyForm* alch = form->cFormType == 0x30 ? static_cast<AlchemyForm*>(form) : 0;
             if (form == SuperStimpakObject_pForm || form == StimpakObject_pForm)
                 result = 0x37;
             else if (form == StealthBoyObject_pForm)
@@ -1011,7 +1011,7 @@ int PipboyInventoryData_GetItemIconID(Form* form, ExtraHolder* holder)
             result = 0x30;
             break;
         case 0x23: {
-            MiscForm* misc = form->formType == 0x23 ? static_cast<MiscForm*>(form) : 0;
+            MiscForm* misc = form->cFormType == 0x23 ? static_cast<MiscForm*>(form) : 0;
             if (misc->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC48))
                 result = 0x29;
             break;
@@ -1422,46 +1422,46 @@ struct TESForm
     uint32_t formID;             // +0x14
 };
 
-struct EntrySource
+struct BGSInventoryItem
 {
-    TESForm* form;
+    TESForm* pObject;
 };
 
-struct EntryData
+struct Stack
 {
     uint64_t unk00[3];
-    void*    unk18;              // +0x18
-    uint32_t count;              // +0x20
+    void*    spExtra;              // +0x18
+    uint32_t uiCount;              // +0x20
 };
 
 bool        TESContainer_IsGold(TESForm* form);
 void*       BGSKeywordForm_GetFormAsKeywordForm(TESForm* form);
-const char* BGSInventoryItem_GetDisplayFullName_ExtraDataList(EntrySource* source, void* data);
+const char* BGSInventoryItem_GetDisplayFullName_ExtraDataList(BGSInventoryItem* source, void* data);
 FixedString* BSFixedStringCS_ctor_char(FixedString* text, const char* value);
 void        BSFixedStringCS_dtor(FixedString* text);
 void        PipboyObject_AddMember(PipboyObject* object, void* name, PipboyValue_ctor_* value);
 void        PipboyObject_CreateMember_BSFixedStringCS(PipboyObject* object, void* name, FixedString* value);
 void        PipboyObject_CreateMember_unsigned_int(PipboyObject* object, void* name, void* value);
-uint32_t    PipboyInventoryUtils_GetEquipState(EntrySource* source, EntryData* data);
-uint32_t    PipboyInventoryUtils_GetFilterFlag(EntrySource* source, EntryData* data);
-uint32_t    PipboyInventoryData_GetItemIconID(TESForm* form, EntryData* data);
+uint32_t    PipboyInventoryUtils_GetEquipState(BGSInventoryItem* source, Stack* data);
+uint32_t    PipboyInventoryUtils_GetFilterFlag(BGSInventoryItem* source, Stack* data);
+uint32_t    PipboyInventoryData_GetItemIconID(TESForm* form, Stack* data);
 bool        FavoritesManager_CanFavorite(void* manager, TESForm* form);
 bool        FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* manager, TESForm* form);
 void*       ExtraDataList_GetLegendaryMod(void* data);
 int8_t      ExtraDataList_GetQuickkeyIndex(void* data);
 void*       PowerArmor_GetArmorKeyword();
-bool        BGSInventoryItem_Stack_HasKeyword(EntryData* data, void* actor, void* owner);
+bool        BGSInventoryItem_Stack_HasKeyword(Stack* data, void* actor, void* owner);
 PipboyValue_ctor_* PipboyArray_ctor(void* memory, PipboyObject* parent);
 void        PipboyArray_CreateElement_unsigned_int(PipboyValue_ctor_* array, uint32_t value);
-void        PipboyInventoryData_PopulateItemCardInfo(void* owner, EntrySource* source, EntryData* data, PipboyObject* object);
+void        PipboyInventoryData_PopulateItemCardInfo(void* owner, BGSInventoryItem* source, Stack* data, PipboyObject* object);
 
-void PipboyInventoryData_InitializeItem(void* owner, EntrySource* source, EntryData* data, PipboyObject* object, void* extra, uint32_t index)
+void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, Stack* data, PipboyObject* object, void* extra, uint32_t index)
 {
-    bool useDefaultName = TESContainer_IsGold(source->form);
-    void* formOwner = source->form ? BGSKeywordForm_GetFormAsKeywordForm(source->form) : 0;
+    bool useDefaultName = TESContainer_IsGold(source->pObject);
+    void* formOwner = source->pObject ? BGSKeywordForm_GetFormAsKeywordForm(source->pObject) : 0;
 
     {
-        int id = source->form->formID;
+        int id = source->pObject->formID;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -1474,11 +1474,11 @@ void PipboyInventoryData_InitializeItem(void* owner, EntrySource* source, EntryD
     }
     {
         FixedString name;
-        PipboyObject_CreateMember_BSFixedStringCS(object, &PipboyInventoryData_TextKeySC, BSFixedStringCS_ctor_char(&name, useDefaultName ? sInventoryPlayerMoneySingularList_uValue_str : BGSInventoryItem_GetDisplayFullName_ExtraDataList(source, data->unk18)));
+        PipboyObject_CreateMember_BSFixedStringCS(object, &PipboyInventoryData_TextKeySC, BSFixedStringCS_ctor_char(&name, useDefaultName ? sInventoryPlayerMoneySingularList_uValue_str : BGSInventoryItem_GetDisplayFullName_ExtraDataList(source, data->spExtra)));
         BSFixedStringCS_dtor(&name);
     }
     {
-        uint32_t count = data->count;
+        uint32_t count = data->uiCount;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -1516,7 +1516,7 @@ void PipboyInventoryData_InitializeItem(void* owner, EntrySource* source, EntryD
     PipboyObject_CreateMember_unsigned_int(object, &PipboyInventoryData_HandleIDKeySC, extra);
 
     {
-        uint32_t count = PipboyInventoryData_GetItemIconID(source->form, data);
+        uint32_t count = PipboyInventoryData_GetItemIconID(source->pObject, data);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -1528,7 +1528,7 @@ void PipboyInventoryData_InitializeItem(void* owner, EntrySource* source, EntryD
         PipboyObject_AddMember(object, &PipboyInventoryData_FavoriteIconTypeKeySC, value);
     }
     {
-        bool flag = FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->form);
+        bool flag = FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->pObject);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -1540,7 +1540,7 @@ void PipboyInventoryData_InitializeItem(void* owner, EntrySource* source, EntryD
         PipboyObject_AddMember(object, &PipboyInventoryData_CanFavoriteKeySC, value);
     }
     {
-        bool flag = ExtraDataList_GetLegendaryMod(data->unk18) != 0;
+        bool flag = ExtraDataList_GetLegendaryMod(data->spExtra) != 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -1564,7 +1564,7 @@ void PipboyInventoryData_InitializeItem(void* owner, EntrySource* source, EntryD
         PipboyObject_AddMember(object, &PipboyInventoryData_IsPowerArmorItemKeySC, value);
     }
     {
-        int id = ExtraDataList_GetQuickkeyIndex(data->unk18);
+        int id = ExtraDataList_GetQuickkeyIndex(data->spExtra);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -1576,7 +1576,7 @@ void PipboyInventoryData_InitializeItem(void* owner, EntrySource* source, EntryD
         PipboyObject_AddMember(object, &PipboyInventoryData_FavoriteKeySC, value);
     }
     {
-        bool flag = FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->form);
+        bool flag = FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->pObject);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -1775,7 +1775,7 @@ public:
     SizeBase_BSTArrayBase_dtor base;    // 0x18
 };
 
-class Owner
+class PipboyInventoryData
 {
 public:
     void PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, void* value);
@@ -1783,7 +1783,7 @@ public:
     void PipboyInventoryData_PopulateComparisonInfo(uint32_t index, void* value, ScrapArray* array);
 };
 
-void Owner::PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, void* value)
+void PipboyInventoryData::PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, void* value)
 {
     ScrapArray array;
     PipboyInventoryData_GetComparisonItems(index, &array);
@@ -4273,29 +4273,29 @@ template BSContainer::ForEachResult BSTArray<PipboyObject*, BSTArrayHeapAllocato
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_54ba5e51(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4303,8 +4303,8 @@ void TESContainer_ForEachContainerObject_lambda_3689ff35(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4314,11 +4314,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_54ba5e51(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_54ba5e51(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4335,29 +4335,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_54ba5e51(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b561313f(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -4365,8 +4365,8 @@ void TESContainer_ForEachContainerObject_lambda_02fc1470(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -4376,11 +4376,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_b561313f(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_b561313f(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b561313f(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b561313f(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -4616,7 +4616,7 @@ struct ReadLocker
     void* lock;
 };
 
-struct Object
+struct ExtraDataList
 {
     int ExtraDataList_ItemsInList();
 
@@ -4625,7 +4625,7 @@ struct Object
     uint8_t lock[8];    // 0x20
 };
 
-int Object::ExtraDataList_ItemsInList()
+int ExtraDataList::ExtraDataList_ItemsInList()
 {
     ReadLocker locker(lock);
     return BaseExtraList_ItemsInList(list);

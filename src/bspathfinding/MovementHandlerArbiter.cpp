@@ -75,26 +75,26 @@ MovementHandlerArbiter::MovementHandlerArbiter()
 
 // @f4 0x1424e7da0
 namespace ns_MovementHandlerArbiter_dtor {
-struct Object;
-struct Object2;
+struct MovementHandlerArbiter;
+struct NiNode;
 
-struct Object
+struct MovementHandlerArbiter
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    void* m48; // +0x48
+    void* pAgentsA_pBuffer; // +0x48
     uint8_t pad50[0x8];
-    int m58; // +0x58
+    int pAgentsA_iSize; // +0x58
     uint8_t pad5c[0x4];
-    void* m60; // +0x60
-    Object2* m68; // +0x68
+    void* pRegisterInterface; // +0x60
+    NiNode* spDebugGeometry; // +0x68
 };
 
-struct Object2
+struct NiNode
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -102,31 +102,31 @@ extern unsigned char MovementHandlerArbiter_vftable[];
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
-void MovementArbiter_dtor(Object*);
+void MovementArbiter_dtor(MovementHandlerArbiter*);
 
-void MovementHandlerArbiter_dtor(Object* apArg1)
+void MovementHandlerArbiter_dtor(MovementHandlerArbiter* apArg1)
 {
     apArg1->m0 = MovementHandlerArbiter_vftable;
-    if (apArg1->m60 != 0)
+    if (apArg1->pRegisterInterface != 0)
     {
-        apArg1->m60 = 0;
+        apArg1->pRegisterInterface = 0;
     }
-    if (apArg1->m68 != 0)
+    if (apArg1->spDebugGeometry != 0)
     {
-        Object2* value = apArg1->m68;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m68->m8);
+        NiNode* value = apArg1->spDebugGeometry;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spDebugGeometry->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->m48 != 0)
+    if (apArg1->pAgentsA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m48);
-        apArg1->m58 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->pAgentsA_pBuffer);
+        apArg1->pAgentsA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m58);
-    BSTArrayHeapAllocator_dtor(&apArg1->m48);
+    BSTArrayBase_dtor(&apArg1->pAgentsA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->pAgentsA_pBuffer);
     MovementArbiter_dtor(apArg1);
 }
 }   // namespace ns_MovementHandlerArbiter_dtor
@@ -206,35 +206,35 @@ bool MovementHandlerArbiter_QClassArbiterSaveType()
 
 // @f4 0x1424e7f10
 namespace ns_MovementHandlerArbiter_RegisterWithController {
-struct UnkObject {
+struct MovementHandlerArbiter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pAgentsA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    void* unk60;
+    void* pRegisterInterface;
 };
 
-void MovementHandlerArbiter_RegisterWithController(UnkObject* self, void* value) {
-    self->unk60 = value;
+void MovementHandlerArbiter_RegisterWithController(MovementHandlerArbiter* self, void* value) {
+    self->pRegisterInterface = value;
 }
 }   // namespace ns_MovementHandlerArbiter_RegisterWithController
 
 // @f4 0x1424e7f20
 namespace ns_MovementHandlerArbiter_UnregisterWithController {
-struct Obj {
+struct MovementHandlerArbiter {
     char m_pad_0x0[0x60];
-    void* m_value;
+    void* pRegisterInterface;
 };
 
-void MovementHandlerArbiter_UnregisterWithController(Obj* self) { if (self->m_value) self->m_value = 0; }
+void MovementHandlerArbiter_UnregisterWithController(MovementHandlerArbiter* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
 }   // namespace ns_MovementHandlerArbiter_UnregisterWithController
 
 // @f4 0x1424e7f40
@@ -281,7 +281,7 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(NameArray* array, uint
 struct MovementHandler;
 bool FindAgentByType(MovementHandler* handler, const BSFixedString* name) throw();
 
-class NameSource {
+class BSPathingStreamRead {
 public:
     virtual void Read(BSFixedString* name) = 0;
     virtual void Unk1() = 0;
@@ -305,14 +305,14 @@ struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class MovementHandlerArbiter {
 public:
-    void Init(NameSource* source);
+    void Init(BSPathingStreamRead* source);
 
     unsigned char pad00[0x48];
     PtrArray<MovementHandler*> handlers;   // 0x48
 };
 
 
-void MovementHandlerArbiter::Init(NameSource* source)
+void MovementHandlerArbiter::Init(BSPathingStreamRead* source)
 {
     NameArray names;
     names.heap = 0;
@@ -463,17 +463,17 @@ struct Holder {
     virtual void* GetKey(void* id);
 };
 
-struct Obj {
+struct MovementHandlerArbiter {
     virtual void V0();
     virtual void* GetId();
     uint8_t unk08[0x40];
-    void** data;
-    uint32_t capacity;
+    void** pAgentsA_pBuffer;
+    uint32_t pAgentsA_iAllocSize;
     uint32_t unk54;
     BSTArrayBase base;
 };
 
-bool MovementHandlerArbiter_RemoveAgent(Obj* obj, Holder** h) {
+bool MovementHandlerArbiter_RemoveAgent(MovementHandlerArbiter* obj, Holder** h) {
     bool ok = false;
     Holder* p = *h;
     if (p) {
@@ -483,16 +483,16 @@ bool MovementHandlerArbiter_RemoveAgent(Obj* obj, Holder** h) {
             uint32_t size = obj->base.size;
             int32_t idx = -1;
             for (uint32_t i = 0; i < size && idx == -1; ++i) {
-                if (obj->data[i] == key) {
+                if (obj->pAgentsA_pBuffer[i] == key) {
                     idx = (int32_t)i;
                 }
             }
             if (size == 1) {
-                if (obj->data) {
+                if (obj->pAgentsA_pBuffer) {
                     obj->base.size = 0;
                 }
             } else {
-                obj->base.MoveItems(obj->data, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(void*));
+                obj->base.MoveItems(obj->pAgentsA_pBuffer, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(void*));
                 obj->base.size--;
             }
         }
@@ -534,52 +534,52 @@ void MovementHandlerArbiter_LoadGame(MovementHandlerArbiter*)
 
 // @f4 0x1424e8300
 namespace ns_MovementHandlerArbiter_SetInDataTracker {
-struct UnkObject {
+struct MovementHandlerArbiter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pAgentsA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    void* unk70;
+    uint64_t pRegisterInterface;
+    uint64_t spDebugGeometry;
+    void* pInDataTracker;
 };
 
-void MovementHandlerArbiter_SetInDataTracker(UnkObject* self, void* value) {
-    self->unk70 = value;
+void MovementHandlerArbiter_SetInDataTracker(MovementHandlerArbiter* self, void* value) {
+    self->pInDataTracker = value;
 }
 }   // namespace ns_MovementHandlerArbiter_SetInDataTracker
 
 // @f4 0x1424e8310
 namespace ns_MovementHandlerArbiter_SetOutDataTracker {
-struct UnkObject {
+struct MovementHandlerArbiter {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pAgentsA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+    uint64_t pRegisterInterface;
+    uint64_t spDebugGeometry;
+    uint64_t pInDataTracker;
+    void* pOutDataTracker;
 };
 
-void MovementHandlerArbiter_SetOutDataTracker(UnkObject* self, void* value) {
-    self->unk78 = value;
+void MovementHandlerArbiter_SetOutDataTracker(MovementHandlerArbiter* self, void* value) {
+    self->pOutDataTracker = value;
 }
 }   // namespace ns_MovementHandlerArbiter_SetOutDataTracker
 
@@ -1953,7 +1953,7 @@ StaticObject* BSTSingletonImplicit_QInstance_MovementHandlerUpdateDataSmallDelta
 namespace ns_BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read {
 extern "C" void BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(void* self, uint32_t count);
 
-struct Cls {
+struct BSPathingStreamRead {
     void** vtable;
 };
 
@@ -1962,17 +1962,17 @@ struct Cls_arg {
     void** data;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(Cls* self, Cls_arg* arg)
+extern "C" bool BSPathingStream_Trait_BSTArray_BSFixedString_BSScrapArrayAllocator_Read(BSPathingStreamRead* self, Cls_arg* arg)
 {
     uint32_t count;
-    reinterpret_cast<void(*)(Cls*, uint32_t*)>(self->vtable[4])(self, &count);
+    reinterpret_cast<void(*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4])(self, &count);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(arg, count);
     uint32_t i = 0;
     if (count > 0) {
         do {
             void** data = arg->data;
             void** vtbl = self->vtable;
-            reinterpret_cast<void(*)(Cls*, void**)>(vtbl[0])(self, &data[i]);
+            reinterpret_cast<void(*)(BSPathingStreamRead*, void**)>(vtbl[0])(self, &data[i]);
             ++i;
         } while (i < count);
     }

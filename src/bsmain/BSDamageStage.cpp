@@ -9,9 +9,9 @@
 
 // @f4 0x141cc07a0
 namespace ns_BSDamageStage_CreateClone {
-struct Result1;
+struct NiObject;
 
-struct Result1
+struct NiObject
 {
 	void** pVtable;
 };
@@ -20,17 +20,17 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSRangeNode_ctor(Result1*);
-void BSRangeNode_CopyMembers(unsigned __int64, Result1*, unsigned __int64);
+void BSRangeNode_ctor(NiObject*);
+void BSRangeNode_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
-Result1* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
-	Result1* v0;
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* v0;
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
@@ -93,9 +93,9 @@ void BSDamageStage_IsEqual(void)
 
 // @f4 0x141cc08a0
 namespace ns_BSDamageStage_CreateObject {
-struct Result1;
+struct NiObject;
 
-struct Result1
+struct NiObject
 {
 	void** pVtable;
 };
@@ -104,15 +104,15 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void BSRangeNode_ctor(Result1*);
+void BSRangeNode_ctor(NiObject*);
 
-Result1* BSDamageStage_CreateObject()
+NiObject* BSDamageStage_CreateObject()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
@@ -127,13 +127,13 @@ Result1* BSDamageStage_CreateObject()
 namespace ns_BSDamageStage_UpdateDownwardPass {
 void NiNode_UpdateDownwardPass(void* object);
 
-struct Object {
+struct BSDamageStage {
     char unk000[0x108];
     unsigned char flags;  // 108
 };
 
 // src: reasoned; NiNode_UpdateDownwardPass unless bit 0 of the flags is set. Name unknown.
-void BSDamageStage_UpdateDownwardPass(Object* object)
+void BSDamageStage_UpdateDownwardPass(BSDamageStage* object)
 {
     if (!(object->flags & 1)) {
         NiNode_UpdateDownwardPass(object);
@@ -160,13 +160,13 @@ void UpdateWhenFirstFlagClear(Record* record, void* context, unsigned int mode)
 namespace ns_BSDamageStage_UpdateRigidDownwardPass {
 void NiNode_UpdateRigidDownwardPass(void* object);
 
-struct Object {
+struct BSDamageStage {
     char unk000[0x108];
     unsigned char flags;  // 108
 };
 
 // src: reasoned; NiNode_UpdateRigidDownwardPass unless bit 0 of the flags is set. Name unknown.
-void BSDamageStage_UpdateRigidDownwardPass(Object* object)
+void BSDamageStage_UpdateRigidDownwardPass(BSDamageStage* object)
 {
     if (!(object->flags & 1)) {
         NiNode_UpdateRigidDownwardPass(object);

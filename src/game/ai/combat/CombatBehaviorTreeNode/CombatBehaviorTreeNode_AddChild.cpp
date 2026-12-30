@@ -17,27 +17,27 @@ inline void* operator new[](size_t size) {
     return GetMemoryManager().Allocate(size, 0, false);
 }
 
-struct PackageGroup;
+struct CombatBehaviorTreeNode;
 
 struct PackageNode {
     uint64_t unk00;
     uint64_t unk08;
-    PackageGroup* group;
+    CombatBehaviorTreeNode* group;
 };
 
-struct PackageGroup {
+struct CombatBehaviorTreeNode {
     void CombatBehaviorTreeNode_AddChild(PackageNode* node);
 
     uint8_t unk00[0x18];
-    PackageNode** nodes;
-    uint32_t capacity;
+    PackageNode** pChildArray;
+    uint32_t uiChildCount;
 };
 
 // Starts the group with node as its only member.
-void PackageGroup::CombatBehaviorTreeNode_AddChild(PackageNode* node) {
+void CombatBehaviorTreeNode::CombatBehaviorTreeNode_AddChild(PackageNode* node) {
     uint32_t count = 1;
-    capacity = count;
-    nodes = new PackageNode*[count];
-    nodes[0] = node;
+    uiChildCount = count;
+    pChildArray = new PackageNode*[count];
+    pChildArray[0] = node;
     node->group = this;
 }

@@ -259,7 +259,7 @@ struct NativeFn {
     void (*cb)();
 };
 
-struct LocalVM {
+struct IVirtualMachine {
     virtual void Pad0() = 0; virtual void Pad1() = 0; virtual void Pad2() = 0; virtual void Pad3() = 0;
     virtual void Pad4() = 0; virtual void Pad5() = 0; virtual void Pad6() = 0; virtual void Pad7() = 0;
     virtual void Pad8() = 0; virtual void Pad9() = 0; virtual void Pad10() = 0; virtual void Pad11() = 0;
@@ -273,7 +273,7 @@ struct LocalVM {
 };
 
 struct VMHolder {
-    LocalVM* vm;
+    IVirtualMachine* vm;
 };
 
 // Registers BGSEncounterZone native functions with the Papyrus virtual machine.

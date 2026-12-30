@@ -13,10 +13,10 @@
 
 // @f4 0x141c780d0
 namespace ns_NiPSysRotationModifier_CopyMembers {
-struct Object;
+struct NiPSysRotationModifier;
 struct Arg1;
 
-struct Object
+struct NiPSysRotationModifier
 {
 	char pad00[0x30];
 	unsigned int u30;
@@ -25,7 +25,7 @@ struct Object
 	unsigned int u3c;
 	unsigned int u40;
 	unsigned int u44;
-	unsigned int u48;
+	unsigned int m_kInitialAxis_z;
 	unsigned char u4c;
 	unsigned char u4d;
 };
@@ -46,7 +46,7 @@ struct Arg1
 
 void NiPSysModifier_CopyMembers();
 
-void NiPSysRotationModifier_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysRotationModifier_CopyMembers(NiPSysRotationModifier* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
 	apArg1->u30 = apThis->u30;
@@ -57,7 +57,7 @@ void NiPSysRotationModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u4c = (unsigned char)apThis->u4c;
 	apArg1->u40 = apThis->u40;
 	apArg1->u44 = apThis->u44;
-	unsigned int u482 = apThis->u48;
+	unsigned int u482 = apThis->m_kInitialAxis_z;
 	apArg1->u48 = u482;
 }
 }   // namespace ns_NiPSysRotationModifier_CopyMembers
@@ -175,7 +175,7 @@ namespace ns_NiPSysRotationModifier_SaveBinary {
 class LocalStream;
 
 // Byte sink the stream writes to: slot 6 writes a block, position at 0x08.
-class StreamWriter {
+class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -185,10 +185,10 @@ public:
     virtual void unk28();
     virtual uint64_t unk30(const void* buffer, uint32_t size);
 
-    uint64_t field08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-class Stream {
+class NiStream {
 public:
     uint64_t unk000, unk008, unk010, unk018;
     uint64_t unk020, unk028, unk030, unk038;
@@ -219,46 +219,46 @@ public:
     uint64_t unk340, unk348, unk350, unk358;
     uint64_t unk360, unk368, unk370, unk378;
     uint64_t unk380, unk388, unk390, unk398;
-    StreamWriter* writer;
+    NiBinaryStream* m_pkOstr;
 };
 
-static inline void WriteBytes(Stream* stream, const void* buffer, uint32_t size)
+static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
-    StreamWriter* writer = stream->writer;
-    writer->field08 += writer->unk30(buffer, size);
+    NiBinaryStream* writer = stream->m_pkOstr;
+    writer->m_uiAbsoluteCurrentPos += writer->unk30(buffer, size);
 }
 
-static inline void WriteByte(Stream* stream, uint8_t value)
+static inline void WriteByte(NiStream* stream, uint8_t value)
 {
     WriteBytes(stream, &value, 1);
 }
 
 struct Record;
 
-struct Object {
+struct NiPSysRotationModifier {
     uint8_t field00[0x30];
-    uint32_t field30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
+    uint32_t m_fInitialRotSpeed;
+    uint32_t m_fInitialRotSpeedVar;
+    uint32_t m_fInitialRotAngle;
+    uint32_t m_fInitialRotAngleVar;
     uint64_t unk40;
     uint8_t unk48[4];
-    uint8_t unk4c;
-    uint8_t unk4d;
+    uint8_t m_bRandomInitialAxis;
+    uint8_t m_bRandomRotSpeedSign;
 };
 
-void NiPSysModifier_SaveBinary(Object* self, Stream* stream);
+void NiPSysModifier_SaveBinary(NiPSysRotationModifier* self, NiStream* stream);
 void NiPoint3_SaveBinary(Record*,LocalStream*);
 
-void NiPSysRotationModifier_SaveBinary(Object* self, Stream* stream)
+void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream* stream)
 {
     NiPSysModifier_SaveBinary(self, stream);
-    WriteBytes(stream, &self->field30, 4);
-    WriteBytes(stream, &self->unk34, 4);
-    WriteBytes(stream, &self->unk38, 4);
-    WriteBytes(stream, &self->unk3c, 4);
-    WriteByte(stream, self->unk4d);
-    WriteByte(stream, self->unk4c);
+    WriteBytes(stream, &self->m_fInitialRotSpeed, 4);
+    WriteBytes(stream, &self->m_fInitialRotSpeedVar, 4);
+    WriteBytes(stream, &self->m_fInitialRotAngle, 4);
+    WriteBytes(stream, &self->m_fInitialRotAngleVar, 4);
+    WriteByte(stream, self->m_bRandomRotSpeedSign);
+    WriteByte(stream, self->m_bRandomInitialAxis);
     NiPoint3_SaveBinary((Record*)&self->unk40, (LocalStream*)stream);
 }
 }   // namespace ns_NiPSysRotationModifier_SaveBinary

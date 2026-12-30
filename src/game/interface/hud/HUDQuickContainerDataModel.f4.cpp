@@ -1134,20 +1134,20 @@ struct UpdateEvent
 
 void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(void* sinks, UpdateEvent* ev);
 
-struct Container
+struct HUDQuickContainerDataModel
 {
 	char pad[0x270];
-	int minCount;
-	int count;
+	int TopItemIndex;
+	int SelectedItemIndex;
 };
 
-void HUDQuickContainerDataModel_NavigateUp(Container* self)
+void HUDQuickContainerDataModel_NavigateUp(HUDQuickContainerDataModel* self)
 {
-	if (self->count > 0) {
-		int c = self->count - 1;
-		self->count = c;
-		if (c < self->minCount)
-			self->minCount = c;
+	if (self->SelectedItemIndex > 0) {
+		int c = self->SelectedItemIndex - 1;
+		self->SelectedItemIndex = c;
+		if (c < self->TopItemIndex)
+			self->TopItemIndex = c;
 		UpdateEvent ev;
 		ev.a = true;
 		ev.b = true;
@@ -1190,26 +1190,26 @@ struct UpdateEvent
 
 void BSTEventSource_QuickContainerStateRequiresUpdate_Notify(void* sinks, UpdateEvent* ev);
 
-struct Container
+struct HUDQuickContainerDataModel
 {
 	char pad[0x270];
-	int first;          // 0x270
-	int selected;       // 0x274
-	int count;          // 0x278
+	int TopItemIndex;          // 0x270
+	int SelectedItemIndex;       // 0x274
+	int TotalItemCount;          // 0x278
 };
 
-void HUDQuickContainerDataModel_NavigateDown(Container* self)
+void HUDQuickContainerDataModel_NavigateDown(HUDQuickContainerDataModel* self)
 {
-	int last = self->count - 1;
-	if (self->selected < last) {
-		int selected = self->selected + 1;
-		self->selected = selected;
-		int visible = (self->first + 4 >= last) + 4;
-		if (self->count < visible)
-			visible = self->count;
+	int last = self->TotalItemCount - 1;
+	if (self->SelectedItemIndex < last) {
+		int selected = self->SelectedItemIndex + 1;
+		self->SelectedItemIndex = selected;
+		int visible = (self->TopItemIndex + 4 >= last) + 4;
+		if (self->TotalItemCount < visible)
+			visible = self->TotalItemCount;
 		int top = selected - visible + 1;
-		if (self->first < top)
-			self->first = top;
+		if (self->TopItemIndex < top)
+			self->TopItemIndex = top;
 		UpdateEvent ev;
 		ev.a = true;
 		ev.b = true;
@@ -2010,8 +2010,8 @@ public:
     };
 };
 
-struct Object {
-    virtual ~Object();
+struct UIMessage {
+    virtual ~UIMessage();
 };
 
 struct SmallArray {
@@ -2019,14 +2019,14 @@ struct SmallArray {
     BSTArrayBase base;
 };
 
-struct Container {
+struct UIMessageQueue {
     char field_000[8];
-    SmallArray array;
+    SmallArray MessagesA;
     BSSpinLock lock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
-void UIMessage_SetMenuAndType(Object* object, void* source, int count);
+void UIMessage_SetMenuAndType(UIMessage* object, void* source, int count);
 
 struct SpinLockGuard {
     BSSpinLock* lock;
@@ -2040,17 +2040,17 @@ struct SpinLockGuard {
 };
 
 // Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage_OpenContainerMenuMessage(Container* self, void* source, int count, Object** objectSlot)
+void UIMessageQueue_AddMessage_OpenContainerMenuMessage(UIMessageQueue* self, void* source, int count, UIMessage** objectSlot)
 {
     SpinLockGuard guard(&self->lock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
+    UIMessage* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->array;
+    SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
-    Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
-    Object** slot = &data[index];
+    UIMessage** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<UIMessage**>(&array->allocator.localData) : static_cast<UIMessage**>(array->allocator.heapData);
+    UIMessage** slot = &data[index];
     if (slot)
         *slot = object;
     else if (object)
@@ -2062,29 +2062,29 @@ void UIMessageQueue_AddMessage_OpenContainerMenuMessage(Container* self, void* s
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665 {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -2092,8 +2092,8 @@ void TESContainer_ForEachContainerObject_lambda_8fb24c64(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -2103,11 +2103,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6e1e0665(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -2124,29 +2124,29 @@ void TESObjectREFR_ForEachInventoryItem_lambda_6e1e0665(Holder* holder, void* va
 namespace ns_TESObjectREFR_ForEachInventoryItem_HealthiestBatteryCollector {
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_ForEach_HealthiestBatteryCollector(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -2154,8 +2154,8 @@ void TESContainer_ForEachContainerObject_lambda_c6d52081(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -2165,11 +2165,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_HealthiestBatteryCollector(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_HealthiestBatteryCollector(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach_HealthiestBatteryCollector(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_ForEach_HealthiestBatteryCollector(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

@@ -86,8 +86,8 @@ struct ObstacleArray {
     uint8_t unk00[0x2b0];
 };
 
-struct PathingLocation {
-    uint32_t unk00;
+struct BSPathingLocation {
+    uint32_t Location_x;
     uint8_t unk04[0x2c];
 };
 
@@ -97,18 +97,18 @@ struct BuildOperation {
     ObstacleArray obstacles;
     uint32_t unk2b8;
     uint8_t unk2bc[4];
-    PathingLocation location;
+    BSPathingLocation location;
     float unk2f0;
     float unk2f4;
 };
 
-void BSPathingLocation_dtor(PathingLocation* location);
+void BSPathingLocation_dtor(BSPathingLocation* location);
 void BSTArray_dtor_VelocityObstacle(ObstacleArray* array);
-bool VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(PathingLocation& location, float first, float second,
+bool VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(BSPathingLocation& location, float first, float second,
                    ObstacleArray& array);
 void BSTArray_Remove_NavmeshBoundsBuildObstacleOperation(void* array, uint32_t index, uint32_t count);
 
-struct Manager {
+struct MovementNavmeshBoundsManager {
     uint32_t unk00;
     BSSpinLock lock;
     BSTArrayHeapAllocator allocator;
@@ -133,7 +133,7 @@ static inline void EnsureMemoryManager()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 }
 
-void MovementNavmeshBoundsManager_Update(Manager* manager)
+void MovementNavmeshBoundsManager_Update(MovementNavmeshBoundsManager* manager)
 {
     AllocationContextScope context;
     (&etMemContextS)[0] = 0x47;

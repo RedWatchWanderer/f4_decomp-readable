@@ -322,13 +322,13 @@ void NiSequence_CreateObject()
 
 // @f4 0x141c45150
 namespace ns_NiSequence_CreateFromKFFile {
-struct Context {
+struct NiStream {
     uint8_t unk00[0x700];
 };
 
 struct Frame {
     uint8_t pad[0x10];
-    Context context;
+    NiStream context;
 };
 
 struct RefObject {
@@ -337,10 +337,10 @@ struct RefObject {
     long refCount;
 };
 
-void NiStream_ctor(Context* context);
-bool NiStream_Load_char(Context* context, void* arg1);
-void NiSequence_CreateFromKFFile_NiStream(Context* context, uint32_t arg2, RefObject** arg3, void* arg4);
-void NiStream_dtor(Context* context);
+void NiStream_ctor(NiStream* context);
+bool NiStream_Load_char(NiStream* context, void* arg1);
+void NiSequence_CreateFromKFFile_NiStream(NiStream* context, uint32_t arg2, RefObject** arg3, void* arg4);
+void NiStream_dtor(NiStream* context);
 
 void NiSequence_CreateFromKFFile(void* pcSequenceFile, uint32_t uiIndex, RefObject** aspSequence, void* pcSequenceName)
 {
@@ -567,18 +567,18 @@ struct ObjectArray
     }
 };
 
-struct NamedObjectList
+struct NiSequence
 {
     const void* const* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pcName;
     NameArray names;
     ObjectArray objects;
 
     unsigned int NiSequence_AddNameControllerPair(const char* name, NiRefObject* object);
 };
 
-unsigned int NamedObjectList::NiSequence_AddNameControllerPair(const char* name, NiRefObject* object)
+unsigned int NiSequence::NiSequence_AddNameControllerPair(const char* name, NiRefObject* object)
 {
     unsigned int index = names.size;
     size_t length = strlen(name) + 1;

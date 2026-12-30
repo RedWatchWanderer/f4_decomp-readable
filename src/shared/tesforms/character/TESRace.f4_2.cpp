@@ -185,20 +185,20 @@ struct DamageEffects {
     BGSImpactDataSet* impacts;
     uint64_t settings;
 };
-struct Model;
-struct ModelMethods { void* reserved[7]; const char* (*Path)(Model*); };
-struct Model { ModelMethods* methods; char values[40]; };
+struct BGSBehaviorGraphModel;
+struct ModelMethods { void* reserved[7]; const char* (*Path)(BGSBehaviorGraphModel*); };
+struct BGSBehaviorGraphModel { ModelMethods* methods; char values[40]; };
 class TESRace;
-struct Component;
-struct ComponentMethods { void* reserved[4]; void (*Link)(Component*, TESRace*); };
-struct Component { ComponentMethods* methods; char fields[24]; };
+struct BGSAttachParentArray;
+struct ComponentMethods { void* reserved[4]; void (*Link)(BGSAttachParentArray*, TESRace*); };
+struct BGSAttachParentArray { ComponentMethods* methods; char fields[24]; };
 void BSFixedString_ctor(FixedString*);
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-struct FaceData {
+struct FaceRelatedData {
     void* lists[10];
     float origin[3];
     FixedString name;
-    FaceData() {
+    FaceRelatedData() {
         for (unsigned i = 0; i < 10; ++i) lists[i] = 0;
         origin[0] = NiPoint3_ZERO;
         origin[1] = NiPoint3_ZERO_y;
@@ -234,13 +234,13 @@ public:
     uint64_t effectsData;
     float defaultGraphValue;
     char fields3[0x6c];
-    Model skeletons[2];
+    BGSBehaviorGraphModel skeletons[2];
     char fields4[0x10];
     FixedString skeletonNames[2];
     BGSVoiceType* voices[2];
     BGSBodyPartData* bodyParts;
     char fields5[8];
-    Component component;
+    BGSAttachParentArray component;
     TESForm* material;
     BGSArtObject* bloodArt;
     BGSTextureSet* textures[2];
@@ -256,12 +256,12 @@ public:
     char fields6[0x20];
     MorphMap morphs;
     BGSMovementType* movementTypes[4];
-    FaceData* faceData[2];
+    FaceRelatedData* faceData[2];
 };
 static_assert(offsetof(TESRace,voices)==0x368,"voice field");
 static_assert(offsetof(TESRace,morphs)==0x650,"morph table");
-void TESRace_FaceRelatedData_InitItem(FaceData*, TESRace*, unsigned);
-void TESRace_FaceRelatedData_ValidateData(FaceData*, TESRace*, unsigned);
+void TESRace_FaceRelatedData_InitItem(FaceRelatedData*, TESRace*, unsigned);
+void TESRace_FaceRelatedData_ValidateData(FaceRelatedData*, TESRace*, unsigned);
 void TESRace_ReadFacialBoneRegions(TESRace*, unsigned);
 void TESForm_SetInitialized(TESForm*, bool);
 MorphPair* TESRace_CreateMorphSlider(TESRace*, unsigned);
@@ -425,7 +425,7 @@ void TESRace_InitItemImpl(TESRace* race) {
     for (unsigned sex=0;sex<2;++sex) {
         FixedStringBuffer260 directory,filename,stem,extension;
         int which = (bool)((race->raceFlags2 >> 9) & 1) ? 0 : (int)sex;
-        Model& skeleton=race->skeletons[which];
+        BGSBehaviorGraphModel& skeleton=race->skeletons[which];
         FilePathUtilities_SplitPath(skeleton.methods->Path(&skeleton),&directory,&filename);
         FilePathUtilities_SplitExt(filename.Get(),&stem,&extension);
         BSFixedString_operator_assign_2(&race->skeletonNames[sex],BSFixedString(stem.Get()));
@@ -447,13 +447,13 @@ void TESRace_InitItemImpl(TESRace* race) {
     if ((bool)((race->raceFlags >> 1) & 1) && (map = &race->morphs, map->Size() == 0)) {
         if (!race->faceData[0]) {
             if (MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-            void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceData),0,false);
-            race->faceData[0] = storage ? new (storage) FaceData() : 0;
+            void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceRelatedData),0,false);
+            race->faceData[0] = storage ? new (storage) FaceRelatedData() : 0;
         }
         if (!race->faceData[1]) {
             if (MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-            void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceData),0,false);
-            race->faceData[1] = storage ? new (storage) FaceData() : 0;
+            void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceRelatedData),0,false);
+            race->faceData[1] = storage ? new (storage) FaceRelatedData() : 0;
         }
         const char* names[18][2] = {
             {"NoseShort", "NoseLong"},

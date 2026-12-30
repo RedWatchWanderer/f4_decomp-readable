@@ -37,14 +37,14 @@ public:
 };
 
 // Pipboy array (constructor not named in the symbols).
-class PipboyArray_ctor_ {
+class PipboyArray {
 public:
-    PipboyArray_ctor_(PipboyObject* parent);
+    PipboyArray(PipboyObject* parent);
     static void* operator new(size_t size) throw() { return HeapAllocate(size); }
     static void operator delete(void*) {}
     char data[0x80];
 };
-void PipboyArray_CreateElement_float(PipboyArray_ctor_* array, float value);
+void PipboyArray_CreateElement_float(PipboyArray* array, float value);
 void PipboyObject_AddMember(PipboyObject* object, const BSFixedString& name, void* value);
 
 
@@ -73,7 +73,7 @@ public:
     PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
     virtual ~PipboyStatusData();
     PipboyObject* statusObject;
-    PipboyArray_ctor_* colorArray;
+    PipboyArray* colorArray;
 };
 
 PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent)
@@ -128,7 +128,7 @@ PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* mana
         PipboyObject_AddMember(object, PipboyStatusData_IsPlayerPipboyLockedSC, new PipboyPrimitiveValue<bool>(object, false));
     }
     PipboyObject* object = statusObject;
-    PipboyArray_ctor_* color = new PipboyArray_ctor_(object);
+    PipboyArray* color = new PipboyArray(object);
     PipboyObject_AddMember(object, PipboyStatusData_PipboyEffectColorKeySC, color);
     colorArray = color;
     PipboyArray_CreateElement_float(colorArray, fPipboyEffectColorR_uValue_str);
@@ -139,29 +139,29 @@ PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* mana
 // @f4 0x140c468c0
 
 struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+struct BSReadWriteLock {
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
 };
-struct Owner {
+struct BGSInventoryList {
     char pad_00[0x58];
-    Inner inner;
-    Lock lock;
+    Inner DataA;
+    BSReadWriteLock RWLock;
 };
 struct Pair {
     void* first;
     void* second;
 };
-struct Holder {
+struct TESObjectREFR {
     char pad_00[0xf8];
-    Owner* owner;
+    BGSInventoryList* pInventoryList;
 };
 
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
+void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
+void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
@@ -169,8 +169,8 @@ void TESContainer_ForEachContainerObject_lambda_95757d19(Manager* manager, Pair*
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
+    BSReadWriteLock* lock;
+    LockHold(BSReadWriteLock* target) {
         lock = target;
         BSReadWriteLock_LockForRead(lock);
     }
@@ -180,11 +180,11 @@ struct LockHold {
 };
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem_lambda_bf5eea74(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+void TESObjectREFR_ForEachInventoryItem_lambda_bf5eea74(TESObjectREFR* holder, void* value, bool skip) {
+    BGSInventoryList* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(&owner->inner, value);
+        LockHold hold(&owner->RWLock);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(&owner->DataA, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

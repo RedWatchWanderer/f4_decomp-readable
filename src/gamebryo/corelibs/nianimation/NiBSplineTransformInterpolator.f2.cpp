@@ -4,27 +4,27 @@
 #include <math.h>
 
 // @f4 0x141c397d0
-struct SplineVector
+struct NiPoint3
 {
     float x, y, z;
-    SplineVector& operator=(const SplineVector& v) { x=v.x; y=v.y; z=v.z; return *this; }
-    SplineVector(float a, float b, float c) : x(a), y(b), z(c)
+    NiPoint3& operator=(const NiPoint3& v) { x=v.x; y=v.y; z=v.z; return *this; }
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c)
     {}
 };
-struct SplineQuaternion
+struct NiQuaternion
 {
     float w, x, y, z;
-    SplineQuaternion(float a, float b, float c, float d)
+    NiQuaternion(float a, float b, float c, float d)
     {
         NiQuaternion_ctor(a, b, c, d);
     }
     void NiQuaternion_ctor(float, float, float, float);
     void NiQuaternion_FastNormalize();
 };
-struct SplineTransform
+struct NiQuatTransform
 {
-    SplineVector translation;
-    SplineQuaternion rotation;
+    NiPoint3 translation;
+    NiQuaternion rotation;
     float scale;
     bool Valid() const
     {
@@ -32,21 +32,21 @@ struct SplineTransform
                translation.x != -3.4028234663852886e+38f;
     }
 };
-struct SplineData
+struct NiBSplineData
 {
     void NiBSplineData_GetValueDegree3(float, float*, unsigned, void*, unsigned);
 };
-struct SplineWork
+struct NiBSplineTransformInterpolator
 {
     unsigned char prefix[0x10];
     float lastTime, reserved, startTime, endTime;
-    SplineData* data;
+    NiBSplineData* data;
     void* basis;
-    SplineTransform transform;
+    NiQuatTransform transform;
     unsigned translationHandle, rotationHandle, scaleHandle;
-    bool NiBSplineTransformInterpolator_Update_NiQuatTransform(float, void*, SplineTransform&);
+    bool NiBSplineTransformInterpolator_Update_NiQuatTransform(float, void*, NiQuatTransform&);
 };
-bool SplineWork::NiBSplineTransformInterpolator_Update_NiQuatTransform(float time, void*, SplineTransform& output)
+bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQuatTransform(float time, void*, NiQuatTransform& output)
 
 {
 
@@ -74,7 +74,7 @@ bool SplineWork::NiBSplineTransformInterpolator_Update_NiQuatTransform(float tim
 
         data->NiBSplineData_GetValueDegree3(ratio, values, 3, basis, translationHandle);
 
-        transform.translation = SplineVector(values[0], values[1], values[2]);
+        transform.translation = NiPoint3(values[0], values[1], values[2]);
 
     }
 
@@ -84,7 +84,7 @@ bool SplineWork::NiBSplineTransformInterpolator_Update_NiQuatTransform(float tim
 
         data->NiBSplineData_GetValueDegree3(ratio, values, 4, basis, rotationHandle);
 
-        SplineQuaternion quat(values[0], values[1], values[2], values[3]);
+        NiQuaternion quat(values[0], values[1], values[2], values[3]);
 
         quat.NiQuaternion_FastNormalize();
 

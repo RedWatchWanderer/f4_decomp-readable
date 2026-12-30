@@ -33,15 +33,15 @@ struct Plane4 {
     float unk0c;
 };
 
-struct Object {
+struct hclConvexPlanesShape {
     void* vptr;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t m_type;
     uint32_t unk14;
-    __m128* data;
-    int32_t size;
-    int32_t capacity;
+    __m128* m_planeEquations_m_data;
+    int32_t m_planeEquations_m_size;
+    int32_t m_planeEquations_m_capacityAndFlags;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -59,38 +59,38 @@ struct Object {
     uint64_t unk98;
     uint64_t unka0;
     uint64_t unka8;
-    Plane4 plane0;
-    Plane4 plane1;
-    Plane4 plane2;
+    Plane4 m_objAabb;
+    Plane4 m_objAabb_m_max;
+    Plane4 m_geomCentroid;
 };
 
-Object* hclConvexPlanesShape_ctor_hkArray(Object* object, Source* source, const __m128* first, const __m128* second)
+hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* object, Source* source, const __m128* first, const __m128* second)
 {
-    object->unk08 = 0xffff0001;
-    object->unk10 = 0xb;
+    object->m_memSizeAndRefCount = 0xffff0001;
+    object->m_type = 0xb;
     (&object->vptr)[0] = hclConvexPlanesShape_vftable;
-    object->capacity = 0x80000000;
-    object->data = 0;
-    object->size = 0;
+    object->m_planeEquations_m_capacityAndFlags = 0x80000000;
+    object->m_planeEquations_m_data = 0;
+    object->m_planeEquations_m_size = 0;
 
-    _mm_storeu_ps(&object->plane0.unk00, first[0]);
-    _mm_storeu_ps(&object->plane1.unk00, first[1]);
-    _mm_storeu_ps(&object->plane2.unk00, second[0]);
+    _mm_storeu_ps(&object->m_objAabb.unk00, first[0]);
+    _mm_storeu_ps(&object->m_objAabb_m_max.unk00, first[1]);
+    _mm_storeu_ps(&object->m_geomCentroid.unk00, second[0]);
 
     Allocator* allocator = reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-    uint32_t cap = (uint32_t)object->capacity & 0x3fffffff;
+    uint32_t cap = (uint32_t)object->m_planeEquations_m_capacityAndFlags & 0x3fffffff;
     if ((int32_t)cap < source->count)
     {
-        if (object->capacity >= 0)
-            allocator->unk20(object->data, cap * 16);
+        if (object->m_planeEquations_m_capacityAndFlags >= 0)
+            allocator->unk20(object->m_planeEquations_m_data, cap * 16);
         int32_t byteCount = source->count * 16;
-        object->data = static_cast<__m128*>(allocator->unk18(byteCount));
-        object->capacity = byteCount / 16;
+        object->m_planeEquations_m_data = static_cast<__m128*>(allocator->unk18(byteCount));
+        object->m_planeEquations_m_capacityAndFlags = byteCount / 16;
     }
 
     int32_t count = source->count;
-    __m128* destination = object->data;
-    object->size = count;
+    __m128* destination = object->m_planeEquations_m_data;
+    object->m_planeEquations_m_size = count;
     __m128* origin = source->data;
     for (int i = 0; i < count; ++i)
         destination[i] = origin[i];
@@ -113,7 +113,7 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Plane { float v[4]; };
+struct hkVector4f { float v[4]; };
 
 struct PlaneArray
 {
@@ -124,13 +124,13 @@ struct PlaneArray
         if ((int32_t)capacity >= 0)
         {
             hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-            allocator.Free(planes, (capacity & 0x3fffffff) * sizeof(Plane));
+            allocator.Free(planes, (capacity & 0x3fffffff) * sizeof(hkVector4f));
         }
         planes = 0;
         capacityAndFlags = 0x80000000;
     }
 
-    Plane* planes;    // 0x18
+    hkVector4f* planes;    // 0x18
     int count;                  // 0x20
     uint32_t capacityAndFlags;  // 0x24
 };

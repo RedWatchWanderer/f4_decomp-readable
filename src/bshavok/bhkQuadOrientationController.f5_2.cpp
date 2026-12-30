@@ -140,7 +140,7 @@ struct hknpMaterialId
 };
 
 // src: PDB 1.10.155 (members)
-struct hknpCollisionResultBodyInfo
+struct BodyInfo
 {
 	void clear()
 	{
@@ -178,8 +178,8 @@ struct hknpCollisionResult
 	hkVector4f m_normal;
 	float m_fraction;
 	uint32_t m_queryType;
-	hknpCollisionResultBodyInfo m_queryBodyInfo;
-	hknpCollisionResultBodyInfo m_hitBodyInfo;
+	BodyInfo m_queryBodyInfo;
+	BodyInfo m_hitBodyInfo;
 	uint64_t m_hitResult;
 };
 

@@ -127,10 +127,10 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkTransformf& tr
 
 // @f4 0x141ec3770
 namespace ns_hclCollidable_ctor {
-struct Object;
+struct hclCollidable;
 struct Object2;
 
-struct Object
+struct hclCollidable
 {
     void* m0;
     unsigned int m8;
@@ -143,11 +143,11 @@ struct Object
     __m128 m50;
     __m128 m60;
     __m128 m70;
-    unsigned char m80;
-    unsigned char m81;
+    unsigned char m_pinchDetectionEnabled;
+    unsigned char m_pinchDetectionPriority;
     uint8_t pad82[0x2];
-    int m84;
-    void* m88;
+    int m_pinchDetectionRadius;
+    void* m_shape;
 };
 
 struct Object2
@@ -187,13 +187,13 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hclCollidable_ctor(Object* apArg1, Object2* apArg2)
+void* hclCollidable_ctor(hclCollidable* apArg1, Object2* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hclCollidable_vftable;
     hkStringPtr_ctor(&apArg1->m10);
     void* handle = apArg2->m88;
-    apArg1->m88 = handle;
+    apArg1->m_shape = handle;
     HkAddReference(handle);
     apArg1->m20 = apArg2->m20;
     apArg1->m30 = apArg2->m30;
@@ -202,9 +202,9 @@ void* hclCollidable_ctor(Object* apArg1, Object2* apArg2)
     apArg1->m60 = apArg2->m60;
     apArg1->m70 = apArg2->m70;
     hkStringPtr_operator_assign(&apArg1->m10, &apArg2->m10);
-    apArg1->m80 = apArg2->m80;
-    apArg1->m81 = apArg2->m81;
-    apArg1->m84 = apArg2->m84;
+    apArg1->m_pinchDetectionEnabled = apArg2->m80;
+    apArg1->m_pinchDetectionPriority = apArg2->m81;
+    apArg1->m_pinchDetectionRadius = apArg2->m84;
     return apArg1;
 }
 }   // namespace ns_hclCollidable_ctor

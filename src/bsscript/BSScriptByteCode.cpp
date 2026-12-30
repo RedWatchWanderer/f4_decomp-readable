@@ -89,9 +89,9 @@ extern "C" void BSScript_ByteCode_Argument_Swap(void* a, void* b)
 
 // @f4 0x142788e00
 namespace ns_BSScript_ByteCode_Argument_GetVarName {
-struct Object;
+struct Argument;
 
-struct Object
+struct Argument
 {
     int m0; // +0x0
     unsigned char m4; // +0x4
@@ -105,7 +105,7 @@ void BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void BSScript_ByteCode_Argument_GetVarName(Object* apArg1, void* apArg2)
+void BSScript_ByteCode_Argument_GetVarName(Argument* apArg1, void* apArg2)
 {
     if (apArg1->m0 != 1)
     {
@@ -150,9 +150,9 @@ extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* self, void* ou
 
 // @f4 0x142788ee0
 namespace ns_BSScript_ByteCode_Argument_GetTypeName {
-struct Object;
+struct Argument;
 
-struct Object
+struct Argument
 {
     int m0; // +0x0
     unsigned char m4; // +0x4
@@ -166,7 +166,7 @@ void BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void BSScript_ByteCode_Argument_GetTypeName(Object* apArg1, void* apArg2)
+void BSScript_ByteCode_Argument_GetTypeName(Argument* apArg1, void* apArg2)
 {
     if (apArg1->m0 != 8)
     {
@@ -185,13 +185,13 @@ void BSScript_ByteCode_Argument_GetTypeName(Object* apArg1, void* apArg2)
 
 // @f4 0x142788f50
 namespace ns_BSScript_ByteCode_Argument_GetIntLiteral {
-struct Variant {
+struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
 };
 
 // The value when the variant holds type 3, otherwise 0.
-void BSScript_ByteCode_Argument_GetIntLiteral(const Variant* variant, uint32_t* result)
+void BSScript_ByteCode_Argument_GetIntLiteral(const Argument* variant, uint32_t* result)
 {
     if (variant->type != 3) {
         *result = 0;
@@ -203,13 +203,13 @@ void BSScript_ByteCode_Argument_GetIntLiteral(const Variant* variant, uint32_t* 
 
 // @f4 0x142788f70
 namespace ns_BSScript_ByteCode_Argument_GetFloatLiteral {
-struct Variant {
+struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
 };
 
 // The value when the variant holds type 4, otherwise 0.
-void BSScript_ByteCode_Argument_GetFloatLiteral(const Variant* variant, uint32_t* result)
+void BSScript_ByteCode_Argument_GetFloatLiteral(const Argument* variant, uint32_t* result)
 {
     if (variant->type != 4) {
         *result = 0;
@@ -221,15 +221,15 @@ void BSScript_ByteCode_Argument_GetFloatLiteral(const Variant* variant, uint32_t
 
 // @f4 0x142788f90
 namespace ns_BSScript_ByteCode_Argument_GetBoolLiteral {
-struct Variant {
-    uint32_t type;   // 00
+struct Argument {
+    uint32_t kType;   // 00
     uint32_t value;  // 04
 };
 
 // True when the variant holds type 5 with a non-zero value.
-void BSScript_ByteCode_Argument_GetBoolLiteral(const Variant* variant, bool* result)
+void BSScript_ByteCode_Argument_GetBoolLiteral(const Argument* variant, bool* result)
 {
-    if (variant->type == 5 && variant->value) {
+    if (variant->kType == 5 && variant->value) {
         *result = true;
         return;
     }
@@ -239,13 +239,13 @@ void BSScript_ByteCode_Argument_GetBoolLiteral(const Variant* variant, bool* res
 
 // @f4 0x142788fb0
 namespace ns_BSScript_ByteCode_Argument_GetLocalVarIndex {
-struct Variant {
+struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
 };
 
 // The value when the variant holds type 6, otherwise -1.
-void BSScript_ByteCode_Argument_GetLocalVarIndex(const Variant* variant, uint32_t* result)
+void BSScript_ByteCode_Argument_GetLocalVarIndex(const Argument* variant, uint32_t* result)
 {
     if (variant->type == 6) {
         *result = variant->value;
@@ -257,13 +257,13 @@ void BSScript_ByteCode_Argument_GetLocalVarIndex(const Variant* variant, uint32_
 
 // @f4 0x142788fd0
 namespace ns_BSScript_ByteCode_Argument_GetMemberVarIndex {
-struct Variant {
+struct Argument {
     uint32_t type;   // 00
     uint32_t value;  // 04
 };
 
 // The value when the variant holds type 7, otherwise -1.
-void BSScript_ByteCode_Argument_GetMemberVarIndex(const Variant* variant, uint32_t* result)
+void BSScript_ByteCode_Argument_GetMemberVarIndex(const Argument* variant, uint32_t* result)
 {
     if (variant->type == 7) {
         *result = variant->value;
@@ -421,13 +421,13 @@ Object* BSScript_ByteCode_Argument_CreateMemberVariable(Object* object, uint32_t
 // @f4 0x142789360
 namespace ns_BSScript_ByteCode_Argument_WriteBitStream {
 
-struct FixedString
+struct BSFixedString
 {
-    uint64_t handle;
+    uint64_t pData;
 };
 
 extern "C" void BSBitWriter_Write(void* writer, int64_t value, int64_t bits);
-extern "C" void BSFixedString_ctor_2(FixedString* dest, const FixedString* src);
+extern "C" void BSFixedString_ctor_2(BSFixedString* dest, const BSFixedString* src);
 
 extern uint8_t lambda_1472f570_operator_call_helper[];
 
@@ -452,9 +452,9 @@ void Argument::WriteBitStream(BSBitWriter& arDest, Argument const& arArgument, u
     case 2:
     case 8:
     {
-        FixedString uitempFixedStringStorage;
-        BSFixedString_ctor_2(&uitempFixedStringStorage, (const FixedString*)arArgument.cValBuffer);
-        BSBitWriter_Write(&arDest, uitempFixedStringStorage.handle >> 2, 0x3e);
+        BSFixedString uitempFixedStringStorage;
+        BSFixedString_ctor_2(&uitempFixedStringStorage, (const BSFixedString*)arArgument.cValBuffer);
+        BSBitWriter_Write(&arDest, uitempFixedStringStorage.pData >> 2, 0x3e);
         break;
     }
     case 3:
@@ -813,7 +813,7 @@ void BSScript_ByteCode_PackedInstructionStream_dtor(void)
 namespace ns_BSScript_ByteCode_PackedInstructionStream_Adopt {
 extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(void* self);
 
-struct Cls {
+struct PackedInstructionStream {
     uint32_t f00;
     uint16_t f04;
     uint8_t f06;
@@ -821,7 +821,7 @@ struct Cls {
     void* f08;
 };
 
-extern "C" uint32_t BSScript_ByteCode_PackedInstructionStream_Adopt(Cls* self, Cls* src)
+extern "C" uint32_t BSScript_ByteCode_PackedInstructionStream_Adopt(PackedInstructionStream* self, PackedInstructionStream* src)
 {
     BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(self);
     self->f00 = src->f00;
@@ -1012,7 +1012,7 @@ uint32_t BitArrayView::BSScript_ByteCode_PackedInstructionStream_GetChecksum() c
 
 // @f4 0x14278a640
 namespace ns_BSScript_ByteCode_PackedInstructionStream_ctor_uint {
-struct Key {
+struct PackedInstructionStream {
     uint32_t id;     // 00
     uint16_t index;  // 04
     uint8_t a;       // 06
@@ -1021,7 +1021,7 @@ struct Key {
 };
 
 // Fills in all the fields.
-Key* BSScript_ByteCode_PackedInstructionStream_ctor_uint(Key* key, void* object, uint32_t id, uint16_t index, uint8_t a, uint8_t b)
+PackedInstructionStream* BSScript_ByteCode_PackedInstructionStream_ctor_uint(PackedInstructionStream* key, void* object, uint32_t id, uint16_t index, uint8_t a, uint8_t b)
 {
     key->id = id;
     key->index = index;

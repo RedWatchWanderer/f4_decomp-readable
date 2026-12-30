@@ -77,39 +77,39 @@ PipboySpecialData::PipboySpecialData(PipboyDataGroupArg_PipboyDataGroup_ctor* ma
 namespace ns_PipboySpecialData_DoClearData {
 // PipboySpecialData_DoClearData: passes the call on to the object held at +0xA0.
 // src: reasoned (name unknown)
-struct Inner {
+struct PipboyArray {
     uint64_t unk00;  // 00
 
     void PipboyArray_Clear();
 };
 
-struct Object {
+struct PipboySpecialData {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t mLock;  // 08
+    uint64_t pSinksA_pBuffer;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t pPendingRegistersA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t pPendingUnregistersA_pBuffer;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo;  // 60
     uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t PipboyDataMutex_CriticalSection_OwningThread;  // 70
+    uint64_t PipboyDataMutex_CriticalSection_LockSemaphore;  // 78
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount;  // 80
+    uint64_t rThrottleManager;  // 88
+    uint64_t rRootValue;  // 90
     uint64_t unk98;  // 98
-    Inner* inner;  // A0
+    PipboyArray* inner;  // A0
 
     void PipboySpecialData_DoClearData();
 };
 
-void Object::PipboySpecialData_DoClearData()
+void PipboySpecialData::PipboySpecialData_DoClearData()
 {
     inner->PipboyArray_Clear();
 }
@@ -262,13 +262,13 @@ struct PlayerValues {
   char actorState[0x58];
   ValueOwner values;
 };
-struct StatsEventSink {
+struct PipboySpecialData {
   void *vtable;
-  PipboyArray *special;
+  PipboyArray *mLock;
 };
 struct StatsGroup {
   char dataGroup[0x98];
-  StatsEventSink sink;
+  PipboySpecialData sink;
 };
 extern PlayerValues *pPlayer_2;
 extern ActorValue *PipboySpecialData_SpecialStatTypesSC[7];
@@ -276,14 +276,14 @@ extern BSFixedString PipboySpecialData_SpecialValueKeySC, PipboySpecialData_Spec
 extern void PipboyDataGroup_LockDataGroup(StatsGroup *);
 extern void PipboyDataGroup_UnlockDataGroup(StatsGroup *);
 
-unsigned PipboySpecialData_ProcessEvent(StatsEventSink *sink, ActorValue *const *event,
+unsigned PipboySpecialData_ProcessEvent(PipboySpecialData *sink, ActorValue *const *event,
                        void *source) {
   for (unsigned i = 0; i < 7; ++i) {
     if (*event == PipboySpecialData_SpecialStatTypesSC[i]) {
       StatsGroup *group = reinterpret_cast<StatsGroup *>(
           reinterpret_cast<char *>(sink) - offsetof(StatsGroup, sink));
       PipboyDataGroup_LockDataGroup(group);
-      PipboyObject *item = sink->special->items[i];
+      PipboyObject *item = sink->mLock->items[i];
       ActorValue *attribute = *event;
       float current = pPlayer_2->values.current(attribute);
       item->get<PipboyScalar<int>>(PipboySpecialData_SpecialValueKeySC)

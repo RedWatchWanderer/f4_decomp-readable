@@ -7,13 +7,13 @@
 
 // @f4 0x14032d4d0
 namespace ns_TESObjectANIO_ctor {
-struct Object;
+struct TESObjectANIO;
 
-struct Object
+struct TESObjectANIO
 {
     void* m0; // +0x0
     uint8_t pad8[0x12];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
     uint8_t pad1b[0x5];
     void* m20; // +0x20
     uint8_t pad28[0x38];
@@ -35,7 +35,7 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* TESObjectANIO_ctor(Object* apArg1)
+void* TESObjectANIO_ctor(TESObjectANIO* apArg1)
 {
     TESForm_ctor(apArg1);
     BGSModelMaterialSwap_ctor(&apArg1->m20);
@@ -43,7 +43,7 @@ void* TESObjectANIO_ctor(Object* apArg1)
     apArg1->m20 = TESObjectANIO_vftable_BGSModelMaterialSwap;
     BSFixedString_ctor(&apArg1->m60);
     BSFixedString_ctor(&apArg1->m68);
-    apArg1->m1a = 0x56;
+    apArg1->cFormType = 0x56;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
@@ -372,9 +372,9 @@ const char* TESObjectANIO::GetFormEditorID()
 
 // @f4 0x14032dcb0
 namespace ns_TESObjectANIO_GetFormEditorIDLength {
-struct Object;
+struct TESObjectANIO;
 
-struct Object
+struct TESObjectANIO
 {
     uint8_t pad0[0x60];
     unsigned char m60; // +0x60
@@ -382,7 +382,7 @@ struct Object
 
 int BSFixedString_QLength(void*);
 
-void TESObjectANIO_GetFormEditorIDLength(Object* apArg1)
+void TESObjectANIO_GetFormEditorIDLength(TESObjectANIO* apArg1)
 {
     BSFixedString_QLength(&apArg1->m60);
 }

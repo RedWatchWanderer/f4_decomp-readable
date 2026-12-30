@@ -404,39 +404,39 @@ void ButtonHintDataVector_dtor(uint64_t self)
 namespace ns_ButtonHintDataWithClone_dtor {
 // ButtonHintDataWithClone_dtor: runs ButtonHintData_dtor on its part at +0x98, then ButtonHintData_dtor on itself.
 // src: reasoned (name unknown)
-struct Inner {
-    uint64_t unk00;  // 00
+struct ButtonHintData {
+    uint64_t pObjectInterface;  // 00
 
     void ButtonHintData_dtor();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
+struct ButtonHintDataWithClone {
+    uint64_t pObjectInterface;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t mValue;  // 10
+    uint64_t DataAux;  // 18
+    uint64_t pFunctionsA_pBuffer;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
+    uint64_t PCKey;  // 38
+    uint64_t ButtonText;  // 40
+    uint64_t XenonButton;  // 48
+    uint64_t PSNButton;  // 50
+    uint64_t SecondaryPCKey;  // 58
+    uint64_t SecondaryXenonButton;  // 60
+    uint64_t SecondaryPSNButton;  // 68
     uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
+    uint64_t CallbackFunction;  // 78
+    uint64_t SecondaryCallbackFunction;  // 80
+    uint64_t DynamicMovieClipName;  // 88
     uint64_t unk90;  // 90
-    Inner part;  // 98
+    ButtonHintData part;  // 98
 
     void ButtonHintData_dtor();
     void ButtonHintDataWithClone_dtor();
 };
 
-void Object::ButtonHintDataWithClone_dtor()
+void ButtonHintDataWithClone::ButtonHintDataWithClone_dtor()
 {
     part.ButtonHintData_dtor();
     ButtonHintData_dtor();
@@ -679,21 +679,21 @@ inline MemoryManager& MemoryManager::GetSingleton()
 	return MemoryManager_Instance_cbuffer;
 }
 
-struct PartList
+struct ButtonHintData
 {
-	~PartList() { ButtonHintData_dtor(); }
+	~ButtonHintData() { ButtonHintData_dtor(); }
 
 	void ButtonHintData_dtor() throw();  // release
 
 	uint8_t storage[0x98];
 };
 
-struct PartSet
+struct ButtonHintDataWithClone
 {
 	static void operator delete(void* a_block) { MemoryManager::GetSingleton().Deallocate(a_block, false); }
 
-	PartList first;   // 00
-	PartList second;  // 98
+	ButtonHintData first;   // 00
+	ButtonHintData ClonedButton;  // 98
 };
 
 // src: reasoned - scalar deleting destructor: frees the owned part set, then itself when bit 0 of a_flags is set.
@@ -703,7 +703,7 @@ struct PartSetOwner
 
 	PartSetOwner* std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone(uint32_t a_flags);
 
-	PartSet* parts;  // 00
+	ButtonHintDataWithClone* parts;  // 00
 };
 
 PartSetOwner* PartSetOwner::std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone(uint32_t a_flags)
@@ -765,21 +765,21 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
-struct Member98
+struct ButtonHintData
 {
 	char data[0x8];
 };
 
-struct Object
+struct ButtonHintDataWithClone
 {
 	char pad00[0x98];
-	Member98 k98;
+	ButtonHintData ClonedButton;
 };
 void ButtonHintData_dtor(void* apThis);
 
-Object* ButtonHintDataWithClone_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+ButtonHintDataWithClone* ButtonHintDataWithClone_scalar_deleting_dtor(ButtonHintDataWithClone* apThis, unsigned int auiFlags)
 {
-	ButtonHintData_dtor(&apThis->k98);
+	ButtonHintData_dtor(&apThis->ClonedButton);
 	ButtonHintData_dtor(apThis);
 	if (auiFlags & 1)
 	{
@@ -1600,25 +1600,25 @@ void BSTArray_RemoveFast_ButtonBarMenuUpdateEvent(void* storage, uint32_t first,
 namespace ns_Scaleform_GFx_Value_SetUndefined {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, void* self, void* arg);
 
-struct Scaleform_GFx_Value_SetUndefined_Struct {
-    void* unk00;
-    uint32_t unk08;
+struct Value {
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* unk10;
+    void* mValue;
 };
 
-extern "C" void Scaleform_GFx_Value_SetUndefined(Scaleform_GFx_Value_SetUndefined_Struct* self)
+extern "C" void Scaleform_GFx_Value_SetUndefined(Value* self)
 {
-    uint32_t bits = self->unk08;
+    uint32_t bits = self->Type;
     uint8_t shifted = static_cast<uint8_t>(bits >> 6);
     if ((shifted & 1) != 0) {
-        void* ptr = self->unk00;
-        void* arg = self->unk10;
+        void* ptr = self->pObjectInterface;
+        void* arg = self->mValue;
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ptr, self, arg);
-        self->unk00 = nullptr;
-        self->unk08 = 0;
+        self->pObjectInterface = nullptr;
+        self->Type = 0;
     } else {
-        self->unk08 = 0;
+        self->Type = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_Value_SetUndefined

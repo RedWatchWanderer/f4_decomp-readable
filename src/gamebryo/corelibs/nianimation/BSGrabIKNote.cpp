@@ -102,28 +102,28 @@ public:
 };
 
 // The engine's object stream; only the input stream is named.  src: RTTI
-struct NiStreamInput {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* input;
+    NiBinaryStream* m_pkOstr;
 };
 
 // An object that loads three 32-bit values after its base class data.  src: reasoned name
-struct StreamedTripleObject {
+struct BSGrabIKNote {
     char base[0x18];
     uint32_t values[3];
 };
 
-void BSAnimNote_SaveBinary(StreamedTripleObject* object, NiStreamInput* stream);
+void BSAnimNote_SaveBinary(BSGrabIKNote* object, NiStream* stream);
 
 // LoadBinary: reads the base class data, then three 32-bit values.  src: reasoned name
-void BSGrabIKNote_SaveBinary(StreamedTripleObject* object, NiStreamInput* stream)
+void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream* stream)
 {
     BSAnimNote_SaveBinary(object, stream);
-    NiBinaryStream* input = stream->input;
+    NiBinaryStream* input = stream->m_pkOstr;
     input->absoluteCurrentPos += input->DoRead(&object->values[0], 4);
-    input = stream->input;
+    input = stream->m_pkOstr;
     input->absoluteCurrentPos += input->DoRead(&object->values[1], 4);
-    input = stream->input;
+    input = stream->m_pkOstr;
     input->absoluteCurrentPos += input->DoRead(&object->values[2], 4);
 }
 }   // namespace ns_BSGrabIKNote_SaveBinary
@@ -229,15 +229,15 @@ NiObject* BSGrabIKNote::CreateClone(NiCloningProcess& arCloneData)
 
 // @f4 0x141c48710
 namespace ns_BSGrabIKNote_CopyMembers {
-struct Object;
+struct BSGrabIKNote;
 struct Arg1;
 
-struct Object
+struct BSGrabIKNote
 {
 	char pad00[0x18];
 	unsigned int u18;
 	unsigned int u1c;
-	unsigned int u20;
+	unsigned int eState;
 };
 
 struct Arg1
@@ -250,72 +250,72 @@ struct Arg1
 
 void BSAnimNote_CopyMembers();
 
-void BSGrabIKNote_CopyMembers(Object* apThis, Arg1* apArg1)
+void BSGrabIKNote_CopyMembers(BSGrabIKNote* apThis, Arg1* apArg1)
 {
 	BSAnimNote_CopyMembers();
 	apArg1->u18 = apThis->u18;
 	apArg1->u1c = apThis->u1c;
-	unsigned int u202 = apThis->u20;
+	unsigned int u202 = apThis->eState;
 	apArg1->u20 = u202;
 }
 }   // namespace ns_BSGrabIKNote_CopyMembers
 
 // @f4 0x141c48750
 namespace ns_BSGrabIKNote_ctor_GRABIK_ARM {
-struct Object;
+struct BSGrabIKNote;
 
-struct Object
+struct BSGrabIKNote
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
-	float f14;
-	unsigned int u18;
-	float f1c;
-	unsigned int u20;
+	unsigned int eType;
+	float fTime;
+	unsigned int eArm;
+	float fGain;
+	unsigned int eState;
 };
 
 extern void* BSGrabIKNote_vftable[];
 void NiObject_ctor();
 
-Object* BSGrabIKNote_ctor_GRABIK_ARM(Object* apThis, float afArg1, unsigned int auiArg2, float afArg3, unsigned int auiArg4)
+BSGrabIKNote* BSGrabIKNote_ctor_GRABIK_ARM(BSGrabIKNote* apThis, float afArg1, unsigned int auiArg2, float afArg3, unsigned int auiArg4)
 {
 	NiObject_ctor();
-	apThis->f14 = afArg1;
+	apThis->fTime = afArg1;
 	apThis->pVtable = BSGrabIKNote_vftable;
-	apThis->f1c = afArg3;
-	apThis->u18 = (unsigned int)auiArg2;
-	apThis->u20 = (unsigned int)auiArg4;
-	apThis->u10 = 1;
+	apThis->fGain = afArg3;
+	apThis->eArm = (unsigned int)auiArg2;
+	apThis->eState = (unsigned int)auiArg4;
+	apThis->eType = 1;
 	return apThis;
 }
 }   // namespace ns_BSGrabIKNote_ctor_GRABIK_ARM
 
 // @f4 0x141c487c0
 namespace ns_BSGrabIKNote_ctor_float {
-struct Object;
+struct BSGrabIKNote;
 
-struct Object
+struct BSGrabIKNote
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
-	float f14;
+	unsigned int eType;
+	float fTime;
 	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned int eState;
 };
 
 extern void* BSGrabIKNote_vftable[];
 void NiObject_ctor();
 
-Object* BSGrabIKNote_ctor(Object* apThis, float afArg1)
+BSGrabIKNote* BSGrabIKNote_ctor(BSGrabIKNote* apThis, float afArg1)
 {
 	NiObject_ctor();
-	apThis->u10 = 1;
-	apThis->f14 = afArg1;
+	apThis->eType = 1;
+	apThis->fTime = afArg1;
 	apThis->pVtable = BSGrabIKNote_vftable;
 	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->eState = 0;
 	return apThis;
 }
 }   // namespace ns_BSGrabIKNote_ctor_float
@@ -359,7 +359,7 @@ void CreateNS_BSGrabIKNote_Create(void)
 
 // @f4 0x141c489c0
 namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM {
-class Stream
+class NiBinaryStream
 {
 public:
     virtual void v0();
@@ -369,15 +369,15 @@ public:
     virtual void v4();
     virtual uint64_t Write(const void* data, uint64_t size);
 
-    uint64_t position;      // 0x08
+    uint64_t m_uiAbsoluteCurrentPos;      // 0x08
 
     void WriteDwords(const void* data, uint32_t count)
     {
-        position += Write(data, (uint64_t)count * 4);
+        m_uiAbsoluteCurrentPos += Write(data, (uint64_t)count * 4);
     }
 };
 
-void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM(Stream* self, const void* data, uint32_t count)
+void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM(NiBinaryStream* self, const void* data, uint32_t count)
 {
     self->WriteDwords(data, count);
 }
@@ -385,7 +385,7 @@ void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_ARM(Stream* self, const void* data, 
 
 // @f4 0x141c489e0
 namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE {
-struct Object
+struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
@@ -393,12 +393,12 @@ struct Object
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t unknown028(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(Object* object, uint64_t value, uint32_t count)
+void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->total += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE
 
@@ -569,15 +569,15 @@ void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* apThis, void* apValue)
 
 // @f4 0x141c48ac0
 namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM(Object* object, void* context)
+void NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -585,15 +585,15 @@ void NiStreamSaveBinary_BSGrabIKNote_GRABIK_ARM(Object* object, void* context)
 
 // @f4 0x141c48af0
 namespace ns_NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE(Object* object, void* context)
+void NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -601,24 +601,24 @@ void NiStreamSaveBinary_BSGrabIKNote_GRABIK_STATE(Object* object, void* context)
 
 // @f4 0x141c48b20
 namespace ns_BSAnimNote_ctor {
-struct Object;
+struct BSAnimNote;
 
-struct Object
+struct BSAnimNote
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
-	float f14;
+	unsigned int eType;
+	float fTime;
 };
 
 extern void* BSAnimNote_vftable[];
 void NiObject_ctor();
 
-Object* BSAnimNote_ctor(Object* apThis, unsigned int auiArg1, float afArg2)
+BSAnimNote* BSAnimNote_ctor(BSAnimNote* apThis, unsigned int auiArg1, float afArg2)
 {
 	NiObject_ctor();
-	apThis->f14 = afArg2;
-	apThis->u10 = (unsigned int)auiArg1;
+	apThis->fTime = afArg2;
+	apThis->eType = (unsigned int)auiArg1;
 	apThis->pVtable = BSAnimNote_vftable;
 	return apThis;
 }

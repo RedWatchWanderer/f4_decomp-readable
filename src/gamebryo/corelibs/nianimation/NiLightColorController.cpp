@@ -14,13 +14,13 @@
 
 // @f4 0x141c3c200
 namespace ns_NiLightColorController_CopyMembers {
-struct Object;
+struct NiLightColorController;
 struct Arg1;
 
-struct Object
+struct NiLightColorController
 {
 	char pad00[0x50];
-	unsigned short u50;
+	unsigned short m_uFlags;
 };
 
 struct Arg1
@@ -31,10 +31,10 @@ struct Arg1
 
 void NiPoint3InterpController_CopyMembers();
 
-void NiLightColorController_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiLightColorController_CopyMembers(NiLightColorController* apThis, Arg1* apArg1)
 {
 	NiPoint3InterpController_CopyMembers();
-	unsigned short u502 = apThis->u50;
+	unsigned short u502 = apThis->m_uFlags;
 	apArg1->u50 = (unsigned short)u502;
 }
 }   // namespace ns_NiLightColorController_CopyMembers
@@ -42,38 +42,38 @@ void NiLightColorController_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141c3c230
 namespace ns_NiLightColorController_LoadBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x398.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x398];
-    Stream* stream;
+    NiBinaryStream* m_pkIstr;
 };
 
 // A record with a 2-byte field at +0x50.  src: reasoned name
-struct Record {
+struct NiLightColorController {
     char unknown000[0x50];
-    uint16_t value;
+    uint16_t m_uFlags;
 
-    void NiLightColorController_LoadBinary(File* file);
+    void NiLightColorController_LoadBinary(NiStream* file);
 };
 
-void NiPoint3InterpController_LoadBinary(Record* record, File* file);
+void NiPoint3InterpController_LoadBinary(NiLightColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiLightColorController_LoadBinary(File* file)
+void NiLightColorController::NiLightColorController_LoadBinary(NiStream* file)
 {
     NiPoint3InterpController_LoadBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 2);
+    NiBinaryStream* s = file->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_uFlags, 2);
 }
 }   // namespace ns_NiLightColorController_LoadBinary
 
@@ -98,7 +98,7 @@ bool NiLightColorController_RegisterStreamables()
 // @f4 0x141c3c2b0
 namespace ns_NiLightColorController_SaveBinary {
 // A byte stream.  src: reasoned name
-struct Stream {
+struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
@@ -106,31 +106,31 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
-struct File {
+struct NiStream {
     char unknown000[0x3a0];
-    Stream* stream;
+    NiBinaryStream* m_pkOstr;
 };
 
 // A record with a 2-byte field at +0x50.  src: reasoned name
-struct Record {
+struct NiLightColorController {
     char unknown000[0x50];
-    uint16_t value;
+    uint16_t m_uFlags;
 
-    void NiLightColorController_SaveBinary(File* file);
+    void NiLightColorController_SaveBinary(NiStream* file);
 };
 
-void NiPoint3InterpController_SaveBinary(Record* record, File* file);
+void NiPoint3InterpController_SaveBinary(NiLightColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void Record::NiLightColorController_SaveBinary(File* file)
+void NiLightColorController::NiLightColorController_SaveBinary(NiStream* file)
 {
     NiPoint3InterpController_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 2);
+    NiBinaryStream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_uFlags, 2);
 }
 }   // namespace ns_NiLightColorController_SaveBinary
 
@@ -283,20 +283,20 @@ NiObject* NiLightColorController::CreateObject()
 
 // @f4 0x141c3c400
 namespace ns_NiLightColorController_ctor {
-struct Object
+struct NiLightColorController
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned short u50;
+	unsigned short m_uFlags;
 };
 extern void* NiLightColorController_vftable[];
-void NiPoint3InterpController_ctor(Object* apThis);
+void NiPoint3InterpController_ctor(NiLightColorController* apThis);
 
-Object* NiLightColorController_ctor(Object* apThis)
+NiLightColorController* NiLightColorController_ctor(NiLightColorController* apThis)
 {
 	NiPoint3InterpController_ctor(apThis);
 	apThis->pVtable = NiLightColorController_vftable;
-	apThis->u50 = 0;
+	apThis->m_uFlags = 0;
 	return apThis;
 }
 }   // namespace ns_NiLightColorController_ctor
@@ -310,19 +310,19 @@ public:
 	virtual void DeleteThis();
 	volatile long m_uiRefCount;
 };
-struct Object
+struct NiLightColorController
 {
 	void** pVtable;
 	char pad08[0x40];
-	NiRefObject* p48;
+	NiRefObject* m_spInterpolator;
 };
 extern void* NiLightColorController_vftable[];
-void NiTimeController_dtor(Object* apThis);
+void NiTimeController_dtor(NiLightColorController* apThis);
 
-void NiLightColorController_dtor(Object* apThis)
+void NiLightColorController_dtor(NiLightColorController* apThis)
 {
 	apThis->pVtable = NiLightColorController_vftable;
-	if (NiRefObject* p48 = apThis->p48)
+	if (NiRefObject* p48 = apThis->m_spInterpolator)
 	{
 		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
 			p48->DeleteThis();
@@ -348,10 +348,10 @@ uint64_t NiLightColorController_GetCtlrID(uint64_t self)
 namespace ns_NiLightColorController_InterpTargetIsCorrectType {
 struct TypeInfo { const char* name; TypeInfo* parent; };
 extern TypeInfo NiLight_ms_RTTI;
-struct Object { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
-struct Controller { bool NiLightColorController_InterpTargetIsCorrectType(Object* object) const; };
+struct NiObjectNET { virtual void slot0(); virtual void slot1(); virtual TypeInfo* getType(); };
+struct NiLightColorController { bool NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* object) const; };
 // Checks the object's runtime type and its ancestors.
-bool Controller::NiLightColorController_InterpTargetIsCorrectType(Object* object) const {
+bool NiLightColorController::NiLightColorController_InterpTargetIsCorrectType(NiObjectNET* object) const {
  if(object) {
   TypeInfo* type=object->getType();
   if(type) { do { if(type==&NiLight_ms_RTTI) return true; type=type->parent; } while(type); }
@@ -419,7 +419,7 @@ void CreateNS_NiLightColorController_Create(void)
 
 // @f4 0x141c3c700
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController {
-struct Stream
+struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
@@ -427,12 +427,12 @@ struct Stream
 	virtual void F3();
 	virtual void F4();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
-	__int64 iPos;
+	__int64 m_uiAbsoluteCurrentPos;
 };
 
-void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(Stream* apThis, void* apValue, unsigned int auiCount)
+void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController(NiBinaryStream* apThis, void* apValue, unsigned int auiCount)
 {
-	apThis->iPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
+	apThis->m_uiAbsoluteCurrentPos += apThis->Op(apValue, static_cast<unsigned __int64>(auiCount) * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiLightColorController
 
@@ -548,22 +548,22 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController(v
 
 // @f4 0x141c3c7b0
 namespace ns_NiPoint3InterpController_dtor {
-struct RefCounted
+struct NiInterpolator
 {
-	virtual ~RefCounted() {}
+	virtual ~NiInterpolator() {}
 	virtual void DeleteThis() {}
-	long refCount;
+	long m_uiRefCount;
 
 	void DecRef()
 	{
-		if ( _InterlockedDecrement( &refCount ) == 0 )
+		if ( _InterlockedDecrement( &m_uiRefCount ) == 0 )
 		{
 			DeleteThis();
 		}
 	}
 };
 
-struct Container
+struct NiPoint3InterpController
 {
 	uint64_t unk_field_1;
 	uint64_t unk_field_2;
@@ -572,16 +572,16 @@ struct Container
 	uint64_t unk_field_5;
 	uint64_t unk_field_6;
 	uint64_t unk_field_7;
-	uint64_t unk_field_8;
-	uint64_t unk_field_9;
-	RefCounted* refCountedPtr;
+	uint64_t m_pkTarget;
+	uint64_t m_spNext;
+	NiInterpolator* m_spInterpolator;
 };
 
 extern "C" void NiTimeController_dtor(void* param);
 
-void NiPoint3InterpController_dtor(Container* container)
+void NiPoint3InterpController_dtor(NiPoint3InterpController* container)
 {
-	RefCounted* ptr = container->refCountedPtr;
+	NiInterpolator* ptr = container->m_spInterpolator;
 	if ( ptr )
 	{
 		ptr->DecRef();

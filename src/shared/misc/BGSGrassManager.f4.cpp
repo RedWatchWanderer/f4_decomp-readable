@@ -1610,12 +1610,12 @@ struct Reader {
   ~Reader();
 };
 
-struct ModelArgs {
+struct ArgsType {
   int eLODFadeMult;
   unsigned uiLoadLevel;
   unsigned char flags;
 };
-extern ModelArgs cellGrassArgs;
+extern ArgsType cellGrassArgs;
 extern unsigned S22_BGSGrassManager;
 extern void atexit_anonymous_namespace_BGSGrassManagerDemandGrassModel_cellGrassArgs();
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
@@ -1641,10 +1641,10 @@ inline Reader::~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pCu
 extern EntryHandle &BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(EntryHandle *self, ResourceEntry *entry);
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(EntryDBBase *self, ResourceEntry *entry, unsigned &action, unsigned priority);
 extern ErrorCode BSResource_EntryDBBase_QueueToStreamer_BSModelDB(EntryDBBase *self, const char *name, ResourceEntry *entry, unsigned priority,
-                               ModelArgs &args);
+                               ArgsType &args);
 extern ErrorCode BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(EntryDB *db, EntryHandle &handle, bool flush, unsigned maxPriority);
 extern ErrorCode BSResource_EntryDBBase_DemandEntry_BSModelDB(EntryDBBase *self, const char *name, ResourceEntry *entry, EntryHandle &handle,
-                               ModelArgs &args, bool search);
+                               ArgsType &args, bool search);
 
 static __forceinline ResourceEntry *AcquireEntry(Cache &cache, const ID &id) {
   ResourceEntry *entry = BSResource_REntryCache_AcquireIfExist_NiNode(&cache, id);
@@ -2068,7 +2068,7 @@ namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSModelDB {
 
 // The record the caller names the entry with: the form's own identity, and one bit per part of
 // it the search should honour.
-struct FormRecord
+struct ArgsType
 {
     uint32_t formId;
     uint32_t fileId;
@@ -2118,7 +2118,7 @@ extern bool BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB(Owner* owner, uin
 extern void BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(Owner* owner, OwnerKey* key, ExtraKey* search, bool notify);
 
 // BSResource_EntryDBBase_QueueToStreamer_BSModelDB  // src: unknown
-int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* name, OwnerKey* key, uint32_t count, const FormRecord* record)
+int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(Owner* owner, const char* name, OwnerKey* key, uint32_t count, const ArgsType* record)
 {
     uint64_t nameStorage;
     ExtraKey entry;

@@ -107,7 +107,7 @@ struct Membera0
 	char data[0x8];
 };
 
-struct Object
+struct BGSMaterialObject
 {
 	void** pVtable;
 	char pad08[0x18];
@@ -115,24 +115,24 @@ struct Object
 	char pad28[0x28];
 	void** pVtable50;
 	char pad58[0x48];
-	Membera0 ka0;
+	Membera0 FileDataA;
 };
 extern void* BGSMaterialObject_vftable_TESForm[];
 extern void* BGSMaterialObject_vftable_TESModel[];
 extern void* BGSMaterialObject_vftable_BSMaterialObject[];
-void BGSMaterialObject_ClearData(Object* apThis);
+void BGSMaterialObject_ClearData(BGSMaterialObject* apThis);
 void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(void* apThis);
 void BSMaterialObject_dtor(void* apThis);
 void TESModel_dtor(void* apThis);
-void TESForm_dtor(Object* apThis);
+void TESForm_dtor(BGSMaterialObject* apThis);
 
-void BGSMaterialObject_dtor(Object* apThis)
+void BGSMaterialObject_dtor(BGSMaterialObject* apThis)
 {
 	apThis->pVtable = BGSMaterialObject_vftable_TESForm;
 	apThis->pVtable20 = BGSMaterialObject_vftable_TESModel;
 	apThis->pVtable50 = BGSMaterialObject_vftable_BSMaterialObject;
 	BGSMaterialObject_ClearData(apThis);
-	BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(&apThis->ka0);
+	BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(&apThis->FileDataA);
 	BSMaterialObject_dtor(&apThis->pVtable50);
 	TESModel_dtor(&apThis->pVtable20);
 	TESForm_dtor(apThis);
@@ -180,22 +180,22 @@ struct Array : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
-struct LocalBGSMaterialObject
+struct BGSMaterialObject
 {
     virtual void Unused();
 
     char pad[0x80];
-    Array shaders;
-    Array files;
+    Array PropertyA;
+    Array FileDataA;
 
     void BGSMaterialObject_ClearData() throw();
 };
 
-void LocalBGSMaterialObject::BGSMaterialObject_ClearData() throw()
+void BGSMaterialObject::BGSMaterialObject_ClearData() throw()
 {
     StateGuard guard(0x62);
 
-    Array* fileArray = &files;
+    Array* fileArray = &FileDataA;
     FileData* fileData = static_cast<FileData*>(fileArray->data);
     if (fileData)
     {
@@ -219,7 +219,7 @@ void LocalBGSMaterialObject::BGSMaterialObject_ClearData() throw()
         fileArray->size = 0;
     }
 
-    Array* shaderArray = &shaders;
+    Array* shaderArray = &PropertyA;
     Shader** shaderList = static_cast<Shader**>(shaderArray->data);
     if (shaderList)
     {
@@ -325,19 +325,19 @@ bool BGSMaterialObject_lambda_eb6729d1_helper_func_cdecl(void* const& item)
 
 // @f4 0x1404b2120
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty {
-struct RefCounted {
+struct NiAlphaProperty {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(NiAlphaProperty* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    NiAlphaProperty* object;
 };
 
 struct RefArray {
@@ -346,7 +346,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty(RefArray* array, RefCounted* item)
+unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProperty(RefArray* array, NiAlphaProperty* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -359,19 +359,19 @@ unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiAlphaProp
 
 // @f4 0x1404b2190
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty {
-struct RefCounted {
+struct NiShadeProperty {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(NiShadeProperty* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
-    RefCounted* object;
+    NiShadeProperty* object;
 };
 
 struct RefArray {
@@ -380,7 +380,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty(RefArray* array, RefCounted* item)
+unsigned int BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add_NiShadeProperty(RefArray* array, NiShadeProperty* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -399,14 +399,14 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
     void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
 };
 
-struct ListOwner {
+struct TESDataHandler {
     uint8_t field_00[0x68];
     PointerArray lists[1];
 };
 
 int BGSMaterialObject_PropertyFreeFunc_operator_call(void* context, void* item);
 
-void TESDataHandler_ForEachFormOfType_BGSMaterialObject_PropertyFreeFunc(ListOwner* owner, int index, void* context)
+void TESDataHandler_ForEachFormOfType_BGSMaterialObject_PropertyFreeFunc(TESDataHandler* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
         if (item != nullptr && BGSMaterialObject_PropertyFreeFunc_operator_call(context, item) == 0) {
@@ -489,9 +489,9 @@ public:
     LocalBSTArray() throw() {}
 };
 
-struct Params
+struct DIRECTIONAL_DATA
 {
-    Params() : f08(0.4f), f0c(0.4f), f10(512.0f), f14(512.0f), f18(0.0f), f1c(0), f20(-1.0f), f24(1.0f), f28(0.0f) {}
+    DIRECTIONAL_DATA() : f08(0.4f), f0c(0.4f), f10(512.0f), f14(512.0f), f18(0.0f), f1c(0), f20(-1.0f), f24(1.0f), f28(0.0f) {}
     float f08, f0c, f10, f14, f18;
     uint32_t f1c;
     float f20, f24, f28;
@@ -509,7 +509,7 @@ public:
     BSMaterialObject();
     virtual ~BSMaterialObject();
 
-    Params params;            // 0x08
+    DIRECTIONAL_DATA params;            // 0x08
     Tail tail;                // 0x2c
     LocalBSTArray<void*> array;    // 0x38
 };
@@ -898,14 +898,14 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
-struct ReleasedObject
+struct FILE_DATA
 {
-    void* unk00;
+    void* pBuffer;
 };
 
-ReleasedObject* BGSMaterialObject_FILE_DATA_scalar_deleting_dtor(ReleasedObject* object, int flags)
+FILE_DATA* BGSMaterialObject_FILE_DATA_scalar_deleting_dtor(FILE_DATA* object, int flags)
 {
-    void* block = object->unk00;
+    void* block = object->pBuffer;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -927,9 +927,9 @@ ReleasedObject* BGSMaterialObject_FILE_DATA_scalar_deleting_dtor(ReleasedObject*
 // @f4 0x1404b2a20
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
-struct PairEntry
+struct FILE_DATA
 {
-    void* first;
+    void* pBuffer;
     void* second;
 };
 
@@ -939,12 +939,12 @@ struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add(PairEntryArray* array, const PairEntry& value)
+uint32_t BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add(PairEntryArray* array, const FILE_DATA& value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     const uint32_t index = array->AddUninitialized(allocator, array->capacity, sizeof(value));
     if (index != uint32_t(-1))
-        ::new (static_cast<PairEntry*>(array->data) + index) PairEntry(value);
+        ::new (static_cast<FILE_DATA*>(array->data) + index) FILE_DATA(value);
     return index;
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add
@@ -1213,7 +1213,7 @@ void* ConcreteFormFactory_BGSMaterialObject_130_GetFormName(UnkObject* self) {
 namespace ns_NiStream_GetObjectAt {
 // NiStream_GetObjectAt: returns entry a_index of the pointer array whose data is at +0x360.
 // src: reasoned (name unknown)
-struct Object {
+struct NiStream {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -1273,7 +1273,7 @@ struct Object {
     uint64_t unk1C0;  // 1C0
     uint64_t unk1C8;  // 1C8
     uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
+    uint64_t m_kGroups_ExtendedBuffer_Core_Buffer;  // 1D8
     uint64_t unk1E0;  // 1E0
     uint64_t unk1E8;  // 1E8
     uint64_t unk1F0;  // 1F0
@@ -1312,24 +1312,24 @@ struct Object {
     uint64_t unk2F8;  // 2F8
     uint64_t unk300;  // 300
     uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
+    uint64_t m_pkSearchPath;  // 310
     uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
+    uint64_t m_kObjects_m_pBase;  // 320
     uint64_t unk328;  // 328
     uint64_t unk330;  // 330
     uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
+    uint64_t m_kObjectSizes_m_pBase;  // 340
     uint64_t unk348;  // 348
     uint64_t unk350;  // 350
     uint64_t unk358;  // 358
-    void**   data;  // 360
+    void**   m_kTopObjects_m_pBase;  // 360
 
     void* NiStream_GetObjectAt(uint32_t a_index);
 };
 
-void* Object::NiStream_GetObjectAt(uint32_t a_index)
+void* NiStream::NiStream_GetObjectAt(uint32_t a_index)
 {
-    return data[a_index];
+    return m_kTopObjects_m_pBase[a_index];
 }
 }   // namespace ns_NiStream_GetObjectAt
 

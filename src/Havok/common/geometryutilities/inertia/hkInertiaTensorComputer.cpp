@@ -855,27 +855,27 @@ void hkInertiaTensorComputer_shiftInertiaFromCom(const hkVector4f& arShift, cons
 
 // @f4 0x141768100
 namespace ns_scaleMassProperties {
-struct VectorSource {
+struct hkSimdFloat32 {
     __m128 values;
 };
 
-struct ScalarTarget {
-    uint32_t unk00;
-    float scalar;
+struct hkMassProperties {
+    uint32_t m_volume;
+    float m_mass;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
 };
 
-void hkMatrix3f_mul_hkSimdFloat32(void* target, VectorSource* source);
+void hkMatrix3f_mul_hkSimdFloat32(void* target, hkSimdFloat32* source);
 
-void scaleMassProperties(VectorSource* source, ScalarTarget* target)
+void scaleMassProperties(hkSimdFloat32* source, hkMassProperties* target)
 {
-    __m128 factor = _mm_set1_ps(target->scalar);
+    __m128 factor = _mm_set1_ps(target->m_mass);
     __m128 product = _mm_mul_ps(factor, source->values);
     hkMatrix3f_mul_hkSimdFloat32(&target->unk20, source);
-    _mm_store_ss(&target->scalar, product);
+    _mm_store_ss(&target->m_mass, product);
 }
 }   // namespace ns_scaleMassProperties
 
@@ -1362,7 +1362,7 @@ void hkVector4f_setPermutation_8721(__m128* dst, const __m128* src) {
 
 // @f4 0x141768e30
 namespace ns_hkVector4f_setSelect_9 {
-struct Float4
+struct hkVector4f
 {
     float x;
     float y;
@@ -1372,7 +1372,7 @@ struct Float4
 
 extern const __m128 hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer;
 
-void hkVector4f_setSelect_9(Float4* out, const Float4& a, const Float4& b)
+void hkVector4f_setSelect_9(hkVector4f* out, const hkVector4f& a, const hkVector4f& b)
 {
     __m128 selector = hkVector4fComparison_maskToComparison_36_hkInertiaTensorComputer;
     __m128 first = _mm_load_ps(&a.x);
@@ -1487,7 +1487,7 @@ struct hkMassProperties
 };
 
 // src: PDB 1.10.155
-struct hkTransform
+struct hkTransformf
 {
     __m128 m_rotationCol0;
     __m128 m_rotationCol1;
@@ -1499,7 +1499,7 @@ struct hkTransform
 struct hkMassElement
 {
     hkMassProperties m_properties;
-    hkTransform m_transform;
+    hkTransformf m_transform;
 };
 
 // src: PDB 1.10.155

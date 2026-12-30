@@ -406,7 +406,7 @@ extern float fMapMarkerMinPercentSize_uValue_str;
 extern float fCompMarkerHeight_uValue_str;
 extern float real_3c23d70a;
 
-struct LocalHUDMarkerData {
+struct HUDMarkerData {
     uint32_t hRef;
     float tMarkerLocation[3];
     float MovieCoords[2];
@@ -418,7 +418,7 @@ struct LocalHUDMarkerData {
     char pad[12];
 };
 
-float HUDMarkerData_CalculateLocationMarkerScale(const LocalHUDMarkerData* self)
+float HUDMarkerData_CalculateLocationMarkerScale(const HUDMarkerData* self)
 {
     float maxDist = HUDMarkerData_fMarkerRevealDistSqr;
     float scale;

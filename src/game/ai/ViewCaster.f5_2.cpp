@@ -26,11 +26,11 @@
 
 // Stand-in type, member and helper names are ours unless identified by the PDB, shared headers or cited sources.
 typedef NiPoint3 Point;
-struct World;
+struct hknpBSWorld;
 class bhkWorld {
   public:
     uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    World* world;
+    hknpBSWorld* world;
 };
 
 // Q14: Use the shared handle storage directly and construct Handle at each conversion.
@@ -394,7 +394,7 @@ struct BodyOwner {
     Node* node;
     Node* GetSceneObject() const { return node; }
 };
-struct CollisionShape;
+struct hknpShape;
 struct CFilter {
     CFilter() {}
     CFilter(unsigned aeLayer, unsigned aiGroup, unsigned aePart) { filter = aeLayer | (aiGroup << 16) | (aePart << 8); }
@@ -408,21 +408,21 @@ struct hknpBodyId {
     unsigned value;
 };
 // src: PC_PDB_2019 hknpBody. The user data holds the body owner here.
-struct Body {
+struct hknpBody {
     hkTransformf transform;
     uint32_t flags, filter;
-    CollisionShape* shape;
+    hknpShape* m_shape;
     hkAabb16 aabb;
     hknpBodyId id, nextAttachedBodyId;
     uint32_t motionId, broadPhaseId;
-    uint16_t materialId;
+    uint16_t m_materialId;
     uint8_t qualityId, timAngle;
     uint16_t maxTimDistance, maxContactDistance;
-    uint32_t indexIntoActiveListOrDeactivatedIslandId;
+    uint32_t m_indexIntoActiveListOrDeactivatedIslandId;
     hkHalf radiusOfComCenteredBoundingSphere;
     uint8_t spuFlags, shapeSizeDiv16;
     hkPackedUnitVector<4> motionToBodyRotation;
-    BodyOwner* owner;
+    BodyOwner* m_userData;
 };
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
@@ -434,9 +434,9 @@ class BodyReadAccess {
   private:
     uintptr_t& lock;
 };
-struct World {
+struct hknpBSWorld {
     uint64_t unk0, unk8, unk10, unk18;
-    Body* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     uint64_t unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
     uint64_t unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8, unke0;
     uint64_t unke8, unkf0, unkf8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140;
@@ -456,13 +456,13 @@ struct World {
     uint64_t unk628, unk630, unk638, unk640, unk648, unk650, unk658, unk660, unk668, unk670, unk678, unk680;
     uint64_t unk688;
     uintptr_t bodyLock;
-    __forceinline Body& GetBody(hknpBodyId id) {
+    __forceinline hknpBody& GetBody(hknpBodyId id) {
         BodyReadAccess access(bodyLock);
-        return bodies[int(id.value)];
+        return m_bodyManager_m_bodies_m_data[int(id.value)];
     }
 };
-inline Node* GetBodyNode(const Body* body) {
-    return body->owner ? body->owner->GetSceneObject() : 0;
+inline Node* GetBodyNode(const hknpBody* body) {
+    return body->m_userData ? body->m_userData->GetSceneObject() : 0;
 }
 // TESCameraState: camera, reference count and id at their PDB offsets
 struct CameraState {
@@ -610,8 +610,8 @@ struct HitData {
     // Q14: clear query type and hit result together.
     uint64_t queryFlags;
 };
-struct Hit : HitData {
-    __forceinline Hit() {
+struct hknpCollisionResult : HitData {
+    __forceinline hknpCollisionResult() {
         queryFlags = 0;
         position.m_quad = _mm_setzero_ps();
         normal = _mm_setzero_ps();
@@ -636,16 +636,16 @@ class hknpAllHitsCollector : public hkBaseObject {
     void sortHits();
     virtual void OnQuery();
     virtual void ResetHits();
-    virtual void AddHit(const Hit&);
+    virtual void AddHit(const hknpCollisionResult&);
     virtual bool HasHits() const;
     virtual int GetNumHits() const;
-    virtual const Hit* GetHits() const;
+    virtual const hknpCollisionResult* GetHits() const;
     unsigned hints;
     __m128 threshold;
     int getNumHits() const { return hits.getSize(); }
     bool hasHit() const { return getNumHits() != 0; }
-    const Hit* getHits() const { return hits.begin(); }
-    hkInplaceArray<Hit, 10> hits;
+    const hknpCollisionResult* getHits() const { return hits.begin(); }
+    hkInplaceArray<hknpCollisionResult, 10> hits;
     __forceinline hknpAllHitsCollector() : hints(0) { Reset(); }
     __forceinline void Reset() {
         threshold = g_vectorfConstants_34_m128_f32_0;
@@ -729,11 +729,11 @@ class hknpClosestHitCollector {
     virtual void Destroy();
     virtual void OnQuery();
     virtual void ResetHits();
-    virtual void AddHit(const Hit&);
+    virtual void AddHit(const hknpCollisionResult&);
     __forceinline hknpClosestHitCollector() : hints(0), found(false) { threshold = g_vectorfConstants_34_m128_f32_0; }
     unsigned hints;
     __m128 threshold;
-    Hit hit;
+    hknpCollisionResult hit;
     bool found;
 };
 struct Ray : CollisionQuery {
@@ -775,7 +775,7 @@ struct ShapeInfo {
         shapeScale = xmm_3f8000003f8000003f8000003f800000;
         shapeScaleOffset = _mm_setzero_ps();
     }
-    const Body* body;
+    const hknpBody* body;
     const void* rootShape;
     const void* parentShape;
     hknpShapeKeyPath shapeKeyPath;
@@ -786,11 +786,11 @@ struct ShapeInfo {
     __m128 shapeScale, shapeScaleOffset;
 };
 
-struct CollisionShape {
+struct hknpShape {
     struct Methods {
         void *slot00, *slot01, *slot02, *slot03, *slot04, *slot05, *slot06, *slot07, *slot08, *slot09, *slot10, *slot11,
             *slot12, *slot13, *slot14, *slot15, *slot16, *slot17, *slot18, *slot19, *slot20, *slot21;
-        void (*CastRay)(CollisionShape*, QuerySpace*, Ray*, FilterData*, ShapeInfo*, hknpClosestHitCollector*);
+        void (*CastRay)(hknpShape*, QuerySpace*, Ray*, FilterData*, ShapeInfo*, hknpClosestHitCollector*);
     }* methods;
 };
 extern char str_Et[];
@@ -812,21 +812,21 @@ struct Monitor {
         }
     }
 };
-void hknpBSWorld_markForWrite(World*);
-void hknpBSWorld_markForRead(World*);
-void hknpBSWorld_unmarkForRead(World*);
-void hknpBSWorld_unmarkForWrite(World*);
+void hknpBSWorld_markForWrite(hknpBSWorld*);
+void hknpBSWorld_markForRead(hknpBSWorld*);
+void hknpBSWorld_unmarkForRead(hknpBSWorld*);
+void hknpBSWorld_unmarkForWrite(hknpBSWorld*);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void* PlayerCharacter_GetActorDoingPlayerCommand(Reference*);
 CameraNode* PlayerCamera_GetCameraNode(Camera*);
-void hknpWorld_castShape(World*, ShapeCast*, const void*, hknpAllHitsCollector*, void*);
+void hknpWorld_castShape(hknpBSWorld*, ShapeCast*, const void*, hknpAllHitsCollector*, void*);
 Reference* TESObjectREFR_FindReferenceFor3D(Node*);
 bool ViewCaster_IsCameraLookingAtTeammate(PickData*, Reference*);
 void BGSObjectInstance_ctor_TESForm(ObjectInstance*, Reference*, Instance*);
 bool BGSEntryPoint_HandleEntryPoint(int, Reference*, ...);
 void* InteractionUtils_GetPassengerMountKeyword();
-void hkVector4f_setTransformedInversePos_hkTransformf(__m128*, Body*, const __m128*);
-void* bhkNPCollisionObject_Getbhk_hknpBody(Body*);
+void hkVector4f_setTransformedInversePos_hkTransformf(__m128*, hknpBody*, const __m128*);
+void* bhkNPCollisionObject_Getbhk_hknpBody(hknpBody*);
 bool bhkNPCollisionObject_IsTrigger(void*);
 struct QueryTriangle {
     __m128 unk00, unk10, unk20, unk30, unk40, unk50, unk60, unk70, unk80, unk90, unka0, unkb0, unkc0, unkd0, unke0;
@@ -849,7 +849,7 @@ struct ProcessInfo {
 ProcessInfo* Actor_GetCharController(Reference*);
 void bhkPickData_ctor_hkVector4f(Query*, CFilter, const hkVector4f&, const hkVector4f&);
 void bhkWorld_PickObject(bhkWorld*, Query*);
-Node* bhkPickData_GetNiAVObject_hknpRayCastQueryResult(Query*, const Hit*);
+Node* bhkPickData_GetNiAVObject_hknpRayCastQueryResult(Query*, const hknpCollisionResult*);
 void bhkPickData_dtor(Query*);
 inline Query::~Query() {
     bhkPickData_dtor(this);
@@ -883,8 +883,8 @@ struct Handle : ReferenceHandle {
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(this, ref);
     }
 };
-static_assert(sizeof(Body) == 0x90, "Body stride");
-static_assert(sizeof(Hit) == 0x60, "Collision result stride");
+static_assert(sizeof(hknpBody) == 0x90, "Body stride");
+static_assert(sizeof(hknpCollisionResult) == 0x60, "Collision result stride");
 static_assert(offsetof(Query, collector) == 0xd0, "Query collector");
 static_assert(offsetof(Reference, activationRange) == 0xcd4, "Activation distance");
 static_assert(offsetof(CameraState, zoom) == 0xec, "Camera zoom");
@@ -968,7 +968,7 @@ class bhkWorldLock {
                 hknpBSWorld_unmarkForWrite(pWorld);
         }
     }
-    World* pWorld;
+    hknpBSWorld* pWorld;
     LockType eType;
 };
 
@@ -1048,7 +1048,7 @@ static __forceinline void CastShape(bhkWorld* apWorld, ShapeCast& query, hknpAll
     hknpWorld_castShape(apWorld->world, &query, &g_vectorfConstants_29_m128_f32_0, &hitCollector, 0);
 }
 // Q14: Construct triangle, query space, filter and shape info inside the inline ray cast.
-static __forceinline void CastAgainstShape(CollisionShape* shape, Body* body, Ray& shapeRayQuery,
+static __forceinline void CastAgainstShape(hknpShape* shape, hknpBody* body, Ray& shapeRayQuery,
                                            hknpClosestHitCollector& collector) {
     QueryTriangle triangle;
     hknpInplaceTriangleShape_ctor(&triangle, 0);
@@ -1155,13 +1155,13 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             hknpBodyId previousBody;
             previousBody.value = 0x7fffffff;
             for (int i = 0; i < hitCollector.getNumHits(); ++i) {
-                const Hit& hit = hitCollector.getHits()[i];
+                const hknpCollisionResult& hit = hitCollector.getHits()[i];
                 const CFilter filterInfo = hit.body.filter;
                 // Q14: Cache the group and world pointer separately.
                 const unsigned group = filterInfo.GetCollisionGroup();
                 bool blockingGroup = group == 1 || group == 7;
-                World* worldNP = apWorld->world;
-                Body* body = &worldNP->GetBody(hit.body.id);
+                hknpBSWorld* worldNP = apWorld->world;
+                hknpBody* body = &worldNP->GetBody(hit.body.id);
                 Node* node = GetBodyNode(body);
                 if (node) {
                     NiPointer<Reference> nodeRef(TESObjectREFR_FindReferenceFor3D(node));
@@ -1217,23 +1217,23 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                         Ray shapeRayQuery(fromInShapeSpace, toInShapeSpace);
                         shapeRayQuery.filterData.layer = castFilter.filter;
                         hknpClosestHitCollector collector;
-                        World* readLock = 0;
+                        hknpBSWorld* readLock = 0;
                         unsigned readMode = 2;
                         void* character = bhkNPCollisionObject_Getbhk_hknpBody(body);
                         const unsigned bodyLayer = body->filter & 127;
                         if (bodyLayer == 8 && character && bhkNPCollisionObject_IsTrigger(character) && !bhkAutoWorldMark_UseEmptyMarks) {
-                            World* world = apWorld->world;
+                            hknpBSWorld* world = apWorld->world;
                             if (world) {
                                 hknpBSWorld_markForRead(world);
                                 readLock = world;
                                 readMode = 0;
                             }
                         }
-                        CollisionShape* shape = body->shape;
+                        hknpShape* m_shape = body->m_shape;
                         {
                             Monitor* stream = static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance));
                             stream->Mark("TtCastRay");
-                            CastAgainstShape(shape, body, shapeRayQuery, collector);
+                            CastAgainstShape(m_shape, body, shapeRayQuery, collector);
                             stream->Mark(str_Et);
                         }
                         bool replace = (previousLayer == 11 || (previousLayer >= 26 && previousLayer <= 28)) &&

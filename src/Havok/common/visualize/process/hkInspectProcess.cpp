@@ -96,7 +96,7 @@ struct Source {
     uint32_t unk3c;
 };
 
-struct Owner {
+struct hkInspectProcess {
     uint64_t unk00;
     uint64_t unk08;
     Source source;
@@ -107,7 +107,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkMapBase_clear_uint64(Builder* builder);
 void hkMapBase_clearAndDeallocate_uint64(Builder* builder, const char* text);
 void hkMapBase_dtor_uint64(Builder* builder);
-void hkInspectProcess_writeObject(Owner* owner, uint64_t first, uint64_t second, uint32_t flags, Builder* builder);
+void hkInspectProcess_writeObject(hkInspectProcess* owner, uint64_t first, uint64_t second, uint32_t flags, Builder* builder);
 
 void hkInspectProcess_step(Source* source)
 {
@@ -116,7 +116,7 @@ void hkInspectProcess_step(Source* source)
     for (int32_t i = 0; i < (int32_t)source->count; ++i) {
         hkMapBase_clear_uint64(&builder);
         const Object& entry = source->entries[i];
-        hkInspectProcess_writeObject((Owner*)((char*)source - 0x10), entry.unk00, entry.unk08, 0, &builder);
+        hkInspectProcess_writeObject((hkInspectProcess*)((char*)source - 0x10), entry.unk00, entry.unk08, 0, &builder);
     }
 
     hkMapBase_clearAndDeallocate_uint64(&builder, reinterpret_cast<char*>(&hkContainerHeapAllocator_s_alloc));

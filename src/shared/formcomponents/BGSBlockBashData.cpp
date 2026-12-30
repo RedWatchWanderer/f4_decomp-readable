@@ -214,7 +214,7 @@ public:
     void* unk10;
 };
 
-class DataOwner
+class TBO_InstanceData
 {
 public:
     virtual void Unk_00(); virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03();
@@ -225,7 +225,7 @@ public:
     void BGSBlockBashData_ModBlockBashImpactData(TESForm** a_form, SourceForm* a_source);
 };
 
-void DataOwner::BGSBlockBashData_ModBlockBashImpactData(TESForm** a_form, SourceForm* a_source)
+void TBO_InstanceData::BGSBlockBashData_ModBlockBashImpactData(TESForm** a_form, SourceForm* a_source)
 {
     TESForm* form = *a_form;
     if (!form || form->formType != 0x68) {
@@ -407,12 +407,12 @@ public:
 };
 
 // What refers to the form that is attached.
-struct FormReference {
-    TESForm* form;
+struct Mod {
+    TESForm* Data;
 };
 
 // Something a form of type 0x66 can be attached to.
-class AttachmentOwner {
+class TBO_InstanceData {
 public:
     virtual void Unk00();
     virtual void Unk01();
@@ -422,15 +422,15 @@ public:
     virtual void DestroyData();
     virtual void CreateData();
 
-    void BGSBlockBashData_ModBlockBashMaterial(const FormReference& reference, TESForm* source);
+    void BGSBlockBashData_ModBlockBashMaterial(const Mod& reference, TESForm* source);
 };
 
 // Attaches the referenced form when it is of type 0x66, creating the owner's data (set up from the source form's
 // shared part) when there is none yet; with any other form the attachment is cleared and data that holds nothing
 // else is destroyed.
-void AttachmentOwner::BGSBlockBashData_ModBlockBashMaterial(const FormReference& reference, TESForm* source)
+void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& reference, TESForm* source)
 {
-    TESForm* form = reference.form;
+    TESForm* form = reference.Data;
     TESForm* attached = form && form->formType == 0x66 ? form : 0;
     AttachedData* data = GetData();
     if (attached && !data) {

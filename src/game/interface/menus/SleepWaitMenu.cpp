@@ -145,16 +145,16 @@ namespace ns_SleepWaitMenu_Call {
 class BSFixedString;
 
 // Arguments of a call from the menu's movie into code; the user data holds the function index given at registration.
-struct FunctionParams {
-    void* returnValue;
-    void* movie;
-    void* thisValue;
-    void* argsWithThis;
-    void* args;
-    uint32_t argCount;
-    void* userData;
+struct Params {
+    void* pRetVal;
+    void* pMovie;
+    void* pThis;
+    void* pArgsWithThisRef;
+    void* pArgs;
+    uint32_t ArgCount;
+    void* pUserData;
 
-    uint32_t GetFunctionIndex() const { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(userData)); }
+    uint32_t GetFunctionIndex() const { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pUserData)); }
 };
 
 struct UIMessageQueue {
@@ -166,12 +166,12 @@ const BSFixedString& InterfaceStrings_QSleepWaitMenu();
 
 class SleepWaitMenu {
 public:
-    void Call(const FunctionParams& params);
+    void Call(const Params& params);
     void SleepWaitMenu_OnAccept();
 };
 
 // Dispatches the menu's code functions by index: 0 runs the menu's handler, 1 queues message 3 (hide) for the menu.
-void SleepWaitMenu::Call(const FunctionParams& params)
+void SleepWaitMenu::Call(const Params& params)
 {
     switch (params.GetFunctionIndex()) {
     case 0:
@@ -204,13 +204,13 @@ int CopyRecordByte(Record* record, const unsigned char* value)
 
 // @f4 0x1412b1660
 namespace ns_SleepWaitMenu_UpdateCurrentTime {
-struct Object
+struct SleepWaitMenu
 {
     uint8_t pad0[0x20];
-    void* m20;
-    int m28;
+    void* MenuObj_pObjectInterface;
+    int MenuObj_Type;
     uint8_t pad2c[0x4];
-    void* m30;
+    void* MenuObj_mValue;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -239,18 +239,18 @@ struct StackObj40
     }
 };
 
-void SleepWaitMenu_UpdateCurrentTime(Object* apArg1)
+void SleepWaitMenu_UpdateCurrentTime(SleepWaitMenu* apArg1)
 {
     unsigned char tmp[272];
-    if (((unsigned int)((apArg1->m28 & 0x8f) - 8)) <= 3)
+    if (((unsigned int)((apArg1->MenuObj_Type & 0x8f) - 8)) <= 3)
     {
         Calendar_GetTimeDateString(BSTSingletonSDMBase_pinstanceS_Calendar, tmp, 0x104, 0);
-        void* value2 = apArg1->m30;
-        void* value3 = apArg1->m20;
+        void* value2 = apArg1->MenuObj_mValue;
+        void* value3 = apArg1->MenuObj_pObjectInterface;
         StackObj40 tmp2;
         tmp2.m0 = 0;
         tmp2.m10 = tmp;
-        int value4 = apArg1->m28;
+        int value4 = apArg1->MenuObj_Type;
         tmp2.m8 = 6;
         Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, 0, "SetCurrentTime", &tmp2, 1, ((value4 & 0x8f) == 0xa));
     }

@@ -10,35 +10,35 @@
 
 // @f4 0x14287d2a0
 namespace ns_BSRenderPass_ctor {
-struct Object
+struct BSRenderPass
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
+	unsigned __int64 pCommandBuffer;
+	unsigned __int64 pShader;
+	unsigned __int64 pShaderProperty;
+	unsigned __int64 pGeometry;
+	unsigned __int64 pInstanceGroupPass;
+	unsigned __int64 pDebrisInstanceGroupPass;
+	unsigned __int64 ppSceneLights;
+	unsigned __int64 pNext;
+	unsigned __int64 pPassGroupNext;
 	unsigned __int64 u48;
-	unsigned char u50;
+	unsigned char ucNumLights;
 };
 
 
-Object* BSRenderPass_ctor(Object* apThis)
+BSRenderPass* BSRenderPass_ctor(BSRenderPass* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
+	apThis->pCommandBuffer = 0;
+	apThis->pShader = 0;
+	apThis->pShaderProperty = 0;
+	apThis->pGeometry = 0;
+	apThis->pInstanceGroupPass = 0;
+	apThis->pDebrisInstanceGroupPass = 0;
+	apThis->ppSceneLights = 0;
+	apThis->pNext = 0;
+	apThis->pPassGroupNext = 0;
 	apThis->u48 = 0;
-	apThis->u50 = 0;
+	apThis->ucNumLights = 0;
 	return apThis;
 }
 }   // namespace ns_BSRenderPass_ctor

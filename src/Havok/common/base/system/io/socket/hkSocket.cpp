@@ -23,7 +23,7 @@ void hkSocket_getAddress(uint64_t self,uint64_t hostOut,uint32_t *portOut)
 
 // @f4 0x141997780
 namespace ns_hkSocket_ReaderAdapter_read {
-struct Sink {
+struct hkSocket {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -33,18 +33,18 @@ struct Sink {
     virtual int unk30(void* buffer, int count);
 };
 
-struct Stream {
+struct ReaderAdapter {
     uint64_t unk00;
     uint64_t unk08;
-    Sink* sink;
+    hkSocket* m_socket;
 };
 
-int hkSocket_ReaderAdapter_read(Stream* stream, void* buffer, int count)
+int hkSocket_ReaderAdapter_read(ReaderAdapter* stream, void* buffer, int count)
 {
     int written = 0;
     if (count > 0) {
         do {
-            int result = stream->sink->unk30((char*)buffer + written, count - written);
+            int result = stream->m_socket->unk30((char*)buffer + written, count - written);
             written += result;
             if (result == 0)
                 return written;
@@ -84,7 +84,7 @@ void* hkSocket_ReaderAdapter_isOk(Object* apArg1, void* apArg2)
 
 // @f4 0x141997830
 namespace ns_hkSocket_WriterAdapter_write {
-struct Reader {
+struct hkSocket {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
@@ -95,18 +95,18 @@ struct Reader {
     virtual int read(void* buffer, int count);
 };
 
-struct Stream {
+struct WriterAdapter {
     uint64_t unk00;
     uint64_t unk08;
-    Reader* reader;
+    hkSocket* m_socket;
 };
 
-int hkSocket_WriterAdapter_write(Stream* stream, char* buffer, int count)
+int hkSocket_WriterAdapter_write(WriterAdapter* stream, char* buffer, int count)
 {
     int total = 0;
     if (count > 0) {
         do {
-            int read = stream->reader->read(buffer + total, count - total);
+            int read = stream->m_socket->read(buffer + total, count - total);
             total += read;
             if (read == 0)
                 return total;
@@ -317,7 +317,7 @@ struct ThreadData
     Object2* allocator58;
 };
 
-struct Object
+struct hkSocket
 {
     void* vtable00;
     char pad08[0x2];
@@ -328,7 +328,7 @@ struct Object
     void* vtable28;
 };
 
-Object* hkSocket_scalar_deleting_dtor(Object* object, uint8_t flags)
+hkSocket* hkSocket_scalar_deleting_dtor(hkSocket* object, uint8_t flags)
 {
     void* vtable = &hkBaseObject_vftable;
     object->vtable28 = vtable;

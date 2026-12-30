@@ -207,39 +207,39 @@ void PART_DATA::Initialize()
 
 // @f4 0x14055ba40
 namespace ns_PART_DATA_LoadFrom {
-struct SavedRecordReader {
-    const unsigned char* bufferStart;
+struct ScrapStreamer {
+    const unsigned char* BufferA;
     const unsigned char* bufferEnd;
-    const unsigned char* cursor;
-    uint16_t version;
+    const unsigned char* pLoc;
+    uint16_t usVersion;
 
     void ReadBytes(void* buffer, uint32_t size) {
         unsigned char* destination = static_cast<unsigned char*>(buffer);
         for (uint32_t index = 0; index < size; ++index) {
-            destination[index] = *cursor;
-            ++cursor;
+            destination[index] = *pLoc;
+            ++pLoc;
         }
     }
 };
 
-struct SavedRecord {
-    uint32_t header;
+struct PART_DATA {
+    uint32_t fDamageMult;
     uint64_t headerForms[2];
-    uint32_t type;
+    uint32_t fExplosionGenericDebrisScale;
     uint64_t typeForms[2];
-    uint32_t kind;
+    uint32_t fDismemberGenericDebrisScale;
     uint64_t extraForms[2];
-    uint32_t extendedState;
+    uint32_t fOnCrippleGenericDebrisScale;
     uint32_t attributes[6];
     uint64_t relatedForms[2];
     uint64_t additionalForm, primaryForm, secondaryForm;
-    uint32_t state;
+    uint32_t fExplosionSpecialDebrisScale;
     unsigned char flags[13];
 
-    void PART_DATA_LoadFrom(SavedRecordReader* reader);
+    void PART_DATA_LoadFrom(ScrapStreamer* reader);
 };
 
-void SavedRecord::PART_DATA_LoadFrom(SavedRecordReader* reader) {
+void PART_DATA::PART_DATA_LoadFrom(ScrapStreamer* reader) {
     uint32_t headerID = 0;
     uint32_t secondHeaderID = 0;
     uint32_t typeID = 0;
@@ -251,13 +251,13 @@ void SavedRecord::PART_DATA_LoadFrom(SavedRecordReader* reader) {
     uint32_t extraID = 0;
     uint32_t secondExtraID = 0;
     uint32_t additionalID = 0;
-    reader->ReadBytes(&header, 4);
+    reader->ReadBytes(&fDamageMult, 4);
     reader->ReadBytes(&headerID, 4);
     reader->ReadBytes(&secondHeaderID, 4);
-    reader->ReadBytes(&type, 4);
+    reader->ReadBytes(&fExplosionGenericDebrisScale, 4);
     reader->ReadBytes(&typeID, 4);
     reader->ReadBytes(&secondTypeID, 4);
-    reader->ReadBytes(&kind, 4);
+    reader->ReadBytes(&fDismemberGenericDebrisScale, 4);
     reader->ReadBytes(&attributes[0], 4);
     reader->ReadBytes(&attributes[1], 4);
     reader->ReadBytes(&attributes[2], 4);
@@ -266,26 +266,26 @@ void SavedRecord::PART_DATA_LoadFrom(SavedRecordReader* reader) {
     reader->ReadBytes(&attributes[5], 4);
     reader->ReadBytes(&relatedID, 4);
     reader->ReadBytes(&secondRelatedID, 4);
-    reader->ReadBytes(&state, 4);
+    reader->ReadBytes(&fExplosionSpecialDebrisScale, 4);
     reader->ReadBytes(&flags[0], 1);
     reader->ReadBytes(&flags[1], 1);
     reader->ReadBytes(&flags[2], 1);
     reader->ReadBytes(&primaryID, 4);
     reader->ReadBytes(&flags[3], 1);
     reader->ReadBytes(&flags[4], 1);
-    if (reader->version >= 100)
+    if (reader->usVersion >= 100)
         reader->ReadBytes(&flags[5], 1);
     reader->ReadBytes(&flags[6], 1);
     reader->ReadBytes(&flags[8], 1);
     reader->ReadBytes(&flags[9], 1);
     reader->ReadBytes(&flags[11], 1);
     reader->ReadBytes(&flags[12], 1);
-    if (reader->version >= 95) {
+    if (reader->usVersion >= 95) {
         reader->ReadBytes(&secondaryID, 4);
         reader->ReadBytes(&extraID, 4);
         reader->ReadBytes(&secondExtraID, 4);
         reader->ReadBytes(&additionalID, 4);
-        reader->ReadBytes(&extendedState, 4);
+        reader->ReadBytes(&fOnCrippleGenericDebrisScale, 4);
         reader->ReadBytes(&flags[7], 1);
         reader->ReadBytes(&flags[10], 1);
     }
@@ -352,68 +352,68 @@ struct Sub {
     uint64_t unkf8;
 };
 
-struct Owner {
-    BSFixedString str00;
-    BSFixedString str08;
-    BSFixedString str10;
-    BSFixedString str18;
-    BSFixedString str20;
-    BSFixedString str28;
-    BSFixedString str30;
-    BSFixedString str38;
-    uint64_t unk40;
-    BSFixedString str48;
-    Sub sub;
+struct BGSBodyPart {
+    BSFixedString NodeName;
+    BSFixedString TargetName;
+    BSFixedString HitReactionVariablePrefix;
+    BSFixedString RuntimeHitReactionData;
+    BSFixedString RuntimeHitReactionData_ChainEnd;
+    BSFixedString RuntimeHitReactionData_VariableX;
+    BSFixedString RuntimeHitReactionData_VariableY;
+    BSFixedString RuntimeHitReactionData_VariableZ;
+    uint64_t PartName;
+    BSFixedString GoreObjectName;
+    Sub ExplosionSpecialDebris;
 };
 
-void BGSBodyPart_dtor(Owner* self)
+void BGSBodyPart_dtor(BGSBodyPart* self)
 {
-    self->sub.unk18();
-    self->sub.unkf0 = 0;
-    self->sub.unkf8 = 0;
-    TESModel_dtor(&self->sub);
-    self->str48.~BSFixedString();
-    BSFixedStringCS_dtor(&self->unk40);
-    self->str38.~BSFixedString();
-    self->str30.~BSFixedString();
-    self->str28.~BSFixedString();
-    self->str20.~BSFixedString();
-    self->str18.~BSFixedString();
-    self->str10.~BSFixedString();
-    self->str08.~BSFixedString();
-    self->str00.~BSFixedString();
+    self->ExplosionSpecialDebris.unk18();
+    self->ExplosionSpecialDebris.unkf0 = 0;
+    self->ExplosionSpecialDebris.unkf8 = 0;
+    TESModel_dtor(&self->ExplosionSpecialDebris);
+    self->GoreObjectName.~BSFixedString();
+    BSFixedStringCS_dtor(&self->PartName);
+    self->RuntimeHitReactionData_VariableZ.~BSFixedString();
+    self->RuntimeHitReactionData_VariableY.~BSFixedString();
+    self->RuntimeHitReactionData_VariableX.~BSFixedString();
+    self->RuntimeHitReactionData_ChainEnd.~BSFixedString();
+    self->RuntimeHitReactionData.~BSFixedString();
+    self->HitReactionVariablePrefix.~BSFixedString();
+    self->TargetName.~BSFixedString();
+    self->NodeName.~BSFixedString();
 }
 }   // namespace ns_BGSBodyPart_dtor
 
 // @f4 0x14055c250
 namespace ns_BGSBodyPart_InitializeData {
-struct SubObject
+struct TESModel
 {
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
 };
 
-struct Object
+struct BGSBodyPart
 {
     uint8_t unknown000[0x50];
-    SubObject unknown050;
+    TESModel ExplosionSpecialDebris;
     uint8_t unknown058[0xd0];
-    void* unknown128;
-    void* unknown130;
-    void* unknown138;
-    void* unknown140;
-    void* unknown148;
+    void* pDismemberBlood;
+    void* pBloodImpactMaterial;
+    void* pOnCrippleBloodImpactMaterial;
+    void* pMeatCapTextureSet;
+    void* pMeatCollarTextureSet;
 };
 
-void BGSBodyPart_InitializeData(Object* object)
+void BGSBodyPart_InitializeData(BGSBodyPart* object)
 {
-    object->unknown050.unknown010();
-    object->unknown130 = nullptr;
-    object->unknown138 = nullptr;
-    object->unknown128 = nullptr;
-    object->unknown140 = nullptr;
-    object->unknown148 = nullptr;
+    object->ExplosionSpecialDebris.unknown010();
+    object->pBloodImpactMaterial = nullptr;
+    object->pOnCrippleBloodImpactMaterial = nullptr;
+    object->pDismemberBlood = nullptr;
+    object->pMeatCapTextureSet = nullptr;
+    object->pMeatCollarTextureSet = nullptr;
 }
 }   // namespace ns_BGSBodyPart_InitializeData
 
@@ -427,27 +427,27 @@ struct SubVtbl
 };
 
 // The polymorphic sub-object at +0x50.  src: reasoned name
-struct Sub
+struct TESModel
 {
     SubVtbl* m_pVtable;   // +0x00
 };
 
 // The object holding the sub-object and two pointers.  src: reasoned name
-struct Object
+struct BGSBodyPart
 {
     uint8_t pad000[0x50];
-    Sub     sub;        // +0x50
+    TESModel     ExplosionSpecialDebris;        // +0x50
     uint8_t pad058[0xe8];
-    uint64_t field140;  // +0x140
-    uint64_t field148;  // +0x148
+    uint64_t pMeatCapTextureSet;  // +0x140
+    uint64_t pMeatCollarTextureSet;  // +0x148
 };
 
 // Calls the sub-object's slot and clears two pointers.  src: reasoned name
-void BGSBodyPart_ClearData(Object* self)
+void BGSBodyPart_ClearData(BGSBodyPart* self)
 {
-    self->sub.m_pVtable->slot3(&self->sub);
-    self->field140 = 0;
-    self->field148 = 0;
+    self->ExplosionSpecialDebris.m_pVtable->slot3(&self->ExplosionSpecialDebris);
+    self->pMeatCapTextureSet = 0;
+    self->pMeatCollarTextureSet = 0;
 }
 }   // namespace ns_BGSBodyPart_ClearData
 
@@ -603,11 +603,11 @@ void BGSBodyPart_ShowLimb(uint8_t value, void* object)
 
 // @f4 0x14055d120
 namespace ns_BGSBodyPart_HideShowMeatcap {
-struct Target { char pad[8]; };
+struct NiAVObject { char pad[8]; };
 
-void BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(Target* self, void** args);
+void BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* self, void** args);
 
-void BGSBodyPart_HideShowMeatcap(Target* self, uint32_t a, uint32_t b, uint8_t c, uint64_t d)
+void BGSBodyPart_HideShowMeatcap(NiAVObject* self, uint32_t a, uint32_t b, uint8_t c, uint64_t d)
 {
     if (self) {
         void* args[4] = { &a, &b, &c, &d };
@@ -683,7 +683,7 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriorit
 
 // @f4 0x14055d460
 namespace ns_BGSBodyPart_TestHavokLayer {
-class Provider
+class TESModel
 {
 public:
     virtual void Slot0();
@@ -703,39 +703,39 @@ void BGSExplosion_TestHavokLayer(void* p);
 void BGSImpactDataSet_TestHavokLayer(void* p);
 int BSFixedString_QLength(void* p);
 
-struct Object
+struct BGSBodyPart
 {
     uint8_t pad[0x50];
-    Provider provider;      // 0x50
+    TESModel provider;      // 0x50
     uint8_t pad58[0x30 - 8];
-    void* a;                // 0x88
-    void* b;                // 0x90
+    void* Data_pExplosionGenericDebris;                // 0x88
+    void* Data_pExplosion;                // 0x90
     uint8_t pad98[8];
-    void* c;                // 0xa0
-    void* d;                // 0xa8
+    void* Data_pDismemberGenericDebris;                // 0xa0
+    void* Data_pDismemberExplosion;                // 0xa8
     uint8_t padb0[0x38];
-    void* e;                // 0xe8
-    void* f;                // 0xf0
+    void* Data_pDismemberImpactDataSet;                // 0xe8
+    void* Data_pExplosionImpactDataSet;                // 0xf0
 
     void BGSBodyPart_TestHavokLayer();
 };
 
-void Object::BGSBodyPart_TestHavokLayer()
+void BGSBodyPart::BGSBodyPart_TestHavokLayer()
 {
     if (BSFixedString_QLength(provider.state))
         BGSDebris_TestHavokLayer_char(provider.GetResource());
-    if (a)
-        BGSDebris_TestHavokLayer(a);
-    if (b)
-        BGSExplosion_TestHavokLayer(b);
-    if (c)
-        BGSDebris_TestHavokLayer(c);
-    if (d)
-        BGSExplosion_TestHavokLayer(d);
-    if (e)
-        BGSImpactDataSet_TestHavokLayer(e);
-    if (f)
-        BGSImpactDataSet_TestHavokLayer(f);
+    if (Data_pExplosionGenericDebris)
+        BGSDebris_TestHavokLayer(Data_pExplosionGenericDebris);
+    if (Data_pExplosion)
+        BGSExplosion_TestHavokLayer(Data_pExplosion);
+    if (Data_pDismemberGenericDebris)
+        BGSDebris_TestHavokLayer(Data_pDismemberGenericDebris);
+    if (Data_pDismemberExplosion)
+        BGSExplosion_TestHavokLayer(Data_pDismemberExplosion);
+    if (Data_pDismemberImpactDataSet)
+        BGSImpactDataSet_TestHavokLayer(Data_pDismemberImpactDataSet);
+    if (Data_pExplosionImpactDataSet)
+        BGSImpactDataSet_TestHavokLayer(Data_pExplosionImpactDataSet);
 }
 }   // namespace ns_BGSBodyPart_TestHavokLayer
 
@@ -1343,7 +1343,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1358,7 +1358,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1367,7 +1367,7 @@ struct Node {
 int BGSBodyPart_lambda_472c18a3_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1378,7 +1378,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(child, visitor);
             }
         }
@@ -1393,7 +1393,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1408,7 +1408,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1417,7 +1417,7 @@ struct Node {
 int BGSBodyPart_lambda_692286e6_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1428,7 +1428,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_692286e6(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_692286e6(child, visitor);
             }
         }
@@ -1443,7 +1443,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1458,7 +1458,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1467,7 +1467,7 @@ struct Node {
 int BGSBodyPart_lambda_74dd28ad_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1478,7 +1478,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(child, visitor);
             }
         }
@@ -1493,7 +1493,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -1508,7 +1508,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -1517,7 +1517,7 @@ struct Node {
 int BGSBodyPart_lambda_85893f47_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -1528,7 +1528,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_85893f47(child, visitor);
             }
         }
@@ -2048,40 +2048,40 @@ void ResetPtr(PtrHolder* self)
 
 // @f4 0x14055ea30
 namespace ns_OLD_PART_DATA_LoadFrom {
-struct SavedRecordReader {
-    const unsigned char* bufferStart;
+struct ScrapStreamer {
+    const unsigned char* BufferA;
     const unsigned char* bufferEnd;
-    const unsigned char* cursor;
+    const unsigned char* pLoc;
 
     void ReadBytes(void* buffer, uint32_t size) {
         unsigned char* destination = static_cast<unsigned char*>(buffer);
         for (uint32_t index = 0; index < size; ++index) {
-            destination[index] = *cursor;
-            ++cursor;
+            destination[index] = *pLoc;
+            ++pLoc;
         }
     }
 };
 
-struct SavedRecord {
-    uint32_t header;
+struct OLD_PART_DATA {
+    uint32_t fDamageMult;
     uint64_t headerForms[2];
-    uint32_t type;
+    uint32_t fExplosionGenericDebrisScale;
     uint64_t typeForms[2];
     uint32_t attributes[7];
     uint64_t relatedForms[2];
-    uint32_t state;
+    uint32_t fExplosionSpecialDebrisScale;
     unsigned char flags[11];
 
-    void OLD_PART_DATA_LoadFrom(SavedRecordReader* reader);
+    void OLD_PART_DATA_LoadFrom(ScrapStreamer* reader);
 };
 
-void SavedRecord::OLD_PART_DATA_LoadFrom(SavedRecordReader* reader) {
+void OLD_PART_DATA::OLD_PART_DATA_LoadFrom(ScrapStreamer* reader) {
     uint32_t headerID = 0, secondHeaderID = 0, typeID = 0, secondTypeID = 0;
     uint32_t relatedID = 0, secondRelatedID = 0;
-    reader->ReadBytes(&header, 4);
+    reader->ReadBytes(&fDamageMult, 4);
     reader->ReadBytes(&headerID, 4);
     reader->ReadBytes(&secondHeaderID, 4);
-    reader->ReadBytes(&type, 4);
+    reader->ReadBytes(&fExplosionGenericDebrisScale, 4);
     reader->ReadBytes(&typeID, 4);
     reader->ReadBytes(&secondTypeID, 4);
     reader->ReadBytes(&attributes[0], 4);
@@ -2093,7 +2093,7 @@ void SavedRecord::OLD_PART_DATA_LoadFrom(SavedRecordReader* reader) {
     reader->ReadBytes(&attributes[6], 4);
     reader->ReadBytes(&relatedID, 4);
     reader->ReadBytes(&secondRelatedID, 4);
-    reader->ReadBytes(&state, 4);
+    reader->ReadBytes(&fExplosionSpecialDebrisScale, 4);
     reader->ReadBytes(&flags[0], 1);
     reader->ReadBytes(&flags[1], 1);
     reader->ReadBytes(&flags[2], 1);

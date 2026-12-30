@@ -103,22 +103,22 @@ void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 
 // @f4 0x1400545e0
 namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm {
-struct FormComponent {
+struct BaseFormComponent {
     virtual void Initialize();
     virtual uint32_t GetComponentType() const;
 };
 
-struct NativeTerminalForm : FormComponent {
-    void* terminal;
-    void BGSNativeTerminalForm_CopyComponent_TESForm(const FormComponent* source);
+struct BGSNativeTerminalForm : BaseFormComponent {
+    void* pTerminal;
+    void BGSNativeTerminalForm_CopyComponent_TESForm(const BaseFormComponent* source);
 };
 
-void NativeTerminalForm::BGSNativeTerminalForm_CopyComponent_TESForm(const FormComponent* source)
+void BGSNativeTerminalForm::BGSNativeTerminalForm_CopyComponent_TESForm(const BaseFormComponent* source)
 {
     if (source) {
         const uint32_t sourceType = source->GetComponentType();
         if (sourceType == GetComponentType())
-            terminal = static_cast<const NativeTerminalForm*>(source)->terminal;
+            pTerminal = static_cast<const BGSNativeTerminalForm*>(source)->pTerminal;
     }
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent_TESForm

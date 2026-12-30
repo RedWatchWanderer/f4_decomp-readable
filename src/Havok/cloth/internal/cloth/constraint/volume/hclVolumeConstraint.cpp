@@ -26,19 +26,19 @@ struct LocalHkTransformf
     LocalHkVector4f m_translation;
 };
 
-struct LocalHclVolumeConstraint
+struct hclVolumeConstraint
 {
     char pad[0x20];
-    FrameData* m_frameDatas;
-    int m_frameDatasSize;
-    int m_frameDatasCapacity;
+    FrameData* m_frameDatas_m_data;
+    int m_frameDatas_m_size;
+    int m_frameDatas_m_capacityAndFlags;
     void hclVolumeConstraint_calculateFramePosition(LocalHkTransformf& instanceTransform, const LocalHkVector4f* positionsIn) const;
 };
 
-void LocalHclVolumeConstraint::hclVolumeConstraint_calculateFramePosition(LocalHkTransformf& instanceTransform, const LocalHkVector4f* positionsIn) const
+void hclVolumeConstraint::hclVolumeConstraint_calculateFramePosition(LocalHkTransformf& instanceTransform, const LocalHkVector4f* positionsIn) const
 {
-    const int numFrames = m_frameDatasSize;
-    const FrameData* fd = m_frameDatas;
+    const int numFrames = m_frameDatas_m_size;
+    const FrameData* fd = m_frameDatas_m_data;
     __m128 pos = _mm_setzero_ps();
     for (int i = 0; i < numFrames; i++, fd++)
     {

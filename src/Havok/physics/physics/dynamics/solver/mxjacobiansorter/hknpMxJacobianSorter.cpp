@@ -6,35 +6,35 @@
 #include <intrin.h>
 
 // @f4 0x1419d2820
-struct ArenaBlock {
-    uint64_t unk00;
-    char* data;
-    int32_t offset;
-    int32_t count;
+struct hknpCsContactJacWriter {
+    uint64_t m_blockStream;
+    char* m_currentBlock;
+    int32_t m_currentByteLocation;
+    int32_t m_currentBlockNumElems;
 };
 
-struct ArenaOwner {
+struct hknpMxJacobianSorter {
     uint8_t unk000[0x810];
-    ArenaBlock* block;
+    hknpCsContactJacWriter* m_jacWriter;
 };
 
-void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(ArenaBlock* block);
+void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter* block);
 
-int hknpMxJacobianSorter_getJacobianLocation(ArenaOwner* owner, int unused, void** out1, void** out2)
+int hknpMxJacobianSorter_getJacobianLocation(hknpMxJacobianSorter* owner, int unused, void** out1, void** out2)
 {
-    ArenaBlock* block = owner->block;
-    int32_t offset = block->offset;
+    hknpCsContactJacWriter* block = owner->m_jacWriter;
+    int32_t offset = block->m_currentByteLocation;
     void* result;
     if (offset + 0x150 <= 0xfe0)
-        result = block->data + 0x20 + offset;
+        result = block->m_currentBlock + 0x20 + offset;
     else
         result = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(block);
 
     *out1 = result;
     *out2 = result;
 
-    ArenaBlock* block2 = owner->block;
-    block2->offset += 0x150;
-    ++block2->count;
+    hknpCsContactJacWriter* block2 = owner->m_jacWriter;
+    block2->m_currentByteLocation += 0x150;
+    ++block2->m_currentBlockNumElems;
     return 0;
 }

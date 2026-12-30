@@ -205,16 +205,16 @@ public:
 
 extern Notifier* BSScript_Object_pHandlePolicy;
 
-struct Owner
+struct Object
 {
     char pad00[0x20];
-    void* value;                // 0x20
+    void* pLockStructure;                // 0x20
     volatile long lock;         // 0x28
 
     void* BSScript_Object_GetHandle();
 };
 
-void* Owner::BSScript_Object_GetHandle()
+void* Object::BSScript_Object_GetHandle()
 {
     BSScript_Object_pHandlePolicy->Notify();
     uint32_t spins = 0;
@@ -238,7 +238,7 @@ void* Owner::BSScript_Object_GetHandle()
         if (_InterlockedCompareExchange(&lock, locked, state) == state)
         {
             _mm_mfence();
-            void* result = value;
+            void* result = pLockStructure;
             _mm_mfence();
             lock = state;
             return result;
@@ -561,7 +561,7 @@ namespace ns_BSScript_Object_ctor {
 extern "C" void BSFixedString_ctor(void* self);
 extern "C" void* BSScript_Object_pHandlePolicy;
 
-struct Cls {
+struct Object {
     uint32_t flags;
     uint32_t unk04;
     void* unk08;
@@ -571,7 +571,7 @@ struct Cls {
     uint32_t unk28;
 };
 
-extern "C" Cls* BSScript_Object_ctor(Cls* self, void** src, void* r8, uint32_t r9)
+extern "C" Object* BSScript_Object_ctor(Object* self, void** src, void* r8, uint32_t r9)
 {
     self->flags = (r9 * 8) | 4;
     void* p = *src;
@@ -593,11 +593,11 @@ extern "C" Cls* BSScript_Object_ctor(Cls* self, void** src, void* r8, uint32_t r
 
 // @f4 0x1426ed390
 namespace ns_BSScript_Object_TryLockForRunning {
-struct RefCounted {
-    long refCount;
+struct Stack {
+    long uiRefCount;
 };
 
-struct Slot {
+struct Object {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -606,13 +606,13 @@ struct Slot {
 
 // BSScript_Object_TryLockForRunning: installs a value in an empty slot (taking a reference), or reports whether the slot already holds it
 // (plain or with the low tag bit).  src: reasoned name (placeholder kept)
-bool BSScript_Object_TryLockForRunning(Slot* slot, RefCounted* value)
+bool BSScript_Object_TryLockForRunning(Object* slot, Stack* value)
 {
-    RefCounted* previous = (RefCounted*)_InterlockedCompareExchangePointer(&slot->value, value, 0);
+    Stack* previous = (Stack*)_InterlockedCompareExchangePointer(&slot->value, value, 0);
     if (previous == 0) {
         if (value)
-            _InterlockedIncrement(&value->refCount);
-    } else if (previous != value && previous != (RefCounted*)((uintptr_t)value | 1)) {
+            _InterlockedIncrement(&value->uiRefCount);
+    } else if (previous != value && previous != (Stack*)((uintptr_t)value | 1)) {
         return false;
     }
     return true;
@@ -1150,10 +1150,10 @@ struct SharedValueManager
 
 extern SharedValueManager* BSScript_Object_pHandlePolicy;
 
-struct SharedValueSlot
+struct Object
 {
     std::aligned_storage<0x20, 8>::type slotState;
-    SharedValue* value;
+    SharedValue* hHandle;
     volatile long referenceState;
 
     union LockState
@@ -1212,15 +1212,15 @@ struct SharedValueSlot
     void BSScript_Object_SetHandle(SharedValue* replacement);
 };
 
-void SharedValueSlot::BSScript_Object_SetHandle(SharedValue* replacement)
+void Object::BSScript_Object_SetHandle(SharedValue* replacement)
 {
     const long previous = Lock();
     if (static_cast<uint32_t>(previous) > 1)
     {
         BSScript_Object_pHandlePolicy->dispatch->retain(BSScript_Object_pHandlePolicy, replacement);
-        BSScript_Object_pHandlePolicy->dispatch->release(BSScript_Object_pHandlePolicy, value);
+        BSScript_Object_pHandlePolicy->dispatch->release(BSScript_Object_pHandlePolicy, hHandle);
     }
-    value = replacement;
+    hHandle = replacement;
     Unlock(previous);
 }
 }   // namespace ns_BSScript_Object_SetHandle
@@ -1674,7 +1674,7 @@ extern "C" void atexit_BSFixedString_QEmptyString_empty();
 
 // Private layout: BSScript::ObjectTypeInfo is not in the shared headers.
 // src: PDB 1.10.155 - bitfields packed into three 32-bit words.
-struct ScriptObjectTypeInfo {
+struct ObjectTypeInfo {
 	char pad0[0x40];
 	unsigned int linkedFlags;      // eLinkedValid(2), bConst(1), uiUserFlagCount(5), uiVariableCount(10), uiVariableUserFlagCount(6)
 	unsigned int functionCounts;   // uiInitialValueCount(10), uiPropertyCount(10), uiStaticFunctionCount(9)
@@ -1684,7 +1684,7 @@ struct ScriptObjectTypeInfo {
 };
 
 // BSScript::ObjectTypeInfo::QInitialState  // src: PDB 1.10.155
-const BSFixedString* BSScript_ObjectTypeInfo_QInitialState(ScriptObjectTypeInfo* this_)
+const BSFixedString* BSScript_ObjectTypeInfo_QInitialState(ObjectTypeInfo* this_)
 {
 	if ((this_->linkedFlags & 3u) == 3u)
 	{
@@ -1719,19 +1719,19 @@ const BSFixedString* BSScript_ObjectTypeInfo_QInitialState(ScriptObjectTypeInfo*
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Stack_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorag {
+struct Stack {
     volatile long referenceCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void BSScript_Stack_dtor(ReferencedResourceStorag* resource);
+void BSScript_Stack_dtor(Stack* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+void ReleaseReferencedResourceStorage(Stack* resource)
 {
     if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
         BSScript_Stack_dtor(resource);

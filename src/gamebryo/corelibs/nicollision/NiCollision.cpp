@@ -14,7 +14,7 @@
 
 // @f4 0x141bf32b0
 namespace ns_NiCollisionConvert_ConvertToSphereBV_Fast {
-struct Vec3
+struct NiPoint3
 {
     float x;
     float y;
@@ -27,7 +27,7 @@ extern float NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_y;
 extern float NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_z;
 extern uint8_t NiCollisionConvert_ms_kSphereABV;
 
-void* NiCollisionConvert_ConvertToSphereBV_Fast(float scale, const Vec3* vec)
+void* NiCollisionConvert_ConvertToSphereBV_Fast(float scale, const NiPoint3* vec)
 {
     NiCollisionConvert_ms_kSphereABV_m_kSphere_m_fRadius = scale;
     NiCollisionConvert_ms_kSphereABV_m_kSphere_m_kCenter_x = vec->x;

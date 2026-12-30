@@ -126,7 +126,7 @@ namespace ns_HolotapeDataManager_QueryHolotapeData {
 struct Tag {};
 
 struct HolotapeDataManager;
-struct Object2;
+struct BSFixedString;
 struct Object3;
 struct Object4;
 
@@ -138,9 +138,9 @@ struct HolotapeDataManager
     int HolotapesDataA_iSize;
 };
 
-struct Object2
+struct BSFixedString
 {
-    void* m0;
+    void* pData;
 };
 
 struct Object3
@@ -156,7 +156,7 @@ struct Object4
 
 extern "C" void BSFixedString_operator_assign(void*, void*);
 
-bool HolotapeDataManager_QueryHolotapeData(HolotapeDataManager* apThis, Object2* astrKey, void* val, Tag)
+bool HolotapeDataManager_QueryHolotapeData(HolotapeDataManager* apThis, BSFixedString* astrKey, void* val, Tag)
 {
     int value;
     Object4* value2;
@@ -167,7 +167,7 @@ bool HolotapeDataManager_QueryHolotapeData(HolotapeDataManager* apThis, Object2*
     if (value != 0)
     {
         value2 = apThis->HolotapesDataA_pBuffer;
-        value3 = astrKey->m0;
+        value3 = astrKey->pData;
         cur2 = (Object3*)value2;
         do
         {
@@ -231,21 +231,21 @@ public:
     }
 };
 
-class LocalHolotapeDataManager
+class HolotapeDataManager
 {
 public:
     uint8_t pad00[16];
     HolotapeSaveData* pHolotapesData;
-    uint32_t uiCapacity;
+    uint32_t HolotapesDataA_iAllocSize;
     uint32_t uiPad1c;
-    uint32_t uiSize;
+    uint32_t HolotapesDataA_iSize;
     void HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
 // src: public symbol name, PC_PDB_2019 0x140b81fb0 HolotapeDataManager::SaveGame
-void LocalHolotapeDataManager::HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+void HolotapeDataManager::HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    uint32_t uiNum = uiSize;
+    uint32_t uiNum = HolotapesDataA_iSize;
     apSaveGameBuffer->SaveData(&uiNum, 4, 1, 0);
     for (uint32_t i = 0; i < uiNum; ++i)
     {
@@ -296,7 +296,7 @@ void PairArray::Clear()
     }
 }
 
-struct Owner
+struct HolotapeDataManager
 {
     char pad00[0x10];
     PairArray array;      // 0x10
@@ -304,7 +304,7 @@ struct Owner
     void HolotapeDataManager_Revert();
 };
 
-void Owner::HolotapeDataManager_Revert()
+void HolotapeDataManager::HolotapeDataManager_Revert()
 {
     array.Clear();
 }
@@ -787,20 +787,20 @@ public:
     uint32_t formID;
 };
 
-struct MovieValue {
-    void* objects;
-    uint32_t type;
+struct Value {
+    void* pObjectInterface;
+    uint32_t Type;
     union {
         uint32_t number;
         void* data;
     } value;
 };
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objects, MovieValue* value, void* data);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objects, Value* value, void* data);
 TESForm* HolotapeMenu_GetTextReplaceForm(void* a, void* b);
 bool TESFile_GetSmallFile(TESFile* file);
 
-void HolotapeMenu_GetTextReplaceFormID(void* a, void* b, MovieValue* out)
+void HolotapeMenu_GetTextReplaceFormID(void* a, void* b, Value* out)
 {
     TESForm* form = HolotapeMenu_GetTextReplaceForm(a, b);
     if (form) {
@@ -811,11 +811,11 @@ void HolotapeMenu_GetTextReplaceFormID(void* a, void* b, MovieValue* out)
         else
             mask = 0xffffff;
         uint32_t id = form->formID & mask;
-        if ((bool)((out->type >> 6) & 1)) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(out->objects, out, out->value.data);
-            out->objects = 0;
+        if ((bool)((out->Type >> 6) & 1)) {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(out->pObjectInterface, out, out->value.data);
+            out->pObjectInterface = 0;
         }
-        out->type = 4;
+        out->Type = 4;
         out->value.number = id;
     }
 }
@@ -1269,7 +1269,7 @@ struct ReadLockGuard {
     ReadWriteLock* lock;
 };
 
-struct Collection {
+struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
     ReadWriteLock lock;  // 78
@@ -1280,7 +1280,7 @@ struct Collection {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(void* items, void* argument) throw();
 
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415 on the items under the read lock.
-void Collection::BGSInventoryList_ForEach_lambda_ea6bc415(void* argument)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_ea6bc415(void* argument)
 {
     ReadLockGuard guard(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(items, argument);
@@ -1592,21 +1592,21 @@ NiObject* HolotapeSaveData_ctor_HolotapeMenu(NiObject* object1, NiObject* object
 namespace ns_HolotapeSaveData_ctor_HolotapeMenu_2 {
 // HolotapeSaveData_ctor_HolotapeMenu_2: runs BSFixedString_ctor on itself and BSFixedString_ctor on its part at +0x08; returns itself.
 // src: reasoned (name unknown)
-struct Part {
-    uint64_t unk00;  // 00
+struct BSFixedString {
+    uint64_t pData;  // 00
 
     void BSFixedString_ctor();
 };
 
-struct Object {
-    uint64_t unk00;  // 00
-    Part part;  // 08
+struct HolotapeSaveData {
+    uint64_t strKey;  // 00
+    BSFixedString part;  // 08
 
     void BSFixedString_ctor();
-    Object* HolotapeSaveData_ctor_HolotapeMenu_2();
+    HolotapeSaveData* HolotapeSaveData_ctor_HolotapeMenu_2();
 };
 
-Object* Object::HolotapeSaveData_ctor_HolotapeMenu_2()
+HolotapeSaveData* HolotapeSaveData::HolotapeSaveData_ctor_HolotapeMenu_2()
 {
     BSFixedString_ctor();
     part.BSFixedString_ctor();
@@ -1666,21 +1666,21 @@ PipboyHolotapeMenu::PipboyHolotapeMenu(const void* arMessage)
 
 // @f4 0x140b84340
 namespace ns_TerminalHolotapeMenu_ctor {
-struct Object;
+struct TerminalHolotapeMenu;
 
-struct Member48_Object
+struct BSFixedString
 {
 	char data[0x98];
 };
 
-struct Object
+struct TerminalHolotapeMenu
 {
 	void** pVtable;
 	char pad08[0x8];
 	void** pVtable10;
 	char pad18[0x28];
-	unsigned __int64 u40;
-	Member48_Object k48;
+	unsigned __int64 pUIMovie;
+	BSFixedString CustomRendererName;
 	void** pVtablee0;
 };
 
@@ -1693,7 +1693,7 @@ void BSFixedString_operator_assign(void*, unsigned __int64);
 void TESAudio_ActivateCategoryDucking(unsigned int);
 void TerminalMenuUtils_PlayHolotapeMovie(unsigned __int64);
 
-Object* TerminalHolotapeMenu_ctor(Object* apThis)
+TerminalHolotapeMenu* TerminalHolotapeMenu_ctor(TerminalHolotapeMenu* apThis)
 {
 	HolotapeMenu_ctor();
 	apThis->pVtable = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
@@ -1701,9 +1701,9 @@ Object* TerminalHolotapeMenu_ctor(Object* apThis)
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
 	unsigned __int64 terminalMenu = InterfaceStrings_QTerminalMenu();
 	unsigned __int64 v0 = terminalMenu;
-	BSFixedString_operator_assign(&apThis->k48, v0);
+	BSFixedString_operator_assign(&apThis->CustomRendererName, v0);
 	TESAudio_ActivateCategoryDucking(0);
-	TerminalMenuUtils_PlayHolotapeMovie(apThis->u40);
+	TerminalMenuUtils_PlayHolotapeMovie(apThis->pUIMovie);
 	return apThis;
 }
 }   // namespace ns_TerminalHolotapeMenu_ctor
@@ -1743,25 +1743,25 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 // @f4 0x140b84440
 namespace ns_HolotapeSaveData_dtor {
-struct Object {
+struct HolotapeSaveData {
     uint8_t pad0[0x8];
     uintptr_t vtable;
 };
 
-void BSFixedString_dtor(Object* obj);
+void BSFixedString_dtor(HolotapeSaveData* obj);
 
-void HolotapeSaveData_dtor(Object* obj)
+void HolotapeSaveData_dtor(HolotapeSaveData* obj)
 {
-    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedString_dtor(reinterpret_cast<HolotapeSaveData*>(reinterpret_cast<uintptr_t>(obj) + 8));
     BSFixedString_dtor(obj);
 }
 }   // namespace ns_HolotapeSaveData_dtor
 
 // @f4 0x140b84460
 namespace ns_PipboyHolotapeMenu_dtor {
-struct Object;
+struct PipboyHolotapeMenu;
 
-struct Object
+struct PipboyHolotapeMenu
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -1776,9 +1776,9 @@ extern void* PipboyHolotapeMenu_vftable[];
 unsigned __int64 TESAudio_DisableCategoryDucking(unsigned int);
 unsigned __int64 HUDMode_QHolotape();
 void SendHUDMessage_PopHudMode(unsigned __int64);
-void HolotapeMenu_dtor(Object*);
+void HolotapeMenu_dtor(PipboyHolotapeMenu*);
 
-void PipboyHolotapeMenu_dtor(Object* apThis)
+void PipboyHolotapeMenu_dtor(PipboyHolotapeMenu* apThis)
 {
 	apThis->pVtable = PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
@@ -1928,13 +1928,13 @@ extern "C" void HolotapeMenu_dtor(void *obj);
 
 extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
-struct ObjectStub
+struct HolotapeMenu
 {
     // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *HolotapeMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
-void *ObjectStub::HolotapeMenu_scalar_deleting_dtor(unsigned int flag)
+void *HolotapeMenu::HolotapeMenu_scalar_deleting_dtor(unsigned int flag)
 {
     HolotapeMenu_dtor(this);
 
@@ -1973,10 +1973,10 @@ void* HolotapeSaveData_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 
 // @f4 0x140b84680
 namespace ns_PipboyHolotapeMenu_scalar_deleting_dtor {
-struct Object;
+struct PipboyHolotapeMenu;
 class Type;
 
-struct Object
+struct PipboyHolotapeMenu
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -2001,7 +2001,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(PipboyHolotapeMenu*);
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
@@ -2011,9 +2011,9 @@ extern void* PipboyHolotapeMenu_vftable[];
 unsigned __int64 TESAudio_DisableCategoryDucking(unsigned int);
 unsigned __int64 HUDMode_QHolotape();
 void SendHUDMessage_PopHudMode(unsigned __int64);
-void HolotapeMenu_dtor(Object*);
+void HolotapeMenu_dtor(PipboyHolotapeMenu*);
 
-Object* PipboyHolotapeMenu_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* apThis, unsigned int auiArg1)
 {
 	apThis->pVtable = PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
@@ -2033,10 +2033,10 @@ Object* PipboyHolotapeMenu_scalar_deleting_dtor(Object* apThis, unsigned int aui
 
 // @f4 0x140b84700
 namespace ns_TerminalHolotapeMenu_scalar_deleting_dtor {
-struct Object;
+struct TerminalHolotapeMenu;
 class Type;
 
-struct Object
+struct TerminalHolotapeMenu
 {
 	void** pVtable;
 	char pad08[0x8];
@@ -2061,7 +2061,7 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(TerminalHolotapeMenu*);
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
@@ -2069,9 +2069,9 @@ extern void* TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler[];
 extern void* TerminalHolotapeMenu_vftable_BSInputEventUser[];
 extern void* TerminalHolotapeMenu_vftable[];
 void TESAudio_DisableCategoryDucking(unsigned int);
-void HolotapeMenu_dtor(Object*);
+void HolotapeMenu_dtor(TerminalHolotapeMenu*);
 
-Object* TerminalHolotapeMenu_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+TerminalHolotapeMenu* TerminalHolotapeMenu_scalar_deleting_dtor(TerminalHolotapeMenu* apThis, unsigned int auiArg1)
 {
 	apThis->pVtable = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
@@ -2251,14 +2251,14 @@ extern "C" void* InterfaceStrings_QPipboyHolotapeMenu();
 extern "C" void UIMessageQueue_AddMessage(void* self, void* arg, int mode);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
-struct PipboyHolotapeMenu_ProcessCancel_Struct {
+struct PipboyHolotapeMenu {
     uint8_t unk00[0x108];
-    uint8_t unk108;
+    uint8_t bWasPipboyActive;
 };
 
-extern "C" void PipboyHolotapeMenu_ProcessCancel(PipboyHolotapeMenu_ProcessCancel_Struct* self)
+extern "C" void PipboyHolotapeMenu_ProcessCancel(PipboyHolotapeMenu* self)
 {
-    if (self->unk108 == 0) {
+    if (self->bWasPipboyActive == 0) {
         void* obj = InterfaceStrings_QPipboyMenu();
         BSUIMessageData_SendUIBoolMessage(obj, 1, 1);
     }

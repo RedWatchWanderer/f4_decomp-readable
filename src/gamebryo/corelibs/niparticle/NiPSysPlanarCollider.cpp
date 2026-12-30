@@ -10,10 +10,10 @@
 
 // @f4 0x141c75330
 namespace ns_NiPSysPlanarCollider_CopyMembers {
-struct Object;
+struct NiPSysPlanarCollider;
 struct Arg1;
 
-struct Object
+struct NiPSysPlanarCollider
 {
 	char pad00[0x48];
 	unsigned int u48;
@@ -23,7 +23,7 @@ struct Object
 	unsigned int u58;
 	unsigned int u5c;
 	unsigned int u60;
-	unsigned int u64;
+	unsigned int m_kYAxis_z;
 };
 
 struct Arg1
@@ -41,7 +41,7 @@ struct Arg1
 
 void NiPSysCollider_CopyMembers();
 
-void NiPSysPlanarCollider_CopyMembers(Object* apThis, Arg1* apArg1)
+void NiPSysPlanarCollider_CopyMembers(NiPSysPlanarCollider* apThis, Arg1* apArg1)
 {
 	NiPSysCollider_CopyMembers();
 	apArg1->u48 = apThis->u48;
@@ -51,7 +51,7 @@ void NiPSysPlanarCollider_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u58 = apThis->u58;
 	apArg1->u5c = apThis->u5c;
 	apArg1->u60 = apThis->u60;
-	unsigned int u642 = apThis->u64;
+	unsigned int u642 = apThis->m_kYAxis_z;
 	apArg1->u64 = u642;
 }
 }   // namespace ns_NiPSysPlanarCollider_CopyMembers
@@ -185,40 +185,40 @@ void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream
 
 // @f4 0x141c75710
 namespace ns_NiPSysPlanarCollider_ctor {
-struct Object;
+struct NiPSysPlanarCollider;
 struct Object2;
 struct Object3;
 
-struct Object
+struct NiPSysPlanarCollider
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m40; // +0x40
-    float m48; // +0x48
-    float m4c; // +0x4c
-    int m50; // +0x50
-    int m54; // +0x54
-    int m58; // +0x58
-    int m5c; // +0x5c
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
+    void* m_pkColliderObj; // +0x40
+    float m_fWidth; // +0x48
+    float m_fHeight; // +0x4c
+    int m_kXAxis_x; // +0x50
+    int m_kXAxis_y; // +0x54
+    int m_kXAxis_z; // +0x58
+    int m_kYAxis_x; // +0x5c
+    int m_kYAxis_y; // +0x60
+    int m_kYAxis_z; // +0x64
+    int m_fHalfSqScaledWidth; // +0x68
+    int m_fHalfSqScaledHeight; // +0x6c
     unsigned char m70; // +0x70
     uint8_t pad71[0xf];
-    float m80; // +0x80
-    float m84; // +0x84
-    float m88; // +0x88
+    float m_kPosition_x; // +0x80
+    float m_kPosition_y; // +0x84
+    float m_kPosition_z; // +0x88
     uint8_t pad8c[0x4];
     __m128 m90; // +0x90
     __m128 ma0; // +0xa0
     __m128 mb0; // +0xb0
     unsigned char mc0; // +0xc0
     uint8_t padc1[0x3b];
-    int mfc; // +0xfc
+    int m_kLastColliderTransform_m_fScale; // +0xfc
     unsigned char m100; // +0x100
     uint8_t pad101[0x3b];
-    int m13c; // +0x13c
+    int m_kLastPSysTransform_m_fScale; // +0x13c
 };
 
 struct Object2
@@ -247,30 +247,30 @@ void NiTransform_MakeIdentity(void*);
 void NiPlane_ctor_float(void*, void*, float);
 void NiPSysCollider_ctor(void*, void*, void*, void*, void*);
 
-void* NiPSysPlanarCollider_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, float apArg7, float apArg8, Object2* apArg9, Object3* apArg10)
+void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, float apArg7, float apArg8, Object2* apArg9, Object3* apArg10)
 {
     NiPSysCollider_ctor(apArg1, apArg2, apArg3, apArg4, apArg5);
-    apArg1->m48 = apArg7;
-    apArg1->m4c = apArg8;
+    apArg1->m_fWidth = apArg7;
+    apArg1->m_fHeight = apArg8;
     apArg1->m0 = NiPSysPlanarCollider_vftable;
-    apArg1->m40 = apArg6;
-    apArg1->m50 = apArg9->m0;
-    apArg1->m54 = apArg9->m4;
-    apArg1->m58 = apArg9->m8;
-    apArg1->m5c = apArg10->m0;
-    apArg1->m60 = apArg10->m4;
-    (&apArg1->m64)[0] = apArg10->m8;
-    apArg1->m68 = 0x3f000000;
-    apArg1->m6c = 0x3f000000;
+    apArg1->m_pkColliderObj = apArg6;
+    apArg1->m_kXAxis_x = apArg9->m0;
+    apArg1->m_kXAxis_y = apArg9->m4;
+    apArg1->m_kXAxis_z = apArg9->m8;
+    apArg1->m_kYAxis_x = apArg10->m0;
+    apArg1->m_kYAxis_y = apArg10->m4;
+    (&apArg1->m_kYAxis_z)[0] = apArg10->m8;
+    apArg1->m_fHalfSqScaledWidth = 0x3f000000;
+    apArg1->m_fHalfSqScaledHeight = 0x3f000000;
     NiPlane_ctor_float(&apArg1->m70, &NiPoint3_ZERO, 0.0f);
-    apArg1->m80 = NiPoint3_ZERO;
-    apArg1->m84 = NiPoint3_ZERO_y;
-    apArg1->m88 = NiPoint3_ZERO_z;
+    apArg1->m_kPosition_x = NiPoint3_ZERO;
+    apArg1->m_kPosition_y = NiPoint3_ZERO_y;
+    apArg1->m_kPosition_z = NiPoint3_ZERO_z;
     apArg1->m90 = NiMatrix3_IDENTITY;
     apArg1->ma0 = NiMatrix3_IDENTITY_m_pEntry_1_v_x;
     (&apArg1->mb0)[0] = NiMatrix3_IDENTITY_m_pEntry_2_v_x;
-    apArg1->mfc = 0x3f800000;
-    apArg1->m13c = 0x3f800000;
+    apArg1->m_kLastColliderTransform_m_fScale = 0x3f800000;
+    apArg1->m_kLastPSysTransform_m_fScale = 0x3f800000;
     NiTransform_MakeIdentity(&apArg1->mc0);
     NiTransform_MakeIdentity(&apArg1->m100);
     return apArg1;
@@ -458,21 +458,21 @@ void NiPSysPlanarCollider_operator_delete(void* block)
 
 // @f4 0x141c76c60
 namespace ns_NiPSysPlanarCollider_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct NiPSysPlanarCollider;
+struct NiPSysCollider;
 
-struct Object
+struct NiPSysPlanarCollider
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
-    Object2* m38; // +0x38
+    NiPSysCollider* m_spNext; // +0x38
 };
 
-struct Object2
+struct NiPSysCollider
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -483,12 +483,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* NiPSysPlanarCollider_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NiPSysPlanarCollider_scalar_deleting_dtor(NiPSysPlanarCollider* apArg1, int apArg2)
 {
-    if (apArg1->m38 != 0)
+    if (apArg1->m_spNext != 0)
     {
-        Object2* value = apArg1->m38;
-        if (_InterlockedDecrement((long*)&apArg1->m38->m8) == 0)
+        NiPSysCollider* value = apArg1->m_spNext;
+        if (_InterlockedDecrement((long*)&apArg1->m_spNext->m_uiRefCount) == 0)
         {
             value->vf1(apArg2);
         }

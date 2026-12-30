@@ -708,23 +708,23 @@ void CombatBehaviorThread_Ascend(uint64_t self)
 
 // @f4 0x1410c7c10
 namespace ns_CombatBehaviorThread_Ascend_CombatBehaviorTreeNode {
-struct Object;
+struct CombatBehaviorThread;
 
-struct Object
+struct CombatBehaviorThread
 {
 	char pad00[0x138];
-	unsigned __int64 u138;
-	unsigned __int64 u140;
+	unsigned __int64 pCurrentNode;
+	unsigned __int64 pPreviousNode;
 	char pad148[0x4];
-	unsigned int u14c;
+	unsigned int eState;
 };
 
-void CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(Object* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(CombatBehaviorThread* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u1382 = apThis->u138;
-	apThis->u14c = 0;
-	apThis->u138 = auiArg1;
-	apThis->u140 = u1382;
+	unsigned __int64 u1382 = apThis->pCurrentNode;
+	apThis->eState = 0;
+	apThis->pCurrentNode = auiArg1;
+	apThis->pPreviousNode = u1382;
 }
 }   // namespace ns_CombatBehaviorThread_Ascend_CombatBehaviorTreeNode
 
@@ -752,23 +752,23 @@ extern "C" void CombatBehaviorThread_Descend_uint(CombatBehaviorThread_Descend_u
 
 // @f4 0x1410c7c80
 namespace ns_CombatBehaviorThread_Descend_CombatBehaviorTreeNode {
-struct Object;
+struct CombatBehaviorThread;
 
-struct Object
+struct CombatBehaviorThread
 {
 	char pad00[0x138];
-	unsigned __int64 u138;
-	unsigned __int64 u140;
+	unsigned __int64 pCurrentNode;
+	unsigned __int64 pPreviousNode;
 	char pad148[0x4];
-	unsigned int u14c;
+	unsigned int eState;
 };
 
-void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(Object* apThis, unsigned __int64 auiArg1)
+void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(CombatBehaviorThread* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 u1382 = apThis->u138;
-	apThis->u14c = 2;
-	apThis->u138 = auiArg1;
-	apThis->u140 = u1382;
+	unsigned __int64 u1382 = apThis->pCurrentNode;
+	apThis->eState = 2;
+	apThis->pCurrentNode = auiArg1;
+	apThis->pPreviousNode = u1382;
 }
 }   // namespace ns_CombatBehaviorThread_Descend_CombatBehaviorTreeNode
 
@@ -823,31 +823,31 @@ extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
 
 // @f4 0x1410c7d20
 namespace ns_CombatBehaviorThread_GetAscendingUpdate {
-struct Object;
-struct Type1_140;
+struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-struct Object
+struct CombatBehaviorThread
 {
 	char pad00[0x138];
-	unsigned __int64 u138;
-	Type1_140* p140;
+	unsigned __int64 pCurrentNode;
+	CombatBehaviorTreeNode* pPreviousNode;
 };
 
-struct Type1_140
+struct CombatBehaviorTreeNode
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pParent;
 };
 
-unsigned char CombatBehaviorThread_GetAscendingUpdate(Object* apThis)
+unsigned char CombatBehaviorThread_GetAscendingUpdate(CombatBehaviorThread* apThis)
 {
-	unsigned __int64 u1382 = apThis->u138;
+	unsigned __int64 u1382 = apThis->pCurrentNode;
 	if (u1382)
 	{
-	Type1_140* p1402 = apThis->p140;
+	CombatBehaviorTreeNode* p1402 = apThis->pPreviousNode;
 	if (p1402)
 	{
-	if (u1382 == p1402->u10)
+	if (u1382 == p1402->pParent)
 	{
 	return 1;
 	}
@@ -859,22 +859,22 @@ unsigned char CombatBehaviorThread_GetAscendingUpdate(Object* apThis)
 
 // @f4 0x1410c7d50
 namespace ns_CombatBehaviorThread_CheckParent {
-struct Node
+struct CombatBehaviorThread
 {
     uint8_t unknown000[0x160];
-    Node* unknown160;
+    CombatBehaviorThread* pParentThread;
 };
 
-bool CombatBehaviorThread_CheckParent(Node* object, Node* target)
+bool CombatBehaviorThread_CheckParent(CombatBehaviorThread* object, CombatBehaviorThread* target)
 {
-    Node* current = object->unknown160;
+    CombatBehaviorThread* current = object->pParentThread;
     if (current != 0)
     {
         do
         {
             if (current == target)
                 break;
-            current = current->unknown160;
+            current = current->pParentThread;
         } while (current != 0);
     }
     return current == target;
@@ -1065,15 +1065,15 @@ void CombatBehaviorThread_Abort(uint64_t self)
 
 // @f4 0x1410c7ec0
 namespace ns_CombatBehaviorThread_Suspend {
-struct Node {
+struct CombatBehaviorThread {
     char pad[0x150]; unsigned int flags; char pad2[0x14];
-    unsigned int childFlags; char pad3[4]; union { Node** heap; Node* local[4]; }; unsigned int childCount;
+    unsigned int childFlags; char pad3[4]; union { CombatBehaviorThread** heap; CombatBehaviorThread* local[4]; }; unsigned int childCount;
     void CombatBehaviorThread_Suspend();
 };
-void Node::CombatBehaviorThread_Suspend() {
+void CombatBehaviorThread::CombatBehaviorThread_Suspend() {
     flags |= 2;
     for (unsigned int i = 0; i < childCount; ++i) {
-        Node** d = (childFlags & 0x80000000) ? local : heap;
+        CombatBehaviorThread** d = (childFlags & 0x80000000) ? local : heap;
         d[i]->CombatBehaviorThread_Suspend();
     }
 }
@@ -1237,14 +1237,14 @@ struct Entry {
     uint64_t unk08;
 };
 
-struct Container {
+struct CombatBehaviorThread {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
     uint32_t flags;
     uint32_t unk14;
-    Entry* inlineEntries;
+    Entry* StackFrameArray_ExtendedBuffer_Core_Buffer;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -1276,19 +1276,19 @@ struct Container {
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint32_t count;
+    uint32_t StackFrameArray_iSize;
 };
 
-bool CombatBehaviorThread_ContainsNode(Container* container, void* value)
+bool CombatBehaviorThread_ContainsNode(CombatBehaviorThread* container, void* value)
 {
-    uint32_t count = container->count;
+    uint32_t count = container->StackFrameArray_iSize;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i) {
         Entry* entries;
         if (container->flags & 0x80000000u)
-            entries = (Entry*)&container->inlineEntries;
+            entries = (Entry*)&container->StackFrameArray_ExtendedBuffer_Core_Buffer;
         else
-            entries = container->inlineEntries;
+            entries = container->StackFrameArray_ExtendedBuffer_Core_Buffer;
         if ((uint64_t)value == entries[i].unk00)
             index = i;
     }
@@ -1302,17 +1302,17 @@ extern "C" int BGSSaveGameBuffer_StartVariableSizedValue(void* self);
 extern "C" void CombatBehaviorThread_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue_2(void* self, uint32_t count, int value);
 
-struct Cls {
+struct BGSSaveFormBuffer {
     uint8_t unk00[0x14];
-    uint32_t count;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorThread_Save(Cls* self, void* arg)
+extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* self, void* arg)
 {
     int value = BGSSaveGameBuffer_StartVariableSizedValue(self);
-    uint32_t before = self->count;
+    uint32_t before = self->iBufferPosition;
     CombatBehaviorThread_SaveGame(arg, self);
-    uint32_t delta = self->count - before;
+    uint32_t delta = self->iBufferPosition - before;
     BGSSaveGameBuffer_SaveVariableSizedValue_2(self, delta, value);
 }
 }   // namespace ns_CombatBehaviorThread_Save
@@ -1322,19 +1322,19 @@ namespace ns_CombatBehaviorThread_Load {
 extern "C" int BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
 extern "C" void CombatBehaviorThread_LoadGame(void* self, void* other);
 
-struct Cls {
+struct BGSLoadFormBuffer {
     uint8_t unk00[0x24];
-    uint32_t count;
+    uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorThread_Load(Cls* self, void* other)
+extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* self, void* other)
 {
     int n = BGSLoadGameBuffer_LoadVariableSizedValue(self);
-    uint32_t old = self->count;
+    uint32_t old = self->iBufferPosition;
     CombatBehaviorThread_LoadGame(other, self);
     uint32_t total = old + static_cast<uint32_t>(n);
-    if (self->count < total) {
-        self->count = total;
+    if (self->iBufferPosition < total) {
+        self->iBufferPosition = total;
     }
 }
 }   // namespace ns_CombatBehaviorThread_Load

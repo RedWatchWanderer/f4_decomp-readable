@@ -184,16 +184,16 @@ void RegisterProcedureEatFactory() // src: RTTI
 
 // @f4 0x1406cbf20
 namespace ns_BGSProcedureEatExecState_dtor {
-struct Object
+struct BGSProcedureEatExecState
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 pTargetFoodObject;
 };
 extern void* IProcedureTreeExecState_vftable[];
 
-void BGSProcedureEatExecState_dtor(Object* apThis)
+void BGSProcedureEatExecState_dtor(BGSProcedureEatExecState* apThis)
 {
-	apThis->u8 = 0;
+	apThis->pTargetFoodObject = 0;
 	apThis->pVtable = IProcedureTreeExecState_vftable;
 }
 }   // namespace ns_BGSProcedureEatExecState_dtor
@@ -227,9 +227,9 @@ void BGSProcedureEatExecState_RecycleChildren(void* rcx)
 
 // @f4 0x1406cbf90
 namespace ns_BGSProcedureEatExecState_Init {
-struct Object;
+struct BGSProcedureEatExecState;
 
-struct Object
+struct BGSProcedureEatExecState
 {
 	char pad00[0x8];
 	unsigned __int64 u8;
@@ -238,7 +238,7 @@ struct Object
 	unsigned char u15;
 };
 
-void BGSProcedureEatExecState_Init(Object* apThis, unsigned char auiArg1)
+void BGSProcedureEatExecState_Init(BGSProcedureEatExecState* apThis, unsigned char auiArg1)
 {
 	apThis->u14 = 0;
 	apThis->u15 = (unsigned char)auiArg1;
@@ -842,7 +842,7 @@ struct Entry {
     uint64_t unk08;
 };
 
-struct SearchTarget {
+struct BGSProcedureEatExecState {
     uint64_t unk00;
     TESForm* form;
     uint32_t id;
@@ -850,14 +850,14 @@ struct SearchTarget {
 
 struct FindVisitor {
     __forceinline uint32_t operator()(const Entry& entry) const {
-        SearchTarget* current = target;
+        BGSProcedureEatExecState* current = target;
         if ((current->form && entry.form == current->form) || (!current->form && TESPackage_FormMatchesPackageObjectType(entry.form, current->id))) {
             *found = true;
         }
         return *found == false;
     }
 
-    SearchTarget* target;
+    BGSProcedureEatExecState* target;
     bool* found;
 };
 
@@ -913,7 +913,7 @@ struct ReadLocker
 struct EntryVisitor;
 
 // Table of entries guarded by a read/write lock.
-struct GuardedTable
+struct BGSInventoryList
 {
     uint8_t headerData[0x58];
     uint8_t entries[0x20];  // 0x58
@@ -925,7 +925,7 @@ struct GuardedTable
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(void* entries, EntryVisitor* visitor) throw();
 
 // Visits the entries while holding the read lock.
-void GuardedTable::BGSInventoryList_ForEach_lambda_1f523da6(EntryVisitor* visitor)
+void BGSInventoryList::BGSInventoryList_ForEach_lambda_1f523da6(EntryVisitor* visitor)
 {
     ReadLocker locker(&lock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_1f523da6(entries, visitor);
@@ -1108,11 +1108,11 @@ struct ParamArray {
 };
 
 // The procedure's parameters and whether they are set.
-struct ParamList {
-    ParamList() { flag = false; }
+struct ParameterArray {
+    ParameterArray() { bPointerMode = false; }
 
-    ParamArray array;  // 00
-    bool                 flag;   // 18
+    ParamArray ParametersA;  // 00
+    bool                 bPointerMode;   // 18
 };
 
 // The base of every AI procedure.  src: RTTI
@@ -1121,7 +1121,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParamList  params;  // 08
+    ParameterArray  params;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -1151,9 +1151,9 @@ namespace ns_BGSProcedureEat_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
-struct BGSProcedureBaseArray
+struct ParameterArray
 {
-    BGSProcedureBaseArray()
+    ParameterArray()
     {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
@@ -1179,7 +1179,7 @@ public:
     }
     virtual ~BGSProcedureBase();
 
-    BGSProcedureBaseArray unknown08;
+    ParameterArray unknown08;
     bool Parameters_bPointerMode;
     BGSProcedureBaseUnknown28 unknown28;
 };
@@ -1373,12 +1373,12 @@ bool BGSProcedureEat::GetCanSucceed()
 
 // @f4 0x1406cd240
 namespace ns_AIProcess_GetItemBeingUsed {
-struct Obj {
+struct AIProcess {
     char m_pad_0x0[0xa8];
-    void* m_value;
+    void* pItemBeingUsed;
 };
 
-void* AIProcess_GetItemBeingUsed(Obj* self) { return self->m_value; }
+void* AIProcess_GetItemBeingUsed(AIProcess* self) { return self->pItemBeingUsed; }
 }   // namespace ns_AIProcess_GetItemBeingUsed
 
 // @f4 0x1406cd250

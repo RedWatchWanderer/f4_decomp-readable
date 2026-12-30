@@ -211,9 +211,9 @@ hkBool hkpCogWheelConstraintData::isValid() const
 
 // @f4 0x141f715b0
 namespace ns_hkpCogWheelConstraintData_getConstraintInfo {
-struct Object;
+struct hkpCogWheelConstraintData;
 
-struct Object
+struct hkpCogWheelConstraintData
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
@@ -221,7 +221,7 @@ struct Object
 
 void hkpConstraintData_getConstraintInfoUtil(void*, int, void*);
 
-void hkpCogWheelConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
+void hkpCogWheelConstraintData_getConstraintInfo(hkpCogWheelConstraintData* apArg1, void* apArg2)
 {
     hkpConstraintData_getConstraintInfoUtil(&apArg1->m20, 0xa0, apArg2);
 }
@@ -229,51 +229,51 @@ void hkpCogWheelConstraintData_getConstraintInfo(Object* apArg1, void* apArg2)
 
 // @f4 0x141f715d0
 namespace ns_hkpCogWheelConstraintData_getRuntimeInfo {
-struct Object;
+struct RuntimeInfo;
 
-struct Object
+struct RuntimeInfo
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_sizeOfExternalRuntime; // +0x0
+    int m_numSolverResults; // +0x4
 };
 
 
-void hkpCogWheelConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg3)
+void hkpCogWheelConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
-    apArg3->m4 = 1;
-    apArg3->m0 = 0x20;
+    apArg3->m_numSolverResults = 1;
+    apArg3->m_sizeOfExternalRuntime = 0x20;
 }
 }   // namespace ns_hkpCogWheelConstraintData_getRuntimeInfo
 
 // @f4 0x141f715e0
 namespace ns_hkpCogWheelConstraintData_Atoms_ctor {
-struct Object
+struct Atoms
 {
-	unsigned short u0;
+	unsigned short m_transforms_m_type;
 	char pad02[0x8e];
-	unsigned short u90;
+	unsigned short m_cogWheels_m_type;
 };
 
 
-Object* hkpCogWheelConstraintData_Atoms_ctor(Object* apThis)
+Atoms* hkpCogWheelConstraintData_Atoms_ctor(Atoms* apThis)
 {
-	apThis->u0 = 2;
-	apThis->u90 = 0x16;
+	apThis->m_transforms_m_type = 2;
+	apThis->m_cogWheels_m_type = 0x16;
 	return apThis;
 }
 }   // namespace ns_hkpCogWheelConstraintData_Atoms_ctor
 
 // @f4 0x141f71600
 namespace ns_hkpCogWheelConstraintAtom_ctor {
-struct Object
+struct hkpCogWheelConstraintAtom
 {
-	unsigned short u0;
+	unsigned short m_type;
 };
 
 
-Object* hkpCogWheelConstraintAtom_ctor(Object* apThis)
+hkpCogWheelConstraintAtom* hkpCogWheelConstraintAtom_ctor(hkpCogWheelConstraintAtom* apThis)
 {
-	apThis->u0 = 0x16;
+	apThis->m_type = 0x16;
 	return apThis;
 }
 }   // namespace ns_hkpCogWheelConstraintAtom_ctor

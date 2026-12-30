@@ -731,7 +731,7 @@ struct ObjectList {
     Iterator end() { return Iterator(itemCount.size == 0 ? 0 : static_cast<void**>(items.data) + itemCount.size); }
 };
 
-struct ObjectListOwner {
+struct TESDataHandler {
     uint8_t unknown00[0x68];
     ObjectList lists[1];
 };
@@ -746,7 +746,7 @@ struct ObjectVisitContext {
 int TESWorldSpace_ForEachCell_ForEachReferenceFunc_FindRoadMarkersFunctor(void* object, void* first, void* second);
 
 // src: reasoned name (visits every object of one list until the visitor returns 0)
-void TESDataHandler_ForEachFormOfType_TES(ObjectListOwner* owner, int listIndex, ObjectVisitContext* context)
+void TESDataHandler_ForEachFormOfType_TES(TESDataHandler* owner, int listIndex, ObjectVisitContext* context)
 {
     ObjectList& list = owner->lists[listIndex];
     for (ObjectList::Iterator it = list.begin(), end = list.end(); it != end; ++it) {

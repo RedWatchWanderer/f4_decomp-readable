@@ -64,16 +64,16 @@ hkEnum_hknpWorld_AdditionMode_unsigned_char_ctor::hkEnum_hknpWorld_AdditionMode_
 
 // @f4 0x1419c8250
 namespace ns_hknpCharacterRigidBodyCinfo_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hknpCharacterRigidBodyCinfo;
 
-struct Object
+struct hknpCharacterRigidBodyCinfo
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hknpCharacterRigidBodyCinfo_vftable[];
 
-Object* hknpCharacterRigidBodyCinfo_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+hknpCharacterRigidBodyCinfo* hknpCharacterRigidBodyCinfo_ctor_hkFinishLoadedObjectFlag(hknpCharacterRigidBodyCinfo* apArg1)
 {
     apArg1->m0 = hknpCharacterRigidBodyCinfo_vftable;
     return apArg1;

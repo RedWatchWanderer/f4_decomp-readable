@@ -36,15 +36,15 @@ void NiAnimationKey_LoadBinary(uint64_t value, void* owner)
 
 // @f4 0x141c2bfd0
 namespace ns_NiAnimationKey_SaveBinary {
-struct Object
+struct NiStream
 {
     uint8_t unknown000[0x3a0];
-    VirtualObject* unknown3a0;
+    VirtualObject* m_pkOstr;
 };
 
-void NiAnimationKey_SaveBinary(Object* object, void* context)
+void NiAnimationKey_SaveBinary(NiStream* object, void* context)
 {
-    VirtualObject* vo = object->unknown3a0;
+    VirtualObject* vo = object->m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }
@@ -142,16 +142,16 @@ NiEulerRotKey::NiEulerRotKey() : m_fPad(-1.0f), m_kRot(0.0f, 0.0f, 0.0f, 0.0f)
 namespace ns_NiRotKey_ctor {
 void NiQuaternion_ctor(float* object, float first, float second, float third, float fourth);
 
-struct Object
+struct NiRotKey
 {
-    float unknown000;
-    float unknown004;
+    float m_fTime;
+    float m_quat_m_fW;
 };
 
-Object* NiRotKey_ctor(Object* object)
+NiRotKey* NiRotKey_ctor(NiRotKey* object)
 {
-    object->unknown000 = -1.0f;
-    NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
+    object->m_fTime = -1.0f;
+    NiQuaternion_ctor(&object->m_quat_m_fW, 0.0f, 0.0f, 0.0f, 0.0f);
     return object;
 }
 }   // namespace ns_NiRotKey_ctor

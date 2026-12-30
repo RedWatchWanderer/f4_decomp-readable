@@ -43,146 +43,146 @@ bool PathingStreamMasterFileRead::DoRead(uint8_t* value)
 
 // @f4 0x14077bf60
 namespace ns_PathingStreamMasterFileRead_DoRead_char {
-struct Buffer
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[8];
-    uint8_t* unknown008;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_char(Buffer* object, uint8_t* destination)
+bool PathingStreamMasterFileRead_DoRead_char(PathingStreamMasterFileRead* object, uint8_t* destination)
 {
-    memcpy_s(destination, 1, object->unknown008, 1);
-    ++object->unknown008;
+    memcpy_s(destination, 1, object->pPointer, 1);
+    ++object->pPointer;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_char
 
 // @f4 0x14077bfa0
 namespace ns_PathingStreamMasterFileRead_DoRead_uchar {
-struct Buffer
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[8];
-    uint8_t* unknown008;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_uchar(Buffer* object, uint8_t* destination)
+bool PathingStreamMasterFileRead_DoRead_uchar(PathingStreamMasterFileRead* object, uint8_t* destination)
 {
-    memcpy_s(destination, 1, object->unknown008, 1);
-    ++object->unknown008;
+    memcpy_s(destination, 1, object->pPointer, 1);
+    ++object->pPointer;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_uchar
 
 // @f4 0x14077bfe0
 namespace ns_PathingStreamMasterFileRead_DoRead_short {
-struct Stream
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[0x8];
-    uint8_t* source;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_short(Stream* object, void* destination)
+bool PathingStreamMasterFileRead_DoRead_short(PathingStreamMasterFileRead* object, void* destination)
 {
-    memcpy_s(destination, 2, object->source, 2);
-    object->source += 2;
+    memcpy_s(destination, 2, object->pPointer, 2);
+    object->pPointer += 2;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_short
 
 // @f4 0x14077c020
 namespace ns_PathingStreamMasterFileRead_DoRead_ushort {
-struct Stream
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[0x8];
-    uint8_t* source;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_ushort(Stream* object, void* destination)
+bool PathingStreamMasterFileRead_DoRead_ushort(PathingStreamMasterFileRead* object, void* destination)
 {
-    memcpy_s(destination, 2, object->source, 2);
-    object->source += 2;
+    memcpy_s(destination, 2, object->pPointer, 2);
+    object->pPointer += 2;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_ushort
 
 // @f4 0x14077c060
 namespace ns_PathingStreamMasterFileRead_DoRead_int {
-struct Stream
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[0x8];
-    uint8_t* source;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_int(Stream* object, void* destination)
+bool PathingStreamMasterFileRead_DoRead_int(PathingStreamMasterFileRead* object, void* destination)
 {
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(destination, 4, object->pPointer, 4);
+    object->pPointer += 4;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_int
 
 // @f4 0x14077c0a0
 namespace ns_PathingStreamMasterFileRead_DoRead_uint {
-struct Stream
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[0x8];
-    uint8_t* source;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_uint(Stream* object, void* destination)
+bool PathingStreamMasterFileRead_DoRead_uint(PathingStreamMasterFileRead* object, void* destination)
 {
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(destination, 4, object->pPointer, 4);
+    object->pPointer += 4;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_uint
 
 // @f4 0x14077c0e0
 namespace ns_PathingStreamMasterFileRead_DoRead_int64 {
-struct Stream
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[0x8];
-    uint8_t* source;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_int64(Stream* object, void* destination)
+bool PathingStreamMasterFileRead_DoRead_int64(PathingStreamMasterFileRead* object, void* destination)
 {
-    uint8_t* source = object->source;
+    uint8_t* source = object->pPointer;
     memcpy_s(destination, 8, source, 8);
-    object->source += 8;
+    object->pPointer += 8;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_int64
 
 // @f4 0x14077c120
 namespace ns_PathingStreamMasterFileRead_DoRead_uint64 {
-struct Stream
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[0x8];
-    uint8_t* source;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_uint64(Stream* object, void* destination)
+bool PathingStreamMasterFileRead_DoRead_uint64(PathingStreamMasterFileRead* object, void* destination)
 {
-    uint8_t* source = object->source;
+    uint8_t* source = object->pPointer;
     memcpy_s(destination, 8, source, 8);
-    object->source += 8;
+    object->pPointer += 8;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_uint64
 
 // @f4 0x14077c160
 namespace ns_PathingStreamMasterFileRead_DoRead_float {
-struct Stream
+struct PathingStreamMasterFileRead
 {
     uint8_t unknown000[0x8];
-    uint8_t* source;
+    uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_float(Stream* object, void* destination)
+bool PathingStreamMasterFileRead_DoRead_float(PathingStreamMasterFileRead* object, void* destination)
 {
-    memcpy_s(destination, 4, object->source, 4);
-    object->source += 4;
+    memcpy_s(destination, 4, object->pPointer, 4);
+    object->pPointer += 4;
     return true;
 }
 }   // namespace ns_PathingStreamMasterFileRead_DoRead_float
@@ -192,17 +192,17 @@ namespace ns_PathingStreamMasterFileRead_DoReadNumericID {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 extern "C" void TESForm_AddCompileIndex(uint32_t& index, void* file);
 
-struct PathingStreamMasterFileRead_DoReadNumericID_Struct {
+struct PathingStreamMasterFileRead {
     uint64_t unk00;
-    uint8_t* unk08;
-    void* unk10;
+    uint8_t* pPointer;
+    void* pFile;
 };
 
-extern "C" bool PathingStreamMasterFileRead_DoReadNumericID(PathingStreamMasterFileRead_DoReadNumericID_Struct* self, void* file)
+extern "C" bool PathingStreamMasterFileRead_DoReadNumericID(PathingStreamMasterFileRead* self, void* file)
 {
-    memcpy_s(file, 4, self->unk08, 4);
-    void* unk10 = self->unk10;
-    self->unk08 += 4;
+    memcpy_s(file, 4, self->pPointer, 4);
+    void* unk10 = self->pFile;
+    self->pPointer += 4;
     TESForm_AddCompileIndex(*reinterpret_cast<uint32_t*>(file), unk10);
     return true;
 }
@@ -278,48 +278,48 @@ int MasterFilePathingStreamWriteToBuffer_GetType()
 
 // @f4 0x14077c380
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_bool {
-struct Buffer
+struct MasterFilePathingStreamWriteToBuffer
 {
     uint8_t unknown000[8];
-    uint8_t* unknown008;
+    uint8_t* pPointer;
 };
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(Buffer* object, uint8_t value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
 {
-    memcpy_s(object->unknown008, 1, &value, 1);
-    ++object->unknown008;
+    memcpy_s(object->pPointer, 1, &value, 1);
+    ++object->pPointer;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_bool
 
 // @f4 0x14077c3c0
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_char {
-struct Buffer
+struct MasterFilePathingStreamWriteToBuffer
 {
     uint8_t unknown000[8];
-    uint8_t* unknown008;
+    uint8_t* pPointer;
 };
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(Buffer* object, uint8_t value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
 {
-    memcpy_s(object->unknown008, 1, &value, 1);
-    ++object->unknown008;
+    memcpy_s(object->pPointer, 1, &value, 1);
+    ++object->pPointer;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_char
 
 // @f4 0x14077c400
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uchar {
-struct Buffer
+struct MasterFilePathingStreamWriteToBuffer
 {
     uint8_t unknown000[8];
-    uint8_t* unknown008;
+    uint8_t* pPointer;
 };
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(Buffer* object, uint8_t value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
 {
-    memcpy_s(object->unknown008, 1, &value, 1);
-    ++object->unknown008;
+    memcpy_s(object->pPointer, 1, &value, 1);
+    ++object->pPointer;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uchar
@@ -328,15 +328,15 @@ bool MasterFilePathingStreamWriteToBuffer_DoWrite_uchar(Buffer* object, uint8_t 
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_short {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer_DoWrite_short_Struct {
+struct MasterFilePathingStreamWriteToBuffer {
     uint64_t unk00;
-    uint8_t* unk08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePathingStreamWriteToBuffer_DoWrite_short_Struct* self, uint16_t value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePathingStreamWriteToBuffer* self, uint16_t value)
 {
-    memcpy_s(self->unk08, 2, &value, 2);
-    self->unk08 += 2;
+    memcpy_s(self->pPointer, 2, &value, 2);
+    self->pPointer += 2;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_short
@@ -363,15 +363,15 @@ bool BufferWriter::MasterFilePathingStreamWriteToBuffer_DoWrite_ushort(uint16_t 
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer_DoWrite_int_Struct {
+struct MasterFilePathingStreamWriteToBuffer {
     uint64_t unk00;
-    uint8_t* unk08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathingStreamWriteToBuffer_DoWrite_int_Struct* self, uint32_t value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathingStreamWriteToBuffer* self, uint32_t value)
 {
-    memcpy_s(self->unk08, 4, &value, 4);
-    self->unk08 += 4;
+    memcpy_s(self->pPointer, 4, &value, 4);
+    self->pPointer += 4;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int
@@ -380,15 +380,15 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathi
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer_DoWrite_int_Struct {
+struct MasterFilePathingStreamWriteToBuffer {
     uint64_t unk00;
-    uint8_t* unk08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint(MasterFilePathingStreamWriteToBuffer_DoWrite_int_Struct* self, uint32_t value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint(MasterFilePathingStreamWriteToBuffer* self, uint32_t value)
 {
-    memcpy_s(self->unk08, 4, &value, 4);
-    self->unk08 += 4;
+    memcpy_s(self->pPointer, 4, &value, 4);
+    self->pPointer += 4;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint
@@ -397,15 +397,15 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint(MasterFilePath
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int64 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct Cls {
+struct MasterFilePathingStreamWriteToBuffer {
     uint8_t unk00[8];
-    uint8_t* ptr08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int64(Cls* self, const void* value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int64(MasterFilePathingStreamWriteToBuffer* self, const void* value)
 {
-    memcpy_s(self->ptr08, 8, &value, 8);
-    self->ptr08 += 8;
+    memcpy_s(self->pPointer, 8, &value, 8);
+    self->pPointer += 8;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_int64
@@ -414,15 +414,15 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int64(Cls* self, co
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint64 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct Cls {
+struct MasterFilePathingStreamWriteToBuffer {
     uint8_t unk00[8];
-    uint8_t* ptr08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint64(Cls* self, const void* value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint64(MasterFilePathingStreamWriteToBuffer* self, const void* value)
 {
-    memcpy_s(self->ptr08, 8, &value, 8);
-    self->ptr08 += 8;
+    memcpy_s(self->pPointer, 8, &value, 8);
+    self->pPointer += 8;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_uint64
@@ -431,15 +431,15 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_uint64(Cls* self, c
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_float {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer_DoWrite_float_Struct {
+struct MasterFilePathingStreamWriteToBuffer {
     uint64_t unk00;
-    uint8_t* unk08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_float(MasterFilePathingStreamWriteToBuffer_DoWrite_float_Struct* self, float value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_float(MasterFilePathingStreamWriteToBuffer* self, float value)
 {
-    memcpy_s(self->unk08, 4, &value, 4);
-    self->unk08 += 4;
+    memcpy_s(self->pPointer, 4, &value, 4);
+    self->pPointer += 4;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWrite_float
@@ -448,15 +448,15 @@ extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_float(MasterFilePat
 namespace ns_MasterFilePathingStreamWriteToBuffer_DoWriteNumericID {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct MasterFilePathingStreamWriteToBuffer_DoWrite_int_Struct {
+struct MasterFilePathingStreamWriteToBuffer {
     uint64_t unk00;
-    uint8_t* unk08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWriteNumericID(MasterFilePathingStreamWriteToBuffer_DoWrite_int_Struct* self, uint32_t value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWriteNumericID(MasterFilePathingStreamWriteToBuffer* self, uint32_t value)
 {
-    memcpy_s(self->unk08, 4, &value, 4);
-    self->unk08 += 4;
+    memcpy_s(self->pPointer, 4, &value, 4);
+    self->pPointer += 4;
     return true;
 }
 }   // namespace ns_MasterFilePathingStreamWriteToBuffer_DoWriteNumericID
@@ -467,21 +467,21 @@ extern "C" uint32_t BSFixedString_QLength(void* self);
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct Cls {
+struct MasterFilePathingStreamWriteToBuffer {
     void** vtable;
-    uint8_t* unk08;
+    uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString(Cls* self, void* src)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_BSFixedString(MasterFilePathingStreamWriteToBuffer* self, void* src)
 {
     uint32_t size = BSFixedString_QLength(src);
     void** vtbl = self->vtable;
     uint32_t ebx = size;
-    reinterpret_cast<void(*)(Cls*, uint32_t)>(vtbl[4])(self, size);
+    reinterpret_cast<void(*)(MasterFilePathingStreamWriteToBuffer*, uint32_t)>(vtbl[4])(self, size);
     if (ebx != 0) {
         void* data = BSFixedString_QString(src);
-        memcpy_s(self->unk08, ebx, data, ebx);
-        self->unk08 += ebx;
+        memcpy_s(self->pPointer, ebx, data, ebx);
+        self->pPointer += ebx;
     }
     return true;
 }

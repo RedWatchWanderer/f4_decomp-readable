@@ -402,59 +402,59 @@ struct AnimationGraph
 };
 
 // A request to add or remove one animation event sink on every graph.  src: reasoned name
-struct GraphSinkRequest
+struct PipboyListeningFunctor
 {
-    BSTEventSink<BSAnimationGraphEvent>* sink;  // 00
-    bool registerSink;                          // 08
-    bool skip;                                  // 09
+    BSTEventSink<BSAnimationGraphEvent>* rPipboySink;  // 00
+    bool bListen;                          // 08
+    bool bThird;                                  // 09
 };
 
 // The owner of the graphs: a list of graphs guarded by a spin lock.  src: reasoned name
-struct GraphManager
+struct BSAnimationGraphManager
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spBoundChannelA_pBuffer;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spBumpedChannelA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
     BSTSmallArrayHeapAllocator<8> graphsAllocator;  // 40
     BSTArrayBase graphs;                            // 50
     uint32_t unk54;
-    uint64_t unk58;
+    uint64_t spSubManagersA_pBuffer;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t EventQueueA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t VariableCache_VariableCacheA_pBuffer;
     uint64_t unk90;
     uint64_t unk98;
-    uint64_t unkA0;
+    uint64_t VariableCache_VariableQuickLookupA_pBuffer;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
+    uint64_t VariableCache_rLock;
+    uint64_t VariableCache_spGraphToCacheFor;
     BSSpinLock graphsLock;                          // C8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(GraphManager* manager, GraphSinkRequest* request)
+void BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(BSAnimationGraphManager* manager, PipboyListeningFunctor* request)
 {
     ScopedMemoryContext context(0x73);
     BSAutoLock<BSSpinLock> guard(manager->graphsLock);
 
     for (uint32_t i = 0; i < manager->graphs.size; ++i) {
         AnimationGraph* graph = static_cast<AnimationGraph**>(manager->graphsAllocator.QBuffer())[i];
-        if (graph && !request->skip) {
-            if (request->registerSink) {
-                graph->animationGraphEventSource.RegisterSink(request->sink);
+        if (graph && !request->bThird) {
+            if (request->bListen) {
+                graph->animationGraphEventSource.RegisterSink(request->rPipboySink);
             } else {
-                graph->animationGraphEventSource.UnregisterSink(request->sink);
+                graph->animationGraphEventSource.UnregisterSink(request->rPipboySink);
             }
         }
-        request->skip = false;
+        request->bThird = false;
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor

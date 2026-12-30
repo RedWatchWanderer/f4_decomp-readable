@@ -71,9 +71,9 @@ void* getVtablehkpPulleyConstraintData()
 
 // @f4 0x141df2d40
 namespace ns_hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct hkpPulleyConstraintData;
 
-struct Object
+struct hkpPulleyConstraintData
 {
     void* m0; // +0x0
 };
@@ -81,7 +81,7 @@ struct Object
 extern unsigned char hkpPulleyConstraintData_vftable[];
 void hkpConstraintData_ctor(void*);
 
-void* hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag(hkpPulleyConstraintData* apArg1)
 {
     hkpConstraintData_ctor(apArg1);
     apArg1->m0 = hkpPulleyConstraintData_vftable;

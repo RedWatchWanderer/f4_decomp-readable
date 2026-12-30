@@ -647,14 +647,14 @@ public:
            float afHeight);
 };
 
-struct BGSProcessContextData {
+struct BGSProcessParams {
   void *p0;
   void *p1;
-  BGSProcessContextData(void *a0, void *a1) : p0(a0), p1(a1) {}
+  BGSProcessParams(void *a0, void *a1) : p0(a0), p1(a1) {}
 };
 class BGSProcessContext {
 public:
-  BGSProcessContextData *pData;
+  BGSProcessParams *pData;
 };
 
 class IAITarget {
@@ -664,7 +664,7 @@ public:
   virtual void GetAsPackageLocation();
   virtual void IsRefAtLocation();
   virtual BSPointerHandle<TESObjectREFR>
-  GetTargetRef(const BGSProcessContextData &arContext) const;
+  GetTargetRef(const BGSProcessParams &arContext) const;
   virtual void GetObjectA();
   virtual void GetAcquireType();
   virtual void IsValidTarget();
@@ -704,7 +704,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 void BGSProcedureActivateExecState::SetLocationFromTarget(
     BGSProcessContext &arContext) {
   MemoryContext memContext(0x70);
-  BGSProcessContextData context(arContext.pData->p0, arContext.pData->p1);
+  BGSProcessParams context(arContext.pData->p0, arContext.pData->p1);
   BSPointerHandle<TESObjectREFR> htarget =
       pActivateItem->GetTargetRef(context);
   NiPointer<TESObjectREFR> sptarget;
@@ -1433,12 +1433,12 @@ struct UnkArray
     BSTArrayBase base;
 };
 
-struct UnkList
+struct ParameterArray
 {
-    UnkList() { unk18 = false; }
+    ParameterArray() { bPointerMode = false; }
 
-    UnkArray unk00;
-    bool unk18;
+    UnkArray ParametersA;
+    bool bPointerMode;
 };
 
 class BGSProcedureBase
@@ -1455,7 +1455,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    ParameterArray unk08;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

@@ -116,14 +116,14 @@ void hkVectorNf::setAdd(const hkVectorNf& a, const hkVectorNf& b)
 namespace ns_hkVectorNf_sub {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct Float4
+struct hkVector4f
 {
     float components[4];
 };
 
 struct hkVectorNf
 {
-    Float4* values;
+    hkVector4f* values;
     int32_t count;
 
     void sub(const hkVectorNf& other);
@@ -131,10 +131,10 @@ struct hkVectorNf
 
 void hkVectorNf::sub(const hkVectorNf& other)
 {
-    Float4* current = values;
-    const Float4* source = other.values;
+    hkVector4f* current = values;
+    const hkVector4f* source = other.values;
     int32_t total = count + 3;
-    Float4* end = current + ((int64_t)total >> 2);
+    hkVector4f* end = current + ((int64_t)total >> 2);
     while (current < end)
     {
         __m128 value = _mm_load_ps(current->components);
@@ -386,22 +386,22 @@ __m128* hkVectorNf_lengthSquared(Vector4Array* array, __m128* out)
 
 // @f4 0x1419b9160
 namespace ns_hkVectorNf_set {
-struct Object;
+struct hkVectorNf;
 
-struct Object
+struct hkVectorNf
 {
-    void* m0; // +0x0
+    void* m_elements; // +0x0
 };
 
 void hkVectorNf_setValues(void*, void*, int);
 void hkVectorNf_setSize(void*, int, int);
 
-void hkVectorNf_set(Object* apArg1, void* apArg2, int apArg3)
+void hkVectorNf_set(hkVectorNf* apArg1, void* apArg2, int apArg3)
 {
     hkVectorNf_setSize(apArg1, apArg3, apArg3);
     if (apArg3 > 0)
     {
-        hkVectorNf_setValues(apArg1->m0, apArg2, apArg3);
+        hkVectorNf_setValues(apArg1->m_elements, apArg2, apArg3);
     }
 }
 }   // namespace ns_hkVectorNf_set
@@ -420,16 +420,16 @@ void hkVectorNf_setSizeAndZero(void* apArg1)
 
 // @f4 0x1419b91e0
 namespace ns_hkVectorNf_setZero {
-struct Object
+struct hkVectorNf
 {
-    uint8_t* data;
-    uint32_t size;
+    uint8_t* m_elements;
+    uint32_t m_size;
 };
 
-void hkVectorNf_setZero(Object* buffer)
+void hkVectorNf_setZero(hkVectorNf* buffer)
 {
-    uint8_t* begin = buffer->data;
-    int count = buffer->size + 3;
+    uint8_t* begin = buffer->m_elements;
+    int count = buffer->m_size + 3;
     uint8_t* end = begin + ((int64_t)count >> 2) * 16;
     if (begin != end)
     {

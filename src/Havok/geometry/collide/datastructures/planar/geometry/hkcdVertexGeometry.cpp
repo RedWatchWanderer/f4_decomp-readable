@@ -527,23 +527,23 @@ namespace ns_hkDeallocateStack_hkcdVertexGeometryImpl_VertexPlanePair {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkcdVertexGeometryImpl_VertexPlanePair(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1283,26 +1283,26 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct IntBuffer {
+struct VPolygonCollection {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_storage_m_data;
+    uint32_t m_storage_m_size;
+    int32_t m_storage_m_capacityAndFlags;
 };
 
-void hkcdVertexGeometry_VPolygonCollection_dtor(IntBuffer* buffer)
+void hkcdVertexGeometry_VPolygonCollection_dtor(VPolygonCollection* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_storage_m_capacityAndFlags;
+    buffer->m_storage_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         Allocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->unk20(buffer->data, bytes);
+        allocator->unk20(buffer->m_storage_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_storage_m_data = 0;
+    buffer->m_storage_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkcdVertexGeometry_VPolygonCollection_dtor
@@ -1324,7 +1324,7 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct IntBuffer {
+struct VPolygonCollectionBase {
     const void* const* vtable;
     uint64_t unk08;
     void* data;
@@ -1332,7 +1332,7 @@ struct IntBuffer {
     int32_t count;
 };
 
-void hkcdVertexGeometry_VPolygonCollectionBase_dtor(IntBuffer* buffer)
+void hkcdVertexGeometry_VPolygonCollectionBase_dtor(VPolygonCollectionBase* buffer)
 {
     int32_t count = buffer->count;
     buffer->unk18 = 0;
@@ -1519,17 +1519,17 @@ extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
 struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
-struct hkDerivedStub {
+struct VPolygonCollection {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
-    char *m_data; int m_size; int m_capacityAndFlags;
+    char *m_storage_m_data; int m_size; int m_capacityAndFlags;
 };
-void *hkcdVertexGeometry_VPolygonCollection_scalar_deleting_dtor(hkDerivedStub *self, unsigned int flags)
+void *hkcdVertexGeometry_VPolygonCollection_scalar_deleting_dtor(VPolygonCollection *self, unsigned int flags)
 {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
-        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
+        static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_storage_m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
     ::new (self) hkBaseObject();
-    self->m_data = 0;
+    self->m_storage_m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
     if (flags & 1) {
         int size = self->memSizeAndFlags == 0xffff ? 0xd90 : self->memSizeAndFlags;
@@ -1553,11 +1553,11 @@ extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkHeapStub { virtual void v0(); virtual void v1(); virtual void blockFree(void *p, int numBytes); };
 struct hkRouterStub { char pad[0x58]; hkHeapStub *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
-struct hkDerivedStub {
+struct VPolygonCollectionBase {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
     char *m_data; int m_size; int m_capacityAndFlags;
 };
-void *hkcdVertexGeometry_VPolygonCollectionBase_scalar_deleting_dtor(hkDerivedStub *self, unsigned int flags)
+void *hkcdVertexGeometry_VPolygonCollectionBase_scalar_deleting_dtor(VPolygonCollectionBase *self, unsigned int flags)
 {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
@@ -1757,7 +1757,7 @@ namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_clearAndDeallocat
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1766,7 +1766,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1785,7 +1785,7 @@ namespace ns_hkArrayBase_hkKeyPair_clearAndDeallocate {
 // addr: 0x141505ed0
 // src: reasoned name
 
-class Allocator {
+class hkMemoryAllocator {
 public:
     virtual void Entry00();
     virtual void Entry08();
@@ -1794,7 +1794,7 @@ public:
     virtual void Deallocate(void* block, uint32_t bytes);
 };
 
-void hkArrayBase_hkKeyPair_clearAndDeallocate(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_hkKeyPair_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -1845,9 +1845,9 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141fe7600
 namespace ns_hkArrayBase_hkcdVertexGeometry_Edge_expandBy {
-struct Elem { char b[16]; };
-struct hkArr { Elem* m_data; int m_size; int m_capAndFlags; };
-Elem* hkArrayBase_hkcdVertexGeometry_Edge_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
+struct Edge { char b[16]; };
+struct hkArr { Edge* m_data; int m_size; int m_capAndFlags; };
+Edge* hkArrayBase_hkcdVertexGeometry_Edge_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
 {
   int oldSize = self->m_size;
   int need = oldSize + n;
@@ -1863,9 +1863,9 @@ Elem* hkArrayBase_hkcdVertexGeometry_Edge_expandBy(hkArr* self, hkMemoryAllocato
 
 // @f4 0x141fe7670
 namespace ns_hkArrayBase_hkcdVertexGeometry_Line_expandBy {
-struct Elem { char b[16]; };
-struct hkArr { Elem* m_data; int m_size; int m_capAndFlags; };
-Elem* hkArrayBase_hkcdVertexGeometry_Line_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
+struct Line { char b[16]; };
+struct hkArr { Line* m_data; int m_size; int m_capAndFlags; };
+Line* hkArrayBase_hkcdVertexGeometry_Line_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
 {
   int oldSize = self->m_size;
   int need = oldSize + n;
@@ -1881,9 +1881,9 @@ Elem* hkArrayBase_hkcdVertexGeometry_Line_expandBy(hkArr* self, hkMemoryAllocato
 
 // @f4 0x141fe76e0
 namespace ns_hkArrayBase_hkcdVertexGeometry_Vertex_expandBy {
-struct Elem { char b[32]; };
-struct hkArr { Elem* m_data; int m_size; int m_capAndFlags; };
-Elem* hkArrayBase_hkcdVertexGeometry_Vertex_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
+struct Vertex { char b[32]; };
+struct hkArr { Vertex* m_data; int m_size; int m_capAndFlags; };
+Vertex* hkArrayBase_hkcdVertexGeometry_Vertex_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
 {
   int oldSize = self->m_size;
   int need = oldSize + n;
@@ -2189,7 +2189,7 @@ namespace ns_hkArrayBase_hkcdIntAabb_pushBack {
 
 struct hkArrayUtilBase {};
 
-struct Entry
+struct hkcdIntAabb
 {
     __m128 unk00;
     __m128 unk10;
@@ -2197,17 +2197,17 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* data;
+    hkcdIntAabb* data;
     int32_t size;
     uint32_t sizeAndFlags;
 };
 
-void hkArrayBase_hkcdIntAabb_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const Entry* entry)
+void hkArrayBase_hkcdIntAabb_pushBack(EntryArray* array, hkMemoryAllocator& allocator, const hkcdIntAabb* entry)
 {
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(allocator, array, 0x20);
 
-    Entry* slot = array->data + array->size;
+    hkcdIntAabb* slot = array->data + array->size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -3178,9 +3178,9 @@ template hkcdVertexGeometryImpl::VertexLinePair* hkArray<hkcdVertexGeometryImpl:
 
 // @f4 0x141fe8790
 namespace ns_hkcdVertexGeometryImpl_VertexLinePair_less {
-struct Entry { unsigned char unknown[4]; unsigned key; };
+struct VertexLinePair { unsigned char unknown[4]; unsigned key; };
 
-bool hkcdVertexGeometryImpl_VertexLinePair_less(const Entry* left, const Entry* right)
+bool hkcdVertexGeometryImpl_VertexLinePair_less(const VertexLinePair* left, const VertexLinePair* right)
 {
     return left->key < right->key;
 }

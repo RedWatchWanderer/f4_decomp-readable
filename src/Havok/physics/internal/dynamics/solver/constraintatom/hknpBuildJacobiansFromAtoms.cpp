@@ -339,7 +339,7 @@ void JacobianBuilder::NpJacobianBuilder_setLocalTransformsFromAtom(const Constra
 
 // @f4 0x1419d80a0
 namespace ns_NpJacobianBuilder_buildJacobianFromLinAtom {
-struct NpLinAtom
+struct hkpConstraintQueryIn
 {
     uint8_t pad00[2];
     uint8_t selector;
@@ -351,17 +351,17 @@ struct NpMatrix
     __m128 translation;
 };
 
-class NpJacobianBuilder
+class hkpLinConstraintAtom
 {
 public:
-    static void buildJacobianFromLinAtom(const NpLinAtom* atom, const void* in,
+    static void buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
         const NpMatrix* baseA, const NpMatrix* baseB, void* out);
 };
 
 extern "C" void hk1dLinearBilateralConstraintBuildJacobian(void* bp, const void* in, void* out);
 
 // src: PC_PDB_2019 0x1419d80a0
-void NpJacobianBuilder::buildJacobianFromLinAtom(const NpLinAtom* atom, const void* in,
+void hkpLinConstraintAtom::buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
     const NpMatrix* baseA, const NpMatrix* baseB, void* out)
 {
     __m128 bp[3];
@@ -374,17 +374,17 @@ void NpJacobianBuilder::buildJacobianFromLinAtom(const NpLinAtom* atom, const vo
 
 // @f4 0x1419d80f0
 namespace ns_NpJacobianBuilder_buildJacobianFromLinSoftAtom {
-struct Vec4Array {
+struct hkTransformf {
     __m128 entries[4];
 };
 
-struct Control {
+struct hkpLinSoftConstraintAtom {
     uint8_t unk00;
     uint8_t unk01;
-    uint8_t index;
+    uint8_t m_axisIndex;
     uint8_t unk03;
-    float unk04;
-    float unk08;
+    float m_tau;
+    float m_damping;
 };
 
 struct CallData {
@@ -395,16 +395,16 @@ struct CallData {
     float unk34;
 };
 
-void hk1dLinearBilateralConstraintUserTauBuildJacobian(CallData* data, void* arg2, void* arg5, const Vec4Array* transforms);
+void hk1dLinearBilateralConstraintUserTauBuildJacobian(CallData* data, void* arg2, void* arg5, const hkTransformf* transforms);
 
-void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const Control* control, void* in, const Vec4Array* source, const Vec4Array* transforms, void* out)
+void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const hkpLinSoftConstraintAtom* control, void* in, const hkTransformf* source, const hkTransformf* transforms, void* out)
 {
     CallData data;
     data.first = source->entries[3];
     data.second = transforms->entries[3];
-    data.third = transforms->entries[control->index];
-    data.unk30 = control->unk04;
-    data.unk34 = control->unk08;
+    data.third = transforms->entries[control->m_axisIndex];
+    data.unk30 = control->m_tau;
+    data.unk34 = control->m_damping;
     hk1dLinearBilateralConstraintUserTauBuildJacobian(&data, in, out, transforms);
 }
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromLinSoftAtom
@@ -457,7 +457,7 @@ struct NpStabilizationInput
     const NpSolverBody* m_bodyB;
 };
 
-class NpJacobianBuilder
+class hkpSetupStabilizationAtom
 {
 public:
     static void setupStabilizationFromAtom(const NpSetupStabilizationAtom& atom, const NpStabilizationInput& in,
@@ -467,7 +467,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419d8150
-void NpJacobianBuilder::setupStabilizationFromAtom(const NpSetupStabilizationAtom& atom, const NpStabilizationInput& in,
+void hkpSetupStabilizationAtom::setupStabilizationFromAtom(const NpSetupStabilizationAtom& atom, const NpStabilizationInput& in,
                                                   const hkTransform& baseA, const hkTransform& baseB,
                                                   hkVector4& vLocalArmA, hkVector4& vLocalArmB,
                                                   hkSimdReal& maxAngularImpulse, hkSimdReal& maxLinearImpulse, void*)
@@ -598,26 +598,26 @@ struct BlendItem
     BlendVector third;
 };
 
-struct Control
+struct hkpAngConstraintAtom
 {
-    uint16_t unk00;
-    uint8_t first;
-    uint8_t count;
+    uint16_t m_type;
+    uint8_t m_firstConstrainedAxis;
+    uint8_t m_numConstrainedAxes;
 };
 
 void hk1dAngularBilateralConstraintBuildJacobian(BlendItem* item, void* context, void* output);
 
-void NpJacobianBuilder_buildJacobianFromAngAtom(const Control* control, void* context,
+void NpJacobianBuilder_buildJacobianFromAngAtom(const hkpAngConstraintAtom* control, void* context,
                    const uint8_t* firstBuffer, const uint8_t* secondBuffer,
                    void* output)
 {
-    uint8_t mode = control->count;
+    uint8_t mode = control->m_numConstrainedAxes;
     BlendItem item;
 
     if (mode != 2)
     {
-        int32_t index = control->first;
-        for (; index < control->count + control->first; ++index)
+        int32_t index = control->m_firstConstrainedAxis;
+        for (; index < control->m_numConstrainedAxes + control->m_firstConstrainedAxis; ++index)
         {
             uint8_t t0 = modulo3Table[index];
             uint8_t t1 = modulo3Table[index + 1];
@@ -631,8 +631,8 @@ void NpJacobianBuilder_buildJacobianFromAngAtom(const Control* control, void* co
     }
     else
     {
-        uint8_t first = control->first;
-        uint8_t packed = modulo3Table[first + 2];
+        uint8_t m_firstConstrainedAxis = control->m_firstConstrainedAxis;
+        uint8_t packed = modulo3Table[m_firstConstrainedAxis + 2];
         uint8_t index = packed >> 4;
         uint8_t i1 = modulo3Table[index + 1];
         uint8_t i2 = modulo3Table[index + 2];
@@ -836,7 +836,7 @@ struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
   hkPadSpu<float> m_tau;
 };
 
-struct AngularLimitInfo {
+struct hkp1dAngularLimitInfo {
   hkVector4f axis;
   float minAngle, maxAngle, angle, tau;
 };
@@ -854,7 +854,7 @@ namespace NpJacobianBuilder {
 // src: PC_PDB_2019 0x1419d8e80
 hkResult buildJacobianFromAngLimitAtom(const hkpAngLimitConstraintAtom &atom,
                                        const hkpConstraintQueryIn &in, const hkRotationf &baseA,
-                                       const hkRotationf &baseB, AngularLimitInfo &ali,
+                                       const hkRotationf &baseB, hkp1dAngularLimitInfo &ali,
                                        hkpConstraintQueryOut *out) {
   if (atom.m_isEnabled) {
     const int axis = atom.m_limitAxis;

@@ -12,32 +12,32 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-struct Object {
+struct CellVisibilityData {
     char pad00[8];
-    void* block;  // 08
+    void* pUmbraTome;  // 08
 };
 
 // Frees the block at +8 on the engine heap and clears it.
-void BSPrecomputedVisibility_CellVisibilityData_ClearData(Object* object)
+void BSPrecomputedVisibility_CellVisibilityData_ClearData(CellVisibilityData* object)
 {
-    if (object->block) {
+    if (object->pUmbraTome) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(object->block, true);
-        object->block = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(object->pUmbraTome, true);
+        object->pUmbraTome = 0;
     }
 }
 }   // namespace ns_BSPrecomputedVisibility_CellVisibilityData_ClearData
 
 // @f4 0x1427ad0a0
 namespace ns_BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome {
-struct Object;
+struct CellVisibilityData;
 
-struct Object
+struct CellVisibilityData
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pUmbraTome;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -45,20 +45,20 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 unsigned int Umbra_Tome_getStatus(unsigned __int64);
 
-unsigned char BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome(Object* apThis, unsigned __int64 auiArg1)
+unsigned char BSPrecomputedVisibility_CellVisibilityData_SetUmbraTome(CellVisibilityData* apThis, unsigned __int64 auiArg1)
 {
-	if (apThis->u8)
+	if (apThis->pUmbraTome)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)(apThis->u8), true);
-	apThis->u8 = 0;
+	MemoryManager_Instance_cbuffer.Deallocate((void*)(apThis->pUmbraTome), true);
+	apThis->pUmbraTome = 0;
 	}
 	if (auiArg1)
 	{
-	apThis->u8 = auiArg1;
+	apThis->pUmbraTome = auiArg1;
 	unsigned int status = Umbra_Tome_getStatus(auiArg1);
 	return !(unsigned int)status;
 	}
@@ -452,33 +452,33 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::ClearCurrentVisibilityDat
 
 // @f4 0x1427adfb0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData {
-struct Object;
+struct MultiCellVisibilityData;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
-struct Object6;
+struct TomeCollectionBuildTask;
+struct TomeCollection;
 struct Object7;
 
-struct Object
+struct MultiCellVisibilityData
 {
     uint8_t pad0[0x70];
-    void* m70;
+    void* ActiveCellVisibilityDataA_pBuffer;
     uint8_t pad78[0x8];
-    int m80;
+    int ActiveCellVisibilityDataA_iSize;
     uint8_t pad84[0x10];
-    int m94;
+    int DynamicObjectsA_uiSize;
     void* m98;
     uint8_t pada0[0x10];
-    void* mb0;
-    void* mb8;
+    void* DynamicObjectsA_pTable;
+    void* PendingDynamicObjectUpdatesA_pBuffer;
     uint8_t padc0[0x8];
-    unsigned int mc8;
+    unsigned int PendingDynamicObjectUpdatesA_iSize;
     uint8_t padcc[0x4];
-    Object5* md0;
+    TomeCollectionBuildTask* spTomeCollectionBuildTask;
     uint8_t padd8[0x8];
-    Object6* me0;
-    Object7* me8;
+    TomeCollection* spUmbraTomeCollection;
+    Object7* spPendingUmbraTomeCollection;
 };
 
 struct Object2
@@ -499,16 +499,16 @@ struct Object4
     int m8;
 };
 
-struct Object5
+struct TomeCollectionBuildTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
-    int m30;
+    int iRefCount;
 };
 
-struct Object6
+struct TomeCollection
 {
-    int m0;
+    int uiRefCount;
 };
 
 struct Object7
@@ -525,18 +525,18 @@ extern "C" void* BSPrecomputedVisibility_TomeCollection_dtor(void*);
 extern "C" void* BSTArray_DestructItems_CellVisibilityDataRecord(void*, int, int);
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy(void*, void*);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(Object* apArg1)
+void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(MultiCellVisibilityData* apArg1)
 {
-    if (apArg1->m70 != 0)
+    if (apArg1->ActiveCellVisibilityDataA_pBuffer != 0)
     {
-        BSTArray_DestructItems_CellVisibilityDataRecord(&apArg1->m70, 0, apArg1->m80);
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m70);
-        (&apArg1->m80)[0] = 0;
+        BSTArray_DestructItems_CellVisibilityDataRecord(&apArg1->ActiveCellVisibilityDataA_pBuffer, 0, apArg1->ActiveCellVisibilityDataA_iSize);
+        BSTArrayHeapAllocator_Deallocate(&apArg1->ActiveCellVisibilityDataA_pBuffer);
+        (&apArg1->ActiveCellVisibilityDataA_iSize)[0] = 0;
     }
-    void* value12 = apArg1->mb0;
+    void* value12 = apArg1->DynamicObjectsA_pTable;
     if (value12 != 0)
     {
-        int value3 = apArg1->m94;
+        int value3 = apArg1->DynamicObjectsA_uiSize;
         Object2* cur = (Object2*)value12;
         int count = value3;
         while (count != 0)
@@ -549,23 +549,23 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(Object* apArg1
             }
             cur = (Object2*)((uint8_t*)cur + 0x10);
         }
-        void* value10 = apArg1->mb0;
+        void* value10 = apArg1->DynamicObjectsA_pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value10, 0);
-        (&apArg1->mb0)[0] = 0;
+        (&apArg1->DynamicObjectsA_pTable)[0] = 0;
     }
-    (&apArg1->m94)[0] = 0;
+    (&apArg1->DynamicObjectsA_uiSize)[0] = 0;
     (&apArg1->m98)[0] = 0;
-    Object3* value21 = (Object3*)apArg1->mb8;
+    Object3* value21 = (Object3*)apArg1->PendingDynamicObjectUpdatesA_pBuffer;
     if (value21 != 0)
     {
-        if (apArg1->mc8 != 0)
+        if (apArg1->PendingDynamicObjectUpdatesA_iSize != 0)
         {
             void* value13 = value21;
-            uint64_t value14 = (uint64_t)apArg1->mc8;
+            uint64_t value14 = (uint64_t)apArg1->PendingDynamicObjectUpdatesA_iSize;
             uint64_t cur3 = value14;
             Object3* cur4 = (Object3*)value13;
             while (cur3 != 0)
@@ -582,24 +582,24 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(Object* apArg1
                 cur3--;
             }
         }
-        BSTArrayHeapAllocator_Deallocate(&apArg1->mb8);
-        (&apArg1->mc8)[0] = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->PendingDynamicObjectUpdatesA_pBuffer);
+        (&apArg1->PendingDynamicObjectUpdatesA_iSize)[0] = 0;
     }
-    if (apArg1->md0 != 0)
+    if (apArg1->spTomeCollectionBuildTask != 0)
     {
-        Object5* value22 = apArg1->md0;
-        (&apArg1->md0)[0] = 0;
-        if (_InterlockedDecrement((long*)&value22->m30) == 0)
+        TomeCollectionBuildTask* value22 = apArg1->spTomeCollectionBuildTask;
+        (&apArg1->spTomeCollectionBuildTask)[0] = 0;
+        if (_InterlockedDecrement((long*)&value22->iRefCount) == 0)
         {
             value22->vf0(1);
         }
     }
-    void* value28 = apArg1->me0;
+    void* value28 = apArg1->spUmbraTomeCollection;
     if (value28 != 0)
     {
-        Object6* value24 = (Object6*)value28;
-        (&apArg1->me0)[0] = 0;
-        if (_InterlockedDecrement((long*)&value24->m0) == 0)
+        TomeCollection* value24 = (TomeCollection*)value28;
+        (&apArg1->spUmbraTomeCollection)[0] = 0;
+        if (_InterlockedDecrement((long*)&value24->uiRefCount) == 0)
         {
             BSPrecomputedVisibility_TomeCollection_dtor(value24);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -609,11 +609,11 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(Object* apArg1
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value24, 0);
         }
     }
-    void* value33 = apArg1->me8;
+    void* value33 = apArg1->spPendingUmbraTomeCollection;
     if (value33 != 0)
     {
         Object7* value29 = (Object7*)value33;
-        (&apArg1->me8)[0] = 0;
+        (&apArg1->spPendingUmbraTomeCollection)[0] = 0;
         long count3 = _InterlockedDecrement((long*)&value29->m0);
         if (count3 == 0)
         {

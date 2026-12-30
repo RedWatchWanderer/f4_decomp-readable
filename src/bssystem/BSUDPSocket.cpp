@@ -14,11 +14,11 @@ extern "C" __declspec(dllimport) uintptr_t __stdcall socket(int af, int type, in
 extern "C" void BSUDPSocket_SetOptions(void* self);
 extern "C" void BSUDPSocket_Bind(void* self);
 
-struct Cls {
+struct BSUDPSocket {
     uintptr_t sock;
 };
 
-extern "C" Cls* BSUDPSocket_ctor(Cls* self)
+extern "C" BSUDPSocket* BSUDPSocket_ctor(BSUDPSocket* self)
 {
     self->sock = socket(2, 2, 17);
     BSUDPSocket_SetOptions(self);
@@ -66,14 +66,14 @@ struct Result
 
 void BSSocketError_FromPlatformCode(Result* result, int sent); // build from sendto's return
 
-struct Socket
+struct BSUDPSocket
 {
     Result BSUDPSocket_Send(const char* buffer, int length, const void* address); // send to
 
     uintptr_t socket; // 0x00
 };
 
-Result Socket::BSUDPSocket_Send(const char* buffer, int length, const void* address)
+Result BSUDPSocket::BSUDPSocket_Send(const char* buffer, int length, const void* address)
 {
     Result result;
     BSSocketError_FromPlatformCode(&result, sendto(socket, buffer, length, 0, address, 16));
@@ -87,11 +87,11 @@ extern "C" void BSUDPSocket_SetOptions(void* self);
 extern "C" void BSUDPSocket_Bind(void* self);
 extern "C" __declspec(dllimport) uintptr_t __stdcall socket(int af, int type, int protocol);
 
-struct Socket {
+struct BSUDPSocket {
     uintptr_t handle;
 };
 
-extern "C" void BSUDPSocket_Initialize(Socket* self)
+extern "C" void BSUDPSocket_Initialize(BSUDPSocket* self)
 {
     self->handle = socket(2, 2, 17);
     BSUDPSocket_SetOptions(self);
@@ -151,7 +151,7 @@ namespace ns_BSUDPSocket_Bind {
 
 struct sockaddr; // opaque here; only its pointer crosses the interface
 
-struct SockUser {
+struct BSUDPSocket {
     unsigned __int64 socket; // 0x00: the handle to bind
     void BSUDPSocket_Bind();
 };
@@ -174,7 +174,7 @@ extern "C" {
     __declspec(dllimport) int __cdecl _itow_s(int value, wchar_t* str, unsigned __int64 sizeInCharacters, int radix);
 }
 
-void SockUser::BSUDPSocket_Bind()
+void BSUDPSocket::BSUDPSocket_Bind()
 {
     wchar_t portStr[10];
     ADDRINFOW hints;

@@ -398,21 +398,21 @@ void* ScalarDeletingDestructor(ReanimateEffect* object, unsigned int flags)
 
 // @f4 0x140c7b130
 namespace ns_ReanimateEffect_CheckTarget {
-struct Object;
+struct CheckTargetArgs;
 
-struct Object
+struct CheckTargetArgs
 {
-	unsigned __int64 u0;
+	unsigned __int64 pTarget;
 };
 
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 unsigned char MagicUtilities_CanBeReanimated(unsigned __int64);
 unsigned short Actor_GetLevel(unsigned __int64);
-unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, Object*);
+unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckTargetArgs*);
 
-unsigned char ReanimateEffect_CheckTarget(Object* apThis)
+unsigned char ReanimateEffect_CheckTarget(CheckTargetArgs* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);

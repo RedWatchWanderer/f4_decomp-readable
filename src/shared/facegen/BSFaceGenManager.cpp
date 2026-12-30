@@ -87,7 +87,7 @@ bool BSFaceGenManager_lambda_4b841932_operator_call(void* unused, Record** recor
 // @f4 0x140678780
 namespace ns_BSFaceGenManager_dtor {
 struct BSFaceGenManager;
-struct Object2;
+struct FaceGenData;
 
 struct BSFaceGenManager
 {
@@ -105,7 +105,7 @@ struct BSFaceGenManager
     void* pCustomizationBuffer; // +0x3230
     int OwnCustomizationData_uiRefCount; // +0x3238
     uint8_t pad323c[0x23c];
-    Object2* spCachedFaceGenData_pPtr; // +0x3478
+    FaceGenData* spCachedFaceGenData_pPtr; // +0x3478
     void* CachedNPCsA_pBuffer; // +0x3480
     uint8_t pad3488[0x8];
     int CachedNPCsA_iSize; // +0x3490
@@ -113,9 +113,9 @@ struct BSFaceGenManager
     unsigned char m34b0; // +0x34b0
 };
 
-struct Object2
+struct FaceGenData
 {
-    int m0; // +0x0
+    int uiRefCount; // +0x0
 };
 
 
@@ -161,7 +161,7 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
     if (apThis->spCachedFaceGenData_pPtr != 0)
     {
         void* value10 = apThis->spCachedFaceGenData_pPtr;
-        if (_InterlockedDecrement((long*)&apThis->spCachedFaceGenData_pPtr->m0) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spCachedFaceGenData_pPtr->uiRefCount) == 0)
         {
             BSFaceGenUtils_FaceGenData_dtor(value10);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -201,19 +201,19 @@ struct CellManager {
 
 extern CellManager* BSTSingletonSDMBase_pinstanceS_TRI;
 
-struct CellQueue {
+struct BSFaceGenModelMap {
     void BSFaceGenModelMap_RemoveAllUnusedModels();
 };
 
-struct CellLoader {
+struct BSFaceGenManager {
     void BSFaceGenManager_ClearModelCache();
 
     uint8_t unk00[0x34b0];
-    CellQueue queue;
+    BSFaceGenModelMap queue;
 };
 
 // Resets the queue and fills 32 slots from the global pool.
-void CellLoader::BSFaceGenManager_ClearModelCache() {
+void BSFaceGenManager::BSFaceGenManager_ClearModelCache() {
     queue.BSFaceGenModelMap_RemoveAllUnusedModels();
     CellPoolBlock* block = &BSTSingletonSDMBase_pinstanceS_TRI->block;
     CellPool* pool = reinterpret_cast<CellPool*>(block);
@@ -414,26 +414,26 @@ struct FaceGenDataPtr {
     FaceGenData* ptr;
 };
 
-struct LocalBSFaceGenManager {
+struct BSFaceGenManager {
     char pad[0x3470];
-    void* presetTextures;
-    FaceGenDataPtr presetData;
-    void* presetArrayData;
-    unsigned int presetArrayCapacity;
+    void* pCachedNPC;
+    FaceGenDataPtr spCachedFaceGenData;
+    void* CachedNPCsA_pBuffer;
+    unsigned int CachedNPCsA_iAllocSize;
     unsigned int pad348c;
-    unsigned int presetArraySize;
+    unsigned int CachedNPCsA_iSize;
     unsigned int pad3494;
-    unsigned int presetIndex;
+    unsigned int uiCurrentPresetPreloading;
 };
 
-void BSFaceGenManager_UnloadPresetsTextures(LocalBSFaceGenManager* self) {
-    if (self->presetArrayData) {
-        self->presetArraySize = 0;
+void BSFaceGenManager_UnloadPresetsTextures(BSFaceGenManager* self) {
+    if (self->CachedNPCsA_pBuffer) {
+        self->CachedNPCsA_iSize = 0;
     }
-    self->presetIndex = 0xFFFFFFFF;
-    self->presetTextures = 0;
+    self->uiCurrentPresetPreloading = 0xFFFFFFFF;
+    self->pCachedNPC = 0;
 
-    FaceGenDataPtr* holder = &self->presetData;
+    FaceGenDataPtr* holder = &self->spCachedFaceGenData;
     FaceGenData* p = holder->ptr;
     if (p) {
         holder->ptr = 0;
@@ -457,12 +457,12 @@ Handler* BSFaceGenUtils_GetFaceGenMorphDataHair(Obj* obj);
 void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, Obj* obj);
 void BSFaceGenMorphDataHair_ApplyMorph(Handler* h, Obj* obj, float t);
 
-struct Owner
+struct BSFaceGenManager
 {
     void BSFaceGenManager_ApplyHairMorph(Obj* obj, float t);
 };
 
-void Owner::BSFaceGenManager_ApplyHairMorph(Obj* obj, float t)
+void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(Obj* obj, float t)
 {
     if (obj && t >= 0.0f)
     {
@@ -484,17 +484,17 @@ extern "C" uint32_t TESNPC_GetAlternateHeadPartListSize(void* self);
 extern "C" void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* a, void* b, void* c, void* d, float e);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-struct Cls {
+struct TESNPC {
     uint8_t unk00[0x2d0];
-    void** unk2d0;
+    void** pHeadPartsA;
     uint8_t unk2d8[0x10];
-    uint8_t unk2e8;
+    uint8_t uiNumHeadParts;
 };
 
-extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* a, void* b, Cls* self, void* d, float e)
+extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* a, void* b, TESNPC* self, void* d, float e)
 {
-    void** rbx = self->unk2d0;
-    uint64_t rdi = self->unk2e8;
+    void** rbx = self->pHeadPartsA;
+    uint64_t rdi = self->uiNumHeadParts;
     void* rbp = d;
     void* r14 = b;
     if (TESNPC_QUsingAlternateHeadPartList(self)) {
@@ -549,12 +549,12 @@ struct ItemManager
 
 extern ItemManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
-struct ItemVisitor
+struct BSFaceGenManager
 {
     void BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(ItemList* list, void* target, void* unused, void* context, float value);
 };
 
-void ItemVisitor::BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(ItemList* list, void* target, void* unused, void* context, float value)
+void BSFaceGenManager::BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(ItemList* list, void* target, void* unused, void* context, float value)
 {
     for (TESForm* item : list->items)
     {
@@ -601,21 +601,21 @@ struct Nested {
     uint64_t lock130;
 };
 
-struct Target {
+struct BGSHeadPart {
     uint8_t unk00[0x30];
     RefSource refSource;
-    uint64_t lock38;
+    uint64_t cModel;
     uint8_t unk40[0xe8];
     Nested nested128;
     uint8_t unk138[0x38];
-    uint64_t unk170;
+    uint64_t cFormEditorID;
 };
 
-struct Source {
+struct BSFaceGenNiNode {
     void** vtbl;
 };
 
-typedef Provider* (*GetProviderFn)(Source* self, void* arg);
+typedef Provider* (*GetProviderFn)(BSFaceGenNiNode* self, void* arg);
 
 struct Locals {
     RefObject* local;
@@ -628,19 +628,19 @@ void BSFaceGenManager_GetFaceGenModel(void* controller, RefObject* ref, int mode
 void BSFaceGenModel_ApplyMorphToExistingMesh(RefObject* effect, void* argument, Nested* nested,
                    RefObject** ref, float value, bool flag);
 
-void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* controller, Source* source, Target* target,
+void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* controller, BSFaceGenNiNode* source, BGSHeadPart* target,
                    void* argument, float value)
 {
     if (target == 0)
         return;
 
-    if (!BSFixedString_QLength(&target->lock38))
+    if (!BSFixedString_QLength(&target->cModel))
         return;
 
     if (source == 0)
         return;
 
-    Provider* provider = ((GetProviderFn)source->vtbl[0x2e])(source, &target->unk170);
+    Provider* provider = ((GetProviderFn)source->vtbl[0x2e])(source, &target->cFormEditorID);
     if (provider == 0)
         return;
 
@@ -669,27 +669,27 @@ cleanup:
 // @f4 0x1406792a0
 namespace ns_BSFaceGenManager_GetCameraPosition {
 // src: reasoned name
-struct Member {
+struct NiPoint3 {
     char unknown000[1];
 };
-extern Member NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_ZERO;
 
 // The part's member at +0xa0.  src: reasoned name
-struct Part {
+struct NiCamera {
     char unknown000[0xa0];
-    Member member;
+    NiPoint3 member;
 };
 
 // An object with an optional part at +0x34a8.  src: reasoned name
-struct Owner {
+struct BSFaceGenManager {
     char unknown000[0x34a8];
-    Part* part;
+    NiCamera* part;
 
-    Member* BSFaceGenManager_GetCameraPosition() const;
+    NiPoint3* BSFaceGenManager_GetCameraPosition() const;
 };
 
 // The part's member, or the default when there is no part.
-Member* Owner::BSFaceGenManager_GetCameraPosition() const
+NiPoint3* BSFaceGenManager::BSFaceGenManager_GetCameraPosition() const
 {
     return part ? &part->member : &NiPoint3_ZERO;
 }
@@ -831,8 +831,8 @@ struct ObjA {
     virtual void Destroy(uint32_t forced) {}
 };
 struct ObjB { void* vtable; volatile long refcount; };
-struct Race { uint8_t pad[8]; ObjB* b; ObjA* a; uint8_t pad2[0x18]; FaceGenData* face; };
-void BSFaceGenManager_PendingCustomizationData_dtor(Race* self)
+struct PendingCustomizationData { uint8_t pad[8]; ObjB* b; ObjA* a; uint8_t pad2[0x18]; FaceGenData* face; };
+void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* self)
 {
     FaceGenData* f = self->face;
     if (f) {
@@ -1121,24 +1121,24 @@ void BSFaceGenManager::OnFinishUpdateCustomization(const PendingCustomizationDat
 
 // @f4 0x14067aba0
 namespace ns_BSFaceGenManager_GetNextPreloadingIndex {
-struct Obj {
+struct BSFaceGenManager {
     char pad[0x3490];
-    uint32_t count;
+    uint32_t CachedNPCsA_iSize;
     int pad2;
-    int mode;
-    uint32_t cursor;
+    int uiCurrentPresetPreloading;
+    uint32_t uiPresetPreloadingPivot;
 
     uint32_t BSFaceGenManager_GetNextPreloadingIndex(uint32_t index);
 };
 
-uint32_t Obj::BSFaceGenManager_GetNextPreloadingIndex(uint32_t index)
+uint32_t BSFaceGenManager::BSFaceGenManager_GetNextPreloadingIndex(uint32_t index)
 {
-    if (mode == -2)
-        return cursor;
-    if (cursor != 0 && index > cursor && index != 0)
+    if (uiCurrentPresetPreloading == -2)
+        return uiPresetPreloadingPivot;
+    if (uiPresetPreloadingPivot != 0 && index > uiPresetPreloadingPivot && index != 0)
         return index - 1;
-    cursor = 0;
-    if (index < count - 1)
+    uiPresetPreloadingPivot = 0;
+    if (index < CachedNPCsA_iSize - 1)
         return index + 1;
     return 0xffffffff;
 }
@@ -1325,7 +1325,7 @@ struct ReferenceState
     }
 };
 
-struct Target
+struct TESObjectREFR
 {
     uint64_t objectState[4];
     ReferenceState reference;
@@ -1333,7 +1333,7 @@ struct Target
 
 struct TargetReference
 {
-    Target* object;
+    TESObjectREFR* object;
 
     void Release()
     {
@@ -1345,7 +1345,7 @@ struct TargetReference
 };
 
 
-struct TargetAction
+struct BSFaceGenPendingHeadData
 {
     uint64_t actionState[13];
     TargetHandle target;
@@ -1353,10 +1353,10 @@ struct TargetAction
     void BSFaceGenPendingHeadData_Attach_BSFaceGenManager();
 };
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(TargetHandle* handle, Target** result);
-void BSFaceGenPendingHeadData_Attach_TESObjectREFR(TargetAction* action, Target* target);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(TargetHandle* handle, TESObjectREFR** result);
+void BSFaceGenPendingHeadData_Attach_TESObjectREFR(BSFaceGenPendingHeadData* action, TESObjectREFR* target);
 
-void TargetAction::BSFaceGenPendingHeadData_Attach_BSFaceGenManager()
+void BSFaceGenPendingHeadData::BSFaceGenPendingHeadData_Attach_BSFaceGenManager()
 {
     TargetReference resolved = {0};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&target, &resolved.object);
@@ -1700,52 +1700,52 @@ bool BSFaceGenManager_lambda_dbaf74d6_operator_call(Lambda* self, BSFaceGenManag
 
 // @f4 0x14067b970
 namespace ns_CreateHeadHelper {
-struct Settings {
+struct TESRace {
     uint8_t unk000[0x1A0];
-    uint32_t flags;
+    uint32_t Data_iFlags;
 };
 
-struct NativeObject {
+struct TESNPC {
     uint8_t unk000[0x1B8];
-    Settings* settings;
+    TESRace* pFormRace;
 };
 
-struct RefObject {
+struct BSFaceGenNiNode {
     virtual void unk00();
     virtual void unk08();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RefPtr {
-    RefObject* object;
+    BSFaceGenNiNode* object;
 };
 
-static inline void ReleaseRef(RefObject* object)
+static inline void ReleaseRef(BSFaceGenNiNode* object)
 {
-    long count0 = _InterlockedDecrement(&object->refCount);
+    long count0 = _InterlockedDecrement(&object->m_uiRefCount);
     if (count0 == 0)
         object->unk08();
 }
 
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 
-NativeObject* TESNPC_GetRootFaceNPC(NativeObject* object);
+TESNPC* TESNPC_GetRootFaceNPC(TESNPC* object);
 uint64_t TESNPC_GetAlternateHeadPartListSize(uint64_t);
-bool BSFaceGenManager_CheckNPCUsesPreCalcFace(NativeObject* object);
-bool BSFaceGenUtils_BuildHeadNodeForNPC(NativeObject* object, RefPtr* slot, void* arg);
-void NiObjectGarbage_Add(RefObject** object);
-void BSFaceGenUtils_CreateHeadForNPC(NativeObject* object, RefPtr* slot, uint8_t flag1, uint8_t flag2, void* arg);
+bool BSFaceGenManager_CheckNPCUsesPreCalcFace(TESNPC* object);
+bool BSFaceGenUtils_BuildHeadNodeForNPC(TESNPC* object, RefPtr* slot, void* arg);
+void NiObjectGarbage_Add(BSFaceGenNiNode** object);
+void BSFaceGenUtils_CreateHeadForNPC(TESNPC* object, RefPtr* slot, uint8_t flag1, uint8_t flag2, void* arg);
 
-void CreateHeadHelper(NativeObject* self, RefPtr* slot, void* arOutHandle, uint8_t abChargen, uint8_t abPrepareForShaders, void* apPendingHeadData)
+void CreateHeadHelper(TESNPC* self, RefPtr* slot, void* arOutHandle, uint8_t abChargen, uint8_t abPrepareForShaders, void* apPendingHeadData)
 {
-    Settings* settings = self->settings;
-    uint32_t flags = settings->flags;
+    TESRace* settings = self->pFormRace;
+    uint32_t flags = settings->Data_iFlags;
     if (((uint8_t)(flags >> 1) & 1) == 0)
         return;
 
     bool enabled = BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
-    NativeObject* object = TESNPC_GetRootFaceNPC(self);
-    int32_t state = reinterpret_cast<int32_t (*)(NativeObject*)>(&TESNPC_GetAlternateHeadPartListSize)(object);
+    TESNPC* object = TESNPC_GetRootFaceNPC(self);
+    int32_t state = reinterpret_cast<int32_t (*)(TESNPC*)>(&TESNPC_GetAlternateHeadPartListSize)(object);
 
     if (enabled)
     {
@@ -1756,13 +1756,13 @@ void CreateHeadHelper(NativeObject* self, RefPtr* slot, void* arOutHandle, uint8
         }
         if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && state == 0)
         {
-            RefObject* temp = slot->object;
+            BSFaceGenNiNode* temp = slot->object;
             if (temp != 0)
-                _InterlockedIncrement(&temp->refCount);
+                _InterlockedIncrement(&temp->m_uiRefCount);
             NiObjectGarbage_Add(&temp);
             if (temp != 0)
                 ReleaseRef(temp);
-            RefObject* next = slot->object;
+            BSFaceGenNiNode* next = slot->object;
             if (next != 0)
             {
                 slot->object = 0;
@@ -2054,11 +2054,11 @@ int BSFaceGenManager_lambda_69a7574c_operator_call(TypeMatcher* matcher, Form** 
 // @f4 0x14067c190
 namespace ns_BSTArray_ForEach_ApplyCharGenMorphFunctor {
 struct Target;
-struct Request {
-    void* source;
-    uint64_t unk08;
-    void* extra;
-    float strength;
+struct ApplyCharGenMorphFunctor {
+    void* pHeadNode;
+    uint64_t pNPC;
+    void* sMorphName;
+    float fModifierValue;
 };
 struct TargetArray {
     Target** data;
@@ -2074,13 +2074,13 @@ struct Holder {
 extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* mgr, void* source, Target* t, void* extra, float strength);
 
-int BSTArray_ForEach_ApplyCharGenMorphFunctor(Holder* self, Request* req)
+int BSTArray_ForEach_ApplyCharGenMorphFunctor(Holder* self, ApplyCharGenMorphFunctor* req)
 {
     Target** it = self->targets.begin();
     Target** last = self->targets.end();
     for (; it != last; ++it) {
         if (*it) {
-            BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, req->source, *it, req->extra, req->strength);
+            BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager, req->pHeadNode, *it, req->sMorphName, req->fModifierValue);
         }
     }
     return 1;
@@ -2354,7 +2354,7 @@ struct Node;
 struct Leaf;
 
 // A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
-class Object {
+class NiAVObject {
 public:
     virtual void Unk00();
     virtual void Unk08();
@@ -2369,7 +2369,7 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    Object** children;    // 0x128
+    NiAVObject** children;    // 0x128
     uint16_t capacity;              // 0x130
     uint16_t count;                 // 0x132
 };
@@ -2378,7 +2378,7 @@ struct Node {
 int BSFaceGenManager_lambda_32f222b5_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(NiAVObject* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -2389,7 +2389,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(Object* object, void* v
             for (uint32_t i = 0; i < count; ++i) {
                 if (result == 1)
                     break;
-                Object* child = node->children[i];
+                NiAVObject* child = node->children[i];
                 result = BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(child, visitor);
             }
         }
@@ -2588,7 +2588,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSFaceGenManager()
 namespace ns_BSFaceGenDB_TRI_QueuedHandles_ctor {
 // BSFaceGenDB::TRI::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
-struct BSFaceGenDB_TRI_QueuedHandles {
+struct QueuedHandles {
     const void* const* vtable;
     uint8_t unk08[0x58];
     const void* const* postFlushNotifyVtable;
@@ -2606,12 +2606,12 @@ extern const void* const BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_IEnt
 extern const void* const BSFaceGenDB_TRI_QueuedHandles_vftable_QueuedFile[];
 extern const void* const BSFaceGenDB_TRI_QueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSFaceGenDB_TRI_QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSFaceGenDB::TRI::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSFaceGenDB_TRI_QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(BSFaceGenDB_TRI_QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_QueuedFile;
@@ -2853,24 +2853,24 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct SharedState
+struct FaceGenData
 {
-    long references;
+    long uiRefCount;
 };
 
-void BSFaceGenUtils_FaceGenData_dtor(SharedState* state);
+void BSFaceGenUtils_FaceGenData_dtor(FaceGenData* state);
 
 struct StatePointer
 {
-    SharedState* state;
+    FaceGenData* state;
 
     void BSTSmartPointer_dtor_BSFaceGenUtils();
 };
 
 void StatePointer::BSTSmartPointer_dtor_BSFaceGenUtils()
 {
-    SharedState* shared = state;
-    if (shared && !_InterlockedDecrement(&shared->references))
+    FaceGenData* shared = state;
+    if (shared && !_InterlockedDecrement(&shared->uiRefCount))
     {
         BSFaceGenUtils_FaceGenData_dtor(shared);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4181,16 +4181,16 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,
 // @f4 0x14067e0a0
 namespace ns_NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager {
 // src: reasoned name
-struct Holder {
-    const NiPoint3* point;
+struct NiGeometryDataIteratorNiPoint3 {
+    const NiPoint3* m_pvCurrentPosition;
 
     void NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* out) const;
 };
 
 // Copies the held point out.
-void Holder::NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* out) const
+void NiGeometryDataIteratorNiPoint3::NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager(NiPoint3* out) const
 {
-    *out = *point;
+    *out = *m_pvCurrentPosition;
 }
 }   // namespace ns_NiGeometryDataIteratorNiPoint3_Get_BSFaceGenManager
 
@@ -4222,13 +4222,13 @@ extern "C" void NiGeometryDataIteratorNiPoint3_Get_int64(Context* self, uint64_t
 
 // @f4 0x14067e0f0
 namespace ns_BSFaceGenModel_GetModelMeshData {
-struct UnkObject {
+struct BSFaceGenModel {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
 
-void* BSFaceGenModel_GetModelMeshData(UnkObject* self) {
+void* BSFaceGenModel_GetModelMeshData(BSFaceGenModel* self) {
     return &self->unk10;
 }
 }   // namespace ns_BSFaceGenModel_GetModelMeshData
@@ -4282,31 +4282,31 @@ int32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_BSFaceGenManager_Ring
 // @f4 0x14067e160
 namespace ns_TESRace_GetWrinkleMapPath {
 // src: reasoned name
-struct Member {
+struct BSFixedString {
     char unknown000[1];
 };
 
-struct Part {
+struct FaceRelatedData {
     char unknown000[0x60];
-    Member member;
+    BSFixedString WrinkleMapPath;
 };
 
-void* BSFixedString_QString(Member* member);
+void* BSFixedString_QString(BSFixedString* member);
 
 // src: reasoned name
-struct Object {
+struct TESRace {
     char unknown000[0x698];
-    Part* parts[1];
+    FaceRelatedData* parts[1];
 
     void* TESRace_GetWrinkleMapPath(int index);
 };
 
 // The value of the indexed part's member, or null when the part is missing.
-void* Object::TESRace_GetWrinkleMapPath(int index)
+void* TESRace::TESRace_GetWrinkleMapPath(int index)
 {
-    Part* part = parts[index];
+    FaceRelatedData* part = parts[index];
     if (part)
-        return BSFixedString_QString(&part->member);
+        return BSFixedString_QString(&part->WrinkleMapPath);
     return 0;
 }
 }   // namespace ns_TESRace_GetWrinkleMapPath
@@ -4510,12 +4510,12 @@ bool Object::BSTObjectArena_QEmpty_BSFaceGenManager()
 
 // @f4 0x14067e380
 namespace ns_TESNPC_QFaceDetails {
-struct Obj {
+struct TESNPC {
     char m_pad_0x0[0x248];
-    char* m_value;
+    char* pHeadRelatedData;
 };
 
-void* TESNPC_QFaceDetails(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x10) : 0; }
+void* TESNPC_QFaceDetails(TESNPC* self) { return self->pHeadRelatedData ? *(void**)(self->pHeadRelatedData + 0x10) : 0; }
 }   // namespace ns_TESNPC_QFaceDetails
 
 // @f4 0x14067e3a0
@@ -4564,14 +4564,14 @@ uint32_t BGSHeadPart_QUseBodyTexture_Object::BGSHeadPart_QUseBodyTexture() const
 // @f4 0x14067e3d0
 namespace ns_BSTSmartPointerGamebryoRefCount_BSFaceGenDB_TRI_QueuedHandles_Release {
 // A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
+struct QueuedHandles {
+    virtual ~QueuedHandles();
     char unknown008[0x28];
     volatile long refCount;
 };
 
 // Drops one reference to the object.
-void BSTSmartPointerGamebryoRefCount_BSFaceGenDB_TRI_QueuedHandles_Release(RefObject* object)
+void BSTSmartPointerGamebryoRefCount_BSFaceGenDB_TRI_QueuedHandles_Release(QueuedHandles* object)
 {
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;

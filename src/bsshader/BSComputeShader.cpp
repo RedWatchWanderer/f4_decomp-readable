@@ -179,9 +179,9 @@ struct CacheStream {
   void *resource;
   bool available;
 };
-struct CacheInput {
+struct BSIStream {
   void *owner;
-  CacheStream stream;
+  CacheStream spStream;
 };
 struct ShaderRecord {
   unsigned id;
@@ -200,13 +200,13 @@ struct ShaderTable {
   void *allocator;
   ShaderSlot *entries;
 };
-struct ShaderCache {
+struct BSComputeShader {
   unsigned char header[0x28];
   ShaderTable shaders;
 };
 struct ShaderManager;
 extern ShaderManager BSGraphics_gRenderer;
-extern ShaderRecord *BSGraphics_Renderer_CreateComputeShaderFromStream(ShaderManager *, CacheInput *);
+extern ShaderRecord *BSGraphics_Renderer_CreateComputeShaderFromStream(ShaderManager *, BSIStream *);
 extern void BSIOStreamTraits_Read(CacheStream *, void *, unsigned);
 extern void BSTScatterTableBase_Rehash_ComputeShader(ShaderTable *);
 
@@ -257,15 +257,15 @@ inline bool insertRecord(ShaderTable &table, ShaderRecord *record,
   return true;
 }
 
-unsigned BSComputeShader_LoadTechniquesFromStream(ShaderCache *cache, CacheInput *input) {
+unsigned BSComputeShader_LoadTechniquesFromStream(BSComputeShader *cache, BSIStream *input) {
 
-  if (input->stream.available) {
+  if (input->spStream.available) {
     unsigned version = 0, flags = 0, platform = 0, type = 0, count = 0;
-    BSIOStreamTraits_Read(&input->stream, &version, sizeof(version));
-    BSIOStreamTraits_Read(&input->stream, &flags, sizeof(flags));
-    BSIOStreamTraits_Read(&input->stream, &platform, sizeof(platform));
-    BSIOStreamTraits_Read(&input->stream, &type, sizeof(type));
-    BSIOStreamTraits_Read(&input->stream, &count, sizeof(count));
+    BSIOStreamTraits_Read(&input->spStream, &version, sizeof(version));
+    BSIOStreamTraits_Read(&input->spStream, &flags, sizeof(flags));
+    BSIOStreamTraits_Read(&input->spStream, &platform, sizeof(platform));
+    BSIOStreamTraits_Read(&input->spStream, &type, sizeof(type));
+    BSIOStreamTraits_Read(&input->spStream, &count, sizeof(count));
     for (unsigned i = 0; i < count; ++i) {
       ShaderRecord *record = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, input);
       if (!record)
@@ -353,14 +353,14 @@ void BSComputeShader_FreeComputeShaders(BSComputeShader* self)
 
 // @f4 0x1428dd0e0
 namespace ns_BSComputeShader_scalar_deleting_dtor {
-struct Object;
+struct BSComputeShader;
 
-struct Object
+struct BSComputeShader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
-    void* m18; // +0x18
+    void* pFXPFilename; // +0x18
     uint8_t pad20[0x8];
     unsigned char m28; // +0x28
 };
@@ -377,13 +377,13 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShaderManager_UnregisterShaderLoader(void*, int);
 void* BSTScatterTableBase_dtor_ComputeShader(void*);
 
-void* BSComputeShader_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BSComputeShader_scalar_deleting_dtor(BSComputeShader* apArg1, int apArg2)
 {
     apArg1->m0 = BSComputeShader_vftable_NiRefObject;
     apArg1->m10 = BSComputeShader_vftable_BSReloadShaderI;
-    if (apArg1->m18 != 0)
+    if (apArg1->pFXPFilename != 0)
     {
-        BSShaderManager_UnregisterShaderLoader(apArg1->m18, apArg2);
+        BSShaderManager_UnregisterShaderLoader(apArg1->pFXPFilename, apArg2);
     }
     BSTScatterTableBase_dtor_ComputeShader(&apArg1->m28);
     apArg1->m0 = NiRefObject_vftable;

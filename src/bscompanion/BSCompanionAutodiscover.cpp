@@ -52,9 +52,9 @@ extern "C" BSCompanionAutodiscover* BSCompanionAutodiscover_ctor(BSCompanionAuto
 
 // @f4 0x141b09da0
 namespace ns_BSCompanionAutodiscover_dtor {
-struct Object;
+struct BSCompanionAutodiscover;
 
-struct Object
+struct BSCompanionAutodiscover
 {
 	void** pVtable;
 	char pad08[0x10];
@@ -65,7 +65,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 extern void* BSCompanionAutodiscover_vftable[];
 unsigned __int64 BSThread_dtor(void*);
 
-void BSCompanionAutodiscover_dtor(Object* apThis)
+void BSCompanionAutodiscover_dtor(BSCompanionAutodiscover* apThis)
 {
 	apThis->pVtable = BSCompanionAutodiscover_vftable;
 	unsigned __int64 k182 = BSThread_dtor(&apThis->k18);
@@ -181,16 +181,16 @@ void* BSCompanionThread_Start(void* thread, void* function, void* context, const
 void BSCompanionAutodiscover_sRun();
 
 // src: reasoned layout: the discovery object (thread at +0x18, running flag at +0x78)
-struct Discovery {
+struct BSCompanionAutodiscover {
     char unk00[0x18];
     char thread[0x60];  // 18
-    bool running;       // 78
+    bool bShouldRun;       // 78
 };
 
 // src: a string in the executable ("Auto-discover"); starts the discovery thread. Name unknown.
-void* BSCompanionAutodiscover_Initialize(Discovery* discovery)
+void* BSCompanionAutodiscover_Initialize(BSCompanionAutodiscover* discovery)
 {
-    discovery->running = true;
+    discovery->bShouldRun = true;
     return BSCompanionThread_Start(discovery->thread, BSCompanionAutodiscover_sRun, discovery, "Auto-discover");
 }
 }   // namespace ns_BSCompanionAutodiscover_Initialize
@@ -200,16 +200,16 @@ namespace ns_BSCompanionAutodiscover_Shutdown {
 void BSCompanionThread_Close(void* thread);
 
 // src: reasoned layout: the discovery object (thread at +0x18, running flag at +0x78)
-struct Discovery {
+struct BSCompanionAutodiscover {
     char unk00[0x18];
     char thread[0x60];  // 18
-    bool running;       // 78
+    bool bShouldRun;       // 78
 };
 
 // src: reasoned; clears the running flag and stops the discovery thread. Name unknown.
-void BSCompanionAutodiscover_Shutdown(Discovery* discovery)
+void BSCompanionAutodiscover_Shutdown(BSCompanionAutodiscover* discovery)
 {
-    discovery->running = false;
+    discovery->bShouldRun = false;
     BSCompanionThread_Close(discovery->thread);
 }
 }   // namespace ns_BSCompanionAutodiscover_Shutdown
@@ -228,7 +228,7 @@ extern uint32_t BSSocketError_CONNRESET;
 // Wait for the next message on a queue; returns the message id.
 uint32_t* BSUDPSocket_Receive(void* queue, uint32_t* key, void* buffer, uint32_t bufferSize, uint64_t* timeout, Message* message);
 
-struct MessageThread {
+struct BSCompanionAutodiscover {
     void* vftable;     // 00
     char pad08[8];
     char queue[0x68];  // 10
@@ -237,10 +237,10 @@ struct MessageThread {
     void BSCompanionAutodiscover_WaitForRequest();
 };
 // Handle one message.
-void BSCompanionAutodiscover_RespondToRequest(MessageThread* thread, Message* message);
+void BSCompanionAutodiscover_RespondToRequest(BSCompanionAutodiscover* thread, Message* message);
 
 // Wait for the next message, skipping the ignored ones, and handle it while the thread runs.
-void MessageThread::BSCompanionAutodiscover_WaitForRequest()
+void BSCompanionAutodiscover::BSCompanionAutodiscover_WaitForRequest()
 {
     uint32_t key;
     uint64_t timeout = 0;

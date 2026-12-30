@@ -554,16 +554,16 @@ __forceinline void BSFree(void* p) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
 }
 
-struct NiObj {
-    virtual ~NiObj();
+struct NiAVObject {
+    virtual ~NiAVObject();
     virtual void DeleteThis();
     volatile long refCount;
 };
 
 struct NiPtr {
-    NiObj* ptr;
+    NiAVObject* ptr;
     __forceinline ~NiPtr() {
-        NiObj* p = ptr;
+        NiAVObject* p = ptr;
         if (p) {
             long c = _InterlockedDecrement(&p->refCount);
             if (c == 0) {

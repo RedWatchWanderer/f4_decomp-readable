@@ -448,28 +448,28 @@ void HUDQuickContainer::PopulateItemList(const QuickContainerStateData& arState)
 
 // @f4 0x140a8ac10
 namespace ns_HUDQuickContainer_RefreshRolloverIconsFromMappings {
-struct Object2
+struct BSFixedString
 {
-    const char* text;
+    const char* pData;
 };
 
-struct ActionTemp
+struct BSFixedStringCS
 {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
-struct Object
+struct HUDQuickContainer
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pObjectInterface;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t mValue;
+    uint64_t DataAux;
+    uint64_t pFunctionsA_pBuffer;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t pParentDisplayObject;
+    uint64_t InitialState;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
@@ -478,29 +478,29 @@ struct Object
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk98;
     uint64_t unkA0;
     uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t FadeOutTimer_StartTime;
+    uint64_t FadeOutTimer_EndTime;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t ValidHUDModes_ValidHUDModesA_pBuffer;
     uint64_t unkD0;
     uint64_t unkD8;
     uint64_t unkE0;
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t ListHeaderAndBracket_mc_pObjectInterface;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
+    uint64_t ListHeaderAndBracket_mc_mValue;
+    uint64_t ListHeaderAndBracket_mc_DataAux;
+    uint64_t ListHeaderAndBracket_mc_pFunctionsA_pBuffer;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
+    uint64_t ListHeaderAndBracket_mc_pParentDisplayObject;
+    uint64_t ListHeaderAndBracket_mc_InitialState;
     uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
@@ -509,20 +509,20 @@ struct Object
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t ListHeaderAndBracket_mc_ShaderFXObjectsA_pBuffer;
     uint64_t unk190;
     uint64_t unk198;
     uint64_t unk1A0;
     uint64_t unk1A8;
-    uint64_t unk1B0;
+    uint64_t BracketPairHolder_mc_pObjectInterface;
     uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
+    uint64_t BracketPairHolder_mc_mValue;
+    uint64_t BracketPairHolder_mc_DataAux;
+    uint64_t BracketPairHolder_mc_pFunctionsA_pBuffer;
     uint64_t unk1D8;
     uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
+    uint64_t BracketPairHolder_mc_pParentDisplayObject;
+    uint64_t BracketPairHolder_mc_InitialState;
     uint64_t unk1F8;
     uint64_t unk200;
     uint64_t unk208;
@@ -531,20 +531,20 @@ struct Object
     uint64_t unk220;
     uint64_t unk228;
     uint64_t unk230;
-    uint64_t unk238;
+    uint64_t BracketPairHolder_mc_ShaderFXObjectsA_pBuffer;
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
     uint64_t unk258;
-    uint64_t unk260;
+    uint64_t ListItems_mc_pObjectInterface;
     uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
+    uint64_t ListItems_mc_mValue;
+    uint64_t ListItems_mc_DataAux;
+    uint64_t ListItems_mc_pFunctionsA_pBuffer;
     uint64_t unk288;
     uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
+    uint64_t ListItems_mc_pParentDisplayObject;
+    uint64_t ListItems_mc_InitialState;
     uint64_t unk2A8;
     uint64_t unk2B0;
     uint64_t unk2B8;
@@ -553,20 +553,20 @@ struct Object
     uint64_t unk2D0;
     uint64_t unk2D8;
     uint64_t unk2E0;
-    uint64_t unk2E8;
+    uint64_t ListItems_mc_ShaderFXObjectsA_pBuffer;
     uint64_t unk2F0;
     uint64_t unk2F8;
     uint64_t unk300;
     uint64_t unk308;
-    uint64_t unk310;
+    uint64_t ButtonHintbar_mc_pObjectInterface;
     uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
+    uint64_t ButtonHintbar_mc_mValue;
+    uint64_t ButtonHintbar_mc_DataAux;
+    uint64_t ButtonHintbar_mc_pFunctionsA_pBuffer;
     uint64_t unk338;
     uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
+    uint64_t ButtonHintbar_mc_pParentDisplayObject;
+    uint64_t ButtonHintbar_mc_InitialState;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
@@ -575,68 +575,68 @@ struct Object
     uint64_t unk380;
     uint64_t unk388;
     uint64_t unk390;
-    uint64_t unk398;
+    uint64_t ButtonHintbar_mc_ShaderFXObjectsA_pBuffer;
     uint64_t unk3A0;
     uint64_t unk3A8;
     uint64_t unk3B0;
-    uint64_t unk3B8;
+    uint64_t ButtonHintbar_mc_SourceButtons_pObjectInterface;
     uint64_t unk3C0;
-    uint64_t unk3C8;
-    uint64_t unk3D0;
+    uint64_t ButtonHintbar_mc_SourceButtons_mValue;
+    uint64_t ButtonHintbar_mc_SourceButtons_DataAux;
     uint64_t unk3D8;
-    uint64_t unk3E0;
+    uint64_t ItemDataA_pObjectInterface;
     uint64_t unk3E8;
-    uint64_t unk3F0;
-    uint64_t unk3F8;
-    uint64_t unk400;
+    uint64_t ItemDataA_mValue;
+    uint64_t ItemDataA_DataAux;
+    uint64_t ItemDataA_pFunctionsA_pBuffer;
     uint64_t unk408;
     uint64_t unk410;
-    uint64_t activate;
+    uint64_t AButton_pObjectInterface;
     uint64_t unk420;
-    uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
+    uint64_t AButton_mValue;
+    uint64_t AButton_DataAux;
+    uint64_t AButton_pFunctionsA_pBuffer;
     uint64_t unk440;
     uint64_t unk448;
-    uint64_t unk450;
-    uint64_t unk458;
-    uint64_t unk460;
-    uint64_t unk468;
-    uint64_t unk470;
-    uint64_t unk478;
-    uint64_t unk480;
+    uint64_t AButton_PCKey;
+    uint64_t AButton_ButtonText;
+    uint64_t AButton_XenonButton;
+    uint64_t AButton_PSNButton;
+    uint64_t AButton_SecondaryPCKey;
+    uint64_t AButton_SecondaryXenonButton;
+    uint64_t AButton_SecondaryPSNButton;
     uint64_t unk488;
-    uint64_t unk490;
-    uint64_t unk498;
-    uint64_t unk4A0;
+    uint64_t AButton_CallbackFunction;
+    uint64_t AButton_SecondaryCallbackFunction;
+    uint64_t AButton_DynamicMovieClipName;
     uint64_t unk4A8;
-    uint64_t readyWeapon;
+    uint64_t XButton_pObjectInterface;
     uint64_t unk4B8;
-    uint64_t unk4C0;
-    uint64_t unk4C8;
-    uint64_t unk4D0;
+    uint64_t XButton_mValue;
+    uint64_t XButton_DataAux;
+    uint64_t XButton_pFunctionsA_pBuffer;
     uint64_t unk4D8;
     uint64_t unk4E0;
-    uint64_t unk4E8;
-    uint64_t unk4F0;
-    uint64_t unk4F8;
-    uint64_t unk500;
-    uint64_t unk508;
-    uint64_t unk510;
-    uint64_t unk518;
+    uint64_t XButton_PCKey;
+    uint64_t XButton_ButtonText;
+    uint64_t XButton_XenonButton;
+    uint64_t XButton_PSNButton;
+    uint64_t XButton_SecondaryPCKey;
+    uint64_t XButton_SecondaryXenonButton;
+    uint64_t XButton_SecondaryPSNButton;
     uint64_t unk520;
-    uint64_t unk528;
-    uint64_t unk530;
-    uint64_t unk538;
+    uint64_t XButton_CallbackFunction;
+    uint64_t XButton_SecondaryCallbackFunction;
+    uint64_t XButton_DynamicMovieClipName;
     uint64_t unk540;
-    uint64_t jump;
+    uint64_t YButton_pObjectInterface;
 };
 
-extern Object2 UserEvents_QActivate_ActivateStr;
+extern BSFixedString UserEvents_QActivate_ActivateStr;
 extern uint32_t UserEvents_QActivate_local_static_guard;
-extern Object2 UserEvents_QJump_JumpStr;
+extern BSFixedString UserEvents_QJump_JumpStr;
 extern uint32_t UserEvents_QJump_local_static_guard;
-extern Object2 UserEvents_QReadyWeapon_ReadyWeaponStr;
+extern BSFixedString UserEvents_QReadyWeapon_ReadyWeaponStr;
 extern uint32_t UserEvents_QReadyWeapon_local_static_guard;
 extern uint8_t atexit_UserEvents_QActivate_ActivateStr;
 extern uint8_t atexit_UserEvents_QJump_JumpStr;
@@ -645,14 +645,14 @@ extern char str_Activate;
 extern char str_ReadyWeapon;
 extern char str_Jump;
 
-void BSFixedString_ctor_char(Object2* self, const char* text);
-void BSFixedStringCS_ctor(ActionTemp* temp);
-void BSFixedStringCS_dtor(ActionTemp* temp);
-void UIUtils_GetAllButtonsForUserEvent(Object2* name, ActionTemp* out1, ActionTemp* out2);
-void ButtonHintData_SetButtonIcons(void* slot, ActionTemp* arg1, ActionTemp* arg2, ActionTemp* arg3);
+void BSFixedString_ctor_char(BSFixedString* self, const char* text);
+void BSFixedStringCS_ctor(BSFixedStringCS* temp);
+void BSFixedStringCS_dtor(BSFixedStringCS* temp);
+void UIUtils_GetAllButtonsForUserEvent(BSFixedString* name, BSFixedStringCS* out1, BSFixedStringCS* out2);
+void ButtonHintData_SetButtonIcons(void* slot, BSFixedStringCS* arg1, BSFixedStringCS* arg2, BSFixedStringCS* arg3);
 void atexit_atonexit(void* registry);
 
-static inline void InitActionName(uint32_t* flag, Object2* name, const char* text, void* registry)
+static inline void InitActionName(uint32_t* flag, BSFixedString* name, const char* text, void* registry)
 {
     uint32_t bits = *flag;
     if ((bits & 1) == 0)
@@ -663,25 +663,25 @@ static inline void InitActionName(uint32_t* flag, Object2* name, const char* tex
     }
 }
 
-void HUDQuickContainer_RefreshRolloverIconsFromMappings(Object* object)
+void HUDQuickContainer_RefreshRolloverIconsFromMappings(HUDQuickContainer* object)
 {
-    ActionTemp temp38;
-    ActionTemp temp30;
+    BSFixedStringCS temp38;
+    BSFixedStringCS temp30;
 
     BSFixedStringCS_ctor(&temp38);
     BSFixedStringCS_ctor(&temp30);
 
     InitActionName(&UserEvents_QActivate_local_static_guard, &UserEvents_QActivate_ActivateStr, &str_Activate, &atexit_UserEvents_QActivate_ActivateStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QActivate_ActivateStr, &temp38, &temp30);
-    ButtonHintData_SetButtonIcons(&object->activate, &temp38, &temp30, &temp30);
+    ButtonHintData_SetButtonIcons(&object->AButton_pObjectInterface, &temp38, &temp30, &temp30);
 
     InitActionName(&UserEvents_QReadyWeapon_local_static_guard, &UserEvents_QReadyWeapon_ReadyWeaponStr, &str_ReadyWeapon, &atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QReadyWeapon_ReadyWeaponStr, &temp38, &temp30);
-    ButtonHintData_SetButtonIcons(&object->readyWeapon, &temp38, &temp30, &temp30);
+    ButtonHintData_SetButtonIcons(&object->XButton_pObjectInterface, &temp38, &temp30, &temp30);
 
     InitActionName(&UserEvents_QJump_local_static_guard, &UserEvents_QJump_JumpStr, &str_Jump, &atexit_UserEvents_QJump_JumpStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QJump_JumpStr, &temp38, &temp30);
-    ButtonHintData_SetButtonIcons(&object->jump, &temp38, &temp30, &temp30);
+    ButtonHintData_SetButtonIcons(&object->YButton_pObjectInterface, &temp38, &temp30, &temp30);
 
     BSFixedStringCS_dtor(&temp30);
     BSFixedStringCS_dtor(&temp38);
@@ -2507,25 +2507,25 @@ struct MovieCallbackList
     uint32_t nextIndex;
 };
 
-struct ScaleformString
+struct BSFixedStringCS
 {
     uintptr_t data;
 };
 
-struct MovieBindings
+struct ButtonHintData
 {
     GFxValue target;
-    MovieCallbackList callbacks;
-    ScaleformString propertyNames[7];
+    MovieCallbackList pFunctionsA;
+    BSFixedStringCS propertyNames[7];
     void* bindingContext;
-    ScaleformString eventNames[3];
+    BSFixedStringCS eventNames[3];
 };
 
-void BSFixedStringCS_dtor(ScaleformString* string);
+void BSFixedStringCS_dtor(BSFixedStringCS* string);
 void BSTArray_dtor_BSGFxFunctionBase(MovieCallbackList* callbacks);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface* objectInterface, GFxValue* value, void* managedData);
 
-void ButtonHintData_dtor(MovieBindings* bindings)
+void ButtonHintData_dtor(ButtonHintData* bindings)
 {
     BSFixedStringCS_dtor(&bindings->eventNames[2]);
     BSFixedStringCS_dtor(&bindings->eventNames[1]);
@@ -2537,7 +2537,7 @@ void ButtonHintData_dtor(MovieBindings* bindings)
     BSFixedStringCS_dtor(&bindings->propertyNames[2]);
     BSFixedStringCS_dtor(&bindings->propertyNames[1]);
     BSFixedStringCS_dtor(&bindings->propertyNames[0]);
-    BSTArray_dtor_BSGFxFunctionBase(&bindings->callbacks);
+    BSTArray_dtor_BSGFxFunctionBase(&bindings->pFunctionsA);
 
     GFxValue& value = bindings->target;
     const bool managed = (static_cast<uint8_t>(value.type >> 6) & 1) ? true : false;
@@ -2553,7 +2553,7 @@ void ButtonHintData_dtor(MovieBindings* bindings)
 // @f4 0x140a8cf10
 namespace ns_QuickContainerStateData_dtor {
 // src: reasoned name. The object being torn down, seen as the members its destructor visits.
-struct MemberChain {
+struct QuickContainerStateData {
     char unk0[0x90];  // 0
     char part90[8];    // 90
     char part98[8];    // 98
@@ -2562,11 +2562,11 @@ struct MemberChain {
 
 void BSFixedString_dtor(void* part);  // destroys one member
 void BSFixedStringCS_dtor(void* part);  // destroys one member
-void BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(MemberChain* object);  // the rest of the teardown (base part)
+void BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(QuickContainerStateData* object);  // the rest of the teardown (base part)
 
 // src: reasoned name (a destructor body, written out as a free function). Destroys the members in reverse order
 // of declaration, then runs the base part's teardown.
-void QuickContainerStateData_dtor(MemberChain* object)
+void QuickContainerStateData_dtor(QuickContainerStateData* object)
 {
     BSFixedStringCS_dtor(object->parta0);
     BSFixedString_dtor(object->part98);
@@ -2927,15 +2927,15 @@ struct DeletePool
 extern DeletePool MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-struct PooledObject
+struct InventoryItemDisplayData
 {
 	void BSFixedStringCS_dtor();
-	PooledObject* InventoryItemDisplayData_scalar_deleting_dtor(uint32_t a_flags);
+	InventoryItemDisplayData* InventoryItemDisplayData_scalar_deleting_dtor(uint32_t a_flags);
 
-	uint64_t unk00;  // 00
+	uint64_t ItemName;  // 00
 };
 
-PooledObject* PooledObject::InventoryItemDisplayData_scalar_deleting_dtor(uint32_t a_flags)
+InventoryItemDisplayData* InventoryItemDisplayData::InventoryItemDisplayData_scalar_deleting_dtor(uint32_t a_flags)
 {
 	BSFixedStringCS_dtor();
 	if (a_flags & 1) {
@@ -2957,12 +2957,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    virtual ~Cls();
+struct QuickContainerStateData {
+    virtual ~QuickContainerStateData();
     void operator delete(void* ptr);
 };
 
-extern "C" void* QuickContainerStateData_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" void* QuickContainerStateData_scalar_deleting_dtor(QuickContainerStateData* self, uint32_t flags)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     BSFixedStringCS_dtor(p + 0xA0);

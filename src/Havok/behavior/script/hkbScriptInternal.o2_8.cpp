@@ -112,7 +112,7 @@ struct Node {
     uint64_t unk18;
 };
 
-struct Container {
+struct HashTable {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -126,10 +126,10 @@ struct Result {
     uint64_t value1;
 };
 
-Node* hkbInternal_hks_HashTable_findKeyPosition(Container* container, void* key);
-void hkbInternal_hks_HashTable_searchTableForNext(Container* container, Result* result, void* item, void* key);
+Node* hkbInternal_hks_HashTable_findKeyPosition(HashTable* container, void* key);
+void hkbInternal_hks_HashTable_searchTableForNext(HashTable* container, Result* result, void* item, void* key);
 
-Result* hkbInternal_hks_HashTable_getNextHash(Container* container, Result* result, void* key)
+Result* hkbInternal_hks_HashTable_getNextHash(HashTable* container, Result* result, void* key)
 {
     Node* found = hkbInternal_hks_HashTable_findKeyPosition(container, key);
     if (found)
@@ -419,10 +419,10 @@ BytecodeWriter::BytecodeWriter(lua_State* state, int (*writer)(lua_State*, void 
 
 // @f4 0x141a1d510
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpFunction {
-struct Object;
-struct Object2;
+struct BytecodeWriter;
+struct Method;
 
-struct Object
+struct BytecodeWriter
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
@@ -432,7 +432,7 @@ struct Object
     int m30; // +0x30
 };
 
-struct Object2
+struct Method
 {
     uint8_t pad0[0x10];
     unsigned short m10; // +0x10
@@ -443,7 +443,7 @@ void hkbInternal_hksi_luaL_error(void*, const char*);
 void hkbInternal_hks_BytecodeWriter_dumpHeader(void*, void*);
 void hkbInternal_hks_BytecodeWriter_dumpMethod(void*, void*, int);
 
-int hkbInternal_hks_BytecodeWriter_dumpFunction(Object* apArg1, Object2* apArg2)
+int hkbInternal_hks_BytecodeWriter_dumpFunction(BytecodeWriter* apArg1, Method* apArg2)
 {
     hkbInternal_hks_BytecodeWriter_dumpHeader(apArg1, apArg2);
     hkbInternal_hks_BytecodeWriter_dumpMethod(apArg1, apArg2, 0);
@@ -914,7 +914,7 @@ void BytecodeWriter::dumpConstants(Method const* fun)
 
 // @f4 0x141a1d8c0
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpChildren {
-struct Object {
+struct Method {
     uint8_t unk00[0x38];
     uint32_t count;
     uint32_t unk3c;
@@ -924,7 +924,7 @@ struct Object {
 void hkbInternal_hks_BytecodeWriter_dumpInt(void* self, uint32_t count);
 void hkbInternal_hks_BytecodeWriter_dumpMethod(void* self, void* item, void* arg);
 
-void hkbInternal_hks_BytecodeWriter_dumpChildren(void* self, Object* entry, void* arg)
+void hkbInternal_hks_BytecodeWriter_dumpChildren(void* self, Method* entry, void* arg)
 {
     hkbInternal_hks_BytecodeWriter_dumpInt(self, entry->count);
     for (uint32_t i = 0; i < entry->count; ++i)
@@ -1024,7 +1024,7 @@ namespace ns_hkbInternal_hks_BytecodeWriter_dumpBlock {
 // addr: 0x141a1db60
 // src: reasoned layout
 
-struct State {
+struct BytecodeWriter {
     void* unk00;
     void* callback;
     void* unk10;
@@ -1034,7 +1034,7 @@ struct State {
     uint64_t total;
 };
 
-void hkbInternal_hks_BytecodeWriter_dumpBlock(State* state, void* block, int64_t size)
+void hkbInternal_hks_BytecodeWriter_dumpBlock(BytecodeWriter* state, void* block, int64_t size)
 {
     if (state->status == 0)
     {

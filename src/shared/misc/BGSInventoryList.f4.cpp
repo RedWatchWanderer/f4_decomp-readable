@@ -1112,13 +1112,13 @@ struct Object {
     void* value;
 };
 
-struct Table {
+struct BGSInventoryList {
     uint8_t unk00[0x58];
-    Object* entries;
+    Object* DataA_pBuffer;
     uint8_t unk60[8];
-    uint32_t count;
+    uint32_t DataA_iSize;
     uint8_t unk6c[0xc];
-    uint64_t lock;
+    uint64_t RWLock;
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -1131,15 +1131,15 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void BGSInventoryList_PoisonObject(Table* table, void* key, void* arg, uint32_t flags)
+void BGSInventoryList_PoisonObject(BGSInventoryList* table, void* key, void* arg, uint32_t flags)
 {
-    ReadGuard guard(&table->lock);
+    ReadGuard guard(&table->RWLock);
 
     Object* end = 0;
     Object* begin = 0;
-    uint32_t count = table->count;
+    uint32_t count = table->DataA_iSize;
     if (count != 0) {
-        begin = table->entries;
+        begin = table->DataA_pBuffer;
         end = begin + count;
     }
 

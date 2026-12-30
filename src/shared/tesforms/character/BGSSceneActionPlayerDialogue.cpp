@@ -63,7 +63,7 @@ bool BGSSceneActionPlayerDialogue_lambda_4b841932_operator_call(void* context, M
 
 // @f4 0x1402c4170
 namespace ns_BGSSceneActionPlayerDialogue_ctor {
-struct Object
+struct BGSSceneActionPlayerDialogue
 {
 	void** pVtable;
 	char pad08[0x88];
@@ -80,10 +80,10 @@ struct Object
 	volatile unsigned __int64 ud8;
 	volatile unsigned int ue0;
 };
-void BGSSceneActionConversationBase_ctor(Object* apThis);
+void BGSSceneActionConversationBase_ctor(BGSSceneActionPlayerDialogue* apThis);
 extern void* BGSSceneActionPlayerDialogue_vftable[];
 
-Object* BGSSceneActionPlayerDialogue_ctor(Object* apThis)
+BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_ctor(BGSSceneActionPlayerDialogue* apThis)
 {
 	BGSSceneActionConversationBase_ctor(apThis);
 	apThis->u90 = 0xffffffff;
@@ -292,7 +292,7 @@ void BGSSceneActionPlayerDialogue::InitItem(BGSScene* scene)
 // @f4 0x1402c44a0
 namespace ns_BGSSceneActionPlayerDialogue_Copy {
 struct Arg1;
-struct Object;
+struct BGSSceneActionPlayerDialogue;
 
 struct Arg1
 {
@@ -309,7 +309,7 @@ struct Arg1
 	unsigned __int64 ud0;
 };
 
-struct Object
+struct BGSSceneActionPlayerDialogue
 {
 	char pad00[0x90];
 	unsigned int u90;
@@ -326,7 +326,7 @@ struct Object
 
 void BGSSceneActionConversationBase_Copy();
 
-void BGSSceneActionPlayerDialogue_Copy(Object* apThis, Arg1* apArg1)
+void BGSSceneActionPlayerDialogue_Copy(BGSSceneActionPlayerDialogue* apThis, Arg1* apArg1)
 {
 	BGSSceneActionConversationBase_Copy();
 	apThis->u90 = apArg1->u90;
@@ -355,7 +355,7 @@ unsigned int BGSSceneActionPlayerDialogue_GetActionType(const BGSSceneActionPlay
 // @f4 0x1402c4670
 namespace ns_BGSSceneActionPlayerDialogue_SetInput {
 struct Type_145aa4388;
-struct Object;
+struct BGSSceneActionPlayerDialogue;
 
 struct Type_145aa4388
 {
@@ -363,7 +363,7 @@ struct Type_145aa4388
 	unsigned int ud3c;
 };
 
-struct Object
+struct BGSSceneActionPlayerDialogue
 {
 	char pad00[0xe0];
 	unsigned int ue0;
@@ -371,7 +371,7 @@ struct Object
 
 extern Type_145aa4388* pPlayer_2;
 
-void BGSSceneActionPlayerDialogue_SetInput(Object* apThis)
+void BGSSceneActionPlayerDialogue_SetInput(BGSSceneActionPlayerDialogue* apThis)
 {
 	Type_145aa4388* v0 = pPlayer_2;
 	apThis->ue0 = pPlayer_2->ud3c;
@@ -382,7 +382,7 @@ void BGSSceneActionPlayerDialogue_SetInput(Object* apThis)
 namespace ns_BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo {
 void TESTopic_ResetChallengeInfos(__int64);
 
-struct Object
+struct BGSSceneActionPlayerDialogue
 {
     uint8_t pad[0x20]; // +0x0
     void* topics[4]; // +0x20
@@ -393,7 +393,7 @@ static inline bool HasMore(uint32_t index, uint32_t count)
     return index < count && index <= count;
 }
 
-void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(Object* obj)
+void BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(BGSSceneActionPlayerDialogue* obj)
 {
     uint32_t count = 4;
     uint32_t index = 0;
@@ -419,7 +419,7 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 void BGSSceneAction_LoadGame(void* first, void* second, void* third);
 
 
-struct TopicLoadData
+struct BGSSceneActionPlayerDialogue
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -458,7 +458,7 @@ TESTopic* ReadTopic(Reader* reader)
     return dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(formID));
 }
 
-void BGSSceneActionPlayerDialogue_LoadGame(TopicLoadData* data, void* second, Reader* reader)
+void BGSSceneActionPlayerDialogue_LoadGame(BGSSceneActionPlayerDialogue* data, void* second, Reader* reader)
 {
     data->topic = ReadTopic(reader);
     return BGSSceneAction_LoadGame(data, second, reader);
@@ -467,29 +467,29 @@ void BGSSceneActionPlayerDialogue_LoadGame(TopicLoadData* data, void* second, Re
 
 // @f4 0x1402c5d80
 namespace ns_BGSSceneActionPlayerDialogue_SaveGame {
-struct Object;
+struct BGSSceneActionPlayerDialogue;
 
-struct Object
+struct BGSSceneActionPlayerDialogue
 {
 	char pad00[0xd8];
-	unsigned __int64 ud8;
+	unsigned __int64 pTopic;
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
-void BGSSceneAction_SaveGame(Object*, unsigned __int64);
+void BGSSceneAction_SaveGame(BGSSceneActionPlayerDialogue*, unsigned __int64);
 
-void BGSSceneActionPlayerDialogue_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+void BGSSceneActionPlayerDialogue_SaveGame(BGSSceneActionPlayerDialogue* apThis, unsigned __int64 auiArg1)
 {
-	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->ud8, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->pTopic, 0);
 	BGSSceneAction_SaveGame(apThis, auiArg1);
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SaveGame
 
 // @f4 0x1402c5dc0
 namespace ns_BGSSceneActionPlayerDialogue_Revert {
-struct Object;
+struct BGSSceneActionPlayerDialogue;
 
-struct Object
+struct BGSSceneActionPlayerDialogue
 {
 	char pad00[0x10];
 	unsigned int u10;
@@ -502,7 +502,7 @@ struct Object
 
 unsigned __int64 BGSSceneAction_Revert();
 
-void BGSSceneActionPlayerDialogue_Revert(Object* apThis)
+void BGSSceneActionPlayerDialogue_Revert(BGSSceneActionPlayerDialogue* apThis)
 {
 	apThis->u10 = apThis->u10 & 0xfdffbfff;
 	apThis->ud8 = 0;
@@ -691,7 +691,7 @@ struct LocalBSHandleRefObject
 };
 #undef BGSSceneActionPlayerDialogue_GetCurrentTopic
 
-struct LocalTESObjectREFR
+struct TESObjectREFR
 {
     char pad00[0x20];
     LocalBSHandleRefObject handleRef;
@@ -699,7 +699,7 @@ struct LocalTESObjectREFR
 
 struct LocalSmartPtr
 {
-    LocalTESObjectREFR* ptr;
+    TESObjectREFR* ptr;
 };
 
 struct ObjectRefHandle
@@ -721,14 +721,14 @@ struct LocalBGSScene
     LocalTESQuest* quest;
 };
 
-struct LocalTESTopicInfo
+struct TESTopicInfo
 {
     char pad00[0x20];
-    LocalTESTopic* topic;
+    LocalTESTopic* pParentTopic;
 };
 
-LocalTESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(void* storyTeller, int type, int subtype,
-    LocalTESObjectREFR* speaker, LocalTESObjectREFR* target,
+TESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(void* storyTeller, int type, int subtype,
+    TESObjectREFR* speaker, TESObjectREFR* target,
     LocalTESTopic* topic, LocalBGSDialogueBranch* branch, LocalBGSKeyword* keyword);
 
 extern void* pPlayer_2;
@@ -752,7 +752,7 @@ struct LocalBGSSceneActionPlayerDialogue
 };
 
 LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneActionPlayerDialogue* self,
-    const LocalBGSScene* scene, LocalTESObjectREFR* target)
+    const LocalBGSScene* scene, TESObjectREFR* target)
 {
     LocalTESTopic* result = 0;
     unsigned int handle;
@@ -770,10 +770,10 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
             {
                 LocalBGSKeyword* keyword = self->keywords40[response];
                 int subtype = keyword ? 0 : 2;
-                LocalTESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
-                    (LocalTESObjectREFR*)pPlayer_2, target, 0, 0, keyword);
+                TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
+                    (TESObjectREFR*)pPlayer_2, target, 0, 0, keyword);
                 if (info)
-                    result = info->topic;
+                    result = info->pParentTopic;
             }
             else
                 result = self->topics20[response];
@@ -783,10 +783,10 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
             if ((self->flags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[response + 4]) != 0)
             {
                 int subtype = self->keywordsB8[response] ? 0 : 2;
-                LocalTESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
-                    (LocalTESObjectREFR*)pPlayer_2, target, 0, 0, 0);
+                TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
+                    (TESObjectREFR*)pPlayer_2, target, 0, 0, 0);
                 if (info)
-                    result = info->topic;
+                    result = info->pParentTopic;
             }
             else
                 result = self->topics98[response];
@@ -1283,7 +1283,7 @@ int BGSSceneActionPlayerDialogue_lambda_77e06a6f_operator_call(TypeMatcher* matc
 namespace ns_BGSSceneActionConversationBase_ForEachResponseTopic {
 void TESTopic_ResetChallengeInfos(void* obj);
 
-struct Owner
+struct BGSSceneActionConversationBase
 {
     char pad[0x20];
     void* items[4];     // 0x20
@@ -1291,7 +1291,7 @@ struct Owner
     int BGSSceneActionConversationBase_ForEachResponseTopic();
 };
 
-int Owner::BGSSceneActionConversationBase_ForEachResponseTopic()
+int BGSSceneActionConversationBase::BGSSceneActionConversationBase_ForEachResponseTopic()
 {
     uint32_t i = 0;
     bool done = false;
@@ -1388,35 +1388,35 @@ RefPtr& BSPointerHandleSmartPointer_operator_assign_BGSSceneActionPlayerDialogue
 
 // @f4 0x1402c6b30
 namespace ns_BGSSceneActionPlayerDialogue_scalar_deleting_dtor {
-struct Object;
+struct BGSSceneActionPlayerDialogue;
 
-struct Object
+struct BGSSceneActionPlayerDialogue
 {
     void* m0; // +0x0
     uint8_t pad8[0x60];
-    void* m68; // +0x68
+    void* iHeadTrackTargetA_pBuffer; // +0x68
     uint8_t pad70[0x8];
-    int m78; // +0x78
+    int iHeadTrackTargetA_iSize; // +0x78
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_Deallocate(void*, BGSSceneActionPlayerDialogue*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-Object* BGSSceneActionPlayerDialogue_scalar_deleting_dtor(Object* apArg1, int apArg2)
+BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_scalar_deleting_dtor(BGSSceneActionPlayerDialogue* apArg1, int apArg2)
 {
-    if (apArg1->m68 != 0)
+    if (apArg1->iHeadTrackTargetA_pBuffer != 0)
     {
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m68, apArg2);
-        apArg1->m78 = 0;
+        BSTArrayHeapAllocator_Deallocate(&apArg1->iHeadTrackTargetA_pBuffer, apArg2);
+        apArg1->iHeadTrackTargetA_iSize = 0;
     }
-    BSTArrayBase_dtor(&apArg1->m78);
-    BSTArrayHeapAllocator_dtor(&apArg1->m68);
+    BSTArrayBase_dtor(&apArg1->iHeadTrackTargetA_iSize);
+    BSTArrayHeapAllocator_dtor(&apArg1->iHeadTrackTargetA_pBuffer);
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {

@@ -74,11 +74,11 @@ hkIArchive::hkIArchive(hkStreamReader* sb, hkBool bs) : hkReferencedObject(&hkIA
 
 // @f4 0x141941200
 namespace ns_hkIArchive_ctor_int {
-struct Object;
+struct hkIArchive;
 struct Object2;
 struct Object3;
 
-struct Object
+struct hkIArchive
 {
     void* m0; // +0x0
     unsigned int m8; // +0x8
@@ -123,7 +123,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkIArchive_ctor_int(Object* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
+hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkIArchive_vftable;
@@ -225,16 +225,16 @@ void hkIArchive::readArrayGeneric(void* array, int elemSize, int numElem) {
 
 // @f4 0x141941500
 namespace ns_hkIArchive_readRaw {
-struct Object;
-struct Object2;
+struct hkIArchive;
+struct hkStreamReader;
 
-struct Object
+struct hkIArchive
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    hkStreamReader* m_streamReader; // +0x10
 };
 
-struct Object2
+struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
@@ -245,9 +245,9 @@ struct Object2
 };
 
 
-void hkIArchive_readRaw(Object* apArg1)
+void hkIArchive_readRaw(hkIArchive* apArg1)
 {
-    apArg1->m10->vf5();
+    apArg1->m_streamReader->vf5();
 }
 }   // namespace ns_hkIArchive_readRaw
 

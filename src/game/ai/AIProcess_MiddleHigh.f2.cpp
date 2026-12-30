@@ -58,7 +58,7 @@ public:
     }
 };
 
-class AnimationStanceDataProvider {
+class IAnimationStanceData {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
@@ -70,7 +70,7 @@ public:
 class MiddleHighProcessData {
 public:
     char pad00[0x350];
-    AnimationStanceDataProvider* pStanceDataProvider;   // 0x350
+    IAnimationStanceData* pStanceDataProvider;   // 0x350
     AnimationStanceDataArray StanceData;                // 0x358
     float fStanceHeight[6][2];                          // 0x370
     float fStanceBaseHeight;                            // 0x3a0
@@ -321,7 +321,7 @@ struct AnimationData;
 struct ActionQueue;
 struct ActionSource;
 
-struct Point
+struct NiPoint3
 {
     float x;
     float y;
@@ -331,7 +331,7 @@ struct Point
 struct SceneObject
 {
     unsigned char objectState[0xa0];
-    Point position;
+    NiPoint3 position;
     unsigned char childState[0x7c];
     SceneObject** children;
     uint16_t childCapacity;
@@ -410,7 +410,7 @@ struct Actor : ActorHead, ActorState
     bool IsHighFlagSet() const { return (conditionFlags >> 31) & 1; }
 };
 
-struct TransitionRuntime
+struct bhkCharacterController
 {
     unsigned char runtimeState[0x300];
     uint8_t flags;
@@ -419,7 +419,7 @@ struct TransitionRuntime
 struct MiddleHighProcessData
 {
     unsigned char baseState[0x3e0];
-    TransitionRuntime* runtime;
+    bhkCharacterController* runtime;
     unsigned char actionState[0x48];
     float knockTimer;
 };
@@ -434,10 +434,10 @@ struct AIProcess
 };
 
 struct CollisionObject;
-struct FaceGenAnimationData
+struct BSFaceGenAnimationData
 {
     unsigned char eventState[0x2db];
-    uint8_t active;
+    uint8_t bDead;
 };
 
 struct Settings
@@ -460,7 +460,7 @@ SceneObject* ActorUtils_GetBodyPart3D_Actor(Actor* actor, const uint32_t* index,
 const char* BSFixedString_QString(const FixedString* name);
 CollisionObject* TESObjectREFR_GetActorBone(Actor* actor, void* root, const char* name);
 bool bhkUtilFunctions_GetFaceUp(CollisionObject* collision, uint32_t mode);
-float NiPoint3_GetZAngleFromVector(const Point* movedir);
+float NiPoint3_GetZAngleFromVector(const NiPoint3* movedir);
 void Actor_SetHeading_float(Actor* actor, float angle);
 void ExtraDataList_SetRagDollData(ActionQueue* queue, uint32_t kind);
 uint32_t* TESObjectREFR_GetHandle(Actor* actor, uint32_t* form);
@@ -469,8 +469,8 @@ void TaskQueueInterface_QueueGetUpFromKnock(ActionSource* source, Actor* actor);
 AnimationData* Actor_GetBodyPartData(Actor* actor);
 const FixedString* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(AnimationData* data, uint32_t index);
 void* BSUtilities_GetObjectByName(void* root, const FixedString* name, bool recurse, bool includeHidden);
-FaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* controller, Actor* actor);
-void BSFaceGenAnimationData_SetDead(FaceGenAnimationData* event, bool active, uint32_t flags);
+BSFaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* controller, Actor* actor);
+void BSFaceGenAnimationData_SetDead(BSFaceGenAnimationData* event, bool active, uint32_t flags);
 void SetupKnockOutCharController(Actor* actor);
 
 void AIProcess::UpdateKnockState(Actor& arActor)
@@ -506,10 +506,10 @@ void AIProcess::UpdateKnockState(Actor& arActor)
                 {
                     const MiddleHighProcessData* current = pMiddleHigh;
 
-                    Point movedir = {target->position.x - child->position.x,
+                    NiPoint3 movedir = {target->position.x - child->position.x,
                                    target->position.y - child->position.y,
                                    target->position.z - child->position.z};
-                    TransitionRuntime* runtime = 0;
+                    bhkCharacterController* runtime = 0;
                     if (current)
                         runtime = current->runtime;
                     if (!(runtime->flags & 1))
@@ -584,8 +584,8 @@ void AIProcess::UpdateKnockState(Actor& arActor)
         pMiddleHigh->knockTimer = fExplosionKnockStateExplodeDownTime_uValue_str;
         arActor.SetKnockState(knockState == 4 ? 3 : 1);
 
-        FaceGenAnimationData* event = AIProcess_GetFaceAnimationData(this, &arActor);
-        if (event && !event->active)
+        BSFaceGenAnimationData* event = AIProcess_GetFaceAnimationData(this, &arActor);
+        if (event && !event->bDead)
             BSFaceGenAnimationData_SetDead(event, true, 0);
         SetupKnockOutCharController(&arActor);
         break;
@@ -623,7 +623,7 @@ struct Actor
     float value;
 };
 
-struct Holder
+struct AIProcess
 {
     bool AIProcess_CheckRangeWaypointIdleTimer();
 
@@ -631,7 +631,7 @@ struct Holder
     Actor* actor;     // 0x08
 };
 
-bool Holder::AIProcess_CheckRangeWaypointIdleTimer()
+bool AIProcess::AIProcess_CheckRangeWaypointIdleTimer()
 {
     if (actor)
     {

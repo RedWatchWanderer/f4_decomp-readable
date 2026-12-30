@@ -14,11 +14,11 @@ struct LocalHkVector4f
 };
 
 // hclVolumeConstraintMx::FrameSingleData
-struct FrameData
+struct ApplyData
 {
     LocalHkVector4f m_frameVector;
     unsigned short m_particleIndex;
-    float m_weight;
+    float m_stiffness;
     char pad[8];
 };
 
@@ -31,7 +31,7 @@ struct LocalHkTransformf
 struct hclVolumeConstraint
 {
     char pad[0x30];
-    FrameData* m_frameDatas;
+    ApplyData* m_frameDatas;
     int m_frameDatasSize;
     int m_frameDatasCapacity;
     void hclVolumeConstraintMx_calculateSinglesFramePosition(LocalHkTransformf& instanceTransform, const LocalHkVector4f* positionsIn) const;
@@ -40,11 +40,11 @@ struct hclVolumeConstraint
 void hclVolumeConstraint::hclVolumeConstraintMx_calculateSinglesFramePosition(LocalHkTransformf& instanceTransform, const LocalHkVector4f* positionsIn) const
 {
     const int numFrames = m_frameDatasSize;
-    const FrameData* fd = m_frameDatas;
+    const ApplyData* fd = m_frameDatas;
     __m128 pos = _mm_setzero_ps();
     for (int i = 0; i < numFrames; i++, fd++)
     {
-        pos = _mm_add_ps(pos, _mm_mul_ps(_mm_set1_ps(fd->m_weight), positionsIn[fd->m_particleIndex].m_quad));
+        pos = _mm_add_ps(pos, _mm_mul_ps(_mm_set1_ps(fd->m_stiffness), positionsIn[fd->m_particleIndex].m_quad));
     }
     instanceTransform.m_translation.m_quad = _mm_add_ps(instanceTransform.m_translation.m_quad, pos);
 }

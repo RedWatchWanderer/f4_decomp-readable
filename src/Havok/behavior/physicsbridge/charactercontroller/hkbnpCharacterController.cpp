@@ -105,16 +105,16 @@ hkbnpCharacterController::hkbnpCharacterController(const hkbnpPhysicsInterface& 
 
 // @f4 0x141a6b810
 namespace ns_hkbnpCharacterController_dtor {
-struct Object;
+struct hkbnpCharacterController;
 
-struct Object
+struct hkbnpCharacterController
 {
     void* m0; // +0x0
 };
 
 extern unsigned char hkBaseObject_vftable[];
 
-void* hkbnpCharacterController_dtor(Object* apArg1)
+void* hkbnpCharacterController_dtor(hkbnpCharacterController* apArg1)
 {
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;

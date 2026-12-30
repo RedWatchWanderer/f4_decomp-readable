@@ -90,9 +90,9 @@ hkEnum_hkxVertexDescription_DataUsage_unsigned_short_ctor::hkEnum_hkxVertexDescr
 
 // @f4 0x141ab4aa0
 namespace ns_hkxVertexDescription_ElementDecl_ctor_hkFinishLoadedObjectFlag {
-struct Object;
+struct ElementDecl;
 
-struct Object
+struct ElementDecl
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
@@ -100,7 +100,7 @@ struct Object
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*);
 
-void* hkxVertexDescription_ElementDecl_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+void* hkxVertexDescription_ElementDecl_ctor_hkFinishLoadedObjectFlag(ElementDecl* apArg1)
 {
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m10);
     return apArg1;

@@ -47,11 +47,11 @@ void Movement_MaxSpeeds_Read(void* dest, Source* source)
 
 // @f4 0x14255ac00
 namespace ns_Movement_TypeData_Write {
-struct Cls {
+struct TypeData {
     uint8_t unk00[8];
     float unk08[28];
-    float unk78;
-    float unk7c;
+    float fFloatHeight;
+    float fFlightAngleGain;
 };
 
 struct Vtbl {
@@ -59,7 +59,7 @@ struct Vtbl {
     void (*unk08)(void* self, float value);
 };
 
-extern "C" void Movement_TypeData_Write(Cls* self, Vtbl** obj)
+extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** obj)
 {
     Vtbl* v = *obj;
     v->unk00(obj, self);
@@ -72,9 +72,9 @@ extern "C" void Movement_TypeData_Write(Cls* self, Vtbl** obj)
         }
     }
     Vtbl* v3 = *obj;
-    v3->unk08(obj, self->unk78);
+    v3->unk08(obj, self->fFloatHeight);
     Vtbl* v4 = *obj;
-    v4->unk08(obj, self->unk7c);
+    v4->unk08(obj, self->fFlightAngleGain);
 }
 }   // namespace ns_Movement_TypeData_Write
 
@@ -190,17 +190,17 @@ bool BSPathingStreamRead_Read_Movement_MaxSpeeds(ElementVisitor* self, int* p) {
 
 // @f4 0x14255ae70
 namespace ns_BSPathingStreamWrite_Write_Movement_MaxSpeeds {
-struct Cls {
+struct BSPathingStreamWrite {
     void** vtable;
 };
 
-extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(Cls* self, float* values)
+extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(BSPathingStreamWrite* self, float* values)
 {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
             void** vtbl = *reinterpret_cast<void***>(self);
             float v = *values;
-            typedef void (*Fn)(Cls*, float);
+            typedef void (*Fn)(BSPathingStreamWrite*, float);
             reinterpret_cast<Fn>(vtbl[1])(self, v);
             ++values;
         }
@@ -211,11 +211,11 @@ extern "C" bool BSPathingStreamWrite_Write_Movement_MaxSpeeds(Cls* self, float* 
 
 // @f4 0x14255aee0
 namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Read {
-struct Cls {
+struct BSPathingStreamRead {
     virtual bool FUN_0000(uint32_t* value);
 };
 
-extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(Cls* self, uint32_t* data)
+extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(BSPathingStreamRead* self, uint32_t* data)
 {
     uint32_t* rbx = data;
     uint64_t ebp = 7;
@@ -223,7 +223,7 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(Cls* self, uint32_
         uint64_t edi = 4;
         do {
             void** vtable = *reinterpret_cast<void***>(self);
-            typedef bool (*Fn)(Cls*, uint32_t*);
+            typedef bool (*Fn)(BSPathingStreamRead*, uint32_t*);
             Fn fn = reinterpret_cast<Fn>(vtable[1]);
             fn(self, rbx);
             rbx += 1;
@@ -237,17 +237,17 @@ extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Read(Cls* self, uint32_
 
 // @f4 0x14255af50
 namespace ns_BSPathingStream_Trait_Movement_MaxSpeeds_Write {
-struct Cls {
+struct BSPathingStreamWrite {
     void** vtable;
 };
 
-extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(Cls* self, float* values)
+extern "C" bool BSPathingStream_Trait_Movement_MaxSpeeds_Write(BSPathingStreamWrite* self, float* values)
 {
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
             void** vtbl = *reinterpret_cast<void***>(self);
             float v = *values;
-            typedef void (*Fn)(Cls*, float);
+            typedef void (*Fn)(BSPathingStreamWrite*, float);
             reinterpret_cast<Fn>(vtbl[1])(self, v);
             ++values;
         }

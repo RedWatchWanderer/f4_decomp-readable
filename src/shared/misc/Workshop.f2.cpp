@@ -369,7 +369,7 @@ struct ValueVtbl {
 };
 struct SubCheck { CheckVtbl* vtable; };
 struct SubValue { ValueVtbl* vtable; };
-struct TestObject {
+struct TESObjectREFR {
     char pad000[0x50];
     SubCheck sub50;
     SubValue sub58;
@@ -380,7 +380,7 @@ int32_t BGSOpenCloseForm_GetOpenState(void* self);
 
 struct Ret { bool value; };
 
-Ret Workshop_GetNavmeshLayer(TestObject* self)
+Ret Workshop_GetNavmeshLayer(TESObjectREFR* self)
 {
     Ret r = { false };
     if (self) {
@@ -419,7 +419,7 @@ struct Callback
     virtual float unknown008(void* value);
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x58];
     Callback unknown058;
@@ -427,7 +427,7 @@ struct Object
 
 extern void* Workshop_WorkshopHideHappinessBarAVObject_pForm;
 
-bool Workshop_ShouldHideHappinessBar(Object* object)
+bool Workshop_ShouldHideHappinessBar(TESObjectREFR* object)
 {
     void* value = Workshop_WorkshopHideHappinessBarAVObject_pForm;
     if (value != NULL)
@@ -632,7 +632,7 @@ struct ResourceDamageVisitor
     const ActorValueInfo* pResource;
 };
 
-struct WorkshopRef
+struct TESObjectREFR
 {
     void* formVtable;                        // +0x00 TESForm
     void* sourceFiles;                       // +0x08
@@ -656,7 +656,7 @@ extern void* Workshop_WorkshopItemKeyword_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_cd295c8a(void* apExtraList, ResourceDamageVisitor* apVisitor, void* apKeyword);
 
 // Sums the damage recorded against arResource on the workshop's linked objects.
-float Workshop_GetWorkshopResourceDamage(WorkshopRef& arWorkshop, const ActorValueInfo& arResource)
+float Workshop_GetWorkshopResourceDamage(TESObjectREFR& arWorkshop, const ActorValueInfo& arResource)
 {
     float fresult = 0.0f;
     if (arWorkshop.actorValues.GetActorValue(arResource) != 0.0f)
@@ -1355,18 +1355,18 @@ unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *co
 // @f4 0x140200b50
 namespace ns_SplineUtils_UpdateSpline_uint {
 // Three-component vector.
-struct Point3
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 
-    Point3() {}
-    Point3(float px, float py, float pz) : x(px), y(py), z(pz) {}
+    NiPoint3() {}
+    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
 
-    Point3 operator+(const Point3& other) const { return Point3(x + other.x, y + other.y, z + other.z); }
-    Point3 operator-(const Point3& other) const { return Point3(x - other.x, y - other.y, z - other.z); }
-    Point3 operator*(float scale) const { return Point3(x * scale, y * scale, z * scale); }
+    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
+    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
+    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
     float SquaredLength() const { return x * x + y * y + z * z; }
 };
 
@@ -1376,7 +1376,7 @@ struct ProcessManager;
 struct Linker;
 
 // Reference placed between two path points.
-class SpanReference
+class TESObjectREFR
 {
 public:
     virtual void Unk00();
@@ -1403,25 +1403,25 @@ extern float fWorkshopSplineMinSlack_uValue_str; // scale of a zero-length span
 extern float fWorkshopSplineMaxSlack_uValue_str; // scale of the longest span
 extern ProcessManager* TaskQueueInterface_pInstance;
 
-void SplineUtils_GetSplineSnapPointLocation(Path* path, uint32_t index, Point3* point);
-void TESObjectREFR_SetLocationOnReference(SpanReference* reference, const Point3* position);
-void ExtraDataList_SetBendableSplineInfo(SceneNode* node, void* unused, float* scale, Point3* extent, void* data);
-void TaskQueueInterface_QueueRebuildBendableSpline(ProcessManager* manager, SpanReference* reference, bool update, void* data);
-bool Workshop_CheckSplineIntersections(Linker* linker, SpanReference* reference, Path* first, Path* second);
-bool Workshop_IsSplineValid(SpanReference* reference);
+void SplineUtils_GetSplineSnapPointLocation(Path* path, uint32_t index, NiPoint3* point);
+void TESObjectREFR_SetLocationOnReference(TESObjectREFR* reference, const NiPoint3* position);
+void ExtraDataList_SetBendableSplineInfo(SceneNode* node, void* unused, float* scale, NiPoint3* extent, void* data);
+void TaskQueueInterface_QueueRebuildBendableSpline(ProcessManager* manager, TESObjectREFR* reference, bool update, void* data);
+bool Workshop_CheckSplineIntersections(Linker* linker, TESObjectREFR* reference, Path* first, Path* second);
+bool Workshop_IsSplineValid(TESObjectREFR* reference);
 
 // Centres the reference between the two path points, scales it by the span length and links it.
-bool SplineUtils_UpdateSpline(Linker* linker, SpanReference* reference, Path* first, uint32_t firstIndex, Path* second,
+bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR* reference, Path* first, uint32_t firstIndex, Path* second,
                    uint32_t secondIndex)
 {
-    Point3 start;
+    NiPoint3 start;
     SplineUtils_GetSplineSnapPointLocation(first, firstIndex, &start);
-    Point3 end;
+    NiPoint3 end;
     SplineUtils_GetSplineSnapPointLocation(second, secondIndex, &end);
-    Point3 center = (start + end) * 0.5f;
+    NiPoint3 center = (start + end) * 0.5f;
     TESObjectREFR_SetLocationOnReference(reference, &center);
-    Point3 delta = end - start;
-    Point3 extent = delta * 0.5f;
+    NiPoint3 delta = end - start;
+    NiPoint3 extent = delta * 0.5f;
     float squaredLength = delta.SquaredLength();
     float squaredLimit = fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
     if (squaredLength >= squaredLimit)
@@ -1450,7 +1450,7 @@ struct FloatQuery
     virtual ~FloatQuery();
     virtual float GetValue(const Setting* setting);
 };
-struct SettingProvider
+struct TESObjectREFR
 {
     uint8_t providerState[0x50];
     ConditionQuery condition;
@@ -1460,7 +1460,7 @@ struct SettingProvider
 extern Setting* CanBePowered_pForm;
 extern Setting* CanBePoweredAV_pForm;
 
-bool PowerUtils_ItemCanBePowered(SettingProvider* provider)
+bool PowerUtils_ItemCanBePowered(TESObjectREFR* provider)
 {
     bool matched = provider->condition.Test(CanBePowered_pForm, false);
     if (!matched && CanBePoweredAV_pForm)
@@ -1494,7 +1494,7 @@ struct Stage0Owner {
 
 Stage0Owner* BSTSingletonImplicit_ActorValue_QInstance();
 
-class Stage0Host {
+class TESObjectREFR {
 public:
     char pad_000[0x50];
     Stage1Probe probe_50;
@@ -1503,7 +1503,7 @@ public:
     bool PowerUtils_ItemIsPowerConnection();
 };
 
-bool Stage0Host::PowerUtils_ItemIsPowerConnection()
+bool TESObjectREFR::PowerUtils_ItemIsPowerConnection()
 {
     Stage0Owner* owner = BSTSingletonImplicit_ActorValue_QInstance();
     float v = probe_58.Slot1(owner->field_400);
@@ -1975,7 +1975,7 @@ struct Callback
     virtual float unknown008(void* value);
 };
 
-struct Object
+struct TESObjectREFR
 {
     uint8_t unknown000[0x58];
     Callback unknown058;
@@ -1983,7 +1983,7 @@ struct Object
 
 extern void* WorkshopStacksWhenSnappedAV_pForm;
 
-bool Workshop_ItemStacksWhenSnapped(Object* object)
+bool Workshop_ItemStacksWhenSnapped(TESObjectREFR* object)
 {
     void* value = WorkshopStacksWhenSnappedAV_pForm;
     if (value != NULL)
@@ -2208,9 +2208,9 @@ struct NiPoint3 {
 extern const NiPoint3 NiPoint3_UNIT_Z;
 extern bool Workshop_bAdjustMode;
 extern NiPoint3 Workshop_PlacementItemTranslLS;
-struct PlacementAxis {
-  NiPoint3 origin;
-  NiPoint3 direction;
+struct ContextData {
+  NiPoint3 LookPos;
+  NiPoint3 LookDir;
 };
 
 struct PlacementTarget;
@@ -2218,16 +2218,16 @@ extern PlacementTarget *Main_WorldRootCamera();
 extern bool PointInFrustum(const NiPoint3 &, PlacementTarget *, float);
 extern const float Workshop_fPointInFrustumRadius_uValue_str;
 
-bool Workshop_IsPlacementLocationInsideFrustum(const PlacementAxis &axis) {
+bool Workshop_IsPlacementLocationInsideFrustum(const ContextData &axis) {
   NiPoint3 right;
   {
-    NiPoint3 result = NiPoint3_UNIT_Z.NiPoint3_UnitCross(axis.direction);
+    NiPoint3 result = NiPoint3_UNIT_Z.NiPoint3_UnitCross(axis.LookDir);
     right = result;
   }
   NiPoint3 up =
-      !Workshop_bAdjustMode ? right.UnitCross(axis.direction) : NiPoint3_UNIT_Z;
-  NiPoint3 forward = !Workshop_bAdjustMode ? axis.direction : right.UnitCross(up);
-  return PointInFrustum(axis.origin + forward * Workshop_PlacementItemTranslLS.y +
+      !Workshop_bAdjustMode ? right.UnitCross(axis.LookDir) : NiPoint3_UNIT_Z;
+  NiPoint3 forward = !Workshop_bAdjustMode ? axis.LookDir : right.UnitCross(up);
+  return PointInFrustum(axis.LookPos + forward * Workshop_PlacementItemTranslLS.y +
                            right * Workshop_PlacementItemTranslLS.x + up * Workshop_PlacementItemTranslLS.z,
                        Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str);
 }
@@ -2268,16 +2268,16 @@ struct NiPoint3 {
 extern const NiPoint3 NiPoint3_UNIT_Z;
 extern bool Workshop_bAdjustMode;
 extern NiPoint3 Workshop_PlacementItemTranslLS;
-struct PlacementAxis {
-    NiPoint3 origin;
-    NiPoint3 direction;
+struct ContextData {
+    NiPoint3 LookPos;
+    NiPoint3 LookDir;
 };
 
-void Workshop_UpdatePlacementItemTransl(const NiPoint3& position, const PlacementAxis& axis) {
-    NiPoint3 offset = position - axis.origin;
-    NiPoint3 right = NiPoint3_UNIT_Z.NiPoint3_UnitCross(axis.direction);
-    NiPoint3 up = !Workshop_bAdjustMode ? right.UnitCross(axis.direction) : NiPoint3_UNIT_Z;
-    NiPoint3 forward = !Workshop_bAdjustMode ? axis.direction : right.UnitCross(up);
+void Workshop_UpdatePlacementItemTransl(const NiPoint3& position, const ContextData& axis) {
+    NiPoint3 offset = position - axis.LookPos;
+    NiPoint3 right = NiPoint3_UNIT_Z.NiPoint3_UnitCross(axis.LookDir);
+    NiPoint3 up = !Workshop_bAdjustMode ? right.UnitCross(axis.LookDir) : NiPoint3_UNIT_Z;
+    NiPoint3 forward = !Workshop_bAdjustMode ? axis.LookDir : right.UnitCross(up);
     Workshop_PlacementItemTranslLS.x = right.Dot(offset);
     Workshop_PlacementItemTranslLS.y = forward.Dot(offset);
     Workshop_PlacementItemTranslLS.z = up.Dot(offset);
@@ -3532,21 +3532,21 @@ extern "C" void* TESHavokUtilities_FindBodyIdRef(void* self, uint32_t id);
 extern "C" float Workshop_GetRestrictedBuildRadius(void* self);
 extern "C" void hknpAnyHitCollector_addHit(void* self, void* arg);
 
-struct Cls {
+struct CheckBuildRadiusCollector {
     uint8_t unk00[0x90];
-    void* ptr90;
-    void* ptr98;
+    void* pIgnoreRef;
+    void* pPhysicsWorld;
 };
 
-struct Arg {
+struct hknpCollisionResult {
     uint8_t unk00[0x40];
-    uint32_t id40;
+    uint32_t m_hitBodyInfo_m_bodyId;
 };
 
-extern "C" void Workshop_CheckBuildRadiusCollector_addHit(Cls* self, Arg* arg)
+extern "C" void Workshop_CheckBuildRadiusCollector_addHit(CheckBuildRadiusCollector* self, hknpCollisionResult* arg)
 {
-    void* result = TESHavokUtilities_FindBodyIdRef(self->ptr98, arg->id40);
-    if (result != nullptr && result != self->ptr90) {
+    void* result = TESHavokUtilities_FindBodyIdRef(self->pPhysicsWorld, arg->m_hitBodyInfo_m_bodyId);
+    if (result != nullptr && result != self->pIgnoreRef) {
         if (Workshop_GetRestrictedBuildRadius(result) != 0.0f) {
             hknpAnyHitCollector_addHit(self, arg);
         }
@@ -3569,7 +3569,7 @@ struct ParentPointer
 extern "C" const ParentPointer* BSTSmartPointer_operator_assign_Workshop(ParentPointer* self, const ParentPointer* other) throw();
 
 
-struct Point4
+struct NiPoint4
 {
     float x, y, z, w;
 
@@ -3580,21 +3580,21 @@ struct Point4
         z = fZ;
         w = fW;
     }
-    Point4& operator=(const Point4& pt)
+    NiPoint4& operator=(const NiPoint4& pt)
     {
         Set(pt.x, pt.y, pt.z, pt.w);
         return *this;
     }
 };
 
-struct Matrix3
+struct NiMatrix3
 {
-    Point4 m_pEntry[3];
+    NiPoint4 m_pEntry[3];
 };
 
-struct Transform
+struct NiTransform
 {
-    Matrix3 m_Rotate;    // 00
+    NiMatrix3 m_Rotate;    // 00
     Point3 m_Translate;  // 30
     float m_fScale;                // 3C
 };
@@ -3604,7 +3604,7 @@ struct MatchingConnectPoint
     char pad00[8];
     ParentPointer spConnectPoint;     // 0x08
     char pad10[0x10];
-    Transform SnapPointTransf;        // 0x20
+    NiTransform SnapPointTransf;        // 0x20
     float fDistance;                            // 0x60
     char pad64[0xc];
 };
@@ -3618,16 +3618,16 @@ struct CandidateArray
     char pad14[0xc];
 };
 
-struct ClosestConnectPointCollector
+struct hknpClosestConnectPointCollector
 {
     char pad000[0x420];
     CandidateArray CandidatesA;                 // 0x420
     MatchingConnectPoint ClosestConnectPoint;   // 0x440
 
-    bool Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf(Transform& arTransfOut, ParentPointer& arClosestItemPoint, unsigned int aCandidateIndex) const;
+    bool Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf(NiTransform& arTransfOut, ParentPointer& arClosestItemPoint, unsigned int aCandidateIndex) const;
 };
 
-bool ClosestConnectPointCollector::Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf(Transform& arTransfOut, ParentPointer& arClosestItemPoint, unsigned int aCandidateIndex) const
+bool hknpClosestConnectPointCollector::Workshop_hknpClosestConnectPointCollector_getClosestSnapPointTransf(NiTransform& arTransfOut, ParentPointer& arClosestItemPoint, unsigned int aCandidateIndex) const
 {
     bool result = false;
     if (3.402823466e+38f != ClosestConnectPoint.fDistance)
@@ -3670,23 +3670,23 @@ struct MatchingConnectPoint
     char pad64[0xc];
 };
 
-struct LocalHknpClosestConnectPointCollector
+struct hknpClosestConnectPointCollector
 {
     char pad000[0x420];
-    MatchingConnectPoint** pCandidates;         // 0x420
+    MatchingConnectPoint** CandidatesA_pBuffer;         // 0x420
     char pad428[8];
-    unsigned int uiCandidateCount;                        // 0x430
+    unsigned int CandidatesA_iSize;                        // 0x430
     char pad434[0xc];
     MatchingConnectPoint ClosestConnectPoint;   // 0x440
 };
 
-bool Workshop_hknpClosestConnectPointCollector_getSnappedToPoint(const LocalHknpClosestConnectPointCollector* apThis, ParentPtr& arSnappedToPoint, unsigned int aCandidateIndex)
+bool Workshop_hknpClosestConnectPointCollector_getSnappedToPoint(const hknpClosestConnectPointCollector* apThis, ParentPtr& arSnappedToPoint, unsigned int aCandidateIndex)
 {
     bool result = false;
     if (3.402823466e+38F != apThis->ClosestConnectPoint.fDistance) {
         const MatchingConnectPoint* pPoint;
-        if (aCandidateIndex != 0 && aCandidateIndex <= apThis->uiCandidateCount)
-            pPoint = apThis->pCandidates[aCandidateIndex - 1];
+        if (aCandidateIndex != 0 && aCandidateIndex <= apThis->CandidatesA_iSize)
+            pPoint = apThis->CandidatesA_pBuffer[aCandidateIndex - 1];
         else
             pPoint = &apThis->ClosestConnectPoint;
         if (pPoint) {

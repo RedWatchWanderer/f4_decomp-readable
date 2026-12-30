@@ -13,44 +13,44 @@
 
 // @f4 0x141ececd0
 namespace ns_hkbDelayedModifier_ctor {
-struct Object;
+struct hkbDelayedModifier;
 
-struct Object
+struct hkbDelayedModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
     void* m60; // +0x60
-    int m68; // +0x68
-    unsigned char m6c; // +0x6c
+    int m_secondsElapsed; // +0x68
+    unsigned char m_isActive; // +0x6c
 };
 
 extern unsigned char hkbDelayedModifier_vftable[];
 void hkbModifierWrapper_ctor_hkbNodeType(void*, int);
 
-void* hkbDelayedModifier_ctor(Object* apArg1)
+void* hkbDelayedModifier_ctor(hkbDelayedModifier* apArg1)
 {
     hkbModifierWrapper_ctor_hkbNodeType(apArg1, 0x48);
     apArg1->m0 = hkbDelayedModifier_vftable;
     apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m6c = 0;
+    apArg1->m_secondsElapsed = 0;
+    apArg1->m_isActive = 0;
     return apArg1;
 }
 }   // namespace ns_hkbDelayedModifier_ctor
 
 // @f4 0x141eced10
 namespace ns_hkbDelayedModifier_ctor_2 {
-struct Object;
+struct hkbDelayedModifier;
 struct Object2;
 
-struct Object
+struct hkbDelayedModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x58];
     int m60; // +0x60
     int m64; // +0x64
-    int m68; // +0x68
-    unsigned char m6c; // +0x6c
+    int m_secondsElapsed; // +0x68
+    unsigned char m_isActive; // +0x6c
 };
 
 struct Object2
@@ -63,32 +63,32 @@ struct Object2
 extern unsigned char hkbDelayedModifier_vftable[];
 void hkbModifierWrapper_ctor(void*, void*);
 
-void* hkbDelayedModifier_ctor_2(Object* apArg1, Object2* apArg2)
+void* hkbDelayedModifier_ctor_2(hkbDelayedModifier* apArg1, Object2* apArg2)
 {
     hkbModifierWrapper_ctor(apArg1, apArg2);
     apArg1->m0 = hkbDelayedModifier_vftable;
     apArg1->m60 = apArg2->m60;
     apArg1->m64 = apArg2->m64;
-    apArg1->m68 = 0;
-    apArg1->m6c = 0;
+    apArg1->m_secondsElapsed = 0;
+    apArg1->m_isActive = 0;
     return apArg1;
 }
 }   // namespace ns_hkbDelayedModifier_ctor_2
 
 // @f4 0x141eced60
 namespace ns_hkbDelayedModifier_activate {
-struct Object;
+struct hkbDelayedModifier;
 
-struct Object
+struct hkbDelayedModifier
 {
     uint8_t pad0[0x68];
     int m68; // +0x68
     unsigned char m6c; // +0x6c
 };
 
-unsigned char hkbDelayedModifier_isChildActive(Object*);
+unsigned char hkbDelayedModifier_isChildActive(hkbDelayedModifier*);
 
-void hkbDelayedModifier_activate(Object* apArg1)
+void hkbDelayedModifier_activate(hkbDelayedModifier* apArg1)
 {
     apArg1->m68 = 0;
     apArg1->m6c = hkbDelayedModifier_isChildActive(apArg1);
@@ -301,43 +301,43 @@ void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
 
 // @f4 0x141ecef90
 namespace ns_hkbDelayedModifier_modifySyncInfo {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-struct Object5;
+struct hkbDelayedModifier;
+struct hkbModifier;
+struct hkbContext;
+struct hkbCharacter;
+struct hkbBehaviorGraph;
 struct Object6;
 
-struct Object
+struct hkbDelayedModifier
 {
     bool pad0[0x58];
-    Object2* m58;
+    hkbModifier* m58;
     uint8_t pad60[0xc];
     unsigned char m6c;
 };
 
-struct Object2
+struct hkbModifier
 {
     bool pad0[0x50];
-    unsigned char m50;
+    unsigned char m_enable;
 };
 
-struct Object3
+struct hkbContext
 {
-    Object4* m0;
-    Object5* m8;
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
-struct Object4
+struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m80;
+    void* m_behaviorGraph;
 };
 
-struct Object5
+struct hkbBehaviorGraph
 {
     bool pad0[0x1ae];
-    unsigned char m1ae;
+    unsigned char m_checkNodeValidity;
 };
 
 struct Object6
@@ -374,25 +374,25 @@ void* hkStringPtr_ctor(void*);
 void* hkStringPtr_dtor(void*);
 Object6* hkbBehaviorGraph_getNodeClone(void*, void*, void*);
 
-void hkbDelayedModifier_modifySyncInfo(Object* apArg1, Object3* __restrict apArg2, void* apArg3)
+void hkbDelayedModifier_modifySyncInfo(hkbDelayedModifier* apArg1, hkbContext* __restrict apArg2, void* apArg3)
 {
     __int64 tmp;
     void* result2;
     Object6* result;
-    Object5* value4;
+    hkbBehaviorGraph* value4;
     unsigned char result3;
     void* __restrict result4;
     void* result5;
-    if (apArg1->m6c != 0 && apArg1->m58->m50 != 0)
+    if (apArg1->m6c != 0 && apArg1->m58->m_enable != 0)
     {
         auto t2 = apArg1->m58;
-        result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != apArg2->m8 ? (apArg2->m8) : (apArg2->m0->m80), t2, apArg3));
+        result = (Object6*)(hkbBehaviorGraph_getNodeClone(0 != apArg2->m_rootBehavior ? (apArg2->m_rootBehavior) : (apArg2->m_character->m_behaviorGraph), t2, apArg3));
         result2 = hkStringPtr_ctor(&tmp);
-        auto t3 = (Object5*)apArg2->m0->m80;
-        value4 = apArg2->m8 != 0 ? apArg2->m8 : t3;
-        if (value4->m1ae != 0)
+        auto t3 = (hkbBehaviorGraph*)apArg2->m_character->m_behaviorGraph;
+        value4 = apArg2->m_rootBehavior != 0 ? apArg2->m_rootBehavior : t3;
+        if (value4->m_checkNodeValidity != 0)
         {
-            auto t1 = apArg2->m0;
+            auto t1 = apArg2->m_character;
             result3 = result->vf13(t1, &tmp);
             if (result3 == 0)
             {

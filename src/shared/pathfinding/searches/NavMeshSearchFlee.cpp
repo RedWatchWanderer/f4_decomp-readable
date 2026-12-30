@@ -8,23 +8,23 @@
 
 // @f4 0x1407891d0
 namespace ns_NavMeshSearchFlee_ctor {
-struct Object
+struct NavMeshSearchFlee
 {
 	void** pVtable;
 	char pad08[0x160];
-	unsigned __int64 u168;
+	unsigned __int64 spCurrentRequest;
 	char pad170[0x30];
-	unsigned char u1a0;
+	unsigned char bFavorGoingTowardsGoal;
 };
 extern void* NavMeshSearchFlee_vftable[];
-void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(Object* apThis);
+void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(NavMeshSearchFlee* apThis);
 
-Object* NavMeshSearchFlee_ctor(Object* apThis)
+NavMeshSearchFlee* NavMeshSearchFlee_ctor(NavMeshSearchFlee* apThis)
 {
 	AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(apThis);
 	apThis->pVtable = NavMeshSearchFlee_vftable;
-	apThis->u168 = 0;
-	apThis->u1a0 = 0;
+	apThis->spCurrentRequest = 0;
+	apThis->bFavorGoingTowardsGoal = 0;
 	return apThis;
 }
 }   // namespace ns_NavMeshSearchFlee_ctor
@@ -34,21 +34,21 @@ namespace ns_NavMeshSearchFlee_dtor {
 extern "C" void* NavMeshSearchFlee_vftable;
 extern "C" void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(void* self);
 
-struct RefObj {
+struct PathingRequestFlee {
     void* vtable;
     volatile long refCount;
 };
 
-struct Cls {
+struct NavMeshSearchFlee {
     void* vtable;
     uint8_t unk08[0x160];
-    RefObj* refObj;
+    PathingRequestFlee* spCurrentRequest;
 };
 
-extern "C" void NavMeshSearchFlee_dtor(Cls* self)
+extern "C" void NavMeshSearchFlee_dtor(NavMeshSearchFlee* self)
 {
     self->vtable = &NavMeshSearchFlee_vftable;
-    RefObj* p = self->refObj;
+    PathingRequestFlee* p = self->spCurrentRequest;
     if (p != nullptr) {
         if (_InterlockedDecrement(&p->refCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p);
@@ -254,20 +254,20 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchFlee(co
 
 // @f4 0x140789f40
 namespace ns_NavMeshSearchFlee_scalar_deleting_dtor {
-struct Object;
-struct Object2;
+struct NavMeshSearchFlee;
+struct PathingRequestFlee;
 
-struct Object
+struct NavMeshSearchFlee
 {
     void* m0; // +0x0
     uint8_t pad8[0x160];
-    Object2* m168; // +0x168
+    PathingRequestFlee* spCurrentRequest; // +0x168
 };
 
-struct Object2
+struct PathingRequestFlee
 {
     virtual void* vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -278,13 +278,13 @@ void* AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(void*)
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* NavMeshSearchFlee_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* NavMeshSearchFlee_scalar_deleting_dtor(NavMeshSearchFlee* apArg1, int apArg2)
 {
     apArg1->m0 = NavMeshSearchFlee_vftable;
-    if (apArg1->m168 != 0)
+    if (apArg1->spCurrentRequest != 0)
     {
-        Object2* value = apArg1->m168;
-        if (_InterlockedDecrement((long*)&apArg1->m168->m8) == 0)
+        PathingRequestFlee* value = apArg1->spCurrentRequest;
+        if (_InterlockedDecrement((long*)&apArg1->spCurrentRequest->uiRefCount) == 0)
         {
             value->vf0(1);
         }

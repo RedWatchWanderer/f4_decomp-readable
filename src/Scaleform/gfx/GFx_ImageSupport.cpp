@@ -107,37 +107,37 @@ struct ImageSize
     uint32_t height;
 };
 
-struct FileImageSource
+struct MemoryBufferImage
 {
     const void* vtable;
-    uint32_t refCount;
-    void* texture;
-    ImageUpdateSync* updateSync;
-    ImageHeap* heap;
-    uint32_t format;
-    ImageSize dimensions;
-    uint32_t useFlags;
-    void* fileData;
-    size_t fileDataSize;
-    size_t fileDataCapacity;
-    const char* filePath;
+    uint32_t RefCount;
+    void* pTexture;
+    ImageUpdateSync* pUpdateSync;
+    ImageHeap* pInverseMatrix;
+    uint32_t Format;
+    ImageSize Size;
+    uint32_t Use;
+    void* FileData_Data_Data;
+    size_t FileData_Data_Size;
+    size_t FileData_Data_Policy;
+    const char* FilePath;
 };
 
-struct EncodedImageSource : FileImageSource
+struct MemoryBufferZlibImage : MemoryBufferImage
 {
-    ImageDecoder* decoder;
-    uint16_t encoding;
-    uint32_t decodeFlags;
+    ImageDecoder* Zlib;
+    uint16_t ColorTableSize;
+    uint32_t BitmapFormatId;
 };
 
 extern const void* Scaleform_GFx_MemoryBufferZlibImage_vftable[];
 
-FileImageSource* Scaleform_Render_MemoryBufferImage_ctor(FileImageSource* image, uint32_t format,
+MemoryBufferImage* Scaleform_Render_MemoryBufferImage_ctor(MemoryBufferImage* image, uint32_t format,
     const ImageSize& dimensions, uint32_t useFlags, ImageUpdateSync* updateSync,
     ImageFile* file, size_t offset, size_t length);
 void Scaleform_RefCountImpl_AddRef(ImageDecoder* decoder);
 
-EncodedImageSource* Scaleform_GFx_MemoryBufferZlibImage_ctor(EncodedImageSource* image, ImageDecoder* decoder,
+MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlibImage* image, ImageDecoder* decoder,
     uint32_t format, const ImageSize& dimensions, uint32_t decodeFlags,
     uint16_t encoding, uint32_t useFlags, ImageUpdateSync* updateSync,
     ImageFile* file, size_t offset, size_t length)
@@ -148,23 +148,23 @@ EncodedImageSource* Scaleform_GFx_MemoryBufferZlibImage_ctor(EncodedImageSource*
     {
         Scaleform_RefCountImpl_AddRef(decoder);
     }
-    image->decoder = decoder;
-    image->encoding = encoding;
-    image->decodeFlags = decodeFlags;
+    image->Zlib = decoder;
+    image->ColorTableSize = encoding;
+    image->BitmapFormatId = decodeFlags;
     return image;
 }
 }   // namespace ns_Scaleform_GFx_MemoryBufferZlibImage_ctor
 
 // @f4 0x142301db0
 namespace ns_Scaleform_GFx_Params_ctor {
-struct Object;
+struct Params;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct Params
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
@@ -225,7 +225,7 @@ struct Object6
 void Scaleform_Render_ImageScanlineBufferImpl_ctor(void*, int, int, int, void*, __int64);
 void memset_2(void*, int, void*);
 
-Object* Scaleform_GFx_Params_ctor(Object* apArg1, void* apArg2, int apArg3, int apArg4)
+Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* apArg2, int apArg3, int apArg4)
 {
     Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, 3, apArg3, 3, &apArg1->m40, 0x800);
     Object2* sub = (Object2*)&apArg1->m840;
@@ -252,10 +252,10 @@ Object* Scaleform_GFx_Params_ctor(Object* apArg1, void* apArg2, int apArg3, int 
 
 // @f4 0x142301f60
 namespace ns_Scaleform_GFx_ZlibImageSource_ctor {
-struct Object;
+struct ZlibImageSource;
 struct Arg3;
 
-struct Object
+struct ZlibImageSource
 {
 	char* p0;
 	char pad08[0xc];
@@ -275,10 +275,10 @@ struct Arg3
 };
 
 extern char Scaleform_GFx_ZlibImageSource_vftable[];
-void Scaleform_Render_FileImageSource_ctor(Object*, unsigned __int64, unsigned int, unsigned __int64);
+void Scaleform_Render_FileImageSource_ctor(ZlibImageSource*, unsigned __int64, unsigned int, unsigned __int64);
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
-Object* Scaleform_GFx_ZlibImageSource_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3, unsigned int auiArg4, unsigned int auiArg5, unsigned short auiArg6, unsigned __int64 auiArg7)
+ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3, unsigned int auiArg4, unsigned int auiArg5, unsigned short auiArg6, unsigned __int64 auiArg7)
 {
 	Scaleform_Render_FileImageSource_ctor(apThis, auiArg2, (unsigned int)auiArg5, auiArg7);
 	apThis->p0 = Scaleform_GFx_ZlibImageSource_vftable;
@@ -442,7 +442,7 @@ void Scaleform_RefCountImpl_Release(ReleasedObject* a_object);  // release
 
 // src: reasoned - destructor of a class without an RTTI name: reset the vtable, release the object at +0x38,
 // then run the base destructor.
-struct UnnamedHolder
+struct ZlibImageSource
 {
 	void Scaleform_Render_FileImageSource_dtor();  // base destructor
 	void Scaleform_GFx_ZlibImageSource_dtor();
@@ -457,7 +457,7 @@ struct UnnamedHolder
 	ReleasedObject*    held;    // 38
 };
 
-void UnnamedHolder::Scaleform_GFx_ZlibImageSource_dtor()
+void ZlibImageSource::Scaleform_GFx_ZlibImageSource_dtor()
 {
 	vtable = Scaleform_GFx_ZlibImageSource_vftable;
 	if (held)
@@ -553,10 +553,10 @@ uint64_t Scaleform_GFx_MemoryBufferZlibImage_scalar_deleting_dtor(uint64_t arg1,
 
 // @f4 0x142302280
 namespace ns_Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor {
-struct Object;
+struct ZlibImageSource;
 class Type;
 
-struct Object
+struct ZlibImageSource
 {
 	char* p0;
 	char pad08[0x30];
@@ -579,15 +579,15 @@ public:
 	virtual void V9();
 	virtual void V10();
 	virtual void V11();
-	virtual void V12(Object*);
+	virtual void V12(ZlibImageSource*);
 };
 
 extern char Scaleform_GFx_ZlibImageSource_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(unsigned __int64);
-void Scaleform_Render_FileImageSource_dtor(Object*);
+void Scaleform_Render_FileImageSource_dtor(ZlibImageSource*);
 
-Object* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
+ZlibImageSource* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(ZlibImageSource* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_GFx_ZlibImageSource_vftable;
 	unsigned __int64 u382 = apThis->u38;
@@ -733,49 +733,49 @@ void* Scaleform_Render_MemoryBufferImage_GetAsMemoryImage(void* object)
 
 // @f4 0x1423026e0
 namespace ns_Scaleform_Render_FileImageSource_GetFormat {
-struct Object
+struct FileImageSource
 {
     uint8_t unk00[0x10];
-    uint32_t value; // 0x10
+    uint32_t Format; // 0x10
 };
 
 // Returns the 32-bit field at offset 0x10.
-uint32_t Scaleform_Render_FileImageSource_GetFormat(const Object* object)
+uint32_t Scaleform_Render_FileImageSource_GetFormat(const FileImageSource* object)
 {
-    return object->value;
+    return object->Format;
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_GetFormat
 
 // @f4 0x1423026f0
 namespace ns_Scaleform_Render_MemoryBufferImage_GetFormat {
-struct Object
+struct MemoryBufferImage
 {
     uint8_t unk00[0x28];
-    uint32_t value; // 0x28
+    uint32_t Format; // 0x28
 };
 
 // Returns the 32-bit field at offset 0x28.
-uint32_t Scaleform_Render_MemoryBufferImage_GetFormat(const Object* object)
+uint32_t Scaleform_Render_MemoryBufferImage_GetFormat(const MemoryBufferImage* object)
 {
-    return object->value;
+    return object->Format;
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetFormat
 
 // @f4 0x142302700
 namespace ns_Scaleform_Render_ImageCreateArgs_GetHeap {
-struct Object
+struct ImageCreateArgs
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* pHeap;
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_Render_ImageCreateArgs_GetHeap(Object* object)
+void* Scaleform_Render_ImageCreateArgs_GetHeap(ImageCreateArgs* object)
 {
     void* result = Scaleform_Memory_pGlobalHeap;
-    if (object->unknown008 != nullptr)
-        result = object->unknown008;
+    if (object->pHeap != nullptr)
+        result = object->pHeap;
     return result;
 }
 }   // namespace ns_Scaleform_Render_ImageCreateArgs_GetHeap
@@ -790,13 +790,13 @@ int Scaleform_GFx_ZlibImageSource_GetMipmapCount(void* self) { return 1; }
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer {
 // Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer: returns the pointer field at offset 0x10.
 // src: reasoned name from the field access shape.
-struct Unk {
+struct ImageScanlineBufferImpl {
     void* f00;
     void* f08;
     void* value10;
 };
 
-void* Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer(Unk* self) {
+void* Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer(ImageScanlineBufferImpl* self) {
     return self->value10;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer
@@ -805,7 +805,7 @@ void* Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer(Unk* self) {
 namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize {
 // Scaleform_Render_ImageScanlineBufferImpl_GetReadSize: returns the pointer field at offset 0x20.
 // src: reasoned name from the field access shape.
-struct Unk {
+struct ImageScanlineBufferImpl {
     void* f00;
     void* f08;
     void* f10;
@@ -813,7 +813,7 @@ struct Unk {
     void* value20;
 };
 
-void* Scaleform_Render_ImageScanlineBufferImpl_GetReadSize(Unk* self) {
+void* Scaleform_Render_ImageScanlineBufferImpl_GetReadSize(ImageScanlineBufferImpl* self) {
     return self->value20;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize
@@ -880,31 +880,31 @@ Arg1* Scaleform_Render_MemoryBufferImage_GetSize(Object* apThis, Arg1* apArg1)
 
 // @f4 0x142302790
 namespace ns_Scaleform_Render_FileImageSource_GetUse {
-struct Object
+struct FileImageSource
 {
     uint8_t unk00[0x1C];
-    uint32_t value; // 0x1C
+    uint32_t Use; // 0x1C
 };
 
 // Returns the 32-bit field at offset 0x1C.
-uint32_t Scaleform_Render_FileImageSource_GetUse(const Object* object)
+uint32_t Scaleform_Render_FileImageSource_GetUse(const FileImageSource* object)
 {
-    return object->value;
+    return object->Use;
 }
 }   // namespace ns_Scaleform_Render_FileImageSource_GetUse
 
 // @f4 0x1423027a0
 namespace ns_Scaleform_Render_MemoryBufferImage_GetUse {
-struct Object
+struct MemoryBufferImage
 {
     uint8_t unk00[0x34];
-    uint32_t value; // 0x34
+    uint32_t Use; // 0x34
 };
 
 // Returns the 32-bit field at offset 0x34.
-uint32_t Scaleform_Render_MemoryBufferImage_GetUse(const Object* object)
+uint32_t Scaleform_Render_MemoryBufferImage_GetUse(const MemoryBufferImage* object)
 {
-    return object->value;
+    return object->Use;
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetUse
 

@@ -7,12 +7,12 @@
 
 // @f4 0x14233f150
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor {
-struct Object;
+struct MatrixPool;
 struct Object2;
 struct Object3;
 struct Object4;
 
-struct Object
+struct MatrixPool
 {
     void* volatile m0; // +0x0
     int m8; // +0x8
@@ -55,7 +55,7 @@ struct Object4
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_Render_MatrixPoolImpl_MatrixPool_vftable[];
 
-Object* Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor(Object* apArg1, void* apArg2)
+MatrixPool* Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor(MatrixPool* apArg1, void* apArg2)
 {
     apArg1->m10 = apArg2;
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
@@ -110,14 +110,14 @@ void Scaleform_Render_MatrixPoolImpl_EntryHandleTable_dtor()
 
 // @f4 0x14233f1f0
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor {
-struct Object;
+struct MatrixPool;
 struct Object2;
-struct Object3;
+struct DataPage;
 struct Object4;
 struct Object5;
 struct Object6;
 
-struct Object
+struct MatrixPool
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
@@ -126,7 +126,7 @@ struct Object
     uint8_t pad28[0x38];
     unsigned char m60; // +0x60
     uint8_t pad61[0x7];
-    Object3* m68; // +0x68
+    DataPage* m68; // +0x68
     uint8_t pad70[0x10];
     void* m80; // +0x80
 };
@@ -137,7 +137,7 @@ struct Object2
     void* m8; // +0x8
 };
 
-struct Object3
+struct DataPage
 {
     Object4* m0; // +0x0
     Object5* m8; // +0x8
@@ -173,15 +173,15 @@ struct Object6
 
 extern Object6* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MatrixPoolImpl_MatrixPool_vftable[];
-void Scaleform_RefCountImplCore_dtor(Object*);
+void Scaleform_RefCountImplCore_dtor(MatrixPool*);
 
-void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(Object* apArg1)
+void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(MatrixPool* apArg1)
 {
     apArg1->m0 = Scaleform_Render_MatrixPoolImpl_MatrixPool_vftable;
     Object2* sub = (Object2*)&apArg1->m60;
     if (sub->m8 != sub)
     {
-        Object3* value2;
+        DataPage* value2;
         do
         {
             value2 = apArg1->m68;
@@ -402,7 +402,7 @@ struct MatrixPoolListNode
     bool IsEmpty() const { return pNext == this; }
 };
 
-struct MatrixPoolEntryHandle
+struct EntryHandle
 {
     void* pHeader;
 };
@@ -410,29 +410,29 @@ struct MatrixPoolEntryHandle
 struct MatrixPoolHandlePage : MatrixPoolListNode
 {
     int UseCount;
-    MatrixPoolEntryHandle* pFreeList;
+    EntryHandle* pFreeList;
 };
 
-struct MatrixPoolEntryHandleTable
+struct EntryHandleTable
 {
     char pad0[0x10];
     MatrixPoolListNode FullPages;
     MatrixPoolListNode PartiallyFreePages;
 };
 
-extern "C" bool Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage(MatrixPoolEntryHandleTable* table);
+extern "C" bool Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage(EntryHandleTable* table);
 
 // Scaleform::Render::MatrixPoolImpl::EntryHandleTable::AllocEntry  // src: PDB 1.10.155
-MatrixPoolEntryHandle* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(MatrixPoolEntryHandleTable* table, void* header)
+EntryHandle* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(EntryHandleTable* table, void* header)
 {
     if (table->PartiallyFreePages.IsEmpty() && !Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage(table))
         return nullptr;
 
     MatrixPoolHandlePage* page = (MatrixPoolHandlePage*)table->PartiallyFreePages.pNext;
-    MatrixPoolEntryHandle* freeEntry = page->pFreeList;
+    EntryHandle* freeEntry = page->pFreeList;
     void* nextHeader = freeEntry->pHeader;
     ++page->UseCount;
-    page->pFreeList = (MatrixPoolEntryHandle*)nextHeader;
+    page->pFreeList = (EntryHandle*)nextHeader;
     if (freeEntry->pHeader == nullptr)
     {
         page->pPrev->pNext = page->pNext;
@@ -564,14 +564,14 @@ struct Handle
 };
 
 // src: reasoned
-struct Registry
+struct MatrixPool
 {
     Handle Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix(uint32_t flags);
     void*            Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4(void* type, void* name, uint32_t flags);
 };
 
 // Looks the registered type up and returns its handle.
-Handle Registry::Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix(uint32_t flags)
+Handle MatrixPool::Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix(uint32_t flags)
 {
     return Handle(Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4(Scaleform_Render_Matrix2x4_float_Identity, Scaleform_Render_Cxform_Identity, flags));
 }
@@ -581,7 +581,7 @@ Handle Registry::Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix(uint32_
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze {
 extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange(void* self, void* a, void* b, uint32_t c);
 
-struct Cls {
+struct MatrixPool {
     uint8_t unk00[0x18];
     uint64_t unk18;
     uint8_t unk20[8];
@@ -592,7 +592,7 @@ struct Cls {
     void* unk78;
 };
 
-extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(Cls* self, uint32_t mode)
+extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(MatrixPool* self, uint32_t mode)
 {
     if (mode != 2) {
         uint64_t r8 = (self->unk18 + self->unk18 * 2) >> 5;
@@ -746,7 +746,7 @@ void Scaleform_ListNode_RemoveNode_MatrixPoolImpl(ListNode* node)
 
 // @f4 0x14233fa50
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform {
-struct ValueData {
+struct DataHeader {
     uint64_t header;
     uint32_t size;
     uint16_t capacity;
@@ -754,8 +754,8 @@ struct ValueData {
     uint8_t flags;
 };
 
-struct ValueHandle {
-    ValueData* data;
+struct EntryHandle {
+    DataHeader* data;
 };
 
 struct ValuePool;
@@ -769,38 +769,38 @@ struct ValuePage {
     PoolOwner* owner;
 };
 
-struct VectorPair {
+struct Cxform {
     __m128 first;
     __m128 second;
 };
 
-extern const VectorPair Scaleform_Render_Cxform_Identity;
+extern const Cxform Scaleform_Render_Cxform_Identity;
 extern const uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[][5];
 
-bool Scaleform_Render_Cxform_operator_eq(const VectorPair*, const VectorPair*);
-void Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(ValuePool*, ValueHandle*, uint32_t);
+bool Scaleform_Render_Cxform_operator_eq(const Cxform*, const Cxform*);
+void Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(ValuePool*, EntryHandle*, uint32_t);
 
-struct ValueBuffer {
-    ValueHandle* handle;
+struct HMatrix {
+    EntryHandle* handle;
 
-    void Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(const VectorPair& value);
+    void Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(const Cxform& value);
 };
 
-void ValueBuffer::Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(const VectorPair& value)
+void HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_SetCxform(const Cxform& value)
 {
     if (!(handle->data->flags & 1)) {
         if (Scaleform_Render_Cxform_operator_eq(&value, &Scaleform_Render_Cxform_Identity)) {
             return;
         }
 
-        ValueHandle* current = handle;
+        EntryHandle* current = handle;
         const uint32_t flags = current->data->flags | 1;
         const uintptr_t pageAddress = reinterpret_cast<uintptr_t>(current) & ~uintptr_t(0x7ff);
         ValuePage* page = reinterpret_cast<ValuePage*>(pageAddress);
         Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(page->owner->pool, current, flags);
     }
 
-    ValueData* data = handle->data;
+    DataHeader* data = handle->data;
     const size_t slot = Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[data->flags & 0xf][0] + size_t(1);
     __m128* destination = reinterpret_cast<__m128*>(data) + slot;
     destination[0] = value.first;
@@ -855,14 +855,14 @@ extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSiz
 
 void Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(void* owner, Block** slot, uint32_t flags);
 
-struct Holder
+struct HMatrix
 {
     Block** slot;
 
     void Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D(const Mat* src);
 };
 
-void Holder::Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D(const Mat* src)
+void HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix3D(const Mat* src)
 {
     Block** s = slot;
     uint8_t flags = ((uint8_t*)*s)[0xf];
@@ -1179,7 +1179,7 @@ void HMatrix::SetTextureMatrix(const Matrix2F& m, unsigned index)
 
 // @f4 0x14233fe50
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData {
-struct ValueData
+struct DataHeader
 {
     uint64_t header;
     uint32_t size;
@@ -1195,9 +1195,9 @@ struct ValueData
     };
 };
 
-struct ValueHandle
+struct EntryHandle
 {
-    ValueData* data;
+    DataHeader* data;
 };
 
 struct ValuePool;
@@ -1214,16 +1214,16 @@ struct ValuePage
 };
 
 extern const uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[][5];
-void Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(ValuePool* pool, ValueHandle* handle, uint32_t flags);
+void Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(ValuePool* pool, EntryHandle* handle, uint32_t flags);
 
-struct ValueBuffer
+struct HMatrix
 {
-    ValueHandle* handle;
+    EntryHandle* handle;
 
     void Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(const void* source, size_t size);
 };
 
-void ValueBuffer::Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(const void* source, size_t size)
+void HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(const void* source, size_t size)
 {
     if (!(handle->data->fields.flags & 8))
     {
@@ -1236,7 +1236,7 @@ void ValueBuffer::Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(const void
         Scaleform_Render_MatrixPoolImpl_MatrixPool_reallocMatrixData(page->owner->pool, handle, flags);
     }
 
-    ValueData* data = handle->data;
+    DataHeader* data = handle->data;
     const int offset = Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[data->fields.flags & 0xf][0] * 16;
     unsigned char* destination = reinterpret_cast<unsigned char*>(data + 1) + offset;
     if (source)
@@ -1252,12 +1252,12 @@ void ValueBuffer::Scaleform_Render_MatrixPoolImpl_HMatrix_SetUserData(const void
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData {
 extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_ensureAllocSpace(void* self, uint64_t size);
 
-struct Cls {
+struct MatrixPool {
     uint8_t unk00[0x70];
     uint8_t* unk70;
 };
 
-extern "C" void* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(Cls* self, uint64_t size, void* ptr)
+extern "C" void* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(MatrixPool* self, uint64_t size, void* ptr)
 {
     uint8_t* rax = self->unk70;
     uint64_t rdi = size + 0x10;
@@ -1640,26 +1640,26 @@ struct SizeClassInfo {
 
 extern SizeClassInfo Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4[];
 
-struct PoolBlock {
+struct EntryHandle {
     uint8_t* memory;
 };
 
 struct BlockList;
-PoolBlock* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(BlockList* list, void* unused);
-void Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle(PoolBlock* block);
+EntryHandle* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(BlockList* list, void* unused);
+void Scaleform_Render_MatrixPoolImpl_EntryHandle_ReleaseHandle(EntryHandle* block);
 
-struct BlockPool {
-    PoolBlock* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData(uint32_t flags);
-    uint8_t* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(uint32_t size, PoolBlock* block);
+struct MatrixPool {
+    EntryHandle* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData(uint32_t flags);
+    uint8_t* Scaleform_Render_MatrixPoolImpl_MatrixPool_allocData(uint32_t size, EntryHandle* block);
 
     uint8_t unk00[0x30];
     BlockList* list;
 };
 
 // Allocates a block whose size follows the flags' size class.
-PoolBlock* BlockPool::Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData(uint32_t flags) {
+EntryHandle* MatrixPool::Scaleform_Render_MatrixPoolImpl_MatrixPool_allocMatrixData(uint32_t flags) {
     uint32_t sizeClass = Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4[flags & 0xf].size;
-    PoolBlock* block = Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(reinterpret_cast<BlockList*>(&list), 0);
+    EntryHandle* block = Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(reinterpret_cast<BlockList*>(&list), 0);
     if (!block) {
         return 0;
     }

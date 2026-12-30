@@ -373,10 +373,10 @@ struct ProcessedNode
 };
 
 // Object exposing its node through slot 7.
-class NodeOwner
+class MagicTarget
 {
 public:
-    virtual ~NodeOwner();
+    virtual ~MagicTarget();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();
@@ -389,7 +389,7 @@ public:
 void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ProcessedNode* node, UpdateArgs* args);
 
 // Updates the owner's node, marking it as in progress for the duration.
-void MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor(NodeOwner* owner, UpdateArgs* args)
+void MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor(MagicTarget* owner, UpdateArgs* args)
 {
     ProcessedNode* node = owner->GetNode();
     if (node)
@@ -403,7 +403,7 @@ void MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor(NodeOwner* 
 
 // @f4 0x140c5c810
 namespace ns_DispelAppropriateEffectsVisitor_operator_call {
-struct Sub {
+struct MagicItem {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -433,21 +433,21 @@ struct Sub {
     virtual int v103();
 };
 
-struct Obj {
+struct ActiveEffect {
 };
 
 struct Holder {
-    Obj* obj;
+    ActiveEffect* obj;
 };
 
 extern float fMagicDispelMagnitudeMult_uValue_str;
 
-float MagicItem_GetCost(Sub* sub, void* target);
-float ActiveEffect_GetMagnitude(Obj* obj);
-void ActiveEffect_Dispel(Obj* obj, int flag);
+float MagicItem_GetCost(MagicItem* sub, void* target);
+float ActiveEffect_GetMagnitude(ActiveEffect* obj);
+void ActiveEffect_Dispel(ActiveEffect* obj, int flag);
 
 struct Ctx {
-    Obj* obj;
+    ActiveEffect* obj;
     void* target;
 
     int DispelAppropriateEffectsVisitor_operator_call(Holder* holder);
@@ -455,13 +455,13 @@ struct Ctx {
 
 int Ctx::DispelAppropriateEffectsVisitor_operator_call(Holder* holder)
 {
-    Obj* obj = holder->obj;
+    ActiveEffect* obj = holder->obj;
     if (obj && obj != this->obj)
     {
-        Sub* sub = *(Sub**)(obj + 0x48);
+        MagicItem* sub = *(MagicItem**)(obj + 0x48);
         if (sub->v103() == 0 || sub->v103() == 0xd)
         {
-            Obj* selfObj = this->obj;
+            ActiveEffect* selfObj = this->obj;
             float scale = fMagicDispelMagnitudeMult_uValue_str;
             float dist = MagicItem_GetCost(sub, this->target);
             if (dist > ActiveEffect_GetMagnitude(selfObj) * scale)

@@ -37,28 +37,28 @@ public:
 };
 
 // Reference count at +0x30, deleting destructor in slot 0.
-struct SharedObject_TES_dtor {
+struct QueuedFile {
     virtual void DeleteSelf(uint32_t flags);
     void* unk08[5];
-    uint32_t refCount;
+    uint32_t iRefCount;
     void DecRef()
     {
-        if (_InterlockedDecrement((long*)&refCount) == 0)
+        if (_InterlockedDecrement((long*)&iRefCount) == 0)
             DeleteSelf(1);
     }
 };
 
 struct SharedPtr_TES_dtor {
-    SharedObject_TES_dtor* ptr;
+    QueuedFile* ptr;
     ~SharedPtr_TES_dtor()
     {
-        SharedObject_TES_dtor* p = ptr;
+        QueuedFile* p = ptr;
         if (p)
             p->DecRef();
     }
     void Reset()
     {
-        SharedObject_TES_dtor* p = ptr;
+        QueuedFile* p = ptr;
         if (p) {
             ptr = 0;
             p->DecRef();
@@ -126,7 +126,7 @@ struct Array_TES_dtor : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct Owned_TES_dtor {
+struct GridCellArray {
     virtual void DeleteSelf(uint32_t flags);
     virtual void Detach();
 };
@@ -138,9 +138,9 @@ struct Renderer_pPlayer_2 {
     }* vtbl;
 };
 
-struct Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler {
+struct TESDataHandler {
     uint8_t unk0000[0x100d];
-    bool resetPending;
+    bool bClearingData;
 };
 
 class NiNode;
@@ -158,7 +158,7 @@ public:
     virtual int ProcessEvent(const PositionPlayerEvent& event, BSTEventSource<PositionPlayerEvent>* source);
 
     void* pGridDistantA;                    // 010
-    Owned_TES_dtor* pGridCellA;        // 018
+    GridCellArray* pGridCellA;        // 018
     NiNode* pObjRoot;                         // 020
     NiNode* pLODLandRoot;                     // 028
     NiNode* pObjLODWaterRoot;                 // 030
@@ -208,7 +208,7 @@ public:
     NiPtr_TES_dtor spLoadedAreaBound;  // 130
 };
 
-extern Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void* BSRangeNode_pVisibilityChangedCB;
 extern Renderer_pPlayer_2* pPlayer_2;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -218,7 +218,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
 extern void* BSShaderManager_St[5];
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
-extern Owned_TES_dtor* pIOManager_2;
+extern GridCellArray* pIOManager_2;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern Array_TES_dtor* BGSDefaultObject_pAllObjectsA;
 
@@ -227,11 +227,11 @@ void ExteriorCellLoader_Release();
 void ProcessLists_UnloadAllActorPermanentMagic(void* a);
 void BGSWaterCollisionManager_SetAllEnabled(void* a);
 void TESWorldSpace_ClearPortalGraph(void* a);
-void GridCellArray_EnableQueuedCellAttachDetach(Owned_TES_dtor* a, bool b);
+void GridCellArray_EnableQueuedCellAttachDetach(GridCellArray* a, bool b);
 void TESObjectLAND_ClearLandShaderBuffers();
 void TES_FreeExteriorBuffer(TES* tes, void* a, void* b);
 bool TES_IsInteriorBuffered(TES* tes, void* cell);
-void TESDataHandler_UnloadCell_TESObjectCELL(Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* m, void* cell);
+void TESDataHandler_UnloadCell_TESObjectCELL(TESDataHandler* m, void* cell);
 bool TESObjectCELL_IsRefListLocked(void* cell);
 void BSFaceGenManager_ClearModelCache(void* a);
 void BSTreeManager_RemoveAllTrees(void* a);
@@ -242,7 +242,7 @@ void TESWaterSystem_DisableWaterSystem(void* a, bool b, bool c);
 void DeferredDeleter_EnableDeferredDeleter(void* a);
 void DeferredDeleter_DeleteAll();
 void NiObjectGarbage_ClearAll(void* a);
-void TESDataHandler_ClearData(Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* m);
+void TESDataHandler_ClearData(TESDataHandler* m);
 void TESWaterSystem_dtor(void* a);
 void BGSAutoWater_dtor(void* a);
 void IOManager_Pause(void* a);
@@ -251,7 +251,7 @@ void BGSSaveLoadGame_Destroy();
 void BGSSaveLoadManager_Destroy();
 void TESObjectCELL_KillSDM();
 void TESQuest_KillSDM();
-void TESDataHandler_dtor(Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* m);
+void TESDataHandler_dtor(TESDataHandler* m);
 void TESNPC_ClearThreadLocalStorage();
 void BSResource_UnregisterArchiveStreamOpenedEventSink(BSTEventSink<BSResource::Archive2::StreamOpenedEvent>* sink);
 
@@ -271,7 +271,7 @@ TES::~TES()
     ContextSave_TES_dtor outer(0x56);
     ResetParticleUpdates();
     BSRangeNode_pVisibilityChangedCB = 0;
-    BSTSingletonSDMBase_pinstanceS_TESDataHandler->resetPending = true;
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData = true;
     {
         ContextSave_TES_dtor saved(0xe);
         ExteriorCellLoader_Release();
@@ -286,7 +286,7 @@ TES::~TES()
     if (pWorldSpace)
         TESWorldSpace_ClearPortalGraph(pWorldSpace);
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
-        Owned_TES_dtor* cells = pGridCellA;
+        GridCellArray* cells = pGridCellA;
         GridCellArray_EnableQueuedCellAttachDetach(cells, false);
         pGridCellA->Detach();
         TESObjectLAND_ClearLandShaderBuffers();
@@ -316,7 +316,7 @@ TES::~TES()
     BloodDecalPreload1.Reset();
     spPreloadedAddonNodes.Reset();
     spPreloadedForms.Reset();
-    BSTSingletonSDMBase_pinstanceS_TESDataHandler->resetPending = true;
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData = true;
     void** entry = BSShaderManager_St;
     for (size_t n = 5; n; --n) {
         if (*entry) {

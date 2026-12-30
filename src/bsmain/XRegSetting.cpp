@@ -8,14 +8,14 @@
 
 // @f4 0x141cf7710
 namespace ns_RegSettingCollection_WriteSetting {
-struct RegistryValue
+struct Setting
 {
     uint64_t unk00;
-    uint64_t data;
-    const char* name;
+    uint64_t uValue;
+    const char* pKey;
 };
 
-struct RegistryKey
+struct RegSettingCollection
 {
     virtual void LocalUnk00();
     virtual void LocalUnk08();
@@ -61,12 +61,12 @@ struct RegistryKey
     HKEY key;
 };
 
-uint32_t Setting_DataSize(RegistryValue* value);
+uint32_t Setting_DataSize(Setting* value);
 uint32_t Setting_DataType(const char* name);
 
-bool RegSettingCollection_WriteSetting(RegistryKey* keyObj, RegistryValue* value)
+bool RegSettingCollection_WriteSetting(RegSettingCollection* keyObj, Setting* value)
 {
-    const char* name = value->name;
+    const char* name = value->pKey;
     bool succeeded = false;
 
     if (name != 0)
@@ -86,7 +86,7 @@ bool RegSettingCollection_WriteSetting(RegistryKey* keyObj, RegistryValue* value
                 buffer[0] = 's';
                 name = buffer;
             }
-            succeeded = RegSetValueExA(keyObj->key, name, 0, type, (const BYTE*)&value->data, dataSize) == ERROR_SUCCESS;
+            succeeded = RegSetValueExA(keyObj->key, name, 0, type, (const BYTE*)&value->uValue, dataSize) == ERROR_SUCCESS;
         }
 
         if (needsOpen)
@@ -119,16 +119,16 @@ bool RegSettingCollection::Open(bool create)
 namespace ns_RegSettingCollection_Close {
 extern "C" __declspec(dllimport) long __stdcall RegCloseKey(void* hkey);
 
-struct Cls {
+struct RegSettingCollection {
     uint8_t unk00[0x110];
-    void* regKey;
+    void* pHandle;
 };
 
-extern "C" bool RegSettingCollection_Close(Cls* self) {
-    void* key = self->regKey;
+extern "C" bool RegSettingCollection_Close(RegSettingCollection* self) {
+    void* key = self->pHandle;
     if (key != nullptr) {
         bool success = (RegCloseKey(key) == 0);
-        self->regKey = nullptr;
+        self->pHandle = nullptr;
         return success;
     }
 
@@ -142,18 +142,18 @@ struct Request;
 
 int Setting_DataType(Request* request);
 
-struct RequestHandle
+struct Setting
 {
     uint8_t unk00[0x10];
-    Request* request;  // 0x10
+    Request* pKey;  // 0x10
 
     int RegSettingCollection_GetType();
 };
 
 // Maps the request's state: 3 when idle, 1 when finished (state 6), 4 otherwise.
-int RequestHandle::RegSettingCollection_GetType()
+int Setting::RegSettingCollection_GetType()
 {
-    int state = Setting_DataType(request);
+    int state = Setting_DataType(pKey);
     if (state)
         return state != 6 ? 4 : 1;
     return 3;

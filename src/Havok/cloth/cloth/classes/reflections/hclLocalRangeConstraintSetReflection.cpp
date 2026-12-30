@@ -136,13 +136,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct LocalConstraint {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    LocalConstraint* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -155,7 +155,7 @@ void HavokArray::hkArray_dtor_hclLocalRangeConstraintSet()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
@@ -254,13 +254,13 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct LocalItem {
+struct LocalConstraint {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    LocalItem* data;  // 00
+    LocalConstraint* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
@@ -273,7 +273,7 @@ void HavokArray::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalConstraint)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);

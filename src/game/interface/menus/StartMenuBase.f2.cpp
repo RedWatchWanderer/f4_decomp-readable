@@ -10,9 +10,9 @@
 // src: strings "MainMenu", "root1.Menu_mc", "InitMenu" in the executable
 
 // A Scaleform value as the menu code uses it (facts only: field offsets and the managed flag).
-struct ScaleformValue {
-    ScaleformValue() : objectInterface(0), type(0) {}
-    ScaleformValue(double v) : objectInterface(0), type(5) { data.number = v; }
+struct Value {
+    Value() : objectInterface(0), type(0) {}
+    Value(double v) : objectInterface(0), type(5) { data.number = v; }
 
     bool IsDisplayObject() const { return (type & 0x8f) == 0xa; }
     bool IsManaged() const { return (bool)((type >> 6) & 1); }
@@ -24,34 +24,34 @@ struct ScaleformValue {
         uint32_t uintValue;
         void* object;
     } data;
-    void* dataAux;
+    void* DataAux;
 };
 
 // Scaleform object interface calls (this = the value's object interface).
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* iface, void* data, const char* name, ScaleformValue* out, bool isDisplayObject);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* iface, void* data, const char* name, const ScaleformValue* value, bool isDisplayObject);
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* iface, void* data, ScaleformValue* result, const char* name, const ScaleformValue* args, uint64_t argCount, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, ScaleformValue* value, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* iface, void* data, const char* name, Value* out, bool isDisplayObject);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* iface, void* data, const char* name, const Value* value, bool isDisplayObject);
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* iface, void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, Value* value, void* data);
 
-static inline bool GetMember(ScaleformValue* obj, const char* name, ScaleformValue* out)
+static inline bool GetMember(Value* obj, const char* name, Value* out)
 {
     return Scaleform_GFx_Value_ObjectInterface_GetMember(obj->objectInterface, obj->data.object, name, out, obj->IsDisplayObject());
 }
 
-static inline bool SetMember(ScaleformValue* obj, const char* name, const ScaleformValue& value)
+static inline bool SetMember(Value* obj, const char* name, const Value& value)
 {
     return Scaleform_GFx_Value_ObjectInterface_SetMember(obj->objectInterface, obj->data.object, name, &value, obj->IsDisplayObject());
 }
 
-static inline void ReleaseValue(ScaleformValue* v)
+static inline void ReleaseValue(Value* v)
 {
     if (v->IsManaged())
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(v->objectInterface, v, v->data.object);
 }
 
-static inline void SetNumber(ScaleformValue* obj, const char* name, double number)
+static inline void SetNumber(Value* obj, const char* name, double number)
 {
-    ScaleformValue value(number);
+    Value value(number);
     SetMember(obj, name, value);
     ReleaseValue(&value);
 }
@@ -83,32 +83,32 @@ void BSGFxObject_make_unique_ptr_Movie_14(void* buttonBar, void* movie, const ch
 void StartMenuBase_SetUpPanelBackground(MainMenu* menu, void* clip);
 void GameMenuBase_SetUpButtonBar(MainMenu* menu, void* buttonBar, const char* name, int count);
 
-void BSGFxObject_make_unique_ptr_Value_13(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_36(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_15(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_48(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_46(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_35(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_41(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_47(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_40(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_39(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_43(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_17(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_12(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_33(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_11(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_18(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_20(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_57(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_27(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_28(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_16(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_23(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_29(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_45(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_14(void** out, ScaleformValue* parent, const char* name);
-void BSGFxObject_make_unique_ptr_Value_19(void** out, ScaleformValue* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_13(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_36(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_15(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_48(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_46(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_35(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_41(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_47(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_40(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_39(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_43(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_17(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_12(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_33(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_11(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_18(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_20(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_57(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_27(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_28(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_16(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_23(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_29(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_45(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_14(void** out, Value* parent, const char* name);
+void BSGFxObject_make_unique_ptr_Value_19(void** out, Value* parent, const char* name);
 
 struct ButtonHintBarHolder {
     void* bar;
@@ -147,7 +147,7 @@ public:
     void StartMenuBase_InitializeMovie();
 
     uint8_t unk08[0x18];
-    ScaleformValue menuObj;        // 0x20
+    Value menuObj;        // 0x20
     void* uiMovie;                 // 0x40
     uint8_t unk48[0x28];
     MenuClipArray clips;           // 0x70
@@ -194,13 +194,13 @@ void MainMenu::StartMenuBase_InitializeMovie()
     if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "MainMenu", "root1.Menu_mc", 1, 0.0f))
         return;
 
-    ScaleformValue version;
+    Value version;
     bool gotVersion = GetMember(&menuObj, "dataVersion", &version);
     StartMenuBase_DLC_DataVersion = gotVersion ? version.data.uintValue : StartMenuBase_DLC_DataVersion;
 
     float aspect = (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight;
     if (fabsf(real_3fcccccd - aspect) <= real_38d1b717) {
-        ScaleformValue loading;
+        Value loading;
         if (GetMember(&menuObj, "BlackLoading_mc", &loading)) {
             SetNumber(&loading, "height", real_4089100000000000);
             SetNumber(&loading, str_y, real_c044000000000000);

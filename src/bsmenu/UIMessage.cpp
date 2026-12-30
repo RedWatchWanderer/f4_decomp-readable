@@ -75,25 +75,25 @@ void UIMessage_SetMenuAndType(Object* apThis, void*, unsigned int auiArg2)
 
 // @f4 0x1420502b0
 namespace ns_UIMessage_ctor {
-struct Member8
+struct BSFixedString
 {
 	char data[0x8];
 };
 
-struct Object
+struct UIMessage
 {
 	void** pVtable;
-	Member8 k8;
-	unsigned int u10;
+	BSFixedString Menu;
+	unsigned int eType;
 };
 extern void* UIMessage_vftable[];
 void BSFixedString_ctor(void* apThis);
 
-Object* UIMessage_ctor(Object* apThis)
+UIMessage* UIMessage_ctor(UIMessage* apThis)
 {
 	apThis->pVtable = UIMessage_vftable;
-	BSFixedString_ctor(&apThis->k8);
-	apThis->u10 = 0xd;
+	BSFixedString_ctor(&apThis->Menu);
+	apThis->eType = 0xd;
 	return apThis;
 }
 }   // namespace ns_UIMessage_ctor

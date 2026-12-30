@@ -343,28 +343,28 @@ struct HandleRefObject
     }
 };
 
-struct ObjectReference
+struct Actor
 {
     const void* formVtable;
-    void* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t loadFlags;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     HandleRefObject handleRef;
 };
 
-struct ReferenceOwner
+struct DialoguePackage
 {
     uint8_t ownerState[0xd0];
     ReferenceHandle target;
 };
 
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ReferenceHandle* handle, ObjectReference** reference);
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ReferenceHandle* handle, Actor** reference);
 
-bool DialoguePackage_IsPackageOwner(const ReferenceOwner* owner, const ObjectReference* candidate)
+bool DialoguePackage_IsPackageOwner(const DialoguePackage* owner, const Actor* candidate)
 {
-    ObjectReference* resolved = 0;
+    Actor* resolved = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&owner->target, &resolved);
     const bool matches = resolved == candidate;
     if (resolved)
@@ -779,41 +779,41 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct DialoguePackage {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pPackData;  // 30
+    uint64_t pPackLoc;  // 38
+    uint64_t pPackTarg;  // 40
+    uint64_t pIdleCollection;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t packConditions;  // 60
+    uint64_t pCombatStyle;  // 68
+    uint64_t pOwnerQuest;  // 70
+    uint64_t OnBegin_pIdle;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t OnEnd_pIdle;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
+    uint64_t OnChange_pIdle;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint32_t handle;  // D0
+    uint32_t hActor;  // D0
 
     Handle DialoguePackage_GetActorStartedConversation();
 };
 
-Handle Object::DialoguePackage_GetActorStartedConversation()
+Handle DialoguePackage::DialoguePackage_GetActorStartedConversation()
 {
-    return Handle(handle);
+    return Handle(hActor);
 }
 }   // namespace ns_DialoguePackage_GetActorStartedConversation
 
@@ -827,42 +827,42 @@ struct Handle {
     uint32_t value;  // 00
 };
 
-struct Object {
+struct DialoguePackage {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pPackData;  // 30
+    uint64_t pPackLoc;  // 38
+    uint64_t pPackTarg;  // 40
+    uint64_t pIdleCollection;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
+    uint64_t packConditions;  // 60
+    uint64_t pCombatStyle;  // 68
+    uint64_t pOwnerQuest;  // 70
+    uint64_t OnBegin_pIdle;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t OnEnd_pIdle;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
+    uint64_t OnChange_pIdle;  // A8
     uint64_t unkB0;  // B0
     uint64_t unkB8;  // B8
     uint64_t unkC0;  // C0
     uint64_t unkC8;  // C8
-    uint32_t unkD0;  // D0
-    uint32_t handle;  // D4
+    uint32_t hActor;  // D0
+    uint32_t hTargetActor;  // D4
 
     Handle DialoguePackage_GetTargetOfConversation();
 };
 
-Handle Object::DialoguePackage_GetTargetOfConversation()
+Handle DialoguePackage::DialoguePackage_GetTargetOfConversation()
 {
-    return Handle(handle);
+    return Handle(hTargetActor);
 }
 }   // namespace ns_DialoguePackage_GetTargetOfConversation
 

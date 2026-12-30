@@ -1124,7 +1124,7 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
 
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_UNIT_Z;
 extern float fCombatAnticipatedLocationMinTime_uValue_str, fSmallAngleS_CombatUtilities, fMinMoveSpeedSqrS_CombatUtilities, fCombatAnticipatedLocationCheckDistance_uValue_str;
-struct ActorProcess {
+struct AIProcess {
   float AIProcess_GetHeadingRotationSpeed() const;
 };
 struct TESObjectREFR;
@@ -1141,7 +1141,7 @@ struct TESObjectREFR {
 };
 struct Actor : TESObjectREFR {
   char actorData[0x300 - sizeof(TESObjectREFR)];
-  ActorProcess *process;
+  AIProcess *process;
 };
 void BSUtilities_RotateVector_2(const NiPoint3 &, float, NiPoint3 &, int);
 bool CombatUtilities_CheckStraightPathNavmeshFast(const TESObjectREFR *, const NiPoint3 &, NiPoint3 &, float);
@@ -1179,19 +1179,19 @@ extern "C" bool CalculateAnticipatedPathLocation(void* self, float a);
 extern "C" void CombatUtilities_CalculateAnticipatedLocationSimple(void* self, float a, void* out);
 extern "C" float fCombatAnticipatedLocationMinTime_uValue_str;
 
-struct Cls {
+struct TESObjectREFR {
     uint8_t unk00[0xd0];
-    float unk_d0;
-    float unk_d4;
-    float unk_d8;
+    float data_Location_x;
+    float data_Location_y;
+    float data_Location_z;
 };
 
-extern "C" void CombatUtilities_CalculateAnticipatedLocation(Cls* self, float a, float* out)
+extern "C" void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR* self, float a, float* out)
 {
     if (a < fCombatAnticipatedLocationMinTime_uValue_str) {
-        out[0] = self->unk_d0;
-        out[1] = self->unk_d4;
-        out[2] = self->unk_d8;
+        out[0] = self->data_Location_x;
+        out[1] = self->data_Location_y;
+        out[2] = self->data_Location_z;
         return;
     }
     void* rcx = nullptr;
@@ -1920,12 +1920,12 @@ float CombatUtilities::CalculateAnticipatedDistanceSquared(TESObjectREFR* apRef1
 
 // @f4 0x1410b6b90
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3 {
-struct PathPoint {
+struct NiPoint3 {
   float x, y, z;
-  PathPoint(float a, float b, float c) : x(a), y(b), z(c) {}
-  PathPoint(const PathPoint &p) : x(p.x), y(p.y), z(p.z) {}
-  PathPoint operator-(const PathPoint &p) const {
-    return PathPoint(x - p.x, y - p.y, z - p.z);
+  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+  NiPoint3 operator-(const NiPoint3 &p) const {
+    return NiPoint3(x - p.x, y - p.y, z - p.z);
   }
   float squaredLength() const { return x * x + y * y + z * z; }
 };
@@ -1938,27 +1938,27 @@ struct PathSetting {
 // src: STRING "fCombatPathingHeightOffsetMult",
 // "fCombatPathingFloatHeightOffset"
 extern const PathSetting fCombatPathingHeightOffsetMult, fCombatPathingFloatHeightOffset;
-extern const PathPoint NiPoint3_ZERO;
+extern const NiPoint3 NiPoint3_ZERO;
 extern float Actor_GetFloatHeight(PathActor *);
 extern bool Actor_IsOnCeiling(PathActor *);
 extern float Actor_GetHeight(PathActor *);
 
-float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *first, const PathPoint &p, PathActor *second,
-                    const PathPoint &q) {
-  PathPoint a =
+float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *first, const NiPoint3 &p, PathActor *second,
+                    const NiPoint3 &q) {
+  NiPoint3 a =
       p - (Actor_GetFloatHeight(first) > 0.0f
-               ? PathPoint(0, 0, fCombatPathingFloatHeightOffset.value)
-               : (Actor_IsOnCeiling(first) ? PathPoint(0, 0, Actor_GetHeight(first))
+               ? NiPoint3(0, 0, fCombatPathingFloatHeightOffset.value)
+               : (Actor_IsOnCeiling(first) ? NiPoint3(0, 0, Actor_GetHeight(first))
                                        : NiPoint3_ZERO));
-  PathPoint b =
+  NiPoint3 b =
       q - (Actor_GetFloatHeight(second) > 0.0f
-               ? PathPoint(0, 0, fCombatPathingFloatHeightOffset.value)
-               : (Actor_IsOnCeiling(second) ? PathPoint(0, 0, Actor_GetHeight(second))
+               ? NiPoint3(0, 0, fCombatPathingFloatHeightOffset.value)
+               : (Actor_IsOnCeiling(second) ? NiPoint3(0, 0, Actor_GetHeight(second))
                                         : NiPoint3_ZERO));
   float secondHeight = Actor_GetHeight(second);
   float firstHeight = Actor_GetHeight(first);
 
-  PathPoint delta = a - b;
+  NiPoint3 delta = a - b;
 
   if (a.z + firstHeight < b.z)
     delta.z = b.z - a.z - firstHeight;
@@ -2410,14 +2410,14 @@ extern "C" void CombatUtilities_CalculateItemRanges(void* self, void* a, void* o
 extern "C" float CombatAIFormulas_CalcRangedGunAccurateRange(void* self, void* a, void* b);
 extern "C" float real_7f7fffff;
 
-struct Cls {
+struct Actor {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x2cf - 0x1b];
     uint8_t unk2cf;
 };
 
-extern "C" float CombatUtilities_CalculateItemAccurateRange(Cls* self, void* a, void** b)
+extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* self, void* a, void** b)
 {
     void* local = nullptr;
     CombatUtilities_CalculateItemRanges(self, b, &local);
@@ -2531,16 +2531,16 @@ extern const float real_bf800000;
 extern const float real_3f800000;
 extern const float real_40c90fdb;
 
-struct LocalNiPoint3
+struct NiPoint3
 {
     float x;
     float y;
     float z;
 };
 
-float NiPoint3_GetUnclampedZAngleFromVector(const LocalNiPoint3& arVector);
+float NiPoint3_GetUnclampedZAngleFromVector(const NiPoint3& arVector);
 
-void CombatUtilities_GetAimAnglesFromVector(const LocalNiPoint3& arVector, float& arfHorizontalAngle, float& arfVerticalAngle)
+void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arfHorizontalAngle, float& arfVerticalAngle)
 {
     float fHorizontal = 0.0f;
     if (arVector.x != 0.0f || arVector.y != 0.0f)

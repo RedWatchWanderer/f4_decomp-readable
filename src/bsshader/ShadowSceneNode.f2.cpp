@@ -337,40 +337,40 @@ template <class T> struct SceneList : BSTArrayHeapAllocator, BSTArrayBase {
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
 typedef SceneList<LightEntry *> LightList;
-struct FadeNodeLightData {
+struct BSShaderPropertyLightData {
   unsigned fence, accumulationFlags, listChanged;
   LightList entries;
 };
 // src: Public fade-node layout identifies the world bound and light list.
-struct FadeNode {
+struct BSFadeNode {
   char nodeState[0xb0];
   Point3 center;
-  float radius;
+  float m_kWorldBound_m_fRadius;
   char renderState[0x108 - 0xc0];
-  unsigned __int64 flags;
+  unsigned __int64 m_uFlags;
   char lightingState[0x140 - 0x110];
-  FadeNodeLightData lightData;
+  BSShaderPropertyLightData kLightData;
 };
-struct RenderScene {
+struct ShadowSceneNode {
   char nodeState[0x158];
   LightList lights;
   char viewState[0x300 - 0x158 - sizeof(LightList)];
   Point3 origin;
 };
-struct LightGroup {
+struct BSMultiBoundRoom {
   char nodeState[0x198];
   LightList lights;
 };
-struct LightRegion {
+struct BSPortalSharedNode {
   char nodeState[0x140];
   LightList lights;
 };
-extern void BSShaderPropertyLightData_FenceAllLights(FadeNodeLightData *);
-extern void BSShaderPropertyLightData_RemoveFencedLights(FadeNodeLightData *, FadeNode *);
+extern void BSShaderPropertyLightData_FenceAllLights(BSShaderPropertyLightData *);
+extern void BSShaderPropertyLightData_RemoveFencedLights(BSShaderPropertyLightData *, BSFadeNode *);
 extern bool BSDynamicObjectQueryManager_QEnabled();
 extern bool BSDynamicObjectQueryManager_QActive();
-extern void BSDynamicObjectQueryManager_RemoveFencedLights(FadeNode *);
-extern void AddFadeNodeHelper_1(LightEntry *, FadeNode *);
+extern void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode *);
+extern void AddFadeNodeHelper_1(LightEntry *, BSFadeNode *);
 
 static inline float lightDistance(__m128 delta) {
   __m128 square = _mm_mul_ps(delta, delta);
@@ -394,18 +394,18 @@ static inline bool inLightRange(const SourceLight *light,
   return inRange;
 }
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(FadeNode *geometry, RenderScene *scene, LightGroup *group,
-                   LightRegion *region) {
+bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(BSFadeNode *geometry, ShadowSceneNode *scene, BSMultiBoundRoom *group,
+                   BSPortalSharedNode *region) {
   if (geometry) {
-    BSShaderPropertyLightData_FenceAllLights(&geometry->lightData);
+    BSShaderPropertyLightData_FenceAllLights(&geometry->kLightData);
     SceneVector center(geometry->center);
-    float radius = geometry->radius;
+    float m_kWorldBound_m_fRadius = geometry->m_kWorldBound_m_fRadius;
     SceneVector origin(scene->origin.x, scene->origin.y, scene->origin.z);
     if (group) {
       for (LightEntry *entry : group->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, radius))
+          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_1(entry, geometry);
         }
       }
@@ -413,7 +413,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(FadeNode *geometry, RenderSce
       for (LightEntry *entry : region->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, radius))
+          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_1(entry, geometry);
         }
       }
@@ -423,7 +423,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(FadeNode *geometry, RenderSce
           entry->retain();
           if (!entry->disabled()) {
             SourceLight *light = entry->source;
-            if (inLightRange(light, center, origin, radius))
+            if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
               AddFadeNodeHelper_1(entry, geometry);
           }
           entry->drop();
@@ -433,8 +433,8 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_1(FadeNode *geometry, RenderSce
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
       BSDynamicObjectQueryManager_RemoveFencedLights(geometry);
     else
-      BSShaderPropertyLightData_RemoveFencedLights(&geometry->lightData, geometry);
-    geometry->flags |= 0x40000000;
+      BSShaderPropertyLightData_RemoveFencedLights(&geometry->kLightData, geometry);
+    geometry->m_uFlags |= 0x40000000;
   }
   return true;
 }
@@ -497,40 +497,40 @@ template <class T> struct SceneList : BSTArrayHeapAllocator, BSTArrayBase {
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
 typedef SceneList<LightEntry *> LightList;
-struct FadeNodeLightData {
+struct BSShaderPropertyLightData {
   unsigned fence, accumulationFlags, listChanged;
   LightList entries;
 };
 // src: Public fade-node layout identifies the world bound and light list.
-struct FadeNode {
+struct BSFadeNode {
   char nodeState[0xb0];
   Point3 center;
-  float radius;
+  float m_kWorldBound_m_fRadius;
   char renderState[0x108 - 0xc0];
-  unsigned __int64 flags;
+  unsigned __int64 m_uFlags;
   char lightingState[0x140 - 0x110];
-  FadeNodeLightData lightData;
+  BSShaderPropertyLightData kLightData;
 };
-struct RenderScene {
+struct ShadowSceneNode {
   char nodeState[0x158];
   LightList lights;
   char viewState[0x300 - 0x158 - sizeof(LightList)];
   Point3 origin;
 };
-struct LightGroup {
+struct BSMultiBoundRoom {
   char nodeState[0x198];
   LightList lights;
 };
-struct LightRegion {
+struct BSPortalSharedNode {
   char nodeState[0x140];
   LightList lights;
 };
-extern void BSShaderPropertyLightData_FenceAllLights(FadeNodeLightData *);
-extern void BSShaderPropertyLightData_RemoveFencedLights(FadeNodeLightData *, FadeNode *);
+extern void BSShaderPropertyLightData_FenceAllLights(BSShaderPropertyLightData *);
+extern void BSShaderPropertyLightData_RemoveFencedLights(BSShaderPropertyLightData *, BSFadeNode *);
 extern bool BSDynamicObjectQueryManager_QEnabled();
 extern bool BSDynamicObjectQueryManager_QActive();
-extern void BSDynamicObjectQueryManager_RemoveFencedLights(FadeNode *);
-extern void AddFadeNodeHelper_0(LightEntry *, FadeNode *);
+extern void BSDynamicObjectQueryManager_RemoveFencedLights(BSFadeNode *);
+extern void AddFadeNodeHelper_0(LightEntry *, BSFadeNode *);
 
 static inline float lightDistance(__m128 delta) {
   __m128 square = _mm_mul_ps(delta, delta);
@@ -554,18 +554,18 @@ static inline bool inLightRange(const SourceLight *light,
   return inRange;
 }
 
-bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(FadeNode *geometry, RenderScene *scene, LightGroup *group,
-                   LightRegion *region) {
+bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(BSFadeNode *geometry, ShadowSceneNode *scene, BSMultiBoundRoom *group,
+                   BSPortalSharedNode *region) {
   if (geometry) {
-    BSShaderPropertyLightData_FenceAllLights(&geometry->lightData);
+    BSShaderPropertyLightData_FenceAllLights(&geometry->kLightData);
     SceneVector center(geometry->center);
-    float radius = geometry->radius;
+    float m_kWorldBound_m_fRadius = geometry->m_kWorldBound_m_fRadius;
     SceneVector origin(scene->origin.x, scene->origin.y, scene->origin.z);
     if (group) {
       for (LightEntry *entry : group->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, radius))
+          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_0(entry, geometry);
         }
       }
@@ -573,7 +573,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(FadeNode *geometry, RenderSce
       for (LightEntry *entry : region->lights) {
         if (entry && !entry->disabled()) {
           SourceLight *light = entry->source;
-          if (inLightRange(light, center, origin, radius))
+          if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
             AddFadeNodeHelper_0(entry, geometry);
         }
       }
@@ -583,7 +583,7 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(FadeNode *geometry, RenderSce
           entry->retain();
           if (!entry->disabled()) {
             SourceLight *light = entry->source;
-            if (inLightRange(light, center, origin, radius))
+            if (inLightRange(light, center, origin, m_kWorldBound_m_fRadius))
               AddFadeNodeHelper_0(entry, geometry);
           }
           entry->drop();
@@ -593,8 +593,8 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingT_0(FadeNode *geometry, RenderSce
     if (BSDynamicObjectQueryManager_QEnabled() && BSDynamicObjectQueryManager_QActive())
       BSDynamicObjectQueryManager_RemoveFencedLights(geometry);
     else
-      BSShaderPropertyLightData_RemoveFencedLights(&geometry->lightData, geometry);
-    geometry->flags |= 0x40000000;
+      BSShaderPropertyLightData_RemoveFencedLights(&geometry->kLightData, geometry);
+    geometry->m_uFlags |= 0x40000000;
   }
   return true;
 }

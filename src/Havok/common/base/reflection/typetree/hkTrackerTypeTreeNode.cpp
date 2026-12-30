@@ -123,29 +123,29 @@ void hkTrackerTypeTreeNode::dumpType(hkOstream& stream) const
 
 // @f4 0x141ab9fc0
 namespace ns_hkTrackerTypeTreeNode_ctor {
-struct Object;
+struct hkTrackerTypeTreeNode;
 
-struct Object
+struct hkTrackerTypeTreeNode
 {
-    int m0; // +0x0
+    int m_type; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_name_m_start; // +0x8
+    void* m_name_m_end; // +0x10
+    int m_dimension; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* m_contains; // +0x20
+    void* m_next; // +0x28
 };
 
 
-Object* hkTrackerTypeTreeNode_ctor(Object* apArg1, int apArg2)
+hkTrackerTypeTreeNode* hkTrackerTypeTreeNode_ctor(hkTrackerTypeTreeNode* apArg1, int apArg2)
 {
-    apArg1->m0 = apArg2;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
+    apArg1->m_type = apArg2;
+    apArg1->m_name_m_start = 0;
+    apArg1->m_name_m_end = 0;
+    apArg1->m_dimension = 0;
+    apArg1->m_contains = 0;
+    apArg1->m_next = 0;
     return apArg1;
 }
 }   // namespace ns_hkTrackerTypeTreeNode_ctor
@@ -166,19 +166,19 @@ void hkTrackerTypeTreeNode_dumpType_2(int64_t node,uint64_t stream)
 
 // @f4 0x141aba010
 namespace ns_hkSubString_empty {
-struct Object;
+struct hkSubString;
 
-struct Object
+struct hkSubString
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_start; // +0x0
+    void* m_end; // +0x8
 };
 
 
-int hkSubString_empty(Object* apArg1)
+int hkSubString_empty(hkSubString* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_start = 0;
+    apArg1->m_end = 0;
     return 0;
 }
 }   // namespace ns_hkSubString_empty

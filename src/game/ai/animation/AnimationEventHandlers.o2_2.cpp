@@ -10189,7 +10189,7 @@ void* ScalarDeletingDestructor(WeaponSwingHandler* object, unsigned int flags)
 namespace ns_ZeroPitchHandler_scalar_deleting_dtor {
 struct MemoryManager;
 
-struct ActorStringHandler
+struct ZeroPitchHandler
 {
     const void* vtable;
 };
@@ -10201,7 +10201,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
-ActorStringHandler* ZeroPitchHandler_scalar_deleting_dtor(ActorStringHandler* handler, uint32_t destructionFlags)
+ZeroPitchHandler* ZeroPitchHandler_scalar_deleting_dtor(ZeroPitchHandler* handler, uint32_t destructionFlags)
 {
     handler->vtable = IHandlerFunctor_Actor_BSFixedString_vftable;
     if (destructionFlags & 1)

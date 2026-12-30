@@ -505,9 +505,9 @@ class TESForm_ctor_ {
     uint16_t revision;
     uint8_t formType;
 };
-struct Condition_TESCondition_ctor {
-    Condition_TESCondition_ctor();
-    void *head;
+struct TESCondition {
+    TESCondition();
+    void *pHead;
 };
 struct NodeArray {
     NodeArray() {
@@ -524,7 +524,7 @@ class BGSStoryManagerNodeBase : public TESForm_ctor_ {
     virtual ~BGSStoryManagerNodeBase();
     uint32_t nodeType;
     uint8_t nodeData[0x1c];
-    Condition_TESCondition_ctor conditions;
+    TESCondition conditions;
 };
 // src: RTTI
 class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase {
